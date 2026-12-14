@@ -28,4 +28,5 @@ cursor-*
 *.tar.lzma.gz
 *.tar.lzma.bz2
 *.tar.lzma.xz
-/.claude/
+/.claude/settings.local.json
+/.claude/worktrees/
