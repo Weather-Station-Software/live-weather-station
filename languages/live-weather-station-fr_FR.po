@@ -13848,3 +13848,19 @@ msgstr "Vous n’êtes pas autorisé à faire cela."
 #: public/SystemPluginFrontend.php:442
 msgid "File is accessible and its format seems good."
 msgstr "Le fichier est accessible et son format semble correct."
+
+#: admin/SystemPluginAdmin.php:262
+msgid "This site still uses the Netatmo key provided by the plugin."
+msgstr "Ce site utilise encore la clé Netatmo fournie par le plugin."
+
+#: admin/SystemPluginAdmin.php:262
+msgid "This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again."
+msgstr "Cette méthode sera prochainement dépréciée. Elle peut déjà ne plus fonctionner, ou cesser de fonctionner à tout moment. Créez votre propre application Netatmo et reconnectez-vous."
+
+#: admin/SystemPluginAdmin.php:262
+msgid "How to do it"
+msgstr "Comment faire"
+
+#: admin/SystemPluginAdmin.php:262
+msgid "Netatmo settings"
+msgstr "Réglages Netatmo"

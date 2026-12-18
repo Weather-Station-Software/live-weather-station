@@ -13633,3 +13633,19 @@ msgstr ""
 #: public/SystemPluginFrontend.php:442
 msgid "File is accessible and its format seems good."
 msgstr ""
+
+#: admin/SystemPluginAdmin.php:262
+msgid "This site still uses the Netatmo key provided by the plugin."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:262
+msgid "This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:262
+msgid "How to do it"
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:262
+msgid "Netatmo settings"
+msgstr ""

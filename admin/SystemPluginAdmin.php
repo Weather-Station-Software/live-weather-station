@@ -259,7 +259,15 @@ class Admin {
             }
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the page slug only decides whether notices are displayed on the plugin screens, nothing is changed.
-        if (isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'lws-') === 0) {
+        $plugin_screen = isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'lws-') === 0;
+        if (($plugin_screen || (isset($GLOBALS['pagenow']) && $GLOBALS['pagenow'] === 'index.php')) && self::netatmo_uses_shared_keys()) {
+            $s = '<strong>' . esc_html__('This site still uses the Netatmo key provided by the plugin.', 'live-weather-station') . '</strong> ';
+            $s .= esc_html__('This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
+            $s .= ' <a href="' . esc_url('https://github.com/Weather-Station-Software/live-weather-station#how-do-i-connect-netatmo-to-my-site') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('How to do it', 'live-weather-station') . '</a>';
+            $s .= ' &middot; <a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Netatmo settings', 'live-weather-station') . '</a>';
+            print('<div class="notice notice-warning"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and links whose URLs go through esc_url().
+        }
+        if ($plugin_screen) {
             $no_token = false;
             foreach ($this->get_all_stations_by_type(LIVE_WEATHER_STATION_WFLW_SID) as $station) {
                 $parts = WeatherFlowCollector::split_wflw_service_id($station['service_id']);
@@ -276,6 +284,27 @@ class Admin {
                 print('<div class="notice notice-warning"><p><strong>' . esc_html__('Service no longer available', 'live-weather-station') . '</strong> &mdash; ' . esc_html__('BloomSky stopped its service in 2022: its stations are no longer updated, but their stored data are kept.', 'live-weather-station') . '</p></div>');
             }
         }
+    }
+
+    /**
+     * Whether a Netatmo connection (station or Healthy Home Coach) still relies on the keys built in the plugin.
+     *
+     * @return boolean True if a stored Netatmo token was issued for the built-in application.
+     * @since 3.9.0
+     */
+    private static function netatmo_uses_shared_keys() {
+        foreach (array('netatmo', 'netatmohc') as $prefix) {
+            if ((string)get_option('live_weather_station_' . $prefix . '_refresh_token', '') === '') {
+                continue;
+            }
+            $own = (bool)get_option('live_weather_station_' . $prefix . '_own_keys')
+                && (string)get_option('live_weather_station_' . $prefix . '_client_id') !== ''
+                && (string)get_option('live_weather_station_' . $prefix . '_client_secret') !== '';
+            if (!$own) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

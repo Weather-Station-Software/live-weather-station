@@ -128,6 +128,16 @@ PHP 8.2 and later are supported and tested with every release. Older versions of
 
 Yes. You can install it via the network admin plugins page, then either network activate it or activate it on a site-by-site basis. When network activated, the plugin is set up on every site, including the ones created afterwards.
 
+### How do I connect Netatmo to my site?
+
+Netatmo no longer accepts a login with a password from a plugin, so each site uses its own Netatmo application. Create one on [dev.netatmo.com/apps](https://dev.netatmo.com/apps) (free, with your Netatmo account), then in Weather Station, Settings, Services, Netatmo:
+
+1. Copy the "Redirect URI" shown by the plugin and paste it in the settings of your Netatmo application.
+2. Paste the Client id and the Client secret of your application in the plugin.
+3. Click "Connect with Netatmo", sign in on the Netatmo page and accept: you come back to your site, connected.
+
+If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This method will soon be deprecated: it may already have stopped working, or may stop working at any time. Follow the steps above to connect again with your own application.
+
 ### Where can I get support?
 
 Support is provided via [the plugin's official support forum here on wordpress.org](https://wordpress.org/support/plugin/live-weather-station/).
