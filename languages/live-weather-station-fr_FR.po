@@ -13864,7 +13864,6 @@ msgstr "Comment faire"
 #: admin/SystemPluginAdmin.php:262
 msgid "Netatmo settings"
 msgstr "Réglages Netatmo"
-||||||| parent of 1143d36 (feat: service keys can be defined in wp-config.php (#135))
 
 #. translators: %s: name of the PHP constant
 #: functions.php
