@@ -13648,6 +13648,7 @@ msgstr ""
 
 #: admin/SystemPluginAdmin.php:262
 msgid "Netatmo settings"
+msgstr ""
 
 #. translators: %s: name of the PHP constant
 #: functions.php
