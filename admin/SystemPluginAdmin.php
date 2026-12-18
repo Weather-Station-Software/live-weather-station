@@ -3701,6 +3701,14 @@ class Admin {
         $id = (isset($_POST['client_id']) && is_string($_POST['client_id'])) ? preg_replace('/[^\x21-\x7E]/', '', wp_unslash($_POST['client_id'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only printable ASCII is kept, then the value is checked against a pattern before any use.
         $secret = (isset($_POST['client_secret']) && is_string($_POST['client_secret'])) ? preg_replace('/[^\x21-\x7E]/', '', wp_unslash($_POST['client_secret'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only printable ASCII is kept (a secret must not be altered by sanitize_text_field), then the value is checked against a pattern before any use.
         // phpcs:enable WordPress.Security.NonceVerification.Missing
+        $config_id = live_weather_station_credential_from_config('live_weather_station_' . $prefix . '_client_id');
+        $config_secret = live_weather_station_credential_from_config('live_weather_station_' . $prefix . '_client_secret');
+        if ($config_id !== null) {
+            $id = $config_id;
+        }
+        if ($config_secret !== null) {
+            $secret = $config_secret;
+        }
         if ($secret === '' && $id === (string)get_option('live_weather_station_' . $prefix . '_client_id')) {
             $secret = (string)get_option('live_weather_station_' . $prefix . '_client_secret');
         }

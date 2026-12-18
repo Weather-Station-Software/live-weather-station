@@ -74,6 +74,7 @@ $warning = __('All the maps associated to this service will no longer be display
                     </td>
                 </tr>
             <?php } ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_thunderforest_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
             </tbody>
         </table>
     </div>
@@ -90,11 +91,11 @@ $warning = __('All the maps associated to this service will no longer be display
     <?php } else {?>
         <div id="major-publishing-actions">
             <div id="publishing-action">
-                <input type="submit" name="reconnect" id="thunderforest-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
+                <?php if (live_weather_station_credential_from_config('live_weather_station_thunderforest_apikey') === null) { ?><input type="submit" name="reconnect" id="thunderforest-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
                     <span id="thunderforest-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
                 </div>
-                <input type="submit" name="disconnect" id="thunderforest-disconnect" class="button button-primary" onclick="lws_thunderforest_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_thunderforest_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <?php if (live_weather_station_credential_from_config('live_weather_station_thunderforest_apikey') === null) { ?><input type="submit" name="disconnect" id="thunderforest-disconnect" class="button button-primary" onclick="lws_thunderforest_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_thunderforest_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
             <div class="clear"></div>
         </div>

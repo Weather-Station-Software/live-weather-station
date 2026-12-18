@@ -17,6 +17,8 @@ if (!defined('ABSPATH')) {
 require_once (__DIR__.'/functions.php');
 require_once (__DIR__.'/autoload.php');
 
+live_weather_station_register_config_credentials();
+
 use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\URL\Client as URL;
 use WeatherStation\System\Environment\Manager as EnvManager;

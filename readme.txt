@@ -191,6 +191,12 @@ Alternatively, you can also [contact me directly by email](mailto:weather@statio
 The passwords and access tokens that the plugin needs to talk to the services (for example the Netatmo tokens, or the identifiers used to share your data with Weather Underground, PWS Weather or WOW) are stored in the database of your site, in clear, like the secrets stored by WordPress itself and by most plugins. The configuration export only contains them if you tick the option to include the credentials.
 Protect your database and its backups like you protect your site. When a service gives you a key dedicated to your station or to an application, use it instead of the password of your main account: if it leaks, you can replace it without changing your account password.
 
+To keep the keys of the services out of the database, define them in `wp-config.php`, before the line `/* That's all, stop editing! */`. Each constant has the name of the option in upper case, for example:
+
+`define( 'LIVE_WEATHER_STATION_OWM_APIKEY', 'your-key' );`
+
+Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMO_CLIENT_SECRET`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET`, `LIVE_WEATHER_STATION_AMBIENT_KEY`, `LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY`, `LIVE_WEATHER_STATION_OWM_APIKEY`, `LIVE_WEATHER_STATION_WINDY_APIKEY`, `LIVE_WEATHER_STATION_THUNDERFOREST_APIKEY`, `LIVE_WEATHER_STATION_MAPBOX_APIKEY`, `LIVE_WEATHER_STATION_MAPTILER_APIKEY`, `LIVE_WEATHER_STATION_STADIA_APIKEY`. A value defined there always wins: the settings show it as defined in `wp-config.php`, the copy stored in the database is deleted, and it is never exported. If you remove the constant later, enter the key again in the settings. The Netatmo tokens and the credentials of each station (sharing with Weather Underground, PWS Weather or WOW, WeatherFlow token) stay in the database.
+
 = Is the API key of my maps visible on my site? =
 Yes. The maps are drawn by the browser of your visitors, which downloads the tiles directly from the map service (Mapbox, Maptiler, Thunderforest, OpenWeatherMap, Windy, Stadia) with your key in the address, so anyone can read it in the code of the page. It is the same for every map plugin. Use a key restricted to your domain name, as these services let you do in their dashboard: the key then only works on your site.
 
