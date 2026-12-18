@@ -34,6 +34,10 @@ trait Client {
      */
     public function authentication($apikey) {
         $apikey = sanitize_text_field((string)$apikey);
+        $config_key = live_weather_station_credential_from_config('live_weather_station_ambient_key');
+        if ($config_key !== null) {
+            $apikey = $config_key;
+        }
         $this->get_measurements(false, $apikey);
         if ($this->ambient_refused) {
             // The key has not been tested (quota manager refusal): keep the stored settings as they are.

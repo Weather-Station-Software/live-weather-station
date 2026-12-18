@@ -1468,6 +1468,10 @@ trait Handling {
             if (($type === 'secret' || $type === 'flag') && !$include_credentials) {
                 continue;
             }
+            // A credential defined in wp-config.php stays in that file: it is never exported.
+            if (live_weather_station_credential_from_config($name) !== null) {
+                continue;
+            }
             $value = get_option($name);
             if ($type === 'cschemes') {
                 $result[$name] = $value;

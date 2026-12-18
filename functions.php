@@ -1003,3 +1003,98 @@ function live_weather_station_public_rate_limit($action) {
         exit (wp_json_encode(array('error' => 'too_many_requests')));
     }
 }
+
+/**
+ * Service credentials that a site can define in wp-config.php instead of storing them in the database.
+ *
+ * Each option is read from the constant named after it in upper case: live_weather_station_owm_apikey is read
+ * from LIVE_WEATHER_STATION_OWM_APIKEY. The tokens of Netatmo are not listed: Netatmo renews them on its own.
+ *
+ * @return array The names of the options.
+ * @since 3.9.0
+ */
+function live_weather_station_config_credentials() {
+    return array(
+        'live_weather_station_netatmo_client_id', 'live_weather_station_netatmo_client_secret',
+        'live_weather_station_netatmohc_client_id', 'live_weather_station_netatmohc_client_secret',
+        'live_weather_station_ambient_key', 'live_weather_station_ambient_application_key',
+        'live_weather_station_owm_apikey', 'live_weather_station_windy_apikey', 'live_weather_station_thunderforest_apikey',
+        'live_weather_station_mapbox_apikey', 'live_weather_station_maptiler_apikey', 'live_weather_station_stadia_apikey',
+    );
+}
+
+/**
+ * The value of a service credential defined in wp-config.php.
+ *
+ * @param string $option The name of the option.
+ * @return string|null The value of the constant, null if the option is not listed or the constant is not defined or empty.
+ * @since 3.9.0
+ */
+function live_weather_station_credential_from_config($option) {
+    if (!in_array($option, live_weather_station_config_credentials(), true)) {
+        return null;
+    }
+    $constant = strtoupper($option);
+    if (!defined($constant)) {
+        return null;
+    }
+    $value = constant($constant);
+    if (!is_string($value) || trim($value) === '') {
+        return null;
+    }
+    return trim($value);
+}
+
+/**
+ * Read the service credentials defined in wp-config.php in place of the stored options, and never write them.
+ *
+ * @since 3.9.0
+ */
+function live_weather_station_register_config_credentials() {
+    foreach (live_weather_station_config_credentials() as $option) {
+        $value = live_weather_station_credential_from_config($option);
+        if ($value === null) {
+            continue;
+        }
+        add_filter('pre_option_' . $option, function() use ($value) { return $value; });
+        // An update from the settings or an import keeps the constant: the value from wp-config.php always wins.
+        add_filter('pre_update_option_' . $option, function($new, $old) { return $old; }, 10, 2);
+    }
+    foreach (array('netatmo', 'netatmohc') as $prefix) {
+        if (live_weather_station_credential_from_config('live_weather_station_' . $prefix . '_client_id') !== null
+            && live_weather_station_credential_from_config('live_weather_station_' . $prefix . '_client_secret') !== null) {
+            add_filter('pre_option_live_weather_station_' . $prefix . '_own_keys', function() { return '1'; });
+        }
+    }
+    add_action('admin_init', 'live_weather_station_purge_config_credentials');
+}
+
+/**
+ * Delete from the database the copies of the credentials which are now defined in wp-config.php.
+ *
+ * @since 3.9.0
+ */
+function live_weather_station_purge_config_credentials() {
+    $all = wp_load_alloptions();
+    foreach (live_weather_station_config_credentials() as $option) {
+        if (isset($all[$option]) && (string)$all[$option] !== '' && live_weather_station_credential_from_config($option) !== null) {
+            delete_option($option);
+        }
+    }
+}
+
+/**
+ * A table row saying that a credential comes from wp-config.php, for the connection boxes of the settings.
+ *
+ * @param string $option The name of the option.
+ * @return string The row, empty if the credential is not defined in wp-config.php.
+ * @since 3.9.0
+ */
+function live_weather_station_config_credential_row($option) {
+    if (live_weather_station_credential_from_config($option) === null) {
+        return '';
+    }
+    /* translators: %s: name of the PHP constant */
+    $text = sprintf(__('Defined in wp-config.php (%s): change it in that file.', 'live-weather-station'), '<code>' . esc_html(strtoupper($option)) . '</code>');
+    return '<tr><td colspan="3"><p class="description">' . wp_kses($text, array('code' => array())) . '</p></td></tr>';
+}

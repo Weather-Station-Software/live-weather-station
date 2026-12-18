@@ -26,6 +26,7 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
         <table cellspacing="0" class="lws-settings">
             <tbody>
             <?php if (get_option('live_weather_station_ambient_connected') == 0) { ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?>
                 <tr>
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
                     <td width="2%"/>
@@ -33,6 +34,8 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
                         <span class="login"><input id="apikey" name="apikey" type="text" size="20" value="" class="regular-text"></span>
                     </td>
                 </tr>
+                <?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_application_key') === null) { ?>
                 <tr>
                     <th class="lws-login" width="35%" align="left" scope="row"><label for="ambient-application-key"><?php esc_html_e('Application key (optional)', 'live-weather-station');?></label></th>
                     <td width="2%"/>
@@ -40,6 +43,7 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
                         <input id="ambient-application-key" name="application_key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false">
                     </td>
                 </tr>
+                <?php } ?>
                 <tr>
                     <td colspan="3">
                         <p class="description"><?php
@@ -69,6 +73,8 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
                     </td>
                 </tr>
                 <?php } ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_ambient_key'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_ambient_application_key'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
             </tbody>
         </table>
     </div>
@@ -85,11 +91,11 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
     <?php } else {?>
         <div id="major-publishing-actions">
             <div id="publishing-action">
-                <input type="submit" name="reconnect" id="ambient-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
+                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?><input type="submit" name="reconnect" id="ambient-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
                     <span id="ambient-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
                 </div>
-                <input type="submit" name="disconnect" id="ambient-disconnect" class="button button-primary" onclick="lws_ambient_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_ambient_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?><input type="submit" name="disconnect" id="ambient-disconnect" class="button button-primary" onclick="lws_ambient_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_ambient_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
             <div class="clear"></div>
         </div>
