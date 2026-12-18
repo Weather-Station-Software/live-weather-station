@@ -8,6 +8,8 @@ on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
+      # Pre-releases, as Antispam Bee does it: 4.0.0-beta.1, 4.0.0-rc.1.
+      - '[0-9]+.[0-9]+.[0-9]+-*'
 
 permissions:
   contents: write
@@ -26,13 +28,21 @@ jobs:
           CONST=$(sed -n "s/^define('LIVE_WEATHER_STATION_VERSION', '\(.*\)');/\1/p" init.php)
           STABLE=$(sed -n 's/^Stable tag: *//p' readme.txt | head -1)
           TOP=$(sed -n 's|^#\([0-9.]*\) / .*|\1|p' changelog.txt | head -1)
-          for v in "$HEADER" "$CONST" "$STABLE" "$TOP"; do
+          # A pre-release (4.0.0-beta.1) is listed under the section of its final version (4.0.0) in changelog.txt.
+          BASE="${GITHUB_REF_NAME%%-*}"
+          if [ "$TOP" != "$BASE" ]; then
+            echo "::error::The top section of changelog.txt ($TOP) is not $BASE"
+            exit 1
+          fi
+          for v in "$HEADER" "$CONST" "$STABLE"; do
             if [ "$v" != "$GITHUB_REF_NAME" ]; then
               echo "::error::Tag ($GITHUB_REF_NAME) differs from header=$HEADER, LIVE_WEATHER_STATION_VERSION=$CONST, Stable tag=$STABLE, changelog=$TOP"
               exit 1
             fi
           done
       - name: Check the "See what's new" link of the plugin
+        # The article is written for the final version: a pre-release does not need it yet.
+        if: ${{ !contains(github.ref_name, '-') }}
         # The article of this version must be published and referenced in init.php (LIVE_WEATHER_STATION_WHATSNEW).
         run: .github/scripts/check-whatsnew.sh release
       - name: Build the release notes
@@ -42,7 +52,7 @@ jobs:
           PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
 
           # Section of changelog.txt for this version
-          awk -v ver="$GITHUB_REF_NAME" '
+          awk -v ver="${GITHUB_REF_NAME%%-*}" '
             $0 ~ "^#" ver " / " { found=1; next }
             found && /^#[0-9]/ { exit }
             found { print }
@@ -81,8 +91,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          PRERELEASE=""
+          case "$GITHUB_REF_NAME" in *-*) PRERELEASE="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" \
-            --draft \
+            --draft $PRERELEASE \
             --title "Weather Station $GITHUB_REF_NAME" \
             --notes-file /tmp/notes.md \
             /tmp/build/live-weather-station.zip
