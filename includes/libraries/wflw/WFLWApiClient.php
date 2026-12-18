@@ -144,7 +144,7 @@ class WFLWApiClient
      *
      * @param string $key The personal access token.
      * @return array The headers.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function authHeaders($key) {
         return array('Authorization' => 'Bearer ' . (string)$key);

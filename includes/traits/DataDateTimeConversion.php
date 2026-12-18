@@ -176,7 +176,7 @@ trait Conversion {
      *
      * @param mixed $tz The timezone name (e.g. Europe/Paris, +02:00).
      * @return \DateTimeZone The timezone.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function safe_timezone($tz) {
         try {

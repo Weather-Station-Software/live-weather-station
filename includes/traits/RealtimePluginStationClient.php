@@ -37,7 +37,7 @@ trait StationClient {
      * @param string $timezone The timezone of the station.
      * @param string $default UTC date to return when the time is not readable.
      * @return string The UTC date (Y-m-d H:i:s) of the last occurrence of this time, never later than the time of the file.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function get_time_of_the_day($hhmm, $locat_ts, $timezone, $default) {
         if (!preg_match('/^([01]?[0-9]|2[0-3])[:.]([0-5][0-9])/', trim((string)$hhmm), $m)) {

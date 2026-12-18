@@ -103,7 +103,7 @@ class AMBTApiClient
         if (defined('LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY')) {
             $application_key = LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY;
         }
-        // Plugin Check: hook renamed from lws_ambient_application_key (new in 3.9.0, never released under the old name).
+        // Plugin Check: hook renamed from lws_ambient_application_key (new in 4.0.0, never released under the old name).
         $application_key = apply_filters('live_weather_station_ambient_application_key', $application_key);
         $result = str_replace('{application}', rawurlencode((string)$application_key), $result);
         $result = str_replace('{key}', rawurlencode((string)$this->key), $result);

@@ -158,7 +158,7 @@ trait BaseClient {
      * @param array $data The raw block coming from the BloomSky API.
      * @param array $text_keys Optional. The keys that are not measures.
      * @return array The cleaned block.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function clean_bloomsky_numbers($data, $text_keys=array()) {
         $result = array();

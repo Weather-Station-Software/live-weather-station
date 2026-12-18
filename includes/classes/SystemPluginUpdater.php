@@ -82,7 +82,7 @@ class Updater {
      * Migrates the options removed or replaced by a new version.
      *
      * @param string $oldversion Version id before migration.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function migrate_options($oldversion) {
         if (version_compare((string)$oldversion, '3.9.0', '>=')) {

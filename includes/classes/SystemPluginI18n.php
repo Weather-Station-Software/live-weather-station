@@ -36,7 +36,7 @@ class I18n {
      * domain which already has translations, WordPress keeps the strings of the first and adds the missing ones of
      * the second. So the strings added by a release are translated before the community has translated them.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function load_shipped_translation() {
         $domain = LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN;

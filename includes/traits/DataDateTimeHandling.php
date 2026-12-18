@@ -100,7 +100,7 @@ trait Handling {
      * @param mixed $lon The longitude of the station.
      * @param mixed $tz The timezone of the station.
      * @return boolean True if they are valid.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function is_valid_sun_location($lat, $lon, $tz) {
         if (!is_numeric($lat) || !is_numeric($lon) || abs($lat) > 90 || abs($lon) > 180) {

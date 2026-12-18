@@ -179,7 +179,7 @@ class Handling {
     /**
      * Get content of the Stadia Maps box.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function stadia_box() {
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/ConnectStadia.php');

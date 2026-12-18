@@ -238,7 +238,7 @@ class Admin {
      * Notices about services that changed or stopped: WOW (new platform, one-time dismissible notice), WeatherFlow
      * stations without personal access token and BloomSky stations (only on the plugin screens).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function admin_notice_dead_services() {
         if (!current_user_can($this->get_manage_options_cap())) {
@@ -290,7 +290,7 @@ class Admin {
      * Whether a Netatmo connection (station or Healthy Home Coach) still relies on the keys built in the plugin.
      *
      * @return boolean True if a stored Netatmo token was issued for the built-in application.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function netatmo_uses_shared_keys() {
         foreach (array('netatmo', 'netatmohc') as $prefix) {
@@ -310,7 +310,7 @@ class Admin {
     /**
      * Ajax handler for dismissing the WOW-BE notice.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function hide_lws_wow_be_notice_callback() {
         if (!current_user_can(live_weather_station_manage_capability())) {
@@ -709,7 +709,7 @@ class Admin {
      * Renders the interface elements for the corresponding field.
      *
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function lws_system_cache_budget_callback($args) {
         $nmbrs = array();
@@ -734,7 +734,7 @@ class Admin {
      * Renders the interface elements for the corresponding field.
      *
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function lws_system_late_collection_callback($args) {
         $nmbrs = array();
@@ -752,7 +752,7 @@ class Admin {
      * Renders the interface elements for the corresponding field.
      *
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function lws_system_rate_limit_callback($args) {
         $nmbrs = array();
@@ -787,7 +787,7 @@ class Admin {
      * Renders the interface elements for the corresponding field.
      *
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function lws_system_log_mask_callback($args) {
         echo $this->field_checkbox(__('Hide the personal data of the stations in the debug entries of the events log', 'live-weather-station'), 'lws_system_log_mask', (bool)get_option('live_weather_station_logger_mask_sensitive', 1), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control
@@ -1258,7 +1258,7 @@ class Admin {
      * @param int|null $min Optional lower bound (used only together with $max).
      * @param int|null $max Optional upper bound (used only together with $min).
      * @return int The posted value as an integer.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function posted_int($key, $min = null, $max = null) {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- only called from save_options(), after check_options() has verified the nonce.
@@ -1589,7 +1589,7 @@ class Admin {
      * Suggest a text for the site privacy policy (Settings > Privacy).
      * The plugin stores no personal data tied to a WordPress user, so no exporter/eraser is needed.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function add_privacy_policy_content() {
         if (!function_exists('wp_add_privacy_policy_content')) {
@@ -2257,7 +2257,7 @@ class Admin {
      * @param string $service The service of the request.
      * @param string $id The raw station id of the request.
      * @return boolean True if the request must be replaced by the "unknown station" message.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function station_request_needs_unknown_station_notice($action, $tab, $service, $id) {
         $service = strtolower($service);
@@ -2284,7 +2284,7 @@ class Admin {
     /**
      * Show the "unknown station" message with a link back to the stations list.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function lws_view_unknown_station() {
         echo '<div class="wrap">';
@@ -3694,7 +3694,7 @@ class Admin {
      *
      * @param string $prefix Option prefix of the service.
      * @return array The client id and the client secret, empty strings if missing.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function netatmo_posted_keys($prefix) {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce of the service is verified by the caller.
@@ -3719,7 +3719,7 @@ class Admin {
      * Prepare what is needed to connect a Netatmo service from an admin-post request.
      *
      * @return array|null The service name, the option prefix and the collector, null if the request is refused (the user is then redirected).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function netatmo_connection_context() {
         if (!current_user_can($this->get_manage_options_cap())) {
@@ -3741,7 +3741,7 @@ class Admin {
      *
      * @param string $service The service.
      * @param string $error The error message, empty if the connection is done.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function netatmo_connection_done($service, $error) {
         set_transient('lws_netatmo_result_' . get_current_user_id(), array('service' => $service, 'error' => (string)$error), 300);
@@ -3753,7 +3753,7 @@ class Admin {
      * Finish the connection of a Netatmo service once the tokens are stored.
      *
      * @param string $service The service.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function netatmo_after_connection($service) {
         Logger::notice('Authentication', 'Netatmo', null, null, null, null, null, 'Correctly connected to service.');
@@ -3770,7 +3770,7 @@ class Admin {
     /**
      * Start the connection with the Netatmo application of the site: send the user to Netatmo (admin-post action).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function netatmo_oauth_start() {
         $ctx = $this->netatmo_connection_context();
@@ -3793,7 +3793,7 @@ class Admin {
     /**
      * Receive the user back from Netatmo and finish the connection (admin-post action).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function netatmo_oauth_callback() {
         if (!current_user_can($this->get_manage_options_cap())) {
@@ -3833,7 +3833,7 @@ class Admin {
     /**
      * Connect a Netatmo service with a refresh token generated by the user (admin-post action).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function netatmo_token_connect() {
         $ctx = $this->netatmo_connection_context();
@@ -3857,7 +3857,7 @@ class Admin {
     /**
      * Show the result of a Netatmo connection on the services screen.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function netatmo_result_notice() {
         $key = 'lws_netatmo_result_' . get_current_user_id();
@@ -4018,7 +4018,7 @@ class Admin {
      * @param string $key The API key of the account.
      * @return string The error string if an error occurred, empty string if none.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function connect_stadia($key) {
         update_option('live_weather_station_stadia_apikey', $key);
@@ -4083,7 +4083,7 @@ class Admin {
     /**
      * Disconnect from a Stadia API key.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function disconnect_stadia() {
         self::init_stadia_options();

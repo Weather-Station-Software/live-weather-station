@@ -31,7 +31,7 @@ trait Client {
      * Is the BloomSky collection enabled? Always false by default: the service stopped in 2022.
      *
      * @return boolean True if the collection must run.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected static function bloomsky_enabled() {
         return (bool)apply_filters('live_weather_station_bloomsky_enabled', false);

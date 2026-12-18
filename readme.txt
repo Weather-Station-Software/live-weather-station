@@ -4,7 +4,7 @@ Tags: weather, openweathermap, netatmo, weatherflow, weatherstation
 Requires at least: 4.9
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 3.9.0
+Stable tag: 4.0.0-beta.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://buymeacoffee.com/jasonrouet
@@ -98,7 +98,7 @@ You can also help by reporting bugs, translating, or sharing the plugin with oth
 2. In 'Plugins > Add New Plugin', click 'Upload Plugin' and choose the file.
 3. Activate Weather Station.
 
-Use the latest release only: the older versions do not have the security fixes of version 3.9.0.
+Use the latest release only: the older versions do not have the security fixes of version 4.0.0.
 
 = Once Activated =
 
@@ -215,7 +215,7 @@ The Analytics screens of the plugin (API quotas, events, cache, database, schedu
 No. The Windy library looks for one element with the identifier `windy` and refuses to start without it, so it can only draw one map per page. Use one Windy map per page, and a map of another provider (Mapbox, MapTiler, OpenWeatherMap...) for the others.
 
 = Why do my visitors see nothing of a station? =
-Each station has a "Public" box in the Visibility box of its screen. When it is not ticked, the visitors of the site see nothing of this station: its shortcodes, widgets, charts, controls, maps and public feeds stay empty, and an unknown station and a private one cannot be told apart. You, as an administrator, always see everything, so the previews keep working. The stations which existed when you updated to 3.9.0 are public; a station added afterwards is private until you tick the box. If your site uses a full-page cache, do not let it keep pages rendered while an administrator is logged in: such a page would show the station to everyone.
+Each station has a "Public" box in the Visibility box of its screen. When it is not ticked, the visitors of the site see nothing of this station: its shortcodes, widgets, charts, controls, maps and public feeds stay empty, and an unknown station and a private one cannot be told apart. You, as an administrator, always see everything, so the previews keep working. The stations which existed when you updated to 4.0.0 are public; a station added afterwards is private until you tick the box. If your site uses a full-page cache, do not let it keep pages rendered while an administrator is logged in: such a page would show the station to everyone.
 
 = Can I show a station only to some people, with private pages? =
 Yes, you can combine the "Public" box with the private pages of WordPress, but they do not protect the same thing:
@@ -252,7 +252,7 @@ See [full changelog](https://weather.station.software/handbook/changelog/).
 
 == Upgrade Notice ==
 
-= 3.9.0 =
+= 4.0.0 =
 PHP 8.2 and later are supported and tested. Versions of PHP older than 8.2 are not supported.
 
 Please, see [full changelog](https://weather.station.software/handbook/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).

@@ -52,7 +52,7 @@ function live_weather_station_get_admin_page_url($page='lws-dashboard', $action=
  * @param string $station_id The station id (MAC address).
  * @param string $format The format: stickertags, yowindow, clientraw, realtime, or the file form YoWindow.xml, clientraw.txt, realtime.txt.
  * @return string The full url of the feed.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_get_feed_url($station_id, $format) {
     global $wp_rewrite;
@@ -209,7 +209,7 @@ function live_weather_station_array_super_unique($array, $key){
  * Capability required to manage the plugin, filterable by the site.
  * The former filter name (lws_manage_options_capability) is still honoured so existing customizations keep working.
  *
- * @since 3.9.0
+ * @since 4.0.0
  * @return string The capability.
  */
 function live_weather_station_manage_capability() {
@@ -220,7 +220,7 @@ function live_weather_station_manage_capability() {
 /**
  * Registers (but don't enqueues) a style asset of the plugin, always served from the plugin directory.
  *
- * The fifth parameter is kept for the existing callers: the public CDN option was removed in 3.9.0.
+ * The fifth parameter is kept for the existing callers: the public CDN option was removed in 4.0.0.
  *
  * @since 3.5.0
  */
@@ -231,7 +231,7 @@ function live_weather_station_register_style($handle, $source, $file, $deps = ar
 /**
  * Registers (but don't enqueues) a script asset of the plugin, always served from the plugin directory.
  *
- * The fifth parameter is kept for the existing callers: the public CDN option was removed in 3.9.0.
+ * The fifth parameter is kept for the existing callers: the public CDN option was removed in 4.0.0.
  *
  * @since 3.5.0
  */
@@ -669,7 +669,7 @@ function live_weather_station_iconv($string) {
  * @param float $zenith Zenith in degrees (for ex. 90 + 50/60 for sunrise/sunset, 96 civil, 102 nautical, 108 astronomical).
  * @param boolean $sunset Optional. True to get the sunset, false (default) to get the sunrise.
  * @return int|boolean The timestamp, or false.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_sun_timestamp($time, $lat, $lon, $zenith, $sunset = false) {
     $lat = (float)$lat;
@@ -828,7 +828,7 @@ function live_weather_station_meta_rmcache($name) {
  * @param string $lock The name of the lock option.
  * @param integer $ttl The duration of the lock, in seconds.
  * @return boolean True if the caller holds the lock.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_acquire_lock($lock, $ttl) {
     if (add_option($lock, time() + $ttl, '', 'no')) {
@@ -853,7 +853,7 @@ function live_weather_station_acquire_lock($lock, $ttl) {
  *
  * @param string $lock The name of the lock option.
  * @param integer $ttl The new duration of the lock, in seconds.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_renew_lock($lock, $ttl) {
     update_option($lock, time() + $ttl, 'no');
@@ -867,7 +867,7 @@ function live_weather_station_renew_lock($lock, $ttl) {
  *
  * @param string $station_id The id of the station (the device_id of its measurements).
  * @return bool True if the visitors may read it.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_station_is_public($station_id) {
     static $cache = array();
@@ -892,7 +892,7 @@ function live_weather_station_station_is_public($station_id) {
  *
  * @param mixed $attributes The attributes of the request: device_id, device_id_1 to device_id_8, module_id, module_id_1 to module_id_8.
  * @return bool True if everything it refers to may be shown.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_visitor_may_see($attributes) {
     if (!is_array($attributes)) {
@@ -1011,7 +1011,7 @@ function live_weather_station_public_rate_limit($action) {
  * from LIVE_WEATHER_STATION_OWM_APIKEY. The tokens of Netatmo are not listed: Netatmo renews them on its own.
  *
  * @return array The names of the options.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_config_credentials() {
     return array(
@@ -1028,7 +1028,7 @@ function live_weather_station_config_credentials() {
  *
  * @param string $option The name of the option.
  * @return string|null The value of the constant, null if the option is not listed or the constant is not defined or empty.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_credential_from_config($option) {
     if (!in_array($option, live_weather_station_config_credentials(), true)) {
@@ -1048,7 +1048,7 @@ function live_weather_station_credential_from_config($option) {
 /**
  * Read the service credentials defined in wp-config.php in place of the stored options, and never write them.
  *
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_register_config_credentials() {
     foreach (live_weather_station_config_credentials() as $option) {
@@ -1072,7 +1072,7 @@ function live_weather_station_register_config_credentials() {
 /**
  * Delete from the database the copies of the credentials which are now defined in wp-config.php.
  *
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_purge_config_credentials() {
     $all = wp_load_alloptions();
@@ -1088,7 +1088,7 @@ function live_weather_station_purge_config_credentials() {
  *
  * @param string $option The name of the option.
  * @return string The row, empty if the credential is not defined in wp-config.php.
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_config_credential_row($option) {
     if (live_weather_station_credential_from_config($option) === null) {

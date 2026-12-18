@@ -39,7 +39,7 @@ class Logger {
      * Get the maximum number of rows for this request.
      *
      * @return int The cap.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function max_rows() {
         $long = (defined('WP_CLI') && WP_CLI) || (defined('DOING_CRON') && DOING_CRON) || (function_exists('wp_doing_cron') && wp_doing_cron()) || PHP_SAPI === 'cli';
@@ -198,7 +198,7 @@ class Logger {
     /**
      * Write the single marker row summarizing suppressed messages (called on shutdown).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function flush_suppressed() {
         if (self::$suppressed > 0) {
@@ -385,7 +385,7 @@ class Logger {
      * @param mixed $value The value to dump.
      * @param integer $max Optional. The maximum length of the text.
      * @return string The text, empty if the debug level is not recorded.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function dump($value, $max = 4000) {
         if ((int)get_option('live_weather_station_logger_level', 5) < self::$severity['debug']) {
@@ -404,7 +404,7 @@ class Logger {
      * @param mixed $value The value.
      * @param integer $depth Optional. The current depth.
      * @return mixed The value without the sensitive parts.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function mask_sensitive($value, $depth = 0) {
         if ($depth > 12) {

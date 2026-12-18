@@ -127,7 +127,7 @@ trait Handling {
      * @param string $cron_id The cron task identifier.
      * @return boolean True if the lock has been acquired.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function acquire_cron_lock($cron_id) {
         $key = 'lws_cron_lock_' . $cron_id;

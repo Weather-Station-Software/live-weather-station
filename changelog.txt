@@ -1,4 +1,4 @@
-#3.9.0 / xx September 2026
+#4.0.0 / not released yet
 * Bug fix: WeatherLink (Davis) station forms accept the full length of the API token and of the account password (they were cut at 20 characters).
 * Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaced the Met Office WOW closed on 1 December 2025; X
 * Bug fix: WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
@@ -49,7 +49,7 @@
 * Improvement: translations are loaded by WordPress itself, and the partial translation files downloaded by the plugin are stored in the uploads folder instead of the plugin folder (they survive plugin updates).
 * Bug fix: the automatic download of the partial translation works again when run by WP-Cron.
 * Bug fix: the public feed addresses /get-weather/... work on every web server (they were rewritten to a PHP file, which only Apache handled, and even there the parameters were lost). The standalone generator.php no longer searches for wp-load.php: the feeds are served by WordPress itself, and the plugin shows the address that matches the permalink setting of the site (a query string address when the permalinks are plain).
-* Bug fix: the services libraries (Netatmo, OpenWeatherMap, WeatherFlow, Pioupiou, BloomSky, Ambient, WeatherLink, file feeds) and the climate chart still used the old LWS_ and lws_ names removed by the 3.9.0 rename and stopped with a fatal error; a CI check now forbids any leftover old name.
+* Bug fix: the services libraries (Netatmo, OpenWeatherMap, WeatherFlow, Pioupiou, BloomSky, Ambient, WeatherLink, file feeds) and the climate chart still used the old LWS_ and lws_ names removed by the 4.0.0 rename and stopped with a fatal error; a CI check now forbids any leftover old name.
 * Security: the public gauge and meter AJAX answers are sent as JSON (not HTML) and the gauge identifier is restricted to safe characters; the credentials of the sharing services are read as text only; the uninstall cleanup of screen settings only touches the screens of the plugin.
 * Security: an anonymous visitor can no longer fill the options table by varying the attributes of a public shortcode or chart request: the public cache only keeps known combinations and is capped per hour.
 * Security: the export, import and module forms of a station each have their own security token, and the server information screens, the row actions of the lists and the credential export check the administrator capability before showing or doing anything.

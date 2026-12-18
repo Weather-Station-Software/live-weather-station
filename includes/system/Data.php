@@ -67,7 +67,7 @@ class Data {
     /**
      * Build the tables definitions on first use (translations must not be loaded before the init action).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function ws_tables_lazy(){
         if (empty($this->ws_tables)) {

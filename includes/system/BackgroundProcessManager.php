@@ -53,7 +53,7 @@ class ProcessManager {
      *
      * @param mixed $name The class name (without namespace).
      * @return boolean True if the name can be instantiated as a process.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function is_known_process($name) {
         if (!is_string($name) || !preg_match('/^[A-Za-z0-9_]{1,80}$/', $name) || $name === 'Process') {
@@ -150,7 +150,7 @@ class ProcessManager {
     /**
      * Do the main job (the lock is held by the caller).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function do_run() {
         $cron_id = Watchdog::init_chrono(Watchdog::$background_process_name);

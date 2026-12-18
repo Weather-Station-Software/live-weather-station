@@ -282,7 +282,7 @@ class Cache {
      * @param string $bucket The name of the counter.
      * @param integer $max Optional. The maximum number of writes per hour (default: the option, 6000; 0 removes the limit).
      * @return boolean True if the item can be written.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function public_write_allowed($name, $bucket, $max=null) {
         if (strlen($name) > 150) {

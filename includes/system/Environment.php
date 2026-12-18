@@ -711,7 +711,7 @@ class Manager {
      * @param callable $callback The callback to run (no argument).
      * @param string|int|null $sites Optional. Null for the current site, 'all' for every site of the network, a site id for this site.
      *                               Outside a multisite, the callback always runs on the current (only) site.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function run_on_sites($callback, $sites=null) {
         if ($sites === null || !is_multisite()) {

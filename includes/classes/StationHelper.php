@@ -901,7 +901,7 @@ class Handling {
     /**
      * Get content of the visibility widget box (is the station shown to the visitors of the site?).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function visibility_widget($n, $args) {
         $station = array();
