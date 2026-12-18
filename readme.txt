@@ -200,7 +200,7 @@ Netatmo no longer accepts a login with a password from a plugin, so each site us
 2. Paste the Client id and the Client secret of your application in the plugin.
 3. Click "Connect with Netatmo", sign in on the Netatmo page and accept: you come back to your site, connected.
 
-If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions keep working: you only need the steps above for a new connection or a reconnection.
+If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This method will soon be deprecated: it may already have stopped working, or may stop working at any time. Follow the steps above to connect again with your own application.
 
 = What is the admin analytics shortcode? =
 The Analytics screens of the plugin (API quotas, events, cache, database, scheduled tasks) are drawn by the shortcode `[live-weather-station-admin-analytics item="quota" metric="service_short"]` (and its variants). It shows internal statistics of your site, so it only displays something to an administrator: for any other visitor it returns nothing. You can put it in a page to see these charts on the front of your site, but do not publish it on a page that is served to visitors through a full-page cache (cache plugin, host cache, CDN page cache): if the page is cached while an administrator is logged in, the charts would be kept in the cache and shown to everyone. Exclude that page from the cache, or keep these statistics in the Analytics screens of the dashboard.
