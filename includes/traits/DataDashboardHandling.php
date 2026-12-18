@@ -25,7 +25,7 @@ trait Handling {
      *
      * @param mixed $timestamp The timestamp to format.
      * @return string The formatted UTC date.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function safe_gmdate($timestamp) {
         return gmdate('Y-m-d H:i:s', is_numeric($timestamp) ? (int)$timestamp : time());

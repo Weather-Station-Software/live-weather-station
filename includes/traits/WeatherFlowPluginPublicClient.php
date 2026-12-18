@@ -35,7 +35,7 @@ trait PublicClient {
      *
      * @param string $service_id The service_id of the station.
      * @return array An array (station id, token).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function split_wflw_service_id($service_id) {
         $parts = explode(LIVE_WEATHER_STATION_SERVICE_SEPARATOR, (string)$service_id, 2);

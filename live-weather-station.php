@@ -21,7 +21,7 @@ use WeatherStation\System\Plugin\Uninstaller;
  * License:         GPLv2 or later
  * License URI:     http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires PHP:    7.1
- * Version:         3.9.0
+ * Version:         4.0.0-beta.1
  * GitHub Plugin URI: https://github.com/Weather-Station-Software/live-weather-station
  * Primary Branch:   main
  */
@@ -47,7 +47,7 @@ function live_weather_station_activate($network_wide = false) {
  * The code that runs when a site is created on a network where the plugin is network activated.
  *
  * @param WP_Site|int $site The new site (an object since WP 5.1, the site id before).
- * @since 3.9.0
+ * @since 4.0.0
  */
 function live_weather_station_initialize_site($site) {
     Activator::activate_new_site($site, plugin_basename(__FILE__));

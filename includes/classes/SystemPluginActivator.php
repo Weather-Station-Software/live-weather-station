@@ -41,7 +41,7 @@ class Activator {
 	 *
 	 * @param \WP_Site|int $site The new site (an object since WP 5.1, the site id before).
 	 * @param string $plugin The basename of the plugin file, used to check the network activation.
-	 * @since 3.9.0
+	 * @since 4.0.0
 	 * @access public
 	 * @static
 	 */
@@ -57,7 +57,7 @@ class Activator {
 	/**
 	 * Creates the tables and initializes the options of the current site.
 	 *
-	 * @since 3.9.0
+	 * @since 4.0.0
 	 * @access private
 	 * @static
 	 */

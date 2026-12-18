@@ -25,42 +25,42 @@ class Framework {
     /**
      * The query variable carrying the station id.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const QUERY_VAR_STATION = 'live_weather_station_station';
 
     /**
      * The query variable carrying the feed type.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const QUERY_VAR_TYPE = 'live_weather_station_type';
 
     /**
      * The query variable carrying the feed subformat.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const QUERY_VAR_SUBFORMAT = 'live_weather_station_subformat';
 
     /**
      * The formats served by a feed class.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const SERVED_TYPES = array('stickertags', 'yowindow');
 
     /**
      * The formats that have a public address but no feed class: they answer 501.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const NOT_IMPLEMENTED_TYPES = array('clientraw', 'realtime');
 
     /**
      * The HTTP codes the feeds may answer; any other code becomes a 500.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const ERROR_CODES = array(400, 404, 405, 501);
 
@@ -78,7 +78,7 @@ class Framework {
      *
      * @param string $name The query variable name.
      * @return string The value, or an empty string if it is missing or not a string.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function query_value($name) {
         $value = get_query_var($name, '');
@@ -90,7 +90,7 @@ class Framework {
      *
      * @param boolean $critical Optional. The row is a critical one.
      * @return boolean True if a log row may be written now.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function may_log($critical=false) {
         // Fixed window (start timestamp stored, never slid) so sustained traffic cannot mute logging forever.
@@ -112,7 +112,7 @@ class Framework {
     /**
      * Answer 404 with an empty body.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function not_found() {
         status_header(404);
@@ -125,7 +125,7 @@ class Framework {
      *
      * Does nothing if the current request is not a feed request.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function handle_request() {
         $station = self::query_value(self::QUERY_VAR_STATION);
@@ -176,7 +176,7 @@ class Framework {
      *
      * @param \Throwable $ex The exception.
      * @return int The HTTP code: one of the allowed codes, 500 otherwise.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function error_code($ex) {
         $code = (int)$ex->getCode();

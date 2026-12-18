@@ -38,7 +38,7 @@ class StamenHandling extends BaseHandling {
      *
      * The old "terrain-classic" and "toner-hybrid" styles have no raster version anymore.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static $overlays = array('terrain', 'terrain-background', 'toner', 'toner-background', 'toner-lite', 'watercolor');
 
@@ -49,7 +49,7 @@ class StamenHandling extends BaseHandling {
      * (removed style, or a map which was previously a retired Navionics map).
      *
      * @return boolean True if the OpenStreetMap fallback must be used, false otherwise.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function use_fallback() {
         if ((string)get_option('live_weather_station_stadia_apikey') === '') {

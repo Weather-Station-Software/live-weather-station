@@ -37,7 +37,7 @@ class Uninstaller {
     /**
      * Uninstall the plugin on the current site.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function uninstall_site() {
         // Stop the scheduler first, then drop tables BEFORE deleting options: drop_tables() reads the
@@ -77,7 +77,7 @@ class Uninstaller {
      * @param array $tables The tables to drop (name => name).
      * @param int $site_id The id of the deleted site.
      * @return array The tables to drop.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function site_tables($tables, $site_id) {
         global $wpdb;

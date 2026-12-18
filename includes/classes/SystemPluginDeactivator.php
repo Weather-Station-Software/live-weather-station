@@ -37,7 +37,7 @@ class Deactivator {
 	/**
 	 * Flush caches and stop scheduler of the current site.
 	 *
-	 * @since 3.9.0
+	 * @since 4.0.0
 	 * @access private
 	 * @static
 	 */

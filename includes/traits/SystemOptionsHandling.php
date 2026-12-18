@@ -222,7 +222,7 @@ trait Handling {
      * @param string $name The name of the option.
      * @param int $value The imported (already validated) integer.
      * @return boolean True if the value can be written.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function is_imported_int_in_bounds($name, $value) {
         if ($value < 0) {
@@ -844,7 +844,7 @@ trait Handling {
         delete_option('live_weather_station_maptiler_apikey');
         delete_option('live_weather_station_maptiler_plan');
         delete_option('live_weather_station_stadia_apikey');
-        delete_option('live_weather_station_navionics_apikey'); // Retired in 3.9.0, still removed on uninstall.
+        delete_option('live_weather_station_navionics_apikey'); // Retired in 4.0.0, still removed on uninstall.
         delete_option('live_weather_station_unit_temperature');
         delete_option('live_weather_station_unit_pressure');
         delete_option('live_weather_station_unit_wind_strength');
@@ -1031,7 +1031,7 @@ trait Handling {
     /**
      * Init the Stadia Maps options of the plugin.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected static function init_stadia_options() {
         update_option('live_weather_station_stadia_apikey', self::$live_weather_station_stadia_apikey);

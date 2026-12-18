@@ -116,7 +116,7 @@ class Handling {
      *
      * @param bool $create Optional. Create the directory if it does not exist.
      * @return string The directory, with a trailing slash.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function get_languages_dir($create = false) {
         $upload = wp_upload_dir(null, false);

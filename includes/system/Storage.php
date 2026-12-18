@@ -83,7 +83,7 @@ class Manager {
      *
      * @param array $tests The tests of the Site Health screen.
      * @return array The tests.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function site_health_tests($tests) {
         $tests['async']['lwsstorage'] = array(
@@ -96,7 +96,7 @@ class Manager {
     /**
      * Answer the AJAX call of the Site Health test: try to read a small file of the storage dir from the outside.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function site_health_ajax() {
         check_ajax_referer('health-check-site-status');
@@ -130,7 +130,7 @@ class Manager {
      * Try to read a small file of the storage dir through the web, then remove it.
      *
      * @return boolean|null True if the file was served, false if it was refused, null if the check could not be done.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function probe_exposure() {
         self::init();

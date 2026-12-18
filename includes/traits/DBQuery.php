@@ -1362,7 +1362,7 @@ trait Query {
      *
      * @param mixed $id The raw identifier.
      * @return integer The guid of the existing station, 0 if there is no such station.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected static function get_existing_station_guid($id) {
         global $wpdb;
@@ -2834,7 +2834,7 @@ trait Query {
      * The columns of the stations table that must hold a number (or be empty).
      *
      * @return array The column names.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function stations_numeric_columns() {
         return array('guid', 'station_type', 'connection_type', 'loc_latitude', 'loc_longitude', 'loc_altitude', 'comp_bas', 'comp_ext', 'comp_int', 'comp_xtd', 'comp_vrt',

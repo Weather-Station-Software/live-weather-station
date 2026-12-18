@@ -36,23 +36,23 @@ class MapboxHandling extends BaseHandling {
     /**
      * The overlays offered for Mapbox and the current Mapbox style of each one.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static $mapbox_styles = array('streets' => 'streets-v12', 'outdoors' => 'outdoors-v12', 'light' => 'light-v11', 'dark' => 'dark-v11', 'satellite' => 'satellite-v9', 'streets-satellite' => 'satellite-streets-v12');
 
     /**
      * The classic Mapbox styles retired by Mapbox, with the overlay that replaces them for the maps saved with them.
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static $mapbox_retired = array('run-bike-hike' => 'outdoors', 'terrain-rgb' => 'outdoors', 'high-contrast' => 'dark', 'streets-basic' => 'streets', 'comic' => 'streets', 'emerald' => 'streets', 'pencil' => 'streets', 'pirates' => 'streets', 'wheatpaste' => 'streets');
 
     /**
-     * The Mapbox style to load for an overlay, including the overlays of maps saved before 3.9.0.
+     * The Mapbox style to load for an overlay, including the overlays of maps saved before 4.0.0.
      *
      * @param string $overlay The overlay saved with the map.
      * @return string The id of the Mapbox style.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function mapbox_style($overlay) {
         return self::$mapbox_styles[self::mapbox_overlay($overlay)];
@@ -63,7 +63,7 @@ class MapboxHandling extends BaseHandling {
      *
      * @param string $overlay The overlay saved with the map.
      * @return string The overlay.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function mapbox_overlay($overlay) {
         $overlay = (string)$overlay;

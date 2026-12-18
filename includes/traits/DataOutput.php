@@ -129,7 +129,7 @@ trait Output {
                         return $mapping_service->output();
                         break;
                     case 7 :
-                        // Navionics maps (retired in 3.9.0) are displayed with the OpenStreetMap fallback of the Stamen handler.
+                        // Navionics maps (retired in 4.0.0) are displayed with the OpenStreetMap fallback of the Stamen handler.
                         $mapping_service = new StamenHandling($map, $_attributes['size']);
                         return $mapping_service->output();
                         break;
@@ -377,7 +377,7 @@ trait Output {
      * and a truncated message, so that anonymous requests can neither flood the log nor inject long texts in it.
      *
      * @param \Throwable $ex The error.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function log_graph_error($ex) {
         $key = 'lws_graph_error_logged';
@@ -394,7 +394,7 @@ trait Output {
      *
      * @param array $item The series.
      * @return array The series, with all its parameters ('none' if not provided).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function graph_complete_series($item) {
         foreach (array('device_id', 'module_id', 'measurement', 'set', 'line_mode', 'dot_style', 'line_style', 'line_size') as $key) {
@@ -415,7 +415,7 @@ trait Output {
      * @param mixed $line_mode The line_mode parameter.
      * @param integer $default Optional. The number of sectors if the parameter is not usable.
      * @return integer The number of sectors, between 1 and 64.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function graph_sectors($line_mode, $default = 8) {
         $n = is_scalar($line_mode) ? (int)str_replace('s', '', (string)$line_mode) : 0;
@@ -431,7 +431,7 @@ trait Output {
      * @param mixed $line_mode The line_mode parameter.
      * @param integer $default Optional. The number of steps if the parameter is not usable.
      * @return integer The number of steps, between 1 and 20.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function graph_steps($line_mode, $default = 4) {
         $n = is_scalar($line_mode) ? (int)str_replace('color-step-', '', (string)$line_mode) : 0;
@@ -446,7 +446,7 @@ trait Output {
      *
      * @param mixed $dot_style The dot_style parameter.
      * @return integer The resolution, between 1 and 1440.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function graph_resolution($dot_style) {
         if (is_scalar($dot_style) && strpos((string)$dot_style, 'res-') !== false) {
@@ -464,7 +464,7 @@ trait Output {
      *
      * @param mixed $value The period parameter.
      * @return boolean True if the period is usable.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function graph_valid_period($value) {
         if (!is_scalar($value)) {
@@ -5241,7 +5241,7 @@ trait Output {
      * @param string $param The name of the parameter (line_mode, dot_style, line_style or line_size).
      * @param string $value The value, already validated as a token.
      * @return string The value if it is a known one (numbers bounded), 'none' otherwise.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function ltgraph_canonical_style($param, $value) {
         $known = array(
@@ -7145,7 +7145,7 @@ trait Output {
      * @param string $bucket The name of the counter.
      * @param integer $max The maximum number of new entries per hour.
      * @return boolean True if a new entry can be cached.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function cache_budget($bucket, $max) {
         if ($max <= 0) {
@@ -12183,7 +12183,7 @@ trait Output {
      *
      * @param mixed $value The angle, in degrees.
      * @return float The normalized angle.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected static function normalize_angle($value) {
         if (!is_numeric($value)) {
@@ -12797,7 +12797,7 @@ trait Output {
      * @param string $measure_type The measure type(s) to include.
      * @param boolean $computed Includes computed measures too.
      * @return array An array containing the formatted measurements.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private function format_lcd_measurements_localized($measurements, $measure_type, $computed=false) {
         $result = array();

@@ -42,7 +42,7 @@ trait Handling {
      *
      * @param array $vars The public query variables.
      * @return array The public query variables, with the ones of the plugin.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function add_query_vars($vars) {
         $vars = (array)$vars;
@@ -59,7 +59,7 @@ trait Handling {
      * the rewrite block of .htaccess (which may still contain the rules of the previous versions, targeting a file that no longer exists)
      * is rewritten by the first flush made when the WordPress file helpers are available (administration).
      *
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function maybe_flush_rewrite_rules() {
         $state = get_option('live_weather_station_rewrite_flushed', '');

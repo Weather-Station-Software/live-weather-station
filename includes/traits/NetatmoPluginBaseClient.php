@@ -42,7 +42,7 @@ trait BaseClient {
      * @param string $builtin_id Client id built in the plugin.
      * @param string $builtin_secret Client secret built in the plugin.
      * @return array The client id and the client secret.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function netatmo_app_keys($prefix, $builtin_id, $builtin_secret) {
         if ((bool)get_option('live_weather_station_' . $prefix . '_own_keys')) {
@@ -59,7 +59,7 @@ trait BaseClient {
      * The scope asked to Netatmo by this service.
      *
      * @return string The scope.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function get_netatmo_scope() {
         return $this->netatmo_scope;
@@ -69,7 +69,7 @@ trait BaseClient {
      * The address where Netatmo sends the user back after the authorization (to be registered in the Netatmo application).
      *
      * @return string The address.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function netatmo_redirect_uri() {
         return admin_url('admin-post.php?action=live_weather_station_netatmo_callback');
@@ -82,7 +82,7 @@ trait BaseClient {
      * @param string $state Single use random value, checked when the user comes back.
      * @param string $scope Scope to ask for.
      * @return string The address.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function netatmo_authorize_url($client_id, $state, $scope) {
         return 'https://api.netatmo.com/oauth2/authorize?' . http_build_query(array(
@@ -104,7 +104,7 @@ trait BaseClient {
      * @param string $grant 'code' or 'refresh_token'.
      * @param string $value The authorization code or the refresh token.
      * @return string The error message if the connection failed, an empty string otherwise.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public function netatmo_connect_with_own_keys($prefix, $client_id, $client_secret, $grant, $value) {
         $pattern = '/^[\x21-\x7E]{8,512}$/';

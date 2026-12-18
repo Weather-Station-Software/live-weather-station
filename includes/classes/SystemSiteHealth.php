@@ -12,7 +12,7 @@ namespace WeatherStation\System\Plugin;
  * @package Includes\Classes
  * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
- * @since 3.9.0
+ * @since 4.0.0
  */
 class SiteHealth {
 
@@ -20,7 +20,7 @@ class SiteHealth {
      * The names of the types of station.
      *
      * @var array
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static $station_types = array(
         0 => 'Netatmo', 1 => 'Location', 2 => 'OpenWeatherMap (no longer available)', 3 => 'Weather Underground (no longer available)',
@@ -33,7 +33,7 @@ class SiteHealth {
      *
      * @param array $info The debug information.
      * @return array The debug information with the section of the plugin.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function add_section($info) {
         if (!is_array($info)) {
@@ -52,7 +52,7 @@ class SiteHealth {
      *
      * @param array $tests The tests of Site Health.
      * @return array The tests with the one of the plugin.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function add_test($tests) {
         if (is_array($tests)) {
@@ -71,7 +71,7 @@ class SiteHealth {
      * Stations of a service which is no longer available, and stations which have never been refreshed, are not counted.
      *
      * @return array The result of the test.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function test_collection() {
         global $wpdb;
@@ -131,7 +131,7 @@ class SiteHealth {
      * @param string $label The label.
      * @param mixed $value The value.
      * @return array The field.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function field($label, $value) {
         if (is_bool($value)) {
@@ -145,7 +145,7 @@ class SiteHealth {
      *
      * @param string $option The name of the option.
      * @return bool True if it is set.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function is_set($option) {
         $value = get_option($option);
@@ -156,7 +156,7 @@ class SiteHealth {
      * The fields of the section.
      *
      * @return array The fields.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     private static function fields() {
         global $wpdb;

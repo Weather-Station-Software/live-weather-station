@@ -1526,7 +1526,7 @@ trait Storage {
      *
      * @param mixed $timezone The time zone name, coming from a vendor API or from the database.
      * @return string The time zone name, or 'UTC' if it is empty or unknown.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     protected function safe_timezone_name($timezone) {
         if (is_scalar($timezone) && (string)$timezone !== '') {

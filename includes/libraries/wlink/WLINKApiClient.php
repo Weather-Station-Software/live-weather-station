@@ -29,19 +29,19 @@ class WLINKApiClient
     
     /**
      * @var int Maximum length of the device ID. The three values joined by the separator must fit in the 250 characters of the service_id column.
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const MAX_DID_LENGTH = 40;
 
     /**
      * @var int Maximum length of the API token (v1 tokens have 32 or 33 characters).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const MAX_TOKEN_LENGTH = 64;
 
     /**
      * @var int Maximum length of the account password (40 + 64 + 120 + 2 separators of 11 characters = 246 <= 250).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     const MAX_PASS_LENGTH = 120;
 
@@ -54,7 +54,7 @@ class WLINKApiClient
      * @param string $token The API token.
      * @param string $pass The account password.
      * @return array An array with 'service_id' (string, empty on error) and 'error' (string, empty on success).
-     * @since 3.9.0
+     * @since 4.0.0
      */
     public static function join_credentials($did, $token, $pass) {
         $did = (string)$did;

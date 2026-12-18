@@ -63,7 +63,7 @@ jobs:
           '
       - name: No reference to a removed global name
         run: |
-          # The global constants and functions were renamed from lws_/LWS_ to live_weather_station_/LIVE_WEATHER_STATION_ in 3.9.0.
+          # The global constants and functions were renamed from lws_/LWS_ to live_weather_station_/LIVE_WEATHER_STATION_ in 4.0.0.
           # The vendored libraries are PHP files too: a leftover old name is a fatal error at run time, which `php -l` cannot see.
           if grep -rnE --include='*.php' '\bLWS_[A-Z0-9_]+\b' . --exclude-dir=.git --exclude-dir=.claude | grep -v '{/LWS_SEP/}'; then
             echo 'An old LWS_ constant name is still referenced.'
