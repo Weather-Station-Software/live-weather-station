@@ -3428,21 +3428,12 @@ trait Generator {
      */
     protected function get_mapboxmap_overlay_js_array() {
         $result = array();
-        $result[] = array('comic',  __('Comic', 'live-weather-station'));
         $result[] = array('dark',  __('Dark', 'live-weather-station'));
-        $result[] = array('emerald',  __('Emerald', 'live-weather-station'));
-        $result[] = array('high-contrast',  __('High-contrast', 'live-weather-station'));
         $result[] = array('light',  __('Light', 'live-weather-station'));
-        $result[] = array('pencil',  __('Pencil', 'live-weather-station'));
-        $result[] = array('pirates',  __('Pirates', 'live-weather-station'));
         $result[] = array('outdoors',  __('Outdoors', 'live-weather-station'));
-        $result[] = array('run-bike-hike',  __('Run, bike, hike', 'live-weather-station'));
         $result[] = array('satellite',  __('Satellite', 'live-weather-station'));
         $result[] = array('streets-satellite',  __('Satellite and streets', 'live-weather-station'));
         $result[] = array('streets',  __('Streets', 'live-weather-station'));
-        $result[] = array('streets-basic',  __('Streets (basic)', 'live-weather-station'));
-        $result[] = array('terrain-rgb',  __('Terrain RGB', 'live-weather-station'));
-        $result[] = array('wheatpaste',  __('Wheatpaste', 'live-weather-station'));
         return $result;
     }
 

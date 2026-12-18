@@ -34,6 +34,49 @@ class MapboxHandling extends BaseHandling {
     protected $maxzoom = 21;
 
     /**
+     * The overlays offered for Mapbox and the current Mapbox style of each one.
+     *
+     * @since 3.9.0
+     */
+    private static $mapbox_styles = array('streets' => 'streets-v12', 'outdoors' => 'outdoors-v12', 'light' => 'light-v11', 'dark' => 'dark-v11', 'satellite' => 'satellite-v9', 'streets-satellite' => 'satellite-streets-v12');
+
+    /**
+     * The classic Mapbox styles retired by Mapbox, with the overlay that replaces them for the maps saved with them.
+     *
+     * @since 3.9.0
+     */
+    private static $mapbox_retired = array('run-bike-hike' => 'outdoors', 'terrain-rgb' => 'outdoors', 'high-contrast' => 'dark', 'streets-basic' => 'streets', 'comic' => 'streets', 'emerald' => 'streets', 'pencil' => 'streets', 'pirates' => 'streets', 'wheatpaste' => 'streets');
+
+    /**
+     * The Mapbox style to load for an overlay, including the overlays of maps saved before 3.9.0.
+     *
+     * @param string $overlay The overlay saved with the map.
+     * @return string The id of the Mapbox style.
+     * @since 3.9.0
+     */
+    public static function mapbox_style($overlay) {
+        return self::$mapbox_styles[self::mapbox_overlay($overlay)];
+    }
+
+    /**
+     * The overlay offered today for an overlay saved with a map, retired classic styles included.
+     *
+     * @param string $overlay The overlay saved with the map.
+     * @return string The overlay.
+     * @since 3.9.0
+     */
+    public static function mapbox_overlay($overlay) {
+        $overlay = (string)$overlay;
+        if (array_key_exists($overlay, self::$mapbox_retired)) {
+            $overlay = self::$mapbox_retired[$overlay];
+        }
+        if (!array_key_exists($overlay, self::$mapbox_styles)) {
+            $overlay = 'streets';
+        }
+        return $overlay;
+    }
+
+    /**
      * Initialize the map and set its specific properties.
      *
      * @return array The specific parameters.
@@ -61,7 +104,7 @@ class MapboxHandling extends BaseHandling {
             $result['controls']['zoom'] = ($_POST['controls-zoom'] == 'on');
         }
         if (array_key_exists('options-overlay', $_POST)) {
-            if (in_array($_POST['options-overlay'], array('streets', 'light', 'dark', 'satellite', 'streets-satellite', 'wheatpaste', 'streets-basic', 'comic', 'outdoors', 'run-bike-hike', 'pencil', 'pirates', 'emerald', 'high-contrast', 'terrain-rgb'))) {
+            if (in_array($_POST['options-overlay'], array_keys(self::$mapbox_styles), true)) {
                 $result['options']['overlay'] = sanitize_text_field(wp_unslash($_POST['options-overlay']));
             }
         }
@@ -113,11 +156,14 @@ class MapboxHandling extends BaseHandling {
      */
     protected function specific_script(){
         $result = '';
-        $result .= "var layer = new L.tileLayer('https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token={accessToken}', {" . PHP_EOL;
+        // Static Tiles API: 512 px tiles (the cheapest size), hence the zoom offset for Leaflet.
+        $result .= "var layer = new L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/{id}/tiles/512/{z}/{x}/{y}?access_token={accessToken}', {" . PHP_EOL;
+        $result .= '  tileSize: 512,' . PHP_EOL;
+        $result .= '  zoomOffset: -1,' . PHP_EOL;
         $result .= '  attribution: "Maps &copy; <a href=\"https://www.mapbox.com/\">Mapbox</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
         $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
         $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
-        $result .= '  id: ' . Guard::js('mapbox.' . $this->map_params['specific']['options']['overlay']) . ',' . PHP_EOL;
+        $result .= '  id: ' . Guard::js(self::mapbox_style($this->map_params['specific']['options']['overlay'])) . ',' . PHP_EOL;
         $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_mapbox_apikey')) . PHP_EOL;
         $result .= '});' . PHP_EOL;
         $result .= "var map = new L.Map('mapbox-" . $this->uniq . "', {" . PHP_EOL;
@@ -166,7 +212,7 @@ class MapboxHandling extends BaseHandling {
      */
     public function output_feature() {
         $content = '<table cellspacing="0" style="display:table;" class="lws-settings"><tbody>';
-        $content .= $this->get_key_value_option_select('options-overlay', __('Overlay', 'live-weather-station'), $this->get_mapboxmap_overlay_js_array(), true, $this->map_params['specific']['options']['overlay']);
+        $content .= $this->get_key_value_option_select('options-overlay', __('Overlay', 'live-weather-station'), $this->get_mapboxmap_overlay_js_array(), true, self::mapbox_overlay($this->map_params['specific']['options']['overlay']));
         $content .= '</tbody></table>';
         return $content;
     }
