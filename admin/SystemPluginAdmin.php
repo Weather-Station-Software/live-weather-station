@@ -265,7 +265,7 @@ class Admin {
             $s .= esc_html__('This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
             $s .= ' <a href="' . esc_url('https://github.com/Weather-Station-Software/live-weather-station#how-do-i-connect-netatmo-to-my-site') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('How to do it', 'live-weather-station') . '</a>';
             $s .= ' &middot; <a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Netatmo settings', 'live-weather-station') . '</a>';
-            print('<div class="notice notice-warning"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and links whose URLs go through esc_url().
+            print('<div class="notice notice-error"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and links whose URLs go through esc_url().
         }
         if ($plugin_screen) {
             $no_token = false;
