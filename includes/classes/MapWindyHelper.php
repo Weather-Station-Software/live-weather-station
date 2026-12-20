@@ -74,17 +74,17 @@ class WindyHandling extends BaseHandling {
             $result['controls']['picker'] = ($_POST['controls-picker'] == 'on');
         }
         if (array_key_exists('controls-footer', $_POST)) {
-            if (in_array($_POST['controls-footer'], array('none', 'legend', 'calendar', 'both'))) {
+            if (is_string($_POST['controls-footer']) && in_array(sanitize_text_field(wp_unslash($_POST['controls-footer'])), array('none', 'legend', 'calendar', 'both'), true)) {
                 $result['controls']['footer'] = sanitize_text_field(wp_unslash($_POST['controls-footer']));
             }
         }
         if (array_key_exists('options-overlay', $_POST)) {
-            if (in_array($_POST['options-overlay'], array('wind', 'temp', 'rain', 'clouds', 'pressure', 'currents', 'waves'))) {
+            if (is_string($_POST['options-overlay']) && in_array(sanitize_text_field(wp_unslash($_POST['options-overlay'])), array('wind', 'temp', 'rain', 'clouds', 'pressure', 'currents', 'waves'), true)) {
                 $result['options']['overlay'] = sanitize_text_field(wp_unslash($_POST['options-overlay']));
             }
         }
         if (array_key_exists('options-isolines', $_POST)) {
-            if (in_array($_POST['options-isolines'], array('none', 'pressure', 'temp', 'deg0', 'gh'))) {
+            if (is_string($_POST['options-isolines']) && in_array(sanitize_text_field(wp_unslash($_POST['options-isolines'])), array('none', 'pressure', 'temp', 'deg0', 'gh'), true)) {
                 $result['options']['isolines'] = sanitize_text_field(wp_unslash($_POST['options-isolines']));
             }
         }

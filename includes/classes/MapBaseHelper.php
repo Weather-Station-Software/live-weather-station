@@ -85,9 +85,12 @@ abstract class BaseHandling {
             $this->map_params['marker']['page'] = Guard::enum(isset($this->map_params['marker']['page']) ? $this->map_params['marker']['page'] : null, array('none', 'link1', 'link2', 'link3'), 'none');
             $this->set = true;
         }
-        $fingerprint = uniqid('', true);
-        $uuid = substr ($fingerprint, strlen($fingerprint)-6, 80);
-        $this->uniq = 'map' . $uuid;
+        if (function_exists('wp_unique_id')) {
+            $this->uniq = wp_unique_id('lws-map-');
+        }
+        else {
+            $this->uniq = 'map' . substr(md5(random_bytes(12)), 0, 12);
+        }
         $this->size = $size;
     }
 
@@ -128,8 +131,8 @@ abstract class BaseHandling {
     }
 
     /**
-     * Initialize the map and set its properties.
-     *%
+     * Save the map parameters from the posted form.
+     *
      * @since 3.7.0
      */
     public function save_map() {
@@ -155,51 +158,46 @@ abstract class BaseHandling {
             $params['common']['loc_zoom'] = $i;
         }
         if (array_key_exists('common-station-selector', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['common-station-selector'])), array('all', 'select'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['common-station-selector'])), array('all', 'select'), true)) {
                 $params['common']['all'] = sanitize_text_field(wp_unslash($_POST['common-station-selector'])) == 'all';
             }
         }
         if (array_key_exists('stations-selector', $_POST) && is_array($_POST['stations-selector'])) {
-            try {
-                $tab = array();
-                foreach (array_map('sanitize_text_field', wp_unslash($_POST['stations-selector'])) as $sid) {
-                    if (is_numeric($sid)) {
-                        $tab[] = (int)round($sid);
-                    }
+            $tab = array();
+            foreach (array_map('sanitize_text_field', wp_unslash($_POST['stations-selector'])) as $sid) {
+                if (is_numeric($sid)) {
+                    $tab[] = (int)round($sid);
                 }
-                $params['stations'] = $tab;
             }
-            catch (\Exception $ex) {
-                //$tab = array();
-            }
+            $params['stations'] = $tab;
         }
         if (array_key_exists('marker-type', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-type'])), array('none', 'pin', 'old', 'logo', 'brand', 'weather:current', 'weather:temp', 'weather:colortemp', 'weather:wind'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-type'])), array('none', 'pin', 'old', 'logo', 'brand', 'weather:current', 'weather:temp', 'weather:colortemp', 'weather:wind'), true)) {
                 $params['marker']['type'] = sanitize_text_field(wp_unslash($_POST['marker-type']));
             }
         }
         if (array_key_exists('marker-data', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-data'])), array('current', 'calendar', 'station'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-data'])), array('current', 'calendar', 'station'), true)) {
                 $params['marker']['data'] = sanitize_text_field(wp_unslash($_POST['marker-data']));
             }
         }
         if (array_key_exists('marker-style', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-style'])), array('minimalist', 'standard', 'extended'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-style'])), array('minimalist', 'standard', 'extended'), true)) {
                 $params['marker']['style'] = sanitize_text_field(wp_unslash($_POST['marker-style']));
             }
         }
         if (array_key_exists('marker-contrast', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-contrast'])), array('light', 'medium', 'dark'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-contrast'])), array('light', 'medium', 'dark'), true)) {
                 $params['marker']['contrast'] = sanitize_text_field(wp_unslash($_POST['marker-contrast']));
             }
         }
         if (array_key_exists('marker-shadow', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-shadow'])), array('none', 'medium', 'dark'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-shadow'])), array('none', 'medium', 'dark'), true)) {
                 $params['marker']['shadow'] = sanitize_text_field(wp_unslash($_POST['marker-shadow']));
             }
         }
         if (array_key_exists('marker-page', $_POST)) {
-            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-page'])), array('none', 'link1', 'link2', 'link3'))) {
+            if (in_array(sanitize_text_field(wp_unslash($_POST['marker-page'])), array('none', 'link1', 'link2', 'link3'), true)) {
                 $params['marker']['page'] = sanitize_text_field(wp_unslash($_POST['marker-page']));
             }
         }
@@ -395,7 +393,7 @@ abstract class BaseHandling {
         $result .= 'color: ' . $this->color(3) . ';';
         $result .= '}';
         $result .= '#' . $this->uniq .' .leaflet-popup-content .page a,';
-        $result .= '#' . $this->uniq .' .leaflet-popup-content .page a:hover';
+        $result .= '#' . $this->uniq .' .leaflet-popup-content .page a:hover,';
         $result .= '#' . $this->uniq .' .leaflet-popup-content .page a:visited {';
         $result .= 'text-decoration: none;';
         $result .= 'color: ' . $this->color(3) . ';';
@@ -788,7 +786,7 @@ abstract class BaseHandling {
             if ($this->map_params['marker']['type'] == 'logo') {
                 $result .= "  var stationIcon = L.icon({iconUrl: " . Guard::js(SVG::get_base64_menu_icon($this->color(1), $this->color(2))) .", iconSize: [32, 32], iconAnchor: [16, 32], popupAnchor:  [0, -34]});" . PHP_EOL;
             }
-            $result .= "for (id in stations) {";
+            $result .= "for (const id in stations) {";
             if ($this->map_params['marker']['type'] == 'brand') {
                 $result .= "  var stationIcon = L.icon({iconUrl: stations[id].icn, iconSize: [32, 32], iconAnchor: [16, 52], shadowSize: [56, 56], shadowAnchor: [28, 56], popupAnchor:  [0, -58], shadowUrl: " . Guard::js(SVG::get_base64_marker_icon($this->color(1))) .",});" . PHP_EOL;
             }
@@ -804,7 +802,7 @@ abstract class BaseHandling {
             if ($this->map_params['marker']['type'] == 'weather:wind') {
                 $result .= "  var stationIcon = L.divIcon({html: stations[id].wnd, iconSize: [44, 44]});" . PHP_EOL;
             }
-            $result .= " var marker = L.marker([stations[id].lat, stations[id].lon], {icon: stationIcon}).addTo(map).addTo(map).bindPopup(stations[id].cnt, {" . $minwidth . "keepInView: true, closeButton: false, autoClose: true, className:" . Guard::js($classname) . "});" . PHP_EOL;
+            $result .= " var marker = L.marker([stations[id].lat, stations[id].lon], {icon: stationIcon}).addTo(map).bindPopup(stations[id].cnt, {" . $minwidth . "keepInView: true, closeButton: false, autoClose: true, className:" . Guard::js($classname) . "});" . PHP_EOL;
             $result .= "}";
         }
         $result .= '';
