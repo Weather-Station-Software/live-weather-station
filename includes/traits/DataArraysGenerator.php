@@ -1114,10 +1114,8 @@ trait Generator {
         if ($noned) {
             $result[] = array('- ' . __('None', 'live-weather-station') . ' -', 'none', array(), 'none', array(array('none', '- ' . __('None', 'live-weather-station') . ' -')));
         }
-        foreach ($all_list as $type) {
-            if ($type != $module) {
-                continue;
-            }
+        $type = $module;
+        if (in_array($type, $all_list, true)) {
             if ($aggregated) {
                 if (in_array($type, $aggregated_list)) {
                     if (($type == 'nacomputed' && $computed) || ($type != 'nacomputed')) {
@@ -1232,6 +1230,7 @@ trait Generator {
                 foreach ($data['module'] as $module) {
                     if (strtolower($module['module_type']) == 'namain') {
                         $mainbase = $module;
+                        break;
                     }
                 }
             }
@@ -1778,28 +1777,28 @@ trait Generator {
     protected function get_steelmeter_lcd_design_js_array() {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
-        $result[] = array(strtoupper('standard'),  __('Standard - Without backlight', 'live-weather-station'));
-        $result[] = array(strtoupper('red'),  __('Translucent - Red', 'live-weather-station'));
-        $result[] = array(strtoupper('orange'),  __('Translucent - Orange', 'live-weather-station'));
-        $result[] = array(strtoupper('beige'),  __('Translucent - Beige', 'live-weather-station'));
-        $result[] = array(strtoupper('yellow'),  __('Translucent - Yellow green', 'live-weather-station'));
-        $result[] = array(strtoupper('standard_green'),  __('Translucent - Standard green', 'live-weather-station'));
-        $result[] = array(strtoupper('blue'),  __('Translucent - Light blue', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_blue'),  __('Translucent - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('white'),  __('Translucent - White', 'live-weather-station'));
-        $result[] = array(strtoupper('lightblue'),  __('Translucent - Light purple', 'live-weather-station'));
-        $result[] = array(strtoupper('sections'),  __('Translucent - Gray', 'live-weather-station'));
-        $result[] = array(strtoupper('red_darkred'),  __('Contrasted - Red', 'live-weather-station'));
-        $result[] = array(strtoupper('green'),  __('Contrasted - Turquoise', 'live-weather-station'));
-        $result[] = array(strtoupper('gray'),  __('Contrasted - Dark grey', 'live-weather-station'));
-        $result[] = array(strtoupper('black'),  __('Contrasted - Black', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_gray'),  __('Contrasted - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('darkblue'),  __('Contrasted - Dark blue', 'live-weather-station'));
-        $result[] = array(strtoupper('amber'),  __('Soft - Amber', 'live-weather-station'));
-        $result[] = array(strtoupper('darkgreen'),  __('Soft - Dark green', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_black'),  __('Soft - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('blue2'),  __('Soft - Dark blue', 'live-weather-station'));
-        $result[] = array(strtoupper('lila'),  __('Soft - Purple', 'live-weather-station'));
+        $result[] = array('STANDARD',  __('Standard - Without backlight', 'live-weather-station'));
+        $result[] = array('RED',  __('Translucent - Red', 'live-weather-station'));
+        $result[] = array('ORANGE',  __('Translucent - Orange', 'live-weather-station'));
+        $result[] = array('BEIGE',  __('Translucent - Beige', 'live-weather-station'));
+        $result[] = array('YELLOW',  __('Translucent - Yellow green', 'live-weather-station'));
+        $result[] = array('STANDARD_GREEN',  __('Translucent - Standard green', 'live-weather-station'));
+        $result[] = array('BLUE',  __('Translucent - Light blue', 'live-weather-station'));
+        $result[] = array('BLUE_BLUE',  __('Translucent - Blue', 'live-weather-station'));
+        $result[] = array('WHITE',  __('Translucent - White', 'live-weather-station'));
+        $result[] = array('LIGHTBLUE',  __('Translucent - Light purple', 'live-weather-station'));
+        $result[] = array('SECTIONS',  __('Translucent - Gray', 'live-weather-station'));
+        $result[] = array('RED_DARKRED',  __('Contrasted - Red', 'live-weather-station'));
+        $result[] = array('GREEN',  __('Contrasted - Turquoise', 'live-weather-station'));
+        $result[] = array('GRAY',  __('Contrasted - Dark grey', 'live-weather-station'));
+        $result[] = array('BLACK',  __('Contrasted - Black', 'live-weather-station'));
+        $result[] = array('BLUE_GRAY',  __('Contrasted - Blue', 'live-weather-station'));
+        $result[] = array('DARKBLUE',  __('Contrasted - Dark blue', 'live-weather-station'));
+        $result[] = array('AMBER',  __('Soft - Amber', 'live-weather-station'));
+        $result[] = array('DARKGREEN',  __('Soft - Dark green', 'live-weather-station'));
+        $result[] = array('BLUE_BLACK',  __('Soft - Blue', 'live-weather-station'));
+        $result[] = array('BLUE2',  __('Soft - Dark blue', 'live-weather-station'));
+        $result[] = array('LILA',  __('Soft - Purple', 'live-weather-station'));
         return $result;
     }
 
@@ -1941,8 +1940,6 @@ trait Generator {
             if (!$climat) {
                 $result[] = array('sliding-mseason',  __('Sliding meteorological season', 'live-weather-station'));
             }
-            //$result[] = array('fixed-aseason',  __('Fixed astronomical season', 'live-weather-station'));
-            //$result[] = array('sliding-aseason',  __('Sliding astronomical season', 'live-weather-station'));
             $result[] = array('fixed-year',  __('Fixed year', 'live-weather-station'));
             if (!$climat) {
                 $result[] = array('sliding-year',  __('Sliding year', 'live-weather-station'));
@@ -2112,7 +2109,6 @@ trait Generator {
     protected function get_sareas_group_js_array() {
         $result = array();
         $result[] = array('stacked',  __('Stacked', 'live-weather-station'));
-        //$result[] = array('stream',  __('Stream', 'live-weather-station'));
         $result[] = array('expanded',  __('Expanded', 'live-weather-station'));
         return $result;
     }
@@ -2126,7 +2122,6 @@ trait Generator {
     protected function get_legend_group_js_array() {
         $result = array();
         $result[] = array('stacked',  __('Stacked', 'live-weather-station'));
-        //$result[] = array('stream',  __('Stream', 'live-weather-station'));
         $result[] = array('expanded',  __('Expanded', 'live-weather-station'));
         return $result;
     }
@@ -2324,9 +2319,9 @@ trait Generator {
     }
 
     /**
-     * Get dot style array.
+     * Get stream resolution array.
      *
-     * @return array An array containing the dot style ready to convert to a JS array.
+     * @return array An array containing the stream resolution ready to convert to a JS array.
      * @since 3.5.0
      */
     protected function get_stream_resolution_js_array() {
@@ -2339,9 +2334,9 @@ trait Generator {
     }
 
     /**
-     * Get stream resolution array.
+     * Get dot style array.
      *
-     * @return array An array containing the stream resolution ready to convert to a JS array.
+     * @return array An array containing the dot style ready to convert to a JS array.
      * @since 3.4.0
      */
     protected function get_dot_style_js_array() {
@@ -2378,8 +2373,8 @@ trait Generator {
         $result = array();
         $result[] = array('transparent',  __('Transparent', 'live-weather-station'));
         $result[] = array('line',  __('Line', 'live-weather-station'));
-        $result[] = array('area',  __('Array', 'live-weather-station'));
-        $result[] = array('arealine',  __('Array & Line', 'live-weather-station'));
+        $result[] = array('area',  __('Area', 'live-weather-station'));
+        $result[] = array('arealine',  __('Area & Line', 'live-weather-station'));
         return $result;
     }
 
@@ -2725,7 +2720,7 @@ trait Generator {
      * Get a human readable time zone.
      *
      * @param   string  $timezone  Standardized timezone string
-     * @return  array  A human readable time zone.
+     * @return  string  A human readable time zone.
      * @since    2.0.0
      */
     private function get_readable_timezone($timezone) {
@@ -3228,9 +3223,6 @@ trait Generator {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
         $result[] = array('pressure',  __('Pressure', 'live-weather-station'));
-        //$result[] = array('temp',  __('Temperature', 'live-weather-station'));
-        //$result[] = array('deg0',  __('Freezing altitude', 'live-weather-station'));
-        //$result[] = array('gh',  __('Geopotential height', 'live-weather-station'));
         return $result;
     }
 
@@ -3302,7 +3294,6 @@ trait Generator {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
         $result[] = array('pin',  __('Pin', 'live-weather-station'));
-        //$result[] = array('old',  __('Oldies', 'live-weather-station'));
         $result[] = array('logo',  __('Logo', 'live-weather-station'));
         $result[] = array('brand',  __('Station\'s brand', 'live-weather-station'));
         $result[] = array('weather:current',  __('Weather: current conditions', 'live-weather-station'));
