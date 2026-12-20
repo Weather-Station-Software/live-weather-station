@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div id="normal-sortables" class="meta-box-sortables ui-sortable">
     <div id="daily-histo" class="postbox ">
-        <div class="handlediv" title="<?php echo esc_html__('Click to toggle', 'live-weather-station'); ?>"><br></div>
+        <div class="handlediv" title="<?php echo esc_attr__('Click to toggle', 'live-weather-station'); ?>"><br></div>
         <h3 class="hndle"><span><?php echo esc_html__('Daily data', 'live-weather-station' );?></span></h3>
         <div class="inside">
             <?php if ((bool)get_option('live_weather_station_collect_history')) { ?>

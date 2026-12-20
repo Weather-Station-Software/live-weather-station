@@ -37,12 +37,12 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
             <?php wp_nonce_field('add-bloomsky'); ?>
             <table class="form-table">
                 <tr class="form-field">
-                    <th scope="row"><label for="id"><?php esc_html_e( 'Station', 'live-weather-station' );?></label></th>
+                    <th scope="row"><label for="bloomsky-station"><?php esc_html_e( 'Station', 'live-weather-station' );?></label></th>
                     <td align="left">
                     <span class="select-option">
-                        <select class="option-select" name="id">
+                        <select class="option-select" id="bloomsky-station" name="id">
                             <?php foreach($stations as $station) { ?>
-                                <option value="<?php echo esc_attr($station['device_id']); ?>"<?php echo ($station['installed'] ? ' disabled' : ''); ?>><?php echo esc_html($station['station_name']); ?></option>;
+                                <option value="<?php echo esc_attr($station['device_id']); ?>"<?php echo ($station['installed'] ? ' disabled' : ''); ?>><?php echo esc_html($station['station_name']); ?></option>
                             <?php } ?>
                         </select>
                     </span>
@@ -50,7 +50,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
                 </tr>
 
             </table>
-            <p class="submit"><input type="submit" name="add-bloomsky" id="add-bloomsky" class="button button-primary" value="<?php esc_html_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp; <input type="submit" name="donot-add-bloomsky" id="donot-add-bloomsky" class="button" value="<?php esc_html_e( 'Cancel', 'live-weather-station' );?>"  />
+            <p class="submit"><input type="submit" name="add-bloomsky" id="do-add-bloomsky" class="button button-primary" value="<?php esc_attr_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp; <input type="submit" name="donot-add-bloomsky" id="donot-add-bloomsky" class="button" value="<?php esc_attr_e( 'Cancel', 'live-weather-station' );?>"  />
                 <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Adding this station, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
         </form>
     <?php } else { ?>

@@ -84,7 +84,6 @@ else {
 
 $wlink_s = ucfirst(__('a personal weather station connected to WeatherLink 2.', 'live-weather-station'));
 $wlink_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add-edit', 'weatherlink', $dashboard);
-$wlink_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add-edit', 'weatherlink', $dashboard);
 $wlink_t = '_self';
 
 
@@ -117,7 +116,7 @@ $wlink_t = '_self';
             </div>
         </div>
         <div id="major-publishing-actions">
-            <div id="tip-text">&nbsp;</div>
+            <div id="tip-text" aria-live="polite">&nbsp;</div>
             <div class="clear"></div>
         </div>
     </div>

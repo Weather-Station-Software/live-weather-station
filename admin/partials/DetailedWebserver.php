@@ -24,15 +24,15 @@ if ( ! current_user_can( live_weather_station_manage_capability() ) ) {
             <table cellspacing="10" width="99%">
                 <tbody>
                 <tr>
-                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-window-maximize"></i></td>
-                    <td><?php echo esc_html(Env::webserver_software_name().' '.__('with', 'live-weather-station').' '.Env::webserver_api()); ?></td>
+                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-window-maximize"></i></td>
+                    <td><?php echo esc_html(sprintf(/* translators: 1: name of the web server software, 2: name of the server API (for instance PHP-FPM) */ __('%1$s with %2$s', 'live-weather-station'), Env::webserver_software_name(), Env::webserver_api())); ?></td>
                 </tr>
                 <tr>
-                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-bolt"></i></td>
-                    <td><?php echo esc_html(Env::webserver_protocol().' '.__('on port', 'live-weather-station').' '.Env::webserver_port()); ?></td>
+                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-bolt"></i></td>
+                    <td><?php echo esc_html(sprintf(/* translators: 1: web protocol (for instance HTTPS), 2: port number */ __('%1$s on port %2$s', 'live-weather-station'), Env::webserver_protocol(), Env::webserver_port())); ?></td>
                 </tr>
                 <tr>
-                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'hdd' : 'hdd-o');?>"></i></td>
+                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'hdd' : 'hdd-o');?>"></i></td>
                     <td><?php echo esc_html__('Document root', 'live-weather-station').' <code>'.esc_html(Env::webserver_document_root()).'</code>'; ?></td>
                 </tr>
                 </tbody>

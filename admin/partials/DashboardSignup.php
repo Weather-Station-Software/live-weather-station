@@ -24,7 +24,8 @@ $email = get_option('admin_email');
         <?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Receive the latest news and updates from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) );?>&nbsp;&nbsp;
     </p>
     <p>
-        <input required id="email" name="email" type="email" value="<?php echo esc_attr($email);?>" style="width:70%">&nbsp;&nbsp;&nbsp;&nbsp;
+        <label for="lws-subscribe-email" class="screen-reader-text"><?php esc_html_e('Email address', 'live-weather-station'); ?></label>
+        <input required id="lws-subscribe-email" name="email" type="email" value="<?php echo esc_attr($email);?>" style="width:70%">&nbsp;&nbsp;&nbsp;&nbsp;
         <input type="submit" name="subscribe-submit" id="subscribe-submit" class="button" value="<?php esc_attr_e('Subscribe', 'live-weather-station');?>">
     </p>
     <p>

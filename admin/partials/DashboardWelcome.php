@@ -27,7 +27,7 @@ $welcome = true;
         <div class="welcome-panel-column-container" style="overflow: hidden;">
             <div class="welcome-panel-column" style="padding-left: 23px;margin-right: -23px;">
                 <div class="lws-brandicon" >
-                    <img style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_lws_icon())); ?>" />
+                    <img alt="" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_lws_icon())); ?>" />
 
                 </div>
                 <h3><?php esc_html_e('Connect!', 'live-weather-station'); ?></h3>
@@ -37,23 +37,21 @@ $welcome = true;
             <div class="welcome-panel-column" style="padding-left: 23px;margin-right: -50px;">
                 <h3><?php esc_html_e('Next steps', 'live-weather-station'); ?></h3>
                 <ul>
-                    <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-lg fa-fw fa-plus" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="#" class="add-trigger"><?php echo esc_html__('Add a new station', 'live-weather-station');?></a></li>
+                    <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-lg fa-fw fa-plus" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="#" class="add-trigger" role="button" aria-expanded="false" aria-controls="lws-add-panel"><?php echo esc_html__('Add a new station', 'live-weather-station');?></a></li>
                     <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-lg fa-fw fa-list-ul" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations')); ?>"><?php echo esc_html__('Manage stations', 'live-weather-station');?></a></li>
                 </ul>
             </div>
             <div class="welcome-panel-column welcome-panel-last" style="padding-left: 23px;margin-right: -23px;">
                 <h3><?php esc_html_e('Go Further', 'live-weather-station'); ?></h3>
                 <ul>
-                    <ul>
                         <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-lg fa-fw fa-cogs" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-settings')); ?>"><?php echo esc_html__('Adjust settings', 'live-weather-station');?></a></li>
                         <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAR );?> fa-lg fa-fw fa-<?php echo LIVE_WEATHER_STATION_FA5?'newspaper':'newspaper-o';?>" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events')); ?>"><?php echo esc_html__('Browse events log', 'live-weather-station');?></a></li>
                         <li><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-lg fa-fw fa-graduation-cap" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<?php echo Help::get(14, '%s', __('Learn more about getting started', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Help::get() builds an anchor from a fixed plugin URL; the anchor text is a plugin translated string ?></li>
-                    </ul>
                 </ul>
             </div>
             <div class="welcome-panel-column" style="width:100%;">
-                <div class="add-text" style="display:none;">
-                <div id="wpcom-stats-meta-box-container" class="metabox-holder">
+                <div class="add-text" id="lws-add-panel" style="display:none;">
+                <div class="metabox-holder">
                     <div class="postbox-container" style="width:100%;">
                         <?php include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/ChooseStationType.php'); ?>
                     </div>
@@ -62,7 +60,10 @@ $welcome = true;
             </div>
             <script type="text/javascript">
                 jQuery(document).ready(function($) {
-                    $(".add-trigger").click(function() {
+                    $(".add-trigger").on("click", function(e) {
+                        e.preventDefault();
+                        var trigger = $(this);
+                        trigger.attr("aria-expanded", trigger.attr("aria-expanded") === "true" ? "false" : "true");
                         $(".add-text").slideToggle(400);
                     });
                 });

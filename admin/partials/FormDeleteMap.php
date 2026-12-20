@@ -20,14 +20,14 @@ if (!$mid && isset($_POST['mid'])) {
 }
 // phpcs:enable WordPress.Security.NonceVerification
 $map = array();
-if (isset($mid) && $mid) {
+if ($mid) {
     $map = $this->get_map_detail($mid);
 }
 if (!is_array($map) || empty($map)) {
     // Unknown map: nothing to show
     wp_die(esc_html__('This map does not exist.', 'live-weather-station'));
 }
-$params = (isset($map['params']) ? @unserialize($map['params'], array('allowed_classes' => false)) : array());
+$params = ((isset($map['params']) && is_string($map['params']) && is_serialized($map['params'])) ? unserialize($map['params'], array('allowed_classes' => false)) : array());
 if (!is_array($params)) {
     $params = array();
 }
@@ -55,7 +55,7 @@ $zoom_icn = $this->output_iconic_value(0, 'zoom', false, false, '#999');
                 <div id="normal-sortables" class="meta-box-sortables" style="margin:0px">
                     <div id="lws-map" class="postbox " >
                         <button type="button" class="handlediv button-link" aria-expanded="true"><span class="toggle-indicator" aria-hidden="true"></span></button>
-                        <h2 class="hndle"><span>Map</span></h2>
+                        <h2 class="hndle"><span><?php esc_html_e('Map', 'live-weather-station'); ?></span></h2>
                         <div class="inside">
                             <?php include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/MapSummary.php'); ?>
                         </div>
@@ -65,7 +65,7 @@ $zoom_icn = $this->output_iconic_value(0, 'zoom', false, false, '#999');
         </div>
         <div style="width: 100%;clear: both;">
             <p><?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __('Are you sure you want to remove this map from %s?', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></p>
-            <p class="submit"><input type="submit" name="delete-map" id="delete-map" class="button button-primary" value="<?php esc_html_e( 'Confirm Removal', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp; <input type="submit" name="donot-delete-map" id="donot-delete-map" class="button" value="<?php esc_html_e( 'Cancel Removal', 'live-weather-station' );?>"  />
+            <p class="submit"><input type="submit" name="delete-map" id="delete-map" class="button button-primary" value="<?php esc_attr_e( 'Confirm Removal', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp; <input type="submit" name="donot-delete-map" id="donot-delete-map" class="button" value="<?php esc_attr_e( 'Cancel Removal', 'live-weather-station' );?>"  />
                 <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Removing this map, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
         </div>
     </form>

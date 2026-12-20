@@ -17,25 +17,25 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>"><?php esc_html_e( 'Station to display' , 'live-weather-station'); ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'station' ) ); ?>">
         <?php foreach ($stations as $stat) { ?>
-            <option value="<?php echo esc_attr($stat['device_id']) ?>"<?php if ($stat['device_id']==$station):?> selected="selected"<?php endif;?>><?php echo esc_html($stat['device_name']) ?></option>;
+            <option value="<?php echo esc_attr($stat['device_id']) ?>"<?php selected($stat['device_id'], $station); ?>><?php echo esc_html($stat['device_name']) ?></option>
         <?php } ?>
     </select>
 </p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'format' ) ); ?>"><?php esc_html_e( 'Format' , 'live-weather-station'); ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'format' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'format' ) ); ?>">
-        <option value="0"<?php if ($format ==0) {echo ' selected="selected"';}?>><?php esc_html_e( 'Compact' , 'live-weather-station'); ?></option>;
-        <option value="1"<?php if ($format ==1) {echo ' selected="selected"';}?>><?php esc_html_e( 'Standard' , 'live-weather-station'); ?></option>;
-        <option value="2"<?php if ($format ==2) {echo ' selected="selected"';}?>><?php esc_html_e( 'Extended' , 'live-weather-station'); ?></option>;
+        <option value="0"<?php selected((int) $format, 0); ?>><?php esc_html_e( 'Compact' , 'live-weather-station'); ?></option>
+        <option value="1"<?php selected((int) $format, 1); ?>><?php esc_html_e( 'Standard' , 'live-weather-station'); ?></option>
+        <option value="2"<?php selected((int) $format, 2); ?>><?php esc_html_e( 'Extended' , 'live-weather-station'); ?></option>
     </select>
 </p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'mode' ) ); ?>"><?php esc_html_e( 'Ephemeris mode' , 'live-weather-station'); echo InlineHelp::article(8); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() builds an icon link to a fixed weather.station.software address chosen in its own switch. ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'mode' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'mode' ) ); ?>">
-        <option value="0"<?php if ($mode ==0) {echo ' selected="selected"';}?>><?php esc_html_e( 'Standard' , 'live-weather-station'); ?></option>;
-        <option value="1"<?php if ($mode ==1) {echo ' selected="selected"';}?>><?php esc_html_e( 'Civil' , 'live-weather-station'); ?></option>;
-        <option value="2"<?php if ($mode ==2) {echo ' selected="selected"';}?>><?php esc_html_e( 'Nautical' , 'live-weather-station'); ?></option>;
-        <option value="3"<?php if ($mode ==3) {echo ' selected="selected"';}?>><?php esc_html_e( 'Astronomical' , 'live-weather-station'); ?></option>;
+        <option value="0"<?php selected((int) $mode, 0); ?>><?php esc_html_e( 'Standard' , 'live-weather-station'); ?></option>
+        <option value="1"<?php selected((int) $mode, 1); ?>><?php esc_html_e( 'Civil' , 'live-weather-station'); ?></option>
+        <option value="2"<?php selected((int) $mode, 2); ?>><?php esc_html_e( 'Nautical' , 'live-weather-station'); ?></option>
+        <option value="3"<?php selected((int) $mode, 3); ?>><?php esc_html_e( 'Astronomical' , 'live-weather-station'); ?></option>
     </select>
 </p>
 <hr>
@@ -46,9 +46,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'subtitle' ) ); ?>"><?php esc_html_e( 'Subtitle to display' , 'live-weather-station'); ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'subtitle' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'subtitle' ) ); ?>">
-        <option value="0"<?php if ($subtitle ==0) {echo ' selected="selected"';}?>><?php esc_html_e( 'Nothing' , 'live-weather-station'); ?></option>;
-        <option value="1"<?php if ($subtitle ==1) {echo ' selected="selected"';}?>><?php esc_html_e( 'Date and time of records' , 'live-weather-station'); ?></option>;
-        <option value="2"<?php if ($subtitle ==2) {echo ' selected="selected"';}?>><?php esc_html_e( 'Station coordinates (if known)' , 'live-weather-station'); ?></option>;
+        <option value="0"<?php selected((int) $subtitle, 0); ?>><?php esc_html_e( 'Nothing' , 'live-weather-station'); ?></option>
+        <option value="1"<?php selected((int) $subtitle, 1); ?>><?php esc_html_e( 'Date and time of records' , 'live-weather-station'); ?></option>
+        <option value="2"<?php selected((int) $subtitle, 2); ?>><?php esc_html_e( 'Station coordinates (if known)' , 'live-weather-station'); ?></option>
     </select>
 </p>
 <p>
@@ -63,27 +63,29 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id( 'bg_color' ) ); ?>"><?php esc_html_e( 'Background color' , 'live-weather-station'); ?></label><br/>
     <input class="widefat wp-color-picker" id="<?php echo esc_attr( $this->get_field_id( 'bg_color' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_color' ) ); ?>" type="text" value="<?php echo esc_attr( $bg_color ); ?>" />
 </p>
-<label for="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>"><?php esc_html_e( 'Transparence of background' , 'live-weather-station'); ?></label>
-<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_opacity' ) ); ?>">
-    <?php for ($i=0;$i<11;$i++) { ?>
-        <option value="<?php echo (int)$i; ?>"<?php if ($bg_opacity==$i):?> selected="selected"<?php endif;?>><?php echo esc_html(($i*10).'%'); ?></option>;
-    <?php } ?>
-</select>
+<p>
+    <label for="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>"><?php esc_html_e( 'Transparence of background' , 'live-weather-station'); ?></label>
+    <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_opacity' ) ); ?>">
+        <?php for ($i=0;$i<11;$i++) { ?>
+            <option value="<?php echo (int)$i; ?>"<?php selected((int) $bg_opacity, $i); ?>><?php echo esc_html(($i*10).'%'); ?></option>
+        <?php } ?>
+    </select>
+</p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id('day_url') ); ?>"><?php esc_html_e( 'Image URL for day' , 'live-weather-station'); ?></label><br/>
-    <input type="text" class="widefat" id="<?php echo esc_attr( $this->get_field_id('day_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('day_url') ); ?>" value="<?php echo esc_attr($day_url); ?>" />
+    <input type="url" class="widefat" id="<?php echo esc_attr( $this->get_field_id('day_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('day_url') ); ?>" value="<?php echo esc_attr($day_url); ?>" />
 </p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id('night_url') ); ?>"><?php esc_html_e( 'Image URL for night' , 'live-weather-station'); ?></label><br/>
-    <input type="text" class="widefat" id="<?php echo esc_attr( $this->get_field_id('night_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('night_url') ); ?>" value="<?php echo esc_attr($night_url); ?>" />
+    <input type="url" class="widefat" id="<?php echo esc_attr( $this->get_field_id('night_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('night_url') ); ?>" value="<?php echo esc_attr($night_url); ?>" />
 </p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id('dawn_url') ); ?>"><?php esc_html_e( 'Image URL for dawn' , 'live-weather-station'); ?></label><br/>
-    <input type="text" class="widefat" id="<?php echo esc_attr( $this->get_field_id('dawn_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('dawn_url') ); ?>" value="<?php echo esc_attr($dawn_url); ?>" />
+    <input type="url" class="widefat" id="<?php echo esc_attr( $this->get_field_id('dawn_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('dawn_url') ); ?>" value="<?php echo esc_attr($dawn_url); ?>" />
 </p>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id('dusk_url') ); ?>"><?php esc_html_e( 'Image URL for dusk' , 'live-weather-station'); ?></label><br/>
-    <input type="text" class="widefat" id="<?php echo esc_attr( $this->get_field_id('dusk_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('dusk_url') ); ?>" value="<?php echo esc_attr($dusk_url); ?>" />
+    <input type="url" class="widefat" id="<?php echo esc_attr( $this->get_field_id('dusk_url') ); ?>" name="<?php echo esc_attr( $this->get_field_name('dusk_url') ); ?>" value="<?php echo esc_attr($dusk_url); ?>" />
 </p>
 <p>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('fixed_background') ); ?>" name="<?php echo esc_attr( $this->get_field_name('fixed_background') ); ?>"<?php checked( $fixed_background ); ?> />
