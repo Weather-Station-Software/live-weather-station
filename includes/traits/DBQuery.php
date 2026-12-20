@@ -423,10 +423,8 @@ trait Query {
         if (count($rq_ids) === 0) {
             return array();
         }
-        if (count($rq_ids) > 0) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per id), ids are bound by prepare()
-            $rq = $wpdb->prepare(" AND (device_id IN (" . Guard::placeholders($rq_ids, '%s') . "))", $rq_ids);
-        }
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per id), ids are bound by prepare()
+        $rq = $wpdb->prepare(" AND (device_id IN (" . Guard::placeholders($rq_ids, '%s') . "))", $rq_ids);
         $sql = "SELECT device_id, device_name, measure_type, measure_value FROM ".$table_name." WHERE (module_type='NAMain') AND (measure_type LIKE 'loc_%')".$rq ;
         try {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); $rq is built by prepare() above; uncached, live measurements must be current
