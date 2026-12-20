@@ -41,12 +41,12 @@ trait StationClient {
         $raw_data = str_replace(array("\n\r", "\n", "\r"), '', $raw_data);
         if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
             // The file could not be fetched: get_data() already explains why.
-            throw new \Exception($raw_data);
+            throw new \Exception($raw_data); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         $error = '';
         $weather = $this->explode_data($raw_data, $error);
         if (!$weather) {
-            throw new \Exception('Bad file format: ' . $error);
+            throw new \Exception('Bad file format: ' . $error); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         Logger::debug($this->facility, $this->service, null, null, null, null, null, Logger::dump($weather));
         $ttime = strtolower($weather[0]);
@@ -152,7 +152,7 @@ trait StationClient {
                 $temperature = 15.0;
             }
             $updates['measure_type'] = 'pressure';
-            $pressure_ref = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_latitude'], $temperature);
+            $pressure_ref = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_altitude'], $temperature);
             $updates['measure_value'] = $pressure_ref;
             $this->update_data_table($updates, $timezone);
         }
@@ -218,13 +218,13 @@ trait StationClient {
             $updates['measure_value'] = $angle;
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'winddirection';
-            $updates['measure_value'] = (int)floor(($angle + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$angle + 180, 360);
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'gustangle';
             $updates['measure_value'] = $angle;
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'gustdirection';
-            $updates['measure_value'] = (int)floor(($angle + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$angle + 180, 360);
             $this->update_data_table($updates, $timezone);
         }
         if (isset($weather[9])) {

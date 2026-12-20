@@ -62,12 +62,12 @@ trait StationClient {
     private function format_and_store($raw_data, $station) {
         if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
             // The file could not be fetched: get_data() already explains why.
-            throw new \Exception($raw_data);
+            throw new \Exception($raw_data); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         $error = '';
         $weather = $this->explode_data($raw_data, $error);
         if ($weather === false) {
-            throw new \Exception('Bad file format: ' . $error);
+            throw new \Exception('Bad file format: ' . $error); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         Logger::debug($this->facility, $this->service, null, null, null, null, null, Logger::dump($weather));
         $timezone = $station['loc_timezone'];
@@ -145,7 +145,7 @@ trait StationClient {
         $updates['measure_value'] = $this->get_reverse_pressure($weather[10], $pressure_unit);
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'pressure';
-        $updates['measure_value'] = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_latitude'], $this->get_reverse_temperature($weather[2], $temperature_unit));
+        $updates['measure_value'] = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_altitude'], $this->get_reverse_temperature($weather[2], $temperature_unit));
         $pressure_ref = $updates['measure_value'];
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'battery';
@@ -229,7 +229,7 @@ trait StationClient {
         $updates['measure_value'] = $weather[7];
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'winddirection';
-        $updates['measure_value'] = (int)floor(($weather[7] + 180) % 360);
+        $updates['measure_value'] = (int)fmod((float)$weather[7] + 180, 360);
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'windstrength';
         $updates['measure_value'] = $this->get_reverse_wind_speed($weather[5], $wind_unit);
@@ -238,7 +238,7 @@ trait StationClient {
         $updates['measure_value'] = $weather[7];
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'gustdirection';
-        $updates['measure_value'] = (int)floor(($weather[7] + 180) % 360);
+        $updates['measure_value'] = (int)fmod((float)$weather[7] + 180, 360);
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'guststrength';
         $updates['measure_value'] = $this->get_reverse_wind_speed($weather[40], $wind_unit);

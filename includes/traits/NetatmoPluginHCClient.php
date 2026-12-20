@@ -67,8 +67,8 @@ trait HCClient {
                     if ($store) {
                         $this->store_netatmo_measurements($this->get_all_netatmo_hc_stations(), true);
                     }
-                    update_option('live_weather_station_netatmohc_refresh_token', $this->netatmo_client->getRefreshToken());
-                    update_option('live_weather_station_netatmohc_access_token', $this->netatmo_client->getAccessToken()['access_token']);
+                    update_option('live_weather_station_netatmohc_refresh_token', $this->netatmo_client->getRefreshToken(), false);
+                    update_option('live_weather_station_netatmohc_access_token', $this->netatmo_client->getAccessToken()['access_token'], false);
                     update_option('live_weather_station_netatmohc_connected', 1);
                     $this->netatmo_backoff_clear();
                     if (isset($config)) {
@@ -134,8 +134,8 @@ trait HCClient {
         $result = array();
         try {
             $this->get_measurements(false);
-            $measurements = $this->netatmo_measurements ;
-            foreach($measurements['devices'] as $device){
+            $measurements = $this->netatmo_measurements;
+            foreach((is_array($measurements) && isset($measurements['devices']) && is_array($measurements['devices']) ? $measurements['devices'] : array()) as $device){
                 $result[] = array('device_id' => $device['_id'], 'station_name' => live_weather_station_clean_text($device['station_name'], 60), 'installed' => false);
             }
             if ($store) {

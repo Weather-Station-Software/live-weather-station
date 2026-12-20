@@ -2,7 +2,6 @@
 
 namespace WeatherStation\SDK\Pioupiou\Plugin;
 
-use WeatherStation\SDK\Pioupiou\Exception;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\SDK\Pioupiou\PIOUApiClient;
 use WeatherStation\System\Quota\Quota;
@@ -28,16 +27,15 @@ trait ArchiveClient {
      * @param string $service_id The pioupiou station id to get archive for.
      * @param string $station_id The station id to get archive for.
      * @param string $station_name The station name.
-     * @param string $tz The timezone for the station.
-     * @param string $start_date The UTC starting date.
-     * @param string $end_date The UTC ending date.
+     * @param string $tz The timezone for the station (unused, kept for the signature of the importer).
+     * @param int $start_date The UTC starting timestamp.
+     * @param int $end_date The UTC ending timestamp.
      * @return array
      * @since 3.7.0
      */
     public function get_archive($service_id, $station_id, $station_name, $tz, $start_date, $end_date) {
         $start = self::sub_days_to_mysql_date(gmdate('Y-m-d',$start_date), 1);
         $stop = self::add_days_to_mysql_date(gmdate('Y-m-d',$end_date), 1);
-        $offset = 0;//$date->getOffset();
         $result = array();
         try {
             $piou = new PIOUApiClient();
@@ -46,21 +44,12 @@ trait ArchiveClient {
                 $raw_data = json_decode($response, true);
                 if (is_array($raw_data) && !array_key_exists('error_code', $raw_data)) {
                     if (array_key_exists('data', $raw_data) && is_array($raw_data['data'])) {
-                        //$start_date = gmdate('Y-m-d',$start_date);
-                        //$end_date = gmdate('Y-m-d',$end_date);
                         foreach ($raw_data['data'] as $line) {
                             if (is_array($line) && count($line) === 8) {
-                                try {
-                                    $ts = is_string($line[0]) ? strtotime($line[0]) : false;
-                                    if ($ts === false) {
-                                        continue;
-                                    }
-                                    $ts += $offset;
-                                }
-                                catch(\Throwable $ex) {
+                                $ts = is_string($line[0]) ? strtotime($line[0]) : false;
+                                if ($ts === false) {
                                     continue;
                                 }
-                                //if (self::mysql_is_ordered($start_date, gmdate('Y-m-d',$ts)) && self::mysql_is_ordered(gmdate('Y-m-d',$ts), $end_date)) {
                                 if (($start_date <= $ts) && ($ts <= $end_date)){
                                     if (is_numeric($line[4])) {
                                         if (!array_key_exists('windstrength', $result)) {
@@ -82,15 +71,12 @@ trait ArchiveClient {
                                             $result['gustdirection'] = array();
                                         }
                                         $angle = (int)round($line[6]);
-                                        $direction = (int)floor(($angle + 180) % 360);
+                                        $direction = (int)fmod((float)$angle + 180, 360);
                                         $result['windangle'][$ts] = $angle;
                                         $result['gustangle'][$ts] = $angle;
                                         $result['winddirection'][$ts] = $direction;
                                         $result['gustdirection'][$ts] = $direction;
                                     }
-                                }
-                                else {
-                                    continue;
                                 }
                             }
                         }
