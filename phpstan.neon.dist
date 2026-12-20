@@ -1,0 +1,21 @@
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 0
+	paths:
+		- .
+	excludePaths:
+		analyse:
+			- vendor (?)
+			- node_modules (?)
+			- includes/libraries
+			- public/js
+			- admin/js
+			- .git
+			- .github
+			- .claude (?)
+			- .wordpress-org
+	scanFiles:
+		- autoload.php
+	treatPhpDocTypesAsCertain: false
