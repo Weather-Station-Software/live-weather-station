@@ -4,7 +4,7 @@ Before each commit touching plugin code (not `changelog.txt`, `readme.*` or docs
 
 ## Hook at every commit
 
-1. Find the version being worked on: branch `release/3.9.0` means the top section `#3.9.0 / xx <month> <year>` of `changelog.txt`. Never create a new section for a commit that does not start a new version cycle.
+1. Find the version being worked on: branch `release/4.0.0` means the top section `#4.0.0 / not released yet` of `changelog.txt`. Never create a new section for a commit that does not start a new version cycle.
 2. Compare the diff to that section: does the change deserve a line (new, or an edit of an existing line covering the same work), or is it too minor/internal (comment typo, refactoring with no visible effect)?
 3. If yes, add it. One line = one change, never merge two distinct changes in one line.
 4. If unsure, ask before committing.
