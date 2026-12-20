@@ -36,7 +36,7 @@ foreach (Notifier::get() as $notification) {
     }
     $content = '<div style="display:inline-block; width:100%">' . esc_html($notification['name']) . $url . '</div>';
     $content .= '<div style="font-size:75%; display:inline-block;width:100%">' . $ago . $links . '</div>';
-    $content .= '<div id="dx-' . $id . '" style=""font-size:75%; display:none;width:100%">' . wp_kses_post($notification['description']) . '</div>';
+    $content .= '<div id="dx-' . $id . '" style="font-size:75%; display:none;width:100%">' . wp_kses_post($notification['description']) . '</div>';
     $boxes .= '<div id="notification-' . $id . '" class="lws-notification-box notice-' . esc_attr($level) . ' bg-notice-' . esc_attr($level) . '">' . $content . '</div>';
 }
 
