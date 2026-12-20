@@ -209,7 +209,7 @@ class WindExpander extends Process {
      */
     private function expand($station_id, $station_type) {
         $switch = false;
-        if ($station_type === LIVE_WEATHER_STATION_PIOU_SID) {
+        if ((int)$station_type === LIVE_WEATHER_STATION_PIOU_SID) {
             $switch = true;
         }
         // DAILY DATA

@@ -105,11 +105,10 @@ abstract class Process {
      * @since 3.6.0
      */
     protected function meta_uuid() {
-        $uuid = $this->uuid;
-        if (!isset($uuid)) {
-            $uuid = $this->uuid();
+        if (!isset($this->uuid)) {
+            $this->uuid = $this->uuid();
         }
-        return $uuid;
+        return $this->uuid;
     }
 
     /**
@@ -321,19 +320,34 @@ abstract class Process {
         $message .= __('Name:', 'live-weather-station') . ' ' . $this->name() . "\r\n" ;
         $message .= __('Description:', 'live-weather-station') . ' ' . $this->description() . "\r\n" ;
         $message .= __('More information:', 'live-weather-station') . ' ' . $this->url() . "\r\n" ;
+        $this->send_mail($to, $subject, $message);
+        if (!$this->silent) {
+            $this->end_notification();
+        }
+    }
+
+    /**
+     * Send a mail from the process, unless it is silent, and log the real outcome.
+     *
+     * @param string $to The recipient.
+     * @param string $subject The subject.
+     * @param string $message The body.
+     * @since 4.0.0
+     */
+    private function send_mail($to, $subject, $message) {
+        if ($this->silent || !function_exists('wp_mail')) {
+            return;
+        }
         try {
-            if (!$this->silent) {
-                if (function_exists('wp_mail')) {
-                    wp_mail($to, $subject, $message);
-                }
+            if (wp_mail($to, $subject, $message)) {
+                Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
             }
-            Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
+            else {
+                Logger::warning($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}.');
+            }
         }
         catch (\Exception $ex) {
             Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
-        }
-        if (!$this->silent) {
-            $this->end_notification();
         }
     }
 
@@ -357,17 +371,7 @@ abstract class Process {
         $message .= __('Name:', 'live-weather-station') . ' ' . $this->name() . "\r\n" ;
         $message .= __('Description:', 'live-weather-station') . ' ' . $this->description() . "\r\n" ;
         $message .= __('More information:', 'live-weather-station') . ' ' . $this->url() . "\r\n" ;
-        try {
-            if (!$this->silent) {
-                if (function_exists('wp_mail')) {
-                    wp_mail($to, $subject, $message);
-                }
-            }
-            Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
-        }
-        catch (\Exception $ex) {
-            Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
-        }
+        $this->send_mail($to, $subject, $message);
         if (!$this->silent) {
             $this->error_notification();
         }

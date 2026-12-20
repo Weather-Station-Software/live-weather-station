@@ -193,6 +193,10 @@ abstract class LineExporter extends Process {
                         $set[$line['measure_set']] = $line['measure_value'];
                     }
                 }
+                // Flush the last aggregated record of the chunk.
+                if (!empty($set)) {
+                    $this->do_job($set);
+                }
                 $this->params['done'] = $this->params['done'] + count($query);
             }
         }

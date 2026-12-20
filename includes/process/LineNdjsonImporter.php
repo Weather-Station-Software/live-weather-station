@@ -1,9 +1,7 @@
 <?php
 
 namespace WeatherStation\Process;
-use WeatherStation\DB\Query;
 use WeatherStation\System\Storage\Manager as FS;
-use WeatherStation\Data\DateTime\Conversion as DateTimeConversion;
 use WeatherStation\Data\History\Builder;
 use WeatherStation\System\Logs\Logger;
 
@@ -16,8 +14,6 @@ use WeatherStation\System\Logs\Logger;
  * @since 3.7.0
  */
 class LineNdjsonImporter extends LineImporter {
-
-    use Query, DateTimeConversion;
 
     protected $extension = 'ndjson';
 
@@ -82,9 +78,6 @@ class LineNdjsonImporter extends LineImporter {
                                 elseif (is_array($args['module']) && count($args['module']) > 0 && array_key_exists($val['module_type'], $args['module'])) {
                                     $module_id = $args['module'][$val['module_type']];
                                 }
-                                else {
-                                    // create module?
-                                }
                                 if (isset($module_id)) {
                                     for ($i=0; $i<count($this->set); $i++) {
                                         if (array_key_exists($this->set[$i], $val) && (is_int($val[$this->set[$i]]) || is_float($val[$this->set[$i]]) || (is_string($val[$this->set[$i]]) && is_numeric($val[$this->set[$i]])))) {
@@ -100,12 +93,6 @@ class LineNdjsonImporter extends LineImporter {
                                         }
                                     }
                                 }
-                                else {
-                                    //error_log('Excluded module: ' . $module_type . ' / ' . $measure_type);
-                                }
-                            }
-                            else {
-                                //error_log('Excluded date: ' . $timestamp);
                             }
                         }
                         else {
