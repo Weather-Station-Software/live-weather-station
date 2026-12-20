@@ -1,4 +1,6 @@
 #4.0.0 / not released yet
+* Improvement: the support report (Tools > Site Health > Info) now gives the connection state of each service and the last errors of the events log, with names, keys and addresses hidden, and a "Support report" button on the Events screen shows it in a box ready to copy.
+* Bug fix: graphs, gauges and the other front-end controls no longer disappear when Elementor, a theme or an optimizer defers jQuery and the chart libraries: each control now waits for the scripts it needs.
 * Bug fix: the station type choices when adding a station can now be reached and activated with the keyboard, have a visible focus style and a text alternative for their logos.
 * Bug fix: the outdoor and thunderstorm widgets no longer raise PHP warnings when lightning measurements are partially missing.
 * Bug fix: in double-line charts, two series with the same unit (like wind and gust strength) now share one scale, so a gust is no longer drawn below a weaker average wind.
