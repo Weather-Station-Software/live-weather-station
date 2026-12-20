@@ -41,10 +41,14 @@ class Psychrometry extends Base {
             array( 'description' => sprintf(/* translators: %s: name of this plugin */ __('Display psychrometric values of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -110,7 +114,7 @@ class Psychrometry extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.3.0
      */
     public function form($instance) {
@@ -347,7 +351,6 @@ class Psychrometry extends Base {
         $sunrise = 0;
         $sunset = 0;
         $sunset_a = 0;
-        $isday = false;
         $isnight = false;
         $isdawn = false;
         $isdusk = false;
@@ -573,13 +576,8 @@ class Psychrometry extends Base {
             $show_temperature = false ;
             $show_humidity = false ;
         }
-        if (!$NACurrent) {
-            $show_current = false ;
-        }
         if (!$NAComputed) {
-            $show_snow = false ;
             $show_dew = false ;
-
         }
         if ($isnight = $this->is_it_night($sunrise_a, $sunset_a)) {
             $dawndusk = 0;
@@ -600,7 +598,6 @@ class Psychrometry extends Base {
             $dawndusk = 100 - $this->dusk_percentage($sunset, $sunset_a);
         }
         if (!$isnight && !$isdawn && !$isdusk) {
-            $isday = true;
             $dawndusk = 100;
             if ($day_url != '') {
                 $bg_url = 'background-image: url("' . $day_url . '");';

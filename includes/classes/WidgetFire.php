@@ -40,10 +40,14 @@ class Fire extends Base {
             array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display fire weather of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -100,7 +104,7 @@ class Fire extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.1.0
      */
     public function form($instance) {
@@ -197,7 +201,7 @@ class Fire extends Base {
         $txt_color = self::sanitize_color($instance['txt_color'], '');
         $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {
-            $txt_color = '#444444';
+            $txt_color = '#ffffff';
         }
         if (!$bg_color) {
             $txt_color = '#FFFFFF';
@@ -349,6 +353,7 @@ class Fire extends Base {
             foreach ($modules['modules'] as $module) {
                 switch ($module['type']) {
                     case 'NAMain':
+                        $NAMain = true;
                         if (array_key_exists('loc_latitude', $module['measurements']) && array_key_exists('loc_longitude', $module['measurements']) && array_key_exists('loc_altitude', $module['measurements'])) {
                             $location = $this->output_coordinate($module['measurements']['loc_latitude']['value'], 'loc_latitude', 6) . ' / ' .
                                 $this->output_coordinate($module['measurements']['loc_longitude']['value'], 'loc_longitude', 6) . ' (' .
@@ -528,27 +533,30 @@ class Fire extends Base {
         else {
             $windsemantic = 'from';
         }
-        if ($extreme_url != '') {
-            $bg_url = 'background-image: url("' . $extreme_url . '");';
-        }
-        if ($cbi <= 97.5) {
-            if ($very_high_url != '') {
-                $bg_url = 'background-image: url("' . $very_high_url . '");';
+        // No risk background without a computed index.
+        if ($cbi != -99999) {
+            if ($extreme_url != '') {
+                $bg_url = 'background-image: url("' . $extreme_url . '");';
             }
-        }
-        if ($cbi <= 90) {
-            if ($high_url != '') {
-                $bg_url = 'background-image: url("' . $high_url . '");';
+            if ($cbi <= 97.5) {
+                if ($very_high_url != '') {
+                    $bg_url = 'background-image: url("' . $very_high_url . '");';
+                }
             }
-        }
-        if ($cbi <= 75) {
-            if ($moderate_url != '') {
-                $bg_url = 'background-image: url("' . $moderate_url . '");';
+            if ($cbi <= 90) {
+                if ($high_url != '') {
+                    $bg_url = 'background-image: url("' . $high_url . '");';
+                }
             }
-        }
-        if ($cbi < 50) {
-            if ($low_url != '') {
-                $bg_url = 'background-image: url("' . $low_url . '");';
+            if ($cbi <= 75) {
+                if ($moderate_url != '') {
+                    $bg_url = 'background-image: url("' . $moderate_url . '");';
+                }
+            }
+            if ($cbi < 50) {
+                if ($low_url != '') {
+                    $bg_url = 'background-image: url("' . $low_url . '");';
+                }
             }
         }
         $result = $args['before_widget'];

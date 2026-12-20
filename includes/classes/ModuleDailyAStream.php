@@ -23,7 +23,7 @@ class AStream extends \WeatherStation\Engine\Module\Maintainer {
         $this->module_type = 'astream';
         $this->module_name = ucfirst(__('angular stream', 'live-weather-station'));
         $this->module_hint = __('Display daily data as an angular stream chart. Particularly suitable for wind data, this graph allows to view a data according to an angle.', 'live-weather-station');
-        $this->module_icon = LIVE_WEATHER_STATION_FAS . (LIVE_WEATHER_STATION_FA5?' fa-hourglass':' fa-hourglass') . ' fa-fw fa-rotate-90';
+        $this->module_icon = LIVE_WEATHER_STATION_FAS . ' fa-hourglass' . ' fa-fw fa-rotate-90';
         $this->layout = '12-3-4';
         $this->series_number = 2;
         parent::__construct($station_information);
@@ -80,7 +80,7 @@ class AStream extends \WeatherStation\Engine\Module\Maintainer {
                 $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
 
         }

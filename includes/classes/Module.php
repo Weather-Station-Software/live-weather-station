@@ -273,6 +273,30 @@ abstract class Maintainer {
     }
 
     /**
+     * Get the attributes of a control row, with a single style attribute.
+     *
+     * @param boolean $placeholder Is the row an invisible placeholder?
+     * @param boolean $hidden Hide the row (keeps its space).
+     * @param boolean $displayed Display the row.
+     * @return string The attributes, with a leading space, ready to print.
+     * @since 4.0.0
+     */
+    private function get_row_attributes($placeholder, $hidden, $displayed) {
+        $style = array();
+        if ($placeholder || $hidden) {
+            $style[] = 'visibility:hidden';
+        }
+        if (!$displayed) {
+            $style[] = 'display:none';
+        }
+        $result = $placeholder ? ' class="lws-placeholder"' : '';
+        if (count($style) > 0) {
+            $result .= ' style="' . implode(';', $style) . '"';
+        }
+        return $result;
+    }
+
+    /**
      * Get an option select control.
      *
      * @param string $id The control id.
@@ -285,27 +309,17 @@ abstract class Maintainer {
      * @since 3.4.0
      */
     private function get_option_select($id, $title, $options='', $label=true, $hidden=false, $displayed=true) {
-        $visibility = '';
-        if ($id == '') {
-            $visibility = ' class="lws-placeholder" style="visibility:hidden;"';
-            $id = 'o' . md5(random_bytes(20));
+        $placeholder = ($id == '');
+        if ($placeholder) {
+            $id = wp_unique_id('o');
             $title = '';
         }
-        $style = array();
-        if ($hidden) {
-            $style[] = 'visibility:hidden';
-        }
-        if (!$displayed) {
-            $style[] = 'display:none';
-        }
-        if (count($style) > 0) {
-            $visibility .= ' style="' . implode(';', $style) . '"';
-        }
+        $visibility = $this->get_row_attributes($placeholder, $hidden, $displayed);
         $result = '';
         $result .= '<tr' . $visibility .'>';
         if ($label) {
-            $result .= '<th class="lws-option" width="35%" align="left" scope="row">' . wp_kses_post($title) . '</th>';
-            $result .= '<td width="2%"/>';
+            $result .= '<th class="lws-option" width="35%" align="left" scope="row"><label for="' . esc_attr($id) . '">' . wp_kses_post($title) . '</label></th>';
+            $result .= '<td width="2%"></td>';
         }
         if (self::$module_mode == 'current') {
             $result .= '<td align="left" class="lws-option-setting">';
@@ -340,27 +354,17 @@ abstract class Maintainer {
      * @since 3.8.0
      */
     private function get_input($id, $title, $type, $unit='', $options='', $label=true, $hidden=false, $displayed=true) {
-        $visibility = '';
-        if ($id == '') {
-            $visibility = ' class="lws-placeholder" style="visibility:hidden;"';
-            $id = 'o' . md5(random_bytes(20));
+        $placeholder = ($id == '');
+        if ($placeholder) {
+            $id = wp_unique_id('o');
             $title = '';
         }
-        $style = array();
-        if ($hidden) {
-            $style[] = 'visibility:hidden';
-        }
-        if (!$displayed) {
-            $style[] = 'display:none';
-        }
-        if (count($style) > 0) {
-            $visibility .= ' style="' . implode(';', $style) . '"';
-        }
+        $visibility = $this->get_row_attributes($placeholder, $hidden, $displayed);
         $result = '';
         $result .= '<tr' . $visibility .'>';
         if ($label) {
-            $result .= '<th class="lws-option" width="35%" align="left" scope="row">' . wp_kses_post($title) . '</th>';
-            $result .= '<td width="2%"/>';
+            $result .= '<th class="lws-option" width="35%" align="left" scope="row"><label for="' . esc_attr($id) . '">' . wp_kses_post($title) . '</label></th>';
+            $result .= '<td width="2%"></td>';
         }
         if (self::$module_mode == 'current') {
             $result .= '<td align="left" class="lws-option-setting">';
@@ -392,27 +396,17 @@ abstract class Maintainer {
      * @since 3.5.0
      */
     protected function get_color_picker($id, $title, $value='', $label=true, $hidden=false, $displayed=true) {
-        $visibility = '';
-        if ($id == '') {
-            $visibility = ' class="lws-placeholder" style="visibility:hidden;"';
-            $id = 'o' . md5(random_bytes(20));
+        $placeholder = ($id == '');
+        if ($placeholder) {
+            $id = wp_unique_id('o');
             $title = '';
         }
-        $style = array();
-        if ($hidden) {
-            $style[] = 'visibility:hidden';
-        }
-        if (!$displayed) {
-            $style[] = 'display:none';
-        }
-        if (count($style) > 0) {
-            $visibility .= ' style="' . implode(';', $style) . '"';
-        }
+        $visibility = $this->get_row_attributes($placeholder, $hidden, $displayed);
         $result = '';
         $result .= '<tr' . $visibility .'>';
         if ($label) {
-            $result .= '<th class="lws-option" width="35%" align="left" scope="row">' . wp_kses_post($title) . '</th>';
-            $result .= '<td width="2%"/>';
+            $result .= '<th class="lws-option" width="35%" align="left" scope="row"><label for="' . esc_attr($id) . '">' . wp_kses_post($title) . '</label></th>';
+            $result .= '<td width="2%"></td>';
         }
         $result .= '<td align="left">';
         $result .= '<span class="color-picker">';
@@ -433,11 +427,11 @@ abstract class Maintainer {
      */
     protected function get_group($id, $args) {
         if ($id == '') {
-            $id = 'g' . md5(random_bytes(20));
+            $id = wp_unique_id('g');
         }
         $tab_id = $id . '-tab-';
         $item_id = $id . '-item-';
-        $result = '<tr style="display:table-row;height:12px;"><th width="35%"></th><td width="2%"/><td></td></tr>';
+        $result = '<tr style="display:table-row;height:12px;"><th width="35%"></th><td width="2%"></td><td></td></tr>';
         $result .= '<tr>';
         $result .= '<th class="lws-option" width="35%" align="center" scope="row">';
         $show = true;
@@ -473,7 +467,7 @@ abstract class Maintainer {
         }
         $result .= '</td>';
         $result .= '</tr>';
-        $jsInitId = md5(random_bytes(18));
+        $jsInitId = wp_unique_id('lws');
         $result .= live_weather_station_print_begin_script($jsInitId);
         $result .= 'lwsReady(function($) {';
         for ($i=1 ; $i<=count($args) ; $i++) {
@@ -542,10 +536,10 @@ abstract class Maintainer {
         $result = '';
         foreach ($items as $key=>$item) {
             if (is_null($field)) {
-                $result .= '<option value="' . esc_attr($key) . '">' . esc_html($item) . '</option>;';
+                $result .= '<option value="' . esc_attr($key) . '">' . esc_html($item) . '</option>';
             }
             elseif (array_key_exists($field, $item)) {
-                $result .= '<option value="' . esc_attr($key) . '">' . esc_html($item[$field]) . '</option>;';
+                $result .= '<option value="' . esc_attr($key) . '">' . esc_html($item[$field]) . '</option>';
             }
         }
         return $this->get_option_select($id, $title, $result);
@@ -568,8 +562,9 @@ abstract class Maintainer {
         $result = '';
         $cpt = 0;
         foreach ($items as $item) {
-            if (strlen($item[1]) > $cpt && strpos($item[1], '//->') === false) {
-                $cpt = strlen($item[1]);
+            $item_label = (string)$item[1];
+            if (mb_strlen($item_label) > $cpt && !str_contains($item_label, '//->')) {
+                $cpt = mb_strlen($item_label);
             }
         }
         $b = '';
@@ -588,7 +583,7 @@ abstract class Maintainer {
                 $item[1] = str_replace('//->', '', $item[1]);
                 $item[1] = $b . ' ' . $item[1];
             }
-            $result .= '<option value="' . esc_attr($item[0]) . '"' . $sel . '>' . esc_html($item[1]) . '</option>;';
+            $result .= '<option value="' . esc_attr($item[0]) . '"' . $sel . '>' . esc_html($item[1]) . '</option>';
         }
         return $this->get_option_select($id, $title, $result, $label, $hidden, $displayed);
     }
@@ -637,7 +632,7 @@ abstract class Maintainer {
      */
     protected function get_script_box($content) {
         $result = '';
-        $jsInitId = md5(random_bytes(18));
+        $jsInitId = wp_unique_id('lws');
         $result .= live_weather_station_print_begin_script($jsInitId);
         $result .= 'lwsReady(function($) {';
         // copy button attach action

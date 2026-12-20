@@ -39,7 +39,7 @@ class Snapshot extends \WeatherStation\Engine\Module\Maintainer {
         $this->module_type = 'snapshot';
         $this->module_name = ucfirst(__('snapshot', 'live-weather-station'));
         $this->module_hint = __('Display current snapshot from the station.', 'live-weather-station');
-        $this->module_icon = LIVE_WEATHER_STATION_FAS . (LIVE_WEATHER_STATION_FA5?' fa-image':' fa-image') . ' fa-fw';
+        $this->module_icon = LIVE_WEATHER_STATION_FAS . ' fa-image' . ' fa-fw';
         $this->layout = '12-3-4';
         parent::__construct($station_information);
     }
@@ -160,7 +160,7 @@ class Snapshot extends \WeatherStation\Engine\Module\Maintainer {
         $content .= '<div id="' . esc_attr($this->fingerprint) . '" style="padding:0px;"></div>';
         $special_footer  = '<span id="current-snapshot-info-' . $this->station_guid . '" style="display: none;">';
         $special_footer .= '<div id="major-publishing-actions">';
-        $special_footer .= __('This controls will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
+        $special_footer .= __('This control will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
         $special_footer .= '</div>';
         $special_footer .= '</span>';
         return $this->get_box('lws-preview-id', $this->preview_title, $content, '', $special_footer);

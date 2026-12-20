@@ -40,10 +40,14 @@ class Indoor extends Base {
             array('description' => sprintf(/* translators: %s: name of the plugin */ __('Display indoor comfort for a module of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -98,7 +102,7 @@ class Indoor extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.1.0
      */
     public function form($instance) {
@@ -318,10 +322,6 @@ class Indoor extends Base {
         $bg_url = '';
         $health_idx = 100;
         $temp_multipart = false;
-        $NAMain = false;
-        $NAModule1 = false;
-        $NAModule4 = false;
-        $NACurrent = false;
         $modules = $this->get_widget_data($instance['module'], 'indoor', true);
         $timestamp = '';
         $tz = '';

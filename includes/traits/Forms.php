@@ -79,13 +79,11 @@ trait Handling {
      * @since 3.0.0
      */
     protected function field_radio($list, $value, $id, $description=null) {
-        $html = '';
+        $items = array();
         foreach ($list as $val) {
-            $html .= '<label><input id="' . esc_attr($id) . '" name="' . esc_attr($id) . '" type="radio" value="' . esc_attr($val[0]) . '"' . ( $val[0] == $value ? ' checked="checked"' : '') . '/>' . wp_kses_post($val[1]) . '</label>';
-            if ($val !== end($list)) {
-                $html .= '<br/>';
-            }
+            $items[] = '<label><input id="' . esc_attr($id . '-' . $val[0]) . '" name="' . esc_attr($id) . '" type="radio" value="' . esc_attr($val[0]) . '"' . ( $val[0] == $value ? ' checked="checked"' : '') . '/>' . wp_kses_post($val[1]) . '</label>';
         }
+        $html = implode('<br/>', $items);
         $html = '<fieldset>' . $html . '</fieldset>';
         if (isset($description)) {
             $html .= '<p class="description">' . wp_kses_post($description) . '</p>';
@@ -146,7 +144,7 @@ trait Handling {
      * @since 3.0.0
      */
     protected function field_input_number($value, $id, $min=0, $max=100, $step=1, $description=null, $unit=null) {
-        $html = '<input name="' . esc_attr($id) . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min) . '" max="' . esc_attr($max) . '"id="' . esc_attr($id) . '" value="' . esc_attr($value) . '" />';
+        $html = '<input name="' . esc_attr($id) . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min) . '" max="' . esc_attr($max) . '" id="' . esc_attr($id) . '" value="' . esc_attr($value) . '" />';
         if (isset($unit)) {
             $html .= '&nbsp;<label for="' . esc_attr($id) . '">' . wp_kses_post($unit) . '</label>';
         }
@@ -174,7 +172,7 @@ trait Handling {
                     $html .= '<label for="' . esc_attr($arg['id']) . '">' . wp_kses_post($arg['label']) . '</label>:&nbsp;';
                 }
             }
-            $html .= '<input name="' . esc_attr($arg['id']) . '" type="number" step="' . esc_attr($arg['step']) . '" min="' . esc_attr($arg['min']) . '" max="' . esc_attr($arg['max']) . '"id="' . esc_attr($arg['id']) . '" value="' . esc_attr($arg['value']) . '" />';
+            $html .= '<input name="' . esc_attr($arg['id']) . '" type="number" step="' . esc_attr($arg['step']) . '" min="' . esc_attr($arg['min']) . '" max="' . esc_attr($arg['max']) . '" id="' . esc_attr($arg['id']) . '" value="' . esc_attr($arg['value']) . '" />';
             if (array_key_exists('unit', $arg)) {
                 if (isset($arg['unit'])) {
                     $html .= '&nbsp;<label for="' . esc_attr($arg['id']) . '">' . wp_kses_post($arg['unit']) . '</label>';
@@ -226,29 +224,30 @@ trait Handling {
             $max_alarm = $this->output_value(get_option('live_weather_station_' . $type . '_max_alarm'), $type);
         }
 
-        $unit = $this->output_unit($type, ($type == 'rain' ? 'namodule3' : 'NAMain'))['unit'];
-        $unitlong = $this->output_unit($type, ($type == 'rain' ? 'namodule3' : 'NAMain'))['long'];
+        $unit_info = $this->output_unit($type, ($type == 'rain' ? 'namodule3' : 'NAMain'));
+        $unit = $unit_info['unit'];
+        $unitlong = $unit_info['long'];
         $typetxt = live_weather_station_lcfirst($this->get_measurement_type($type, false, ($type == 'rain' ? 'namodule3' : 'NAMain')));
-        $txt_value = sprintf(/* translators: 1: type of measurement, 2: unit */ __('Limits for %1$s, values expressed in %2$s.', 'live-weather-station'), live_weather_station_lcfirst($typetxt), $unitlong);
-        $txt_alarm = sprintf(/* translators: 1: type of measurement, 2: unit */ __('Alarms for %1$s, values expressed in %2$s.', 'live-weather-station'), live_weather_station_lcfirst($typetxt), $unitlong);
+        $txt_value = sprintf(/* translators: 1: type of measurement, 2: unit */ __('Limits for %1$s, values expressed in %2$s.', 'live-weather-station'), $typetxt, $unitlong);
+        $txt_alarm = sprintf(/* translators: 1: type of measurement, 2: unit */ __('Alarms for %1$s, values expressed in %2$s.', 'live-weather-station'), $typetxt, $unitlong);
         if ($type == 'humidex' || $type == 'heat_index' || $type == 'cbi' || $type == 'uv_index'  || $type == 'summer_simmer'  || $type == 'steadman') {
-            $txt_value = sprintf(/* translators: %s: type of measurement */ __('Limits for %s, dimensionless index.', 'live-weather-station'), live_weather_station_lcfirst($typetxt), $unitlong);
-            $txt_alarm = sprintf(/* translators: %s: type of measurement */ __('Alarms for %s, dimensionless index.', 'live-weather-station'), live_weather_station_lcfirst($typetxt), $unitlong);
+            $txt_value = sprintf(/* translators: %s: type of measurement */ __('Limits for %s, dimensionless index.', 'live-weather-station'), $typetxt);
+            $txt_alarm = sprintf(/* translators: %s: type of measurement */ __('Alarms for %s, dimensionless index.', 'live-weather-station'), $typetxt);
         }
         if ($type == 'strike_count' || $type == 'strike_instant') {
-            $txt_value = sprintf(/* translators: %s: type of measurement */ __('Limits for %s.', 'live-weather-station'), live_weather_station_lcfirst($typetxt));
-            $txt_alarm = sprintf(/* translators: %s: type of measurement */ __('Alarms for %s.', 'live-weather-station'), live_weather_station_lcfirst($typetxt));
+            $txt_value = sprintf(/* translators: %s: type of measurement */ __('Limits for %s.', 'live-weather-station'), $typetxt);
+            $txt_alarm = sprintf(/* translators: %s: type of measurement */ __('Alarms for %s.', 'live-weather-station'), $typetxt);
         }
-        $html .= esc_html__('low:', 'live-weather-station') . ' <input name="' . $id . 'min_value" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . $id . 'min_value" value="' . esc_attr($min_value) . '" />';
-        $html .= '&nbsp;<label for="' . $id . 'min_value">' . wp_kses_post($unit) . '</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ';
-        $html .= esc_html__('high:', 'live-weather-station') . ' <input name="' . $id . 'max_value" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . $id . 'max_value" value="' . esc_attr($max_value) . '" />';
-        $html .= '&nbsp;<label for="' . $id . 'max_value">' . wp_kses_post($unit) . '</label>';
+        $html .= esc_html__('low:', 'live-weather-station') . ' <input name="' . esc_attr($id . 'min_value') . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . esc_attr($id . 'min_value') . '" value="' . esc_attr($min_value) . '" />';
+        $html .= '&nbsp;<label for="' . esc_attr($id . 'min_value') . '">' . wp_kses_post($unit) . '</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ';
+        $html .= esc_html__('high:', 'live-weather-station') . ' <input name="' . esc_attr($id . 'max_value') . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . esc_attr($id . 'max_value') . '" value="' . esc_attr($max_value) . '" />';
+        $html .= '&nbsp;<label for="' . esc_attr($id . 'max_value') . '">' . wp_kses_post($unit) . '</label>';
         $html .= '<p class="description">' . wp_kses_post($txt_value) . '</p>';
         $html .= '<p class="description">&nbsp;</p>';
-        $html .= esc_html__('low:', 'live-weather-station') . ' <input name="' . $id . 'min_alarm" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . $id . 'min_alarm" value="' . esc_attr($min_alarm) . '" />';
-        $html .= '&nbsp;<label for="' . $id . 'min_alarm">' . wp_kses_post($unit) . '</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ';
-        $html .= esc_html__('high:', 'live-weather-station') . ' <input name="' . $id . 'max_alarm" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . $id . 'max_alarm" value="' . esc_attr($max_alarm) . '" />';
-        $html .= '&nbsp;<label for="' . $id . 'max_alarm">' . wp_kses_post($unit) . '</label>';
+        $html .= esc_html__('low:', 'live-weather-station') . ' <input name="' . esc_attr($id . 'min_alarm') . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . esc_attr($id . 'min_alarm') . '" value="' . esc_attr($min_alarm) . '" />';
+        $html .= '&nbsp;<label for="' . esc_attr($id . 'min_alarm') . '">' . wp_kses_post($unit) . '</label> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ';
+        $html .= esc_html__('high:', 'live-weather-station') . ' <input name="' . esc_attr($id . 'max_alarm') . '" type="number" step="' . esc_attr($step) . '" min="' . esc_attr($min_boundary) . '" max="' . esc_attr($max_boundary) . '" id="' . esc_attr($id . 'max_alarm') . '" value="' . esc_attr($max_alarm) . '" />';
+        $html .= '&nbsp;<label for="' . esc_attr($id . 'max_alarm') . '">' . wp_kses_post($unit) . '</label>';
         $html .= '<p class="description">' . wp_kses_post($txt_alarm) . '</p>';
         return $html;
     }

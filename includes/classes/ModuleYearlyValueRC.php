@@ -49,14 +49,7 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_yearlyline = $this->get_all_stations_array(false, false, true, true, true, false, true, true, array($this->station_guid));
-        if (array_key_exists($this->station_guid, $js_array_yearlyline)) {
-            if (array_key_exists(2, $js_array_yearlyline[$this->station_guid])) {
-                $this->data = $js_array_yearlyline[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_yearlyline[$this->station_guid][2] ?? null);
         $this->period = $this->get_period_value_js_array($this->station_information);
     }
 
@@ -84,7 +77,7 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
                 $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
         }
         $content .= $this->get_group('yearly-valuerc-measurements-measure-group-', $a_group);

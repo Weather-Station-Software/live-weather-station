@@ -40,10 +40,14 @@ class Outdoor extends Base {
             array( 'description' => sprintf(/* translators: %s: Name of the plugin. */ __('Display outdoor measurements of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -125,7 +129,7 @@ class Outdoor extends Base {
      * Get the settings form.
      *
      * @param    array  $instance   An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since    1.0.0
      * @access   public
      */

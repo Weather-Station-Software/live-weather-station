@@ -38,7 +38,7 @@ class Timelapse extends \WeatherStation\Engine\Module\Maintainer {
         $this->module_type = 'timelapse';
         $this->module_name = __('Timelapse viewer', 'live-weather-station');
         $this->module_hint = __('Display a recorded timelapse.', 'live-weather-station');
-        $this->module_icon = LIVE_WEATHER_STATION_FAS . (LIVE_WEATHER_STATION_FA5?' fa-stopwatch':' fa-stopwatch') . ' fa-fw';
+        $this->module_icon = LIVE_WEATHER_STATION_FAS . ' fa-stopwatch' . ' fa-fw';
         $this->layout = '12-3-4';
         parent::__construct($station_information);
     }
@@ -59,14 +59,7 @@ class Timelapse extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_timelapse = $this->get_all_stations_array(false, false, false, false, false, false, false, false, array($this->station_guid), false, false, false, true);
-        if (array_key_exists($this->station_guid, $js_array_timelapse)) {
-            if (array_key_exists(2, $js_array_timelapse[$this->station_guid])) {
-                $this->data = $js_array_timelapse[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_timelapse[$this->station_guid][2] ?? null);
         $this->period = $this->get_timelapse_period_value_js_array($this->station_information);
     }
 
@@ -130,7 +123,7 @@ class Timelapse extends \WeatherStation\Engine\Module\Maintainer {
         $content .= '<div id="' . esc_attr($this->fingerprint) . '" style="padding:0px;"></div>';
         $special_footer  = '<span id="yearly-timelapse-info-' . $this->station_guid . '" style="display: none;">';
         $special_footer .= '<div id="major-publishing-actions">';
-        $special_footer .= __('This controls will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
+        $special_footer .= __('This control will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
         $special_footer .= '</div>';
         $special_footer .= '</span>';
         return $this->get_box('lws-preview-id', $this->preview_title, $content, '', $special_footer);

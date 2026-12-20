@@ -53,14 +53,7 @@ class Lines extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_climatline = $this->get_all_stations_array(false, false, true, true, true, false, true, false, array($this->station_guid), false, false, false, false, false, false, true);
-        if (array_key_exists($this->station_guid, $js_array_climatline)) {
-            if (array_key_exists(2, $js_array_climatline[$this->station_guid])) {
-                $this->data = $js_array_climatline[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_climatline[$this->station_guid][2] ?? null);
         $this->period = $this->get_period_value_js_array($this->station_information, false, true);
     }
 
@@ -135,7 +128,7 @@ class Lines extends \WeatherStation\Engine\Module\Maintainer {
             $content .= '  $("#' . $name . '-measurements-set-' . $i . '-' . $this->station_guid . '").html("");';
             $content .= '  $(js_array_' . $js_name . '_set_' . $i . '_' . $this->station_guid . ').each(function (i) {';
             $content .= '    $("#' . $name . '-measurements-set-' . $i . '-' . $this->station_guid . '").append($("<option></option>").attr("value", js_array_' . $js_name . '_set_' . $i . '_' . $this->station_guid . '[i][0]).text(js_array_' . $js_name . '_set_' . $i . '_' . $this->station_guid . '[i][1]));});';
-            $content .= '  $("#' . $name . '-measurements-set-' . $i . '-' . $this->station_guid . ' option[value=\'avg\']").attr("selected", true);';
+            $content .= '  $("#' . $name . '-measurements-set-' . $i . '-' . $this->station_guid . ' option[value=\'avg\']").prop("selected", true);';
         }
         $content .= '$("#' . $name . '-measurements-template-' . $this->station_guid . '" ).change();';
 

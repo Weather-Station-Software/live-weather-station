@@ -34,7 +34,7 @@ class WidgetHelper {
     }
 
     /**
-     * Get the text shadow.
+     * Get the SVG drop shadow.
      *
      * @return string The shadow string, ready to be inserted in css declaration.
      * @since 3.7.5
@@ -47,7 +47,7 @@ class WidgetHelper {
                                 get_option('live_weather_station_w_text_shadow_obscurity'),
                                 get_option('live_weather_station_w_text_shadow_color'));
         if ($shadow !== '') {
-            $result = '-webkit-filter: drop-shadow(' . $shadow . ');filter: drop-shadow(' . $shadow . ');';
+            $result = 'filter: drop-shadow(' . $shadow . ');';
         }
         return $result;
     }
