@@ -193,7 +193,7 @@ class SiteHealth {
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
         $names = (array)$wpdb->get_col("SELECT station_name FROM " . $stations);
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself; the limit is cast to an integer.
-        $rows = $wpdb->get_results("SELECT timestamp, level, system, service, code, message FROM " . $log . " WHERE level IN ('emergency','alert','critical','error') ORDER BY id DESC LIMIT " . (int)$count, ARRAY_A);
+        $rows = $wpdb->get_results("SELECT `timestamp`, `level`, `system`, `service`, `code`, `message` FROM " . $log . " WHERE `level` IN ('emergency','alert','critical','error') ORDER BY id DESC LIMIT " . (int)$count, ARRAY_A);
         $lines = array();
         foreach ((array)$rows as $row) {
             $message = trim((string)preg_replace('/\s+/', ' ', Logger::mask_text((string)$row['message'], $names)));
