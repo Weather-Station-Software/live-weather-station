@@ -168,11 +168,11 @@ class Cache {
      */
     public static function get_backend($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$backend.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_backend_cache')) {
             return false;
         }
         else {
+            self::_init_chrono(self::$backend.'_'.$cache_id);
             if ($r = live_weather_station_meta_uncache(self::$backend.'_'.$cache_id, self::$backend_expiry)) {
                 self::_stop_chrono(self::$backend.'_'.$cache_id);
             }
@@ -259,11 +259,11 @@ class Cache {
      */
     public static function get_frontend($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$frontend.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_frontend_cache')) {
             return false;
         }
         else {
+            self::_init_chrono(self::$frontend.'_'.$cache_id);
             if ($r = live_weather_station_meta_uncache(self::$frontend.'_'.$cache_id, self::$frontend_expiry)) {
                 self::_stop_chrono(self::$frontend.'_'.$cache_id);
             }
@@ -393,11 +393,11 @@ class Cache {
             $expiry = self::$dgraph_expiry;
             $cache = (bool)get_option('live_weather_station_dgraph_cache');
         }
-        self::_init_chrono($id);
         if (!$cache) {
             return false;
         }
         else {
+            self::_init_chrono($id);
             if ($r = live_weather_station_meta_uncache($id, $expiry)) {
                 self::_stop_chrono($id);
             }
@@ -459,7 +459,11 @@ class Cache {
      */
     public static function invalidate_graph($cache_id, $mode='daily') {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        if ($mode == 'yearly') {
+        if ($mode == 'climat') {
+            $id = self::$cgraph.'_'.$cache_id;
+            $cache = (bool)get_option('live_weather_station_cgraph_cache');
+        }
+        elseif ($mode == 'yearly') {
             $id = self::$ygraph.'_'.$cache_id;
             $cache = (bool)get_option('live_weather_station_ygraph_cache');
         }
@@ -500,11 +504,11 @@ class Cache {
      */
     public static function get_widget($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$widget.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_widget_cache')) {
             return false;
         }
         else {
+            self::_init_chrono(self::$widget.'_'.$cache_id);
             if ($r = live_weather_station_meta_uncache(self::$widget.'_'.$cache_id, self::$widget_expiry)) {
                 self::_stop_chrono(self::$widget.'_'.$cache_id);
             }

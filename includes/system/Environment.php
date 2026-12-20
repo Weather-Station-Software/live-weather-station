@@ -1,9 +1,6 @@
 <?php
 
 namespace WeatherStation\System\Environment;
-use WeatherStation\SDK\Generic\Exception;
-use WeatherStation\System\Quota\Quota;
-use WeatherStation\System\Logs\Logger;
 
 /**
  * The class to manage and detect environment.
@@ -19,7 +16,6 @@ class Manager {
 
     private $Live_Weather_Station;
     private $version;
-    private static $stats_ttl = 172800;
 
     /**
      * Initialize the class and set its properties.
@@ -40,20 +36,11 @@ class Manager {
      * @since 3.1.0
      */
     private static function read_cpuinfo() {
-        if (!@is_readable('/proc/cpuinfo')) {
+        if (!is_readable('/proc/cpuinfo')) {
             return false;
         }
-        $return = @file_get_contents('/proc/cpuinfo', false, null, 0, 1048576);
+        $return = file_get_contents('/proc/cpuinfo', false, null, 0, 1048576); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local read-only file.
         return (empty($return) ? false : $return);
-    }
-
-    /**
-     * Check if the CPU information is available.
-     *
-     * @since 3.1.0
-     */
-    private static function isShellEnabled() {
-        return (self::read_cpuinfo() !== false);
     }
 
     /**
@@ -124,15 +111,6 @@ class Manager {
     }
 
     /**
-     * Verification of the home web server.
-     *
-     * @since 3.4.0
-     */
-    public static function is_home_server() {
-        return strpos(self::webserver_domain(), 'eather.station.software') > 0;
-    }
-
-    /**
      * Get the domain of this web server.
      *
      * @since 3.1.0
@@ -159,7 +137,7 @@ class Manager {
      * @since 3.1.0
      */
     public static function server_os() {
-        $os_detail = @php_uname();
+        $os_detail = function_exists('php_uname') ? php_uname() : '';
         if ($os_detail == '') {
             return false;
         }
@@ -297,7 +275,7 @@ class Manager {
      * @since 3.0.0
      */
     public static function is_php_version_ok() {
-        return (!version_compare(PHP_VERSION, '5.6.0', '<'));
+        return (!version_compare(PHP_VERSION, LIVE_WEATHER_STATION_MINIMUM_PHP_VERSION, '<'));
     }
 
     /**
@@ -328,6 +306,27 @@ class Manager {
     }
 
     /**
+     * Split a version string.
+     *
+     * @param string $version The full version string.
+     * @return array The major, minor and patch parts (patch without any pre-release suffix), 'x' when missing.
+     * @since 4.0.0
+     */
+    private static function split_version($version) {
+        $parts = explode('.', (string)$version, 3);
+        $patch = isset($parts[2]) ? $parts[2] : 'x';
+        $pos = strpos($patch, '-');
+        if ($pos !== false && $pos > 0) {
+            $patch = substr($patch, 0, $pos);
+        }
+        return array(
+            (isset($parts[0]) && $parts[0] !== '') ? $parts[0] : 'x',
+            isset($parts[1]) ? $parts[1] : 'x',
+            $patch,
+        );
+    }
+
+    /**
      * Get the major version number.
      *
      * @param string $version Optional. The full version string.
@@ -335,60 +334,30 @@ class Manager {
      * @since 3.3.0
      */
     public static function major_version($version = LIVE_WEATHER_STATION_VERSION) {
-        try {
-            $result = substr($version, 0, strpos($version, '.'));
-        } catch (\Exception $ex) {
-            $result = 'x';
-        }
-        return $result;
+        return self::split_version($version)[0];
     }
 
     /**
-     * Get the major version number.
+     * Get the minor version number.
      *
      * @param string $version Optional. The full version string.
-     * @return string The major version number.
+     * @return string The minor version number.
      * @since 3.3.0
      */
     public static function minor_version($version = LIVE_WEATHER_STATION_VERSION) {
-        try {
-            $result = substr($version, strpos($version, '.') + 1, 1000);
-            $result = substr($result, 0, strpos($result, '.'));
-        } catch (\Exception $ex) {
-            $result = 'x';
-        }
-        return $result;
+        return self::split_version($version)[1];
     }
 
     /**
-     * Get the major version number.
+     * Get the patch version number.
      *
      * @param string $version Optional. The full version string.
-     * @return string The major version number.
+     * @return string The patch version number.
      * @since 3.3.0
      */
     public static function patch_version($version = LIVE_WEATHER_STATION_VERSION) {
-        try {
-            $result = substr($version, strpos($version, '.') + 1, 1000);
-            $result = substr($result, strpos($result, '.') + 1, 1000);
-            if (strpos($result, '-') > 0) {
-                $result = substr($result, 0, strpos($result, '-') );
-            }
-        } catch (\Exception $ex) {
-            $result = 'x';
-        }
-        return $result;
+        return self::split_version($version)[2];
     }
-
-
-
-
-
-
-
-
-
-
 
     /**
      * Verify if class "Locale" is correctly installed.
@@ -786,8 +755,8 @@ class Manager {
      * @since 3.4.0
      */
     public static function is_opcache_installed() {
-        if (function_exists('opcache_get_status') && version_compare(PHP_VERSION, '5.6.0') >= 0) {
-            $status = @opcache_get_status(false);
+        if (function_exists('opcache_get_status')) {
+            $status = opcache_get_status(false);
             return (is_array($status) && !empty($status['opcache_enabled']));
 
         }
@@ -839,7 +808,7 @@ class Manager {
      */
     public static function wordpress_cache_text() {
         $opt = array();
-        if (self::is_wpcache_installed()) {
+        if (wp_using_ext_object_cache()) {
             $opt[] = ucfirst(__('persistent cache', 'live-weather-station'));
         }
         else {
@@ -940,20 +909,29 @@ class Manager {
      * @since 3.4.1
      */
     public static function get_multilang_language_id() {
-        $result = live_weather_station_get_display_locale();
-        if (self::is_polylang_installed()) {
+        static $memo = null;
+        if ($memo !== null) {
+            return $memo;
+        }
+        $fallback = live_weather_station_get_display_locale();
+        $result = $fallback;
+        if (self::is_polylang_installed() && function_exists('pll_current_language')) {
             $result = pll_current_language();
         }
-        if (self::is_wpml_installed()) {
+        if (self::is_wpml_installed() && defined('ICL_LANGUAGE_CODE')) {
             $result = ICL_LANGUAGE_CODE;
         }
-        if (self::is_babble_installed()) {
+        if (self::is_babble_installed() && function_exists('bbl_get_current_content_lang_code')) {
             $result = bbl_get_current_content_lang_code();
         }
-        if (self::is_weglot_installed()) {
+        if (self::is_weglot_installed() && is_callable(array('Weglot', 'Instance'))) {
             $result = \Weglot::Instance()->getCurrentLang();
         }
-        return strtolower($result);
+        if (!is_string($result) || $result === '') {
+            $result = $fallback;
+        }
+        $memo = strtolower((string)$result);
+        return $memo;
     }
 
     /**

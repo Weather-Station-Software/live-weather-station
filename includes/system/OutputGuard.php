@@ -81,7 +81,7 @@ class Guard {
      * @since 3.8.15
      */
     public static function color($value, $default = '') {
-        if (is_scalar($value) && preg_match('/^(#[0-9A-Fa-f]{3,8}|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.%]+\s*(,\s*[0-9.%]+\s*){2,3}\))$/D', (string)$value)) {
+        if (is_scalar($value) && preg_match('/^(#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.%]+\s*(,\s*[0-9.%]+\s*){2,3}\))$/D', (string)$value)) {
             return (string)$value;
         }
         return $default;

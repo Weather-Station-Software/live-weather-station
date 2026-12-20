@@ -145,7 +145,7 @@ class Manager {
         }
         $result = null;
         try {
-            $response = wp_remote_get(self::$url . $name, array('timeout' => 8, 'redirection' => 0, 'sslverify' => (bool)apply_filters('https_local_ssl_verify', false))); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter of the loopback requests
+            $response = wp_remote_get(self::$url . $name, array('timeout' => 8, 'redirection' => 0)); // A TLS error is a WP_Error: the exposure then stays unknown (null).
             if (!is_wp_error($response)) {
                 $code = (int)wp_remote_retrieve_response_code($response);
                 if ($code === 200) {
