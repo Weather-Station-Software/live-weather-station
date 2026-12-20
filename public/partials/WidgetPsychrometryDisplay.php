@@ -72,7 +72,7 @@ if (!defined('ABSPATH')) {
                             <div class="lws-widget-small-value-up lws-widget-small-value-up-<?php echo esc_attr($id) ?>"><?php echo esc_html__('Wet Bulb', 'live-weather-station'); ?></div>
                         </div>
                         <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
-                            <div class="lws-widget-small-value-down lws-widget-small-value-down-<?php echo esc_attr($id) ?>">𝝙T=<?php echo wp_kses_post($measurements['delta_t']['value']); ?></div>
+                            <div class="lws-widget-small-value-down lws-widget-small-value-down-<?php echo esc_attr($id) ?>">ΔT=<?php echo wp_kses_post($measurements['delta_t']['value']); ?></div>
                             <div class="lws-widget-small-unit-down lws-widget-small-unit-down-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['wet_bulb']['unit']); ?></div>
                         </div>
                     </div>

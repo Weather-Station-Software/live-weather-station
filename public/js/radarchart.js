@@ -105,6 +105,7 @@ function RadarChart() {
     var keyScale;
     var colorScale;
     var dom_parent;
+    var svg;
 
 
     function chart(selection) {
@@ -117,7 +118,7 @@ function RadarChart() {
             scaleChart();
 
             //////////// Create the container SVG and children g /////////////
-            var svg = dom_parent.append('svg')
+            svg = dom_parent.append('svg')
                 .attr('overflow', 'visible')
                 .attr('width', options.width)
                 .attr('height', options.height);
@@ -546,9 +547,10 @@ function RadarChart() {
             axisLabels: axisLabels,
 
             // If the supplied maxValue is smaller than the actual one, replace by the max in the data
+            // d3.max() of an empty array is undefined: fall back to 0 so that the scales never get NaN
             maxValue: Math.max(options.circles.maxValue, d3.max(_data, function(i) {
                 return d3.max(i.values.map( function(o) { return o.value; }))
-            }))
+            }) || 0)
         }
         radial_calcs.radius = Math.max(radial_calcs.radius, options.minRadius);
         radial_calcs.total = radial_calcs.axes.length;
