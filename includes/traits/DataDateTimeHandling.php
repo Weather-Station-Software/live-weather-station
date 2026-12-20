@@ -64,7 +64,12 @@ trait Handling {
      * @since 3.8.0
      */
     protected function get_site_timezone() {
-        return wp_timezone_string();
+        // wp_timezone_string() exists since WordPress 5.3 (readme still declares 4.9).
+        if (function_exists('wp_timezone_string')) {
+            return wp_timezone_string();
+        }
+        $tz = get_option('timezone_string', '');
+        return ($tz != '') ? $tz : 'UTC';
     }
 
     /**
