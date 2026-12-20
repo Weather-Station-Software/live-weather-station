@@ -2,7 +2,6 @@
 
 use WeatherStation\System\Plugin\Activator;
 use WeatherStation\System\Plugin\Deactivator;
-use WeatherStation\System\Plugin\Uninstaller;
 
 /**
  * @package Bootstrap
@@ -63,19 +62,9 @@ function live_weather_station_deactivate($network_wide = false) {
     Deactivator::deactivate($network_wide);
 }
 
-/**
- * The code that runs during plugin uninstallation.
- *
- * @since 3.8.0
- */
-function live_weather_station_uninstall() {
-    Uninstaller::uninstall();
-}
-
 
 register_activation_hook( __FILE__, 'live_weather_station_activate' );
 add_action( function_exists('wp_initialize_site') ? 'wp_initialize_site' : 'wpmu_new_blog', 'live_weather_station_initialize_site', 900 );
 add_filter( 'wpmu_drop_tables', array( 'WeatherStation\\System\\Plugin\\Uninstaller', 'site_tables' ), 10, 2 );
 register_deactivation_hook( __FILE__, 'live_weather_station_deactivate' );
-register_uninstall_hook(__FILE__, 'live_weather_station_uninstall');
 live_weather_station_run();

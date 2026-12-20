@@ -9,9 +9,6 @@
 /CONTRIBUTING.md export-ignore
 /SPONSORS.md export-ignore
 /readme.md export-ignore
-/phpdoc.dist.xml export-ignore
-/usedby.json export-ignore
-/CLAUDE.md export-ignore
 /composer.json export-ignore
 /composer.lock export-ignore
 /phpcs.xml.dist export-ignore

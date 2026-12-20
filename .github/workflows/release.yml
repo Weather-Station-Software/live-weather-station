@@ -73,7 +73,7 @@ jobs:
               > /tmp/issues.json
             { echo; echo "## Closed issues"; echo; jq -r '.[] | "- [#\(.number)](\(.url)) \(.title)"' /tmp/issues.json; } >> /tmp/notes.md
             jq -r '.[].author.login' /tmp/issues.json >> "$CONTRIBUTORS_FILE"
-            gh api "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_REF_NAME" \
+            gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_REF_NAME?per_page=100" \
               --jq '.commits[].author.login | select(. != null)' >> "$CONTRIBUTORS_FILE"
 
             # Commenters of the closed issues, and forum threads (wordpress.org support, community forum) linked in them.

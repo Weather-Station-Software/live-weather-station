@@ -8,19 +8,23 @@
  * @since 3.4.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Get the proper admin page url.
  *
  * @param string $page The main page.
  * @param string $action Optional. The specific action on the page.
  * @param string $tab Optional. The tab if the page is tabbed.
+ * @param string $service Optional. The service concerned by the page.
  * @param boolean $dashboard Optional. If set to true, redirects to plugin dashboard.
+ * @param string|integer $id Optional. The identifier of the object concerned.
+ * @param string|integer $xid Optional. The secondary identifier of the object concerned.
  * @return string The full url of the admin page.
  * @since 3.0.0
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
 function live_weather_station_get_admin_page_url($page='lws-dashboard', $action=null, $tab=null, $service=null, $dashboard=false, $id=null, $xid=null) {
     $args = array('page' => $page);
     if (isset($tab)) {
@@ -154,28 +158,6 @@ function live_weather_station_object_to_array($obj) {
 }
 
 /**
- * Order an array of array.
- *
- * @return array The sorted array.
- * @since 3.4.0
- */
-function live_weather_station_array_orderby(){
-    $args = func_get_args();
-    $data = array_shift($args);
-    foreach ($args as $n => $field) {
-        if (is_string($field)) {
-            $tmp = array();
-            foreach ($data as $key => $row)
-                $tmp[$key] = $row[$field];
-            $args[$n] = $tmp;
-        }
-    }
-    $args[] = &$data;
-    call_user_func_array('array_multisort', $args);
-    return array_pop($args);
-}
-
-/**
  * Compare the key 1 of two arrays.
  *
  * @return boolean Result of the comparison.
@@ -220,22 +202,18 @@ function live_weather_station_manage_capability() {
 /**
  * Registers (but don't enqueues) a style asset of the plugin, always served from the plugin directory.
  *
- * The fifth parameter is kept for the existing callers: the public CDN option was removed in 4.0.0.
- *
  * @since 3.5.0
  */
-function live_weather_station_register_style($handle, $source, $file, $deps = array(), $cdn_available=true) {
+function live_weather_station_register_style($handle, $source, $file, $deps = array()) {
     wp_register_style($handle, $source . $file, $deps, LIVE_WEATHER_STATION_VERSION);
 }
 
 /**
  * Registers (but don't enqueues) a script asset of the plugin, always served from the plugin directory.
  *
- * The fifth parameter is kept for the existing callers: the public CDN option was removed in 4.0.0.
- *
  * @since 3.5.0
  */
-function live_weather_station_register_script($handle, $source, $file, $deps = array(), $cdn_available=true) {
+function live_weather_station_register_script($handle, $source, $file, $deps = array()) {
     wp_register_script($handle, $source . $file, $deps, LIVE_WEATHER_STATION_VERSION, (bool)get_option('live_weather_station_footer_scripts', false));
 }
 
@@ -444,23 +422,6 @@ function live_weather_station_is_active_for_network() {
         return true;
 
     return false;
-}
-
-/**
- * Returns an appropriately localized display name for the input locale
- *
- * @since 3.5.4
- *
- * @param string $locale The locale to return a display name for.
- * @param string $in_locale Optional. Format locale.
- * @return string Display name of the locale in the format appropriate for $in_locale.
- */
-function live_weather_station_get_locale_name($locale, $in_locale = null) {
-    $result = $locale;
-    if (LIVE_WEATHER_STATION_I18N_LOADED) {
-        $result = \Locale::getDisplayName($locale, $in_locale);
-    }
-    return $result;
 }
 
 /**
@@ -753,60 +714,6 @@ function live_weather_station_sun_timestamp($time, $lat, $lon, $zenith, $sunset 
 
 
 /**
- * Fake __() function for debugging / developing purpose.
- *
- * @since 3.6.1
- *
- * @param string $text Text to translate.
- * @param string $domain Optional. Text domain. Unique identifier for retrieving translated strings.
- * @return string Translated text.
- */
-function live_weather_station__($text, $domain='default') {
-    return $text;
-}
-
-/**
- * Fake __() function for debugging / developing purpose.
- *
- * @since 3.6.1
- *
- * @param string $single The text to be used if the number is singular.
- * @param string $plural The text to be used if the number is plural.
- * @param int    $number The number to compare against to use either the singular or plural form.
- * @param string $domain Optional. Text domain. Unique identifier for retrieving translated strings.
- * @return string Translated text.
- */
-function live_weather_station_n($single, $plural, $number, $domain = 'default' ) {
-    return _n($single, $plural, $number, $domain); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralSingle, WordPress.WP.I18n.NonSingularStringLiteralPlural, WordPress.WP.I18n.NonSingularStringLiteralDomain -- thin debugging wrapper: callers pass literal strings and the text domain themselves
-}
-
-/**
- * Fake __() function for debugging / developing purpose.
- *
- * @since 3.7.0
- *
- * @param string $text Text to translate.
- * @param string $domain Optional. Text domain. Unique identifier for retrieving translated strings.
- * @return string Translated text.
- */
-function live_weather_station_esc_html__($text, $domain='default') {
-    return esc_html($text);
-}
-
-/**
- * Fake __() function for debugging / developing purpose.
- *
- * @since 3.7.0
- *
- * @param string $text Text to translate.
- * @param string $domain Optional. Text domain. Unique identifier for retrieving translated strings.
- * @return string Translated text.
- */
-function live_weather_station_esc_html_e__($text, $domain='default') {
-    echo esc_html($text);
-}
-
-/**
  * Set/update the value of a cache item.
  *
  * @param string $name  Cache name. Expected to not be SQL-escaped. Must be 172 characters or fewer in length.
@@ -943,14 +850,19 @@ function live_weather_station_visitor_may_see($attributes) {
             return false;
         }
     }
+    // Per-request cache of the module lookups: a page with several controls asks about the same modules again and again.
+    static $module_rows = array();
     foreach ($modules as $module) {
         if ($module === '' || $module === 'aggregated') {
             continue;
         }
-        global $wpdb;
-        $table = $wpdb->prefix . 'live_weather_station_module_detail';
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
-        $row = $wpdb->get_row($wpdb->prepare("SELECT device_id, hidden FROM " . $table . " WHERE module_id=%s LIMIT 1", $module), ARRAY_A);
+        if (!array_key_exists($module, $module_rows)) {
+            global $wpdb;
+            $table = $wpdb->prefix . 'live_weather_station_module_detail';
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
+            $module_rows[$module] = $wpdb->get_row($wpdb->prepare("SELECT device_id, hidden FROM " . $table . " WHERE module_id=%s LIMIT 1", $module), ARRAY_A);
+        }
+        $row = $module_rows[$module];
         if (is_array($row) && ((int)$row['hidden'] === 1 || !live_weather_station_station_is_public((string)$row['device_id']))) {
             return false;
         }
@@ -995,10 +907,16 @@ function live_weather_station_public_rate_limit($action) {
     $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
     $ip = (string)apply_filters('live_weather_station_public_rate_limit_ip', $ip, $action);
     // IPv6: one counter per /64, since a single subscriber controls a whole /64 and can change address at will.
-    if (strpos($ip, ':') !== false && function_exists('inet_pton')) {
-        $packed = @inet_pton($ip);
+    // An IPv4-mapped address (::ffff:a.b.c.d, seen on dual-stack sockets) is counted as the IPv4 address it carries.
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        $packed = inet_pton($ip);
         if (is_string($packed) && strlen($packed) === 16) {
-            $ip = bin2hex(substr($packed, 0, 8));
+            if (strncmp($packed, "\0\0\0\0\0\0\0\0\0\0\xff\xff", 12) === 0) {
+                $ip = (string)inet_ntop(substr($packed, 12));
+            }
+            else {
+                $ip = bin2hex(substr($packed, 0, 8));
+            }
         }
     }
     $key = 'lws_rl_' . md5($ip . '|' . $action . '|' . (int)floor(time() / $window));
