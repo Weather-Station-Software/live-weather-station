@@ -29,16 +29,9 @@ class Stats
     private function count_operational_stations() {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        $sql = "SELECT DISTINCT device_id FROM ".$table_name ;
-        try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_measurements: the query has no user value, the table name is the prefix plus a constant; the result of the whole statistic is cached by the plugin Cache class (Cache::$db_stat_operational).
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            return (count($query_a));
-        }
-        catch(\Exception $ex) {
-            return 0 ;
-        }
+        $sql = "SELECT COUNT(DISTINCT device_id) FROM ".$table_name;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_measurements: the query has no user value, the table name is the prefix plus a constant; the result of the whole statistic is cached by the plugin Cache class (Cache::$db_stat_operational).
+        return (int)$wpdb->get_var($sql);
     }
 
     /**
@@ -50,16 +43,9 @@ class Stats
     private function count_operational_modules() {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        $sql = "SELECT DISTINCT module_id FROM ".$table_name ;
-        try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_measurements: the query has no user value, the table name is the prefix plus a constant; the result of the whole statistic is cached by the plugin Cache class (Cache::$db_stat_operational).
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            return (count($query_a));
-        }
-        catch(\Exception $ex) {
-            return 0 ;
-        }
+        $sql = "SELECT COUNT(DISTINCT module_id) FROM ".$table_name;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_measurements: the query has no user value, the table name is the prefix plus a constant; the result of the whole statistic is cached by the plugin Cache class (Cache::$db_stat_operational).
+        return (int)$wpdb->get_var($sql);
     }
 
     /**
