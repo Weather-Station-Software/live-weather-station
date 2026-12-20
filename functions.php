@@ -542,6 +542,27 @@ function live_weather_station_clean_url($value) {
 }
 
 /**
+ * The JS helper that runs an inline init once the libraries it uses are available.
+ *
+ * Optimizers and page builders (Elementor, minifiers, "delay JS" options...) may defer or move jQuery, d3, nvd3 and
+ * the other scripts after the inline init blocks. window.lwsReady(fn) is a drop-in replacement for
+ * jQuery(document).ready(fn): it waits (bounded) for jQuery and for the libraries referenced in fn, then calls
+ * jQuery(fn). When the wait times out, fn is run anyway, as before. The definition is idempotent, so it can be
+ * printed in each block (blocks may be cached or reordered independently of each other).
+ *
+ * @return string The JS code, to print inside a script tag.
+ * @since 4.0.0
+ */
+function live_weather_station_ready_helper() {
+    return 'window.lwsReady||(window.lwsReady=function(f){var s=String(f),g=["jQuery"],k=["nv","d3","steelseries","JustGage","CalHeatMap","Spinner","ClipboardJS","RadarChart","Windrose","LCDPanel","colorbrewer","L"],i,t=0,e=Date.now();'
+        . 'for(i=0;i<k.length;i++){if(new RegExp("(^|[^\\\\w$.])"+k[i]+"[.(]").test(s)){g.push(k[i]);}}'
+        . 'if(/nv\\.models\\.bilineChart/.test(s)){g.push("nv.models.bilineChart");}'
+        . 'function ok(){var i,j,o,p;for(i=0;i<g.length;i++){o=window;p=g[i].split(".");for(j=0;j<p.length&&o;j++){o=o[p[j]];}if(!o){return false;}}return true;}'
+        . 'function go(){if(ok()){jQuery(f);}else if(Date.now()-e<600000){setTimeout(go,Date.now()-e<10000?50:500);}else if(window.jQuery){jQuery(f);}}'
+        . 'go();});';
+}
+
+/**
  * Print the beginning of the script tag.
  *
  * @param string $jsInitId Optional. The uid of the init function.
@@ -551,6 +572,7 @@ function live_weather_station_clean_url($value) {
 function live_weather_station_print_begin_script($jsInitId='') {
     $jsInitId = preg_replace('/[^A-Za-z0-9_]/', '', (string)$jsInitId);
     $result = '<script language="javascript" type="text/javascript">';
+    $result .= live_weather_station_ready_helper();
     if ((bool)get_option('live_weather_station_wait_for_dom', 1) && !is_admin()) {
         if ($jsInitId == '') {
             $result .= 'document.addEventListener("DOMContentLoaded", function(event) {';
