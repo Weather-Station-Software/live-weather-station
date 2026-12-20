@@ -44,7 +44,7 @@ $station_name_icn = $this->output_iconic_value(0, 'station_name', false, false, 
         <?php } ?>
         <?php if (array_key_exists('firmware', $module)) { ?>
             <div style="margin-bottom: 10px;">
-                <span style="width:1000%;cursor: default;"><?php echo wp_kses_post($firmware_icn); ?>&nbsp;<?php echo esc_html($module['firmware_txt']); ?></span>
+                <span style="width:100%;cursor: default;"><?php echo wp_kses_post($firmware_icn); ?>&nbsp;<?php echo esc_html($module['firmware_txt']); ?></span>
             </div>
         <?php } ?>
         <?php if (array_key_exists('last_setup', $module)) { ?>
@@ -99,19 +99,19 @@ $station_name_icn = $this->output_iconic_value(0, 'station_name', false, false, 
                 <table cellspacing="0" class="lws-settings" style="margin-top:8px;">
                     <tr>
                         <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('Displayed name', 'live-weather-station' );?></th>
-                        <td width="2%"/>
+                        <td width="2%"></td>
                         <td align="left">
                             <span class="login"><input id="<?php echo esc_attr('lws-name-' . $module['module_id']) ?>" name="<?php echo esc_attr('lws-name-' . $module['module_id']) ?>" type="text" size="60" value="<?php echo esc_attr($module['screen_name']) ?>" class="regular-text" /></span>
                         </td>
                     </tr>
                     <tr>
                         <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
-                        <td width="2%"/>
+                        <td width="2%"></td>
                         <td align="left">
                             <span class="login">
                                 <select name="<?php echo esc_attr('lws-hidden-' . $module['module_id']) ?>" id="<?php echo esc_attr('lws-hidden-' . $module['module_id']) ?>" style="width:100%;">
-                                    <option value="0" <?php echo ((bool)$module['hidden']?'':'selected="selected"'); ?>><?php echo esc_html__('visible', 'live-weather-station') ?></option>;
-                                    <option value="1" <?php echo ((bool)$module['hidden']?'selected="selected"':''); ?>><?php echo esc_html__('hidden', 'live-weather-station') ?></option>;
+                                    <option value="0"<?php selected((bool)$module['hidden'], false); ?>><?php echo esc_html__('visible', 'live-weather-station') ?></option>
+                                    <option value="1"<?php selected((bool)$module['hidden'], true); ?>><?php echo esc_html__('hidden', 'live-weather-station') ?></option>
                                 </select></span>
                         </td>
                     </tr>

@@ -17,10 +17,10 @@ $mapsListTable->prepare_items();
 
 ?>
 <div class="wrap">
-    <h2><?php echo esc_html__('Maps', 'live-weather-station');?> <a href="#" class="page-title-action add-trigger"><?php echo esc_html__('Add', 'live-weather-station'); ?></a></h2>
+    <h2><?php echo esc_html__('Maps', 'live-weather-station');?> <a href="#" class="page-title-action add-trigger" role="button" aria-expanded="false" aria-controls="lws-add-panel"><?php echo esc_html__('Add', 'live-weather-station'); ?></a></h2>
     <?php settings_errors(); ?>
-    <div class="add-text" style="display:none;">
-        <div id="wpcom-stats-meta-box-container" class="metabox-holder">
+    <div class="add-text" id="lws-add-panel" style="display:none;">
+        <div class="metabox-holder">
             <div class="postbox-container" style="width: 100%;margin-right: 10px;">
                 <?php include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/ChooseMapType.php'); ?>
             </div>
@@ -33,7 +33,10 @@ $mapsListTable->prepare_items();
 
     <script type="text/javascript">
         jQuery(document).ready(function($) {
-            $(".add-trigger").click(function() {
+            $(".add-trigger").on("click", function(e) {
+                e.preventDefault();
+                var trigger = $(this);
+                trigger.attr("aria-expanded", trigger.attr("aria-expanded") === "true" ? "false" : "true");
                 $(".add-text").slideToggle(400);
             });
         });

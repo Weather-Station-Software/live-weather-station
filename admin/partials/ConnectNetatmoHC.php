@@ -31,23 +31,23 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
         <p><?php
             /* translators: 1: name of the service, 2: link to the page of the Netatmo applications */
             $intro = __('Netatmo no longer accepts a login with a password from a plugin. To connect %1$s, create your own application on %2$s, then fill in its keys below.', 'live-weather-station');
-            echo wp_kses(sprintf($intro, esc_html('Netatmo Healthy Home Coach'), '<a href="' . esc_url('https://dev.netatmohc.com/apps') . '" target="_blank" rel="noopener noreferrer">dev.netatmohc.com/apps</a>'), array('a' => array('href' => array(), 'target' => array(), 'rel' => array())));
+            echo wp_kses(sprintf($intro, esc_html('Netatmo Healthy Home Coach'), '<a href="' . esc_url('https://dev.netatmo.com/apps') . '" target="_blank" rel="noopener noreferrer">dev.netatmo.com/apps</a>'), array('a' => array('href' => array(), 'target' => array(), 'rel' => array())));
         ?></p>
         <table cellspacing="0" class="lws-settings">
             <tbody>
                 <tr>
                     <th class="lws-login" width="35%" align="left" scope="row"><label for="netatmohc-client-id"><?php esc_html_e('Client id', 'live-weather-station');?></label></th>
-                    <td width="2%"/>
+                    <td width="2%"></td>
                     <td align="left"><?php if (live_weather_station_credential_from_config('live_weather_station_netatmohc_client_id') === null) { ?><input id="netatmohc-client-id" name="client_id" type="text" size="30" value="<?php echo esc_attr($own_id); ?>" class="regular-text" autocomplete="off" spellcheck="false"><?php } else { ?><em><?php esc_html_e('Defined in wp-config.php', 'live-weather-station'); ?></em> <code>LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID</code><?php } ?></td>
                 </tr>
                 <tr>
                     <th class="lws-password" width="35%" align="left" scope="row"><label for="netatmohc-client-secret"><?php esc_html_e('Client secret', 'live-weather-station');?></label></th>
-                    <td width="2%"/>
+                    <td width="2%"></td>
                     <td align="left"><?php if (live_weather_station_credential_from_config('live_weather_station_netatmohc_client_secret') === null) { ?><input id="netatmohc-client-secret" name="client_secret" type="password" size="30" value="" class="regular-text" autocomplete="off" spellcheck="false"<?php echo ($own_secret_saved ? ' placeholder="' . esc_attr__('Saved: leave empty to keep it', 'live-weather-station') . '"' : ''); ?>><?php } else { ?><em><?php esc_html_e('Defined in wp-config.php', 'live-weather-station'); ?></em> <code>LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET</code><?php } ?></td>
                 </tr>
                 <tr>
                     <th class="lws-login" width="35%" align="left" scope="row"><label for="netatmohc-redirect-uri"><?php esc_html_e('Redirect URI to register in your Netatmo application', 'live-weather-station');?></label></th>
-                    <td width="2%"/>
+                    <td width="2%"></td>
                     <td align="left"><input id="netatmohc-redirect-uri" type="text" size="30" value="<?php echo esc_attr($redirect_uri); ?>" class="regular-text" readonly onfocus="this.select()"></td>
                 </tr>
             </tbody>
@@ -81,7 +81,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
             <tbody>
                 <tr>
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
-                    <td width="2%"/>
+                    <td width="2%"></td>
                     <td align="left">
                         <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is the literal attribute string defined at the top of this template (target="_blank" rel="noopener noreferrer") or an empty string ?>
                         <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
@@ -105,7 +105,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
             <div id="publishing-action">
                 <input type="submit" name="reconnect" id="netatmohc-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="netatmohc-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
+                    <span id="netatmohc-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span>
                 </div>
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a wp_json_encode() literal with JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT, safe inside an inline script and inside this double-quoted attribute ?>
                 <input type="submit" name="disconnect" id="netatmohc-disconnect" class="button button-primary" onclick="lws_netatmohc_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_netatmohc_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">

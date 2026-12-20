@@ -6,8 +6,6 @@
  * @since 3.8.0
  */
 
-use WeatherStation\System\Help\InlineHelp;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -64,7 +62,7 @@ else {
                 <td>
                     <select name="loc_country_code" id="loc_country_code" style="width:25em;">
                         <?php foreach ($countries as $key => $val) { ?>
-                            <option value="<?php echo esc_attr($key) ?>"<?php if ($station['loc_country_code']==$key) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>;
+                            <option value="<?php echo esc_attr($key) ?>"<?php if ($station['loc_country_code']==$key) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>
                         <?php } ?>
                     </select>
                 </td>
@@ -74,11 +72,11 @@ else {
                 <td><input required name="service_did" aria-required="true" type="text" id="service_did" value="<?php echo esc_attr($id['service_did']) ?>" maxlength="40" style="width:25em;" /></td>
             </tr>
             <tr class="form-field form-required">
-                <th scope="row"><label for="service_apitoken"><?php esc_html_e('API Token', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span></label></th>
+                <th scope="row"><label for="service_apitoken"><?php esc_html_e('API Token', 'live-weather-station' );?><?php if ($station['guid'] == 0) { ?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span><?php } ?></label></th>
                 <td><input <?php echo ($station['guid'] == 0 ? 'required aria-required="true"' : ''); ?> name="service_apitoken" type="password" autocomplete="new-password" id="service_apitoken" value="" placeholder="<?php echo esc_attr($station['guid'] == 0 ? '' : __('Unchanged', 'live-weather-station')); ?>" maxlength="64" style="width:25em;" /></td>
             </tr>
             <tr class="form-field form-required">
-                <th scope="row"><label for="service_ownerpass"><?php esc_html_e('Password', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span></label></th>
+                <th scope="row"><label for="service_ownerpass"><?php esc_html_e('Password', 'live-weather-station' );?><?php if ($station['guid'] == 0) { ?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span><?php } ?></label></th>
                 <td><input <?php echo ($station['guid'] == 0 ? 'required aria-required="true"' : ''); ?> name="service_ownerpass" type="password" autocomplete="new-password" id="service_ownerpass" value="" placeholder="<?php echo esc_attr($station['guid'] == 0 ? '' : __('Unchanged', 'live-weather-station')); ?>" maxlength="120" style="width:25em;" /></td>
             </tr>
 
@@ -87,7 +85,7 @@ else {
             <p style="color:red;"><?php echo esc_html($errmsg);?></p>
         <?php } ?>
         <?php if ($station['guid'] == 0) { ?>
-            <p class="submit"><input type="submit" name="add-edit-wlink" id="add-edit-wlink" class="button button-primary" value="<?php esc_html_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
+            <p class="submit"><input type="submit" name="add-edit-wlink" id="add-edit-wlink" class="button button-primary" value="<?php esc_attr_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
                 <?php if ($dashboard) { ?>
                     <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-dashboard')); ?>" class="button" ><?php esc_html_e( 'Cancel', 'live-weather-station' );?></a>
                 <?php } else { ?>
@@ -96,7 +94,7 @@ else {
                 <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html($message);?>&hellip;</strong></span></p>
         <?php } ?>
         <?php if ($station['guid'] != 0) { ?>
-            <p class="submit"><input type="submit" name="add-edit-wlink" id="add-edit-wlink" class="button button-primary" value="<?php esc_html_e( 'Save Changes', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
+            <p class="submit"><input type="submit" name="add-edit-wlink" id="add-edit-wlink" class="button button-primary" value="<?php esc_attr_e( 'Save Changes', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
                 <?php if ($dashboard) { ?>
                     <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-dashboard')); ?>" class="button" ><?php esc_html_e( 'Cancel', 'live-weather-station' );?></a>
                 <?php } else { ?>

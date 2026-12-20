@@ -26,7 +26,7 @@ if (current_user_can(live_weather_station_manage_capability()) && isset($_GET['l
 
 ?>
 <div class="wrap">
-    <h2><?php echo esc_html__('Events log', 'live-weather-station');?>
+    <h2><?php esc_html_e('Events log', 'live-weather-station');?>
         <a href="<?php echo esc_url($report_url);?>" class="page-title-action"><?php esc_html_e('Support report', 'live-weather-station');?></a>
     </h2>
     <?php if ($show_report) : ?>

@@ -25,21 +25,9 @@ $url = live_weather_station_get_feed_url($station['station_id'], 'YoWindow.xml')
 $s2 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
 $message_yow = sprintf( /* translators: 1: link to the first URL of the file, 2: link to the second URL of the file */ __('This file can be accessed at %1$s or at %2$s.', 'live-weather-station'), $s1, $s2);
 
-$url = live_weather_station_get_feed_url($station['station_id'], 'clientraw');
-$s1 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
-$url = live_weather_station_get_feed_url($station['station_id'], 'clientraw.txt');
-$s2 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
-$message_raw = sprintf( /* translators: 1: link to the first URL of the file, 2: link to the second URL of the file */ __('This file can be accessed at %1$s or at %2$s.', 'live-weather-station'), $s1, $s2);
-
-$url = live_weather_station_get_feed_url($station['station_id'], 'realtime');
-$s1 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
-$url = live_weather_station_get_feed_url($station['station_id'], 'realtime.txt');
-$s2 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
-$message_real = sprintf( /* translators: 1: link to the first URL of the file, 2: link to the second URL of the file */ __('This file can be accessed at %1$s or at %2$s.', 'live-weather-station'), $s1, $s2);
-
 ?>
 
-<form name="publish" id="publish" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations', 'manage', 'view', 'station', false, $station['guid']), null, 'url'); ?>" method="POST" style="margin:0px;padding:0px;">
+<form name="publish" id="publish" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations', 'manage', 'view', 'station', false, $station['guid'])); ?>" method="POST" style="margin:0px;padding:0px;">
     <input type="hidden" name="guid" value="<?php echo esc_attr($station['guid']); ?>" />
     <?php wp_nonce_field('edit-station', '_wpnonce', false ); ?>
     <div class="inside" style="padding: 11px;">

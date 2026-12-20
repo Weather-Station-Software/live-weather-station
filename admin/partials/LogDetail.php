@@ -25,21 +25,21 @@ $title = '<i ' . $color . ' class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw ' . es
     <h2><?php echo wp_kses_post($title);?></h2>
     <br />
     <p>
-        <strong><?php esc_html_e( 'Timestamp', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['displayed_timestamp']);?>
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Timestamp', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['displayed_timestamp']);?>
         <br />
-        <strong><?php esc_html_e( 'System', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['system']);?> <?php echo esc_html($log['version']);?>
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('System', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['system']);?> <?php echo esc_html($log['version']);?>
         <br />
-        <strong><?php esc_html_e( 'Service', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['service']);?>
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Service', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['service']);?>
     </p>
     <p>
-        <strong><?php esc_html_e( 'Station', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['device_name']);?> (<?php echo esc_html($log['device_id']);?>)
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Station', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['device_name']);?> (<?php echo esc_html($log['device_id']);?>)
         <br />
-        <strong><?php esc_html_e( 'Module', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['module_name']);?> (<?php echo esc_html($log['module_id']);?>)
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Module', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['module_name']);?> (<?php echo esc_html($log['module_id']);?>)
     </p>
     <p>
-        <strong><?php esc_html_e( 'Error code', 'live-weather-station' );?>&nbsp;:&nbsp;</strong><?php echo esc_html($log['code']);?>
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Error code', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['code']);?>
         <br />
-        <strong><?php esc_html_e( 'Full message', 'live-weather-station' );?>&nbsp;:&nbsp;</strong>
+        <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Full message', 'live-weather-station'))); ?></strong>&nbsp;
         <br />
         <textarea readonly cols="80" rows="8" style="font-family:Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;"><?php echo esc_textarea($log['message']);?></textarea>
     </p>

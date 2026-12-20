@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+$show_processes = false;
+$processes_str = '';
 if (LIVE_WEATHER_STATION_REQUIREMENTS_OK) {
     $stats = new Stats();
     $a = $stats->get_operational();
@@ -119,7 +121,7 @@ if ($quota > 0) {
 <?php if ($show_processes) { ?>
     <div class="activity-block" style="padding-bottom: 0px; padding-top: 0px;">
         <ul>
-            <?php echo esc_html($processes_str); ?>
+            <li><?php echo esc_html($processes_str); ?></li>
         </ul>
     </div>
 <?php } ?>

@@ -17,7 +17,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
 
 ?>
 
-<form name="<?php echo esc_attr($service); ?>-share-form" id="<?php echo esc_attr($service); ?>-share-form" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations', 'manage', 'view', 'station', false, $station['guid']), null, 'url'); ?>" method="POST" style="margin:0px;padding:0px;">
+<form name="<?php echo esc_attr($service); ?>-share-form" id="<?php echo esc_attr($service); ?>-share-form" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations', 'manage', 'view', 'station', false, $station['guid'])); ?>" method="POST" style="margin:0px;padding:0px;">
     <input type="hidden" name="guid" value="<?php echo esc_attr($station['guid']); ?>" />
     <?php wp_nonce_field('edit-station', '_wpnonce', false ); ?>
     <div class="inside" style="padding: 11px;">
@@ -26,14 +26,14 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
                 <tbody>
                     <tr>
                         <th class="lws-login" width="38%" align="left" scope="row"><?php echo esc_html($f1);?></th>
-                        <td width="2%"/>
+                        <td width="2%"></td>
                         <td align="left">
                             <span class="login"><input required id="user" name="user" type="text" size="40" value="<?php echo esc_attr($user);?>" class="regular-text"></span>
                         </td>
                     </tr>
                     <tr>
                         <th class="lws-password" width="38%" align="left" scope="row"><?php echo esc_html($f2);?></th>
-                        <td width="2%"/>
+                        <td width="2%"></td>
                         <td align="left">
                             <span class="password"><input required id="password" name="password" type="password" size="40" value="" autocomplete="new-password" class="regular-text"></span>
                         </td>
@@ -50,7 +50,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
         <div id="major-publishing-actions">
             <div id="publishing-action">
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Activating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
+                    <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Activating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span>
                 </div>
                 <input type="submit" name="<?php echo esc_attr($service); ?>-share" id="<?php echo esc_attr($service); ?>-share" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
@@ -60,7 +60,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
         <div id="major-publishing-actions">
             <div id="publishing-action">
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Deactivating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
+                    <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Deactivating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span>
                 </div>
                 <input type="submit" name="<?php echo esc_attr($service); ?>-unshare" id="<?php echo esc_attr($service); ?>-unshare" class="button button-primary" onclick="lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with JSON_HEX_QUOT, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_TAG, so the literal is safe inside an HTML attribute and no quote can end it ?>); return lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
             </div>

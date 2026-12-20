@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <tr>
                     <td align="left">
                         <span class="login">
-                            <select id="lws-format" name="lws-format" style="width:100%;">
+                            <select id="lws-format" name="lws-format" style="width:100%;" aria-label="<?php esc_attr_e('Format', 'live-weather-station'); ?>">
                                 <?php foreach($formats as $key => $format) { ?>
-                                    <option value="<?php echo esc_attr($key) ?>" <?php echo ($key==='ndjson'?'SELECTED':''); ?>><?php echo esc_html($format['name']) ?></option>
+                                    <option value="<?php echo esc_attr($key) ?>" <?php selected($key, 'ndjson'); ?>><?php echo esc_html($format['name']) ?></option>
                                 <?php } ?>
                             </select>
                         </span>
@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <tr>
                     <td align="left">
                         <span class="login">
-                            <select disabled id="lws-format" name="lws-format" style="width:100%;">
+                            <select disabled id="lws-format" name="lws-format" style="width:100%;" aria-label="<?php esc_attr_e('Format', 'live-weather-station'); ?>">
                                 <option value="generic"><?php esc_html_e('Generic', 'live-weather-station') ?></option>
                             </select>
                         </span>
@@ -59,7 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <tr>
                         <td align="left">
                             <span class="login">
-                                <select id="lws-ndjson" name="lws-ndjson" style="width:100%;">
+                                <select id="lws-ndjson" name="lws-ndjson" style="width:100%;" aria-label="<?php esc_attr_e('Files', 'live-weather-station'); ?>">
                                     <?php foreach($ndjson as $file) { ?>
                                         <option value="<?php echo esc_attr($file['uuid']) ?>"><?php echo esc_html($file['station']) ?> (<?php echo esc_html($file['from']) ?> ⇥ <?php echo esc_html($file['to']) ?>). <?php echo esc_html($file['std_size'] . ', ' . sprintf(/* translators: %s: time elapsed since the file was exported, like "3 hours" */ __('exported %s ago.', 'live-weather-station'), human_time_diff($file['date']))) ?></option>
                                     <?php } ?>
@@ -77,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <tr>
                         <td align="left">
                             <span class="login">
-                                <select id="lws-ndjson" name="lws-ndjson" disabled style="width:100%;">
+                                <select id="lws-ndjson" name="lws-ndjson" disabled style="width:100%;" aria-label="<?php esc_attr_e('Files', 'live-weather-station'); ?>">
                                     <option value="X"><?php esc_html_e('No file', 'live-weather-station') ?>&hellip;</option>
                                 </select>
                                 <p class="description"><?php esc_html_e('To import data, first add a file in the Files screen (shown in advanced mode): it will then be listed here.', 'live-weather-station'); ?></p>

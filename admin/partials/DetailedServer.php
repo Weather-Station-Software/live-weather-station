@@ -18,8 +18,10 @@ if ( ! current_user_can( live_weather_station_manage_capability() ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
 $OS = Env::server_os();
+$cpu = Env::server_cpu();
+$cores = Env::server_core();
 
-if (!$OS || !Env::server_cpu() || !Env::server_core()) {
+if (!$OS || !$cpu || !$cores) {
     Logger::warning('Core',null,null,null,null,null,null,'Your server configuration does not allow to query system information.');
 }
 
@@ -32,19 +34,19 @@ if (!$OS || !Env::server_cpu() || !Env::server_core()) {
             <table cellspacing="10" width="99%">
                 <tbody>
                 <tr>
-                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-server"></i></td>
-                    <td/><?php echo esc_html(gethostname()).' <code>'.esc_html(Env::server_ip()).'</code>'; ?></td>
+                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-server"></i></td>
+                    <td><?php echo esc_html(gethostname()).' <code>'.esc_html(Env::server_ip()).'</code>'; ?></td>
                 </tr>
                 <?php if ($OS) { ?>
                     <tr>
-                        <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-cog"></i></td>
+                        <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-cog"></i></td>
                         <td><?php echo esc_html($OS); ?></td>
                     </tr>
                 <?php } ?>
-                <?php if (Env::server_cpu() && Env::server_core()) { ?>
+                <?php if ($cpu && $cores) { ?>
                     <tr>
-                        <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-microchip"></i></td>
-                        <td><?php echo esc_html(Env::server_cpu() . ' / ' . Env::server_core() . ' ' . __('cores', 'live-weather-station')); ?></td>
+                        <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-microchip"></i></td>
+                        <td><?php echo esc_html($cpu . ' / ' . $cores . ' ' . __('cores', 'live-weather-station')); ?></td>
                     </tr>
                 <?php } ?>
                 </tbody>

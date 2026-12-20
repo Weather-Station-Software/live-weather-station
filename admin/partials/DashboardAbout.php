@@ -7,7 +7,6 @@
  */
 
 use WeatherStation\System\Help\InlineHelp as Help;
-use WeatherStation\System\Environment\Manager as EnvManager;
 
 
 if ( ! defined( 'ABSPATH' ) ) {

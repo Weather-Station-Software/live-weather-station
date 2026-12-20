@@ -20,7 +20,6 @@ try {
 }
 $maxitems = 0;
 if (isset($rss) && !is_wp_error($rss)) {
-    setlocale(LC_ALL, live_weather_station_get_display_locale());
     $maxitems = $rss->get_item_quantity(4);
     if (isset($maxitems)) {
         if ($maxitems > 0) {
@@ -49,7 +48,7 @@ if (isset($rss) && !is_wp_error($rss)) {
             <li>
                 <?php if ($item->get_id() == $id) { ?>
                 <a class="rsswidget" href="<?php echo esc_url($item->get_permalink()); ?>"<?php echo ((bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer" ' : ''); ?>><?php echo esc_html($item->get_title()); ?></a><?php echo Intl::get_language_markup(array('en')) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed <span> built by I18nHelper::get_language_markup() from a literal language code ?>
-                <span class="rss-date"><?php echo esc_html(date_i18n(get_option('date_format'), strtotime($item->get_date()))); ?></span>
+                <span class="rss-date"><?php echo esc_html(wp_date(get_option('date_format'), (int) $item->get_date('U'))); ?></span>
                 <div class="rssSummary">
                     <?php echo esc_html($description); ?>
                 </div>
@@ -66,7 +65,7 @@ if (isset($rss) && !is_wp_error($rss)) {
                 <?php if ($item->get_id() != $id) { ?>
                 <li>
                     <a class="rsswidget" href="<?php echo esc_url($item->get_permalink()); ?>"<?php echo ((bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer" ' : ''); ?>><?php echo esc_html($item->get_title()); ?></a><?php echo Intl::get_language_markup(array('en')) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed <span> built by I18nHelper::get_language_markup() from a literal language code ?>
-                    <span class="rss-date"><?php echo esc_html(date_i18n(get_option('date_format'), strtotime($item->get_date()))); ?></span>
+                    <span class="rss-date"><?php echo esc_html(wp_date(get_option('date_format'), (int) $item->get_date('U'))); ?></span>
                 </li>
                 <?php } ?>
             <?php } ?>

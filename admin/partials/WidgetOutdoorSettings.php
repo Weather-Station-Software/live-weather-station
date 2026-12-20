@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>"><?php esc_html_e( 'Station to display' , 'live-weather-station'); ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'station' ) ); ?>">
         <?php foreach ($stations as $stat) { ?>
-            <option value="<?php echo esc_attr($stat['device_id']) ?>"<?php if ($stat['device_id']==$station):?> selected="selected"<?php endif;?>><?php echo esc_html($stat['device_name']) ?></option>;
+            <option value="<?php echo esc_attr($stat['device_id']) ?>"<?php selected($stat['device_id'], $station); ?>><?php echo esc_html($stat['device_name']) ?></option>
         <?php } ?>
     </select>
 </p>
@@ -97,9 +97,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'subtitle' ) ); ?>"><?php esc_html_e( 'Subtitle to display' , 'live-weather-station'); ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'subtitle' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'subtitle' ) ); ?>">
-        <option value="0"<?php if ($subtitle ==0) {echo ' selected="selected"';}?>><?php esc_html_e( 'Nothing' , 'live-weather-station'); ?></option>;
-        <option value="1"<?php if ($subtitle ==1) {echo ' selected="selected"';}?>><?php esc_html_e( 'Date and time of records' , 'live-weather-station'); ?></option>;
-        <option value="2"<?php if ($subtitle ==2) {echo ' selected="selected"';}?>><?php esc_html_e( 'Station coordinates (if known)' , 'live-weather-station'); ?></option>;
+        <option value="0"<?php selected((int) $subtitle, 0); ?>><?php esc_html_e( 'Nothing' , 'live-weather-station'); ?></option>
+        <option value="1"<?php selected((int) $subtitle, 1); ?>><?php esc_html_e( 'Date and time of records' , 'live-weather-station'); ?></option>
+        <option value="2"<?php selected((int) $subtitle, 2); ?>><?php esc_html_e( 'Station coordinates (if known)' , 'live-weather-station'); ?></option>
     </select>
 </p>
 <p>
@@ -117,7 +117,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <label for="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>"><?php esc_html_e( 'Transparence of background' , 'live-weather-station'); ?></label>
 <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_opacity' ) ); ?>">
     <?php for ($i=0;$i<11;$i++) { ?>
-        <option value="<?php echo (int) $i ?>"<?php if ($bg_opacity==$i):?> selected="selected"<?php endif;?>><?php echo (int) ($i*10) . '%' ?></option>;
+        <option value="<?php echo (int) $i ?>"<?php selected((int) $bg_opacity, $i); ?>><?php echo (int) ($i*10) . '%' ?></option>
     <?php } ?>
 </select>
 <p>

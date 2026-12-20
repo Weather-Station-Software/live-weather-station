@@ -16,15 +16,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
 $wp_str = EnvManager::wordpress_version_text() . ' (' . EnvManager::php_version_text() . ' / ' . EnvManager::mysql_version_text() . ').';
 $lws_str = EnvManager::weatherstation_version_text();
-if (get_option('live_weather_station_last_update')) {
-    $format = get_option('date_format') ;//. ', ' . get_option('time_format');
-    $update = date_i18n($format, strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s',get_option('live_weather_station_last_update')))) );
-    $lws_str .= ' - ' . $update;
+$last_update = (int) get_option('live_weather_station_last_update');
+if ($last_update > 0) {
+    $lws_str .= ' - ' . wp_date(get_option('date_format'), $last_update);
 }
 $dev = EnvManager::is_plugin_in_dev_mode();
 $rc = EnvManager::is_plugin_in_rc_mode();
-if (EnvManager::is_updatable()) {
-    if (EnvManager::is_autoupdatable()) {
+$updatable = EnvManager::is_updatable();
+$autoupdatable = $updatable && EnvManager::is_autoupdatable();
+if ($updatable) {
+    if ($autoupdatable) {
         $autoupdate = sprintf(/* translators: %s: plugin name */ __('Automatic updates for %s are enabled', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
     }
     else {
@@ -41,9 +42,9 @@ $autoupdate .= '.';
 <div class="activity-block" style="padding-bottom: 0px; padding-top: 0px;">
     <ul>
         <li><i style="color:#21759B" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAB);?> fa-lg fa-fw fa-wordpress"></i>&nbsp;&nbsp;<?php echo esc_html($wp_str); ?></li>
-        <li><img style="width:18px;float:left;padding-right: 6px;padding-left: 2px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_menu_icon($color1='#666', $color2='#ffde3a'))); ?>" />&nbsp;<?php echo esc_html($lws_str); ?></li>
-        <?php if (EnvManager::is_updatable()) { ?>
-            <?php if (EnvManager::is_autoupdatable()) { ?>
+        <li><img alt="" style="width:18px;float:left;padding-right: 6px;padding-left: 2px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_menu_icon($color1='#666', $color2='#ffde3a'))); ?>" />&nbsp;<?php echo esc_html($lws_str); ?></li>
+        <?php if ($updatable) { ?>
+            <?php if ($autoupdatable) { ?>
                 <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-spin fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#3ADF00"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
             <?php } else {?>
                 <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#999"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>

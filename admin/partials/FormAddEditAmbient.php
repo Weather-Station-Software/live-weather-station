@@ -55,7 +55,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                         <td>
                             <select name="id" id="id" style="width:25em;">
                                 <?php foreach($stationlist as $s) { ?>
-                                    <option value="<?php echo esc_attr($s['device_id']); ?>"<?php echo ($s['installed'] ? ' disabled' : ''); ?>><?php echo esc_html($s['station_name']); ?></option>;
+                                    <option value="<?php echo esc_attr($s['device_id']); ?>"<?php echo ($s['installed'] ? ' disabled' : ''); ?>><?php echo esc_html($s['station_name']); ?></option>
                                 <?php } ?>
                             </select>
                         </td>
@@ -66,7 +66,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                         <td>
                             <select disabled name="id" id="id" style="width:25em;">
                                 <?php foreach($stationlist as $s) { ?>
-                                    <option value="<?php echo esc_attr($s['device_id']); ?>"<?php echo ($s['device_id'] === $station['station_id'] ? ' selected' : ''); ?>><?php echo esc_html($s['station_name']); ?></option>;
+                                    <option value="<?php echo esc_attr($s['device_id']); ?>"<?php echo ($s['device_id'] === $station['station_id'] ? ' selected' : ''); ?>><?php echo esc_html($s['station_name']); ?></option>
                                 <?php } ?>
                             </select>
                         </td>
@@ -81,7 +81,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                     <td>
                         <select name="station_model" id="station_model" style="width:25em;">
                             <?php foreach ($models as $val) { ?>
-                                <option value="<?php echo esc_attr($val) ?>"<?php if ($station['station_model']==$val) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>;
+                                <option value="<?php echo esc_attr($val) ?>"<?php if ($station['station_model']==$val) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>
                             <?php } ?>
                         </select>
                     </td>
@@ -95,7 +95,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                     <td>
                         <select name="loc_country_code" id="loc_country_code" style="width:25em;">
                             <?php foreach ($countries as $key => $val) { ?>
-                                <option value="<?php echo esc_attr($key) ?>"<?php if ($station['loc_country_code']==$key) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>;
+                                <option value="<?php echo esc_attr($key) ?>"<?php if ($station['loc_country_code']==$key) {?> selected="selected"<?php } ?>><?php echo esc_html($val); ?></option>
                             <?php } ?>
                         </select>
                     </td>
@@ -137,16 +137,16 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                     <td><input required name="loc_altitude" type="text" id="loc_altitude" value="<?php echo esc_attr($station['loc_altitude']) ?>" maxlength="20" style="width:25em;" /></td>
                 </tr>
                 <tr class="form-field form-required">
-                    <th scope="row"><label for="loc_latitude"><?php esc_html_e('Latitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></label></th>
+                    <th scope="row"><label for="loc_latitude"><?php esc_html_e('Latitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span></label></th>
                     <td><input required name="loc_latitude" type="text" id="loc_latitude" value="<?php echo esc_attr($station['loc_latitude']) ?>" maxlength="20" style="width:25em;" /></td>
                 </tr>
                 <tr class="form-field form-required">
-                    <th scope="row"><label for="loc_longitude"><?php esc_html_e('Longitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></label></th>
+                    <th scope="row"><label for="loc_longitude"><?php esc_html_e('Longitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span></label></th>
                     <td><input required name="loc_longitude" type="text" id="loc_longitude" value="<?php echo esc_attr($station['loc_longitude']) ?>" maxlength="20" style="width:25em;" /></td>
                 </tr>
             </table>
             <?php if ($station['guid'] === 0) { ?>
-                <p class="submit"><input type="submit" name="add-edit-ambient" id="add-edit-ambient" class="button button-primary" value="<?php esc_html_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
+                <p class="submit"><input type="submit" name="add-edit-ambient" id="add-edit-ambient" class="button button-primary" value="<?php esc_attr_e( 'Add This Station', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
                     <?php if ($dashboard) { ?>
                         <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-dashboard')); ?>" class="button" ><?php esc_html_e( 'Cancel', 'live-weather-station' );?></a>
                     <?php } else { ?>
@@ -155,7 +155,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                     <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html($message);?>&hellip;</strong></span></p>
             <?php } ?>
             <?php if ($station['guid'] !== 0) { ?>
-                <p class="submit"><input type="submit" name="add-edit-ambient" id="add-edit-ambient" class="button button-primary" value="<?php esc_html_e( 'Save Changes', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
+                <p class="submit"><input type="submit" name="add-edit-ambient" id="add-edit-ambient" class="button button-primary" value="<?php esc_attr_e( 'Save Changes', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp;
                     <?php if ($dashboard) { ?>
                         <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-dashboard')); ?>" class="button" ><?php esc_html_e( 'Cancel', 'live-weather-station' );?></a>
                     <?php } else { ?>
