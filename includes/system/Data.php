@@ -51,20 +51,6 @@ class Data {
     }
 
     /**
-     * Get table name.
-     *
-     * @since 3.5.0
-     */
-    public function get_table_item($table){
-        $result = _n('item', 'items', 20, 'live-weather-station');
-        $this->ws_tables_lazy();
-        if (array_key_exists($table, $this->ws_tables)) {
-            $result = $this->ws_tables[$table]['item'];
-        }
-        return $result;
-    }
-
-    /**
      * Build the tables definitions on first use (translations must not be loaded before the init action).
      *
      * @since 4.0.0
@@ -108,7 +94,7 @@ class Data {
         else {
             $cron_id = null;
         }
-        $this->__full_check();
+        $this->run_full_check();
         if ($croned) {
             Watchdog::stop_chrono($cron_id);
         }
@@ -119,7 +105,7 @@ class Data {
      *
      * @since 3.3.1
      */
-    private function __full_check(){
+    private function run_full_check(){
         $this->delete_orphaned_stations();
         $this->delete_orphaned_modules();
         $this->database_statistics();
@@ -158,11 +144,10 @@ class Data {
      */
     private function database_statistics() {
         $this->ws_tables_lazy();
+        $date = gmdate('Y-m-d');
         foreach ($this->ws_tables as $table => $detail) {
             $value = $this->stats_table($table);
-            $datetime = new \DateTime();
-            $datetime->setTime(12, 0, 0);
-            $value['timestamp'] = $datetime->format('Y-m-d');
+            $value['timestamp'] = $date;
             self::insert_update_table(self::live_weather_station_data_year_table(), $value);
         }
     }

@@ -27,6 +27,8 @@ class Logger {
 
     // Per-request flood protection: maximum number of rows a single request can write, and the last written event.
     // Filterable with 'live_weather_station_log_max_rows'; much higher for CLI/cron/background contexts.
+    const MAC_PATTERN = '/\b([0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2})([:-][0-9A-Fa-f]{2}){3}\b/';
+
     private static $max_rows_per_request = 500;
     private static $max_rows_long_running = 50000;
     private static $rows_written = 0;
@@ -42,7 +44,7 @@ class Logger {
      * @since 4.0.0
      */
     private static function max_rows() {
-        $long = (defined('WP_CLI') && WP_CLI) || (defined('DOING_CRON') && DOING_CRON) || (function_exists('wp_doing_cron') && wp_doing_cron()) || PHP_SAPI === 'cli';
+        $long = (defined('WP_CLI') && WP_CLI) || wp_doing_cron() || PHP_SAPI === 'cli';
         $max = $long ? self::$max_rows_long_running : self::$max_rows_per_request;
         if (function_exists('apply_filters')) {
             $max = (int)apply_filters('live_weather_station_log_max_rows', $max, $long);
@@ -97,10 +99,10 @@ class Logger {
     public function rotate() {
         $cron_id = Watchdog::init_chrono(Watchdog::$log_rotate_name);
         $count = 0;
-        if ($hour_done = $this->purge_table(self::live_weather_station_log_table() , 'timestamp', 24 * get_option('live_weather_station_logger_retention', 14))) {
+        if ($hour_done = $this->purge_table(self::live_weather_station_log_table() , 'timestamp', 24 * (int)get_option('live_weather_station_logger_retention', 14))) {
             $count += $hour_done;
         }
-        $limit = $this->get_log_count() - get_option('live_weather_station_logger_rotate', 20000);
+        $limit = $this->get_log_count() - (int)get_option('live_weather_station_logger_rotate', 20000);
         if ($limit > 0) {
             if ($max_done = $this->rotate_table(self::live_weather_station_log_table() , 'id', $limit)) {
                 $count += $max_done;
@@ -139,7 +141,7 @@ class Logger {
         if (!is_string($level) || !array_key_exists($level, self::$severity)) {
             $level = 'unknown';
         }
-        if (get_option('live_weather_station_logger_level', 6) >= self::$severity[$level]) {
+        if ((int)get_option('live_weather_station_logger_level', 6) >= self::$severity[$level]) {
             // Do not let one request (e.g. an anonymous one triggering an error path in a loop) flood the log table.
             $event = $level . '|' . $system . '|' . $service . '|' . $device_id . '|' . $module_id . '|' . $code . '|' . (is_scalar($message) ? substr((string)$message, 0, 14999) : '');
             $important = (self::$severity[$level] <= self::$severity['error']);
@@ -166,7 +168,7 @@ class Logger {
             $values['level'] = $level;
             $values['timestamp'] = gmdate('Y-m-d H:i:s');
             $values['plugin'] = LIVE_WEATHER_STATION_PLUGIN_NAME;
-            $values['version'] = substr($version, 0, 11);
+            $values['version'] = substr((string)$version, 0, 20);
             if (!is_null($system)) {
                 $values['system'] = mb_substr(sanitize_text_field($system), 0, 49);
             }
@@ -208,7 +210,7 @@ class Logger {
             $values['level'] = self::$suppressed_level;
             $values['timestamp'] = gmdate('Y-m-d H:i:s');
             $values['plugin'] = LIVE_WEATHER_STATION_PLUGIN_NAME;
-            $values['version'] = substr(LIVE_WEATHER_STATION_VERSION, 0, 11);
+            $values['version'] = substr(LIVE_WEATHER_STATION_VERSION, 0, 20);
             $values['system'] = 'Logger';
             $values['message'] = $n . ' further messages suppressed in this request';
             self::insert_table(self::live_weather_station_log_table(), $values);
@@ -388,7 +390,7 @@ class Logger {
      * @since 4.0.0
      */
     public static function dump($value, $max = 4000) {
-        if ((int)get_option('live_weather_station_logger_level', 5) < self::$severity['debug']) {
+        if ((int)get_option('live_weather_station_logger_level', 6) < self::$severity['debug']) {
             return '';
         }
         if ((bool)get_option('live_weather_station_logger_mask_sensitive', 1)) {
@@ -426,7 +428,7 @@ class Logger {
         // E-mail addresses.
         $text = preg_replace('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/', '[e-mail]', $text);
         // MAC addresses: only the first three bytes (the manufacturer) are kept.
-        $text = preg_replace('/\b([0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2})([:-][0-9A-Fa-f]{2}){3}\b/', '$1:xx:xx:xx', $text);
+        $text = preg_replace(self::MAC_PATTERN, '$1:xx:xx:xx', $text);
         // IP addresses (v4, then v6).
         $text = preg_replace('/\b\d{1,3}(?:\.\d{1,3}){3}\b/', '[ip]', $text);
         $text = preg_replace('/\b(?:[0-9A-Fa-f]{1,4}:){3,7}[0-9A-Fa-f]{1,4}\b/', '[ip]', $text);
@@ -464,20 +466,11 @@ class Logger {
         }
         if (is_string($value)) {
             // A MAC address: only the first three bytes (the manufacturer) are kept.
-            return preg_replace('/\b([0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2})([:-][0-9A-Fa-f]{2}){3}\b/', '$1:xx:xx:xx', $value);
+            return preg_replace(self::MAC_PATTERN, '$1:xx:xx:xx', $value);
         }
         return $value;
     }
 
-    /**
-     * Log a debug string while developing.
-     *
-     * @param $message string Optional. The error message.
-     * @since 3.0.0
-     */
-    public static function dev($message = null) {
-        self::_log('debug', null, null, null, null, null, null, null, $message);
-    }
 
     /**
      * Get the icon string for a specified level of event.

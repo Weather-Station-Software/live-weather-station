@@ -416,13 +416,6 @@ class Quota {
                         break;
                 }
                 break;
-            case 'ip-API':
-                switch ($verb) {
-                    case 'GET' :
-                        $quota = 150;
-                        break;
-                }
-                break;
         }
         return $quota;
     }

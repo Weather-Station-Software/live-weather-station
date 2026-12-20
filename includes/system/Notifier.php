@@ -88,7 +88,7 @@ class Notifier {
      * @param $name string Optional. The name of the notification.
      * @param $url string Optional. The URL of the detail.
      * @param $description string Optional. The description of the notification.
-     * @param $shift boolean Optional. Indicates if teher is a decay in the notification.
+     * @param $shift boolean Optional. Indicates if there is a decay in the notification.
      * @since 3.6.0
      */
     public static function error($name='', $url='', $description='', $shift=false) {
@@ -101,7 +101,7 @@ class Notifier {
      * @param $name string Optional. The name of the notification.
      * @param $url string Optional. The URL of the detail.
      * @param $description string Optional. The description of the notification.
-     * @param $shift boolean Optional. Indicates if teher is a decay in the notification.
+     * @param $shift boolean Optional. Indicates if there is a decay in the notification.
      * @since 3.6.0
      */
     public static function warning($name='', $url='', $description='', $shift=false) {
@@ -114,7 +114,7 @@ class Notifier {
      * @param $name string Optional. The name of the notification.
      * @param $url string Optional. The URL of the detail.
      * @param $description string Optional. The description of the notification.
-     * @param $shift boolean Optional. Indicates if teher is a decay in the notification.
+     * @param $shift boolean Optional. Indicates if there is a decay in the notification.
      * @since 3.6.0
      */
     public static function info($name='', $url='', $description='', $shift=false) {
@@ -151,7 +151,7 @@ class Notifier {
     /**
      * Count notifications.
      *
-     * @return array The notifications list.
+     * @return integer The number of notifications.
      * @since 3.6.0
      */
     public static function count() {

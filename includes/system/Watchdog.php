@@ -179,11 +179,9 @@ class Watchdog {
             $sql .= "(" . implode(',', $field_insert) . ") ";
             $sql .= "VALUES (" . implode(',', $value_insert) . ") ";
             $sql .= "ON DUPLICATE KEY UPDATE " . implode(',', $value_update) . ";";
-            try {
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_performance_cron, a write-only statistics table (cleanup or upsert), nothing to cache; the table name is the prefix plus performance_cron table name from an internal method, the only variable parts are the %s, %d and %f placeholders of the SQL string and all values are passed to prepare()
-                $wpdb->query($wpdb->prepare($sql, $now, $key, $values['count'], $values['time'], $values['count'], $values['time']));
-            }
-            catch (\Exception $ex) {
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_performance_cron, a write-only statistics table (cleanup or upsert), nothing to cache; the table name is the prefix plus performance_cron table name from an internal method, the only variable parts are the %s, %d and %f placeholders of the SQL string and all values are passed to prepare()
+            $result = $wpdb->query($wpdb->prepare($sql, $now, $key, $values['count'], $values['time'], $values['count'], $values['time']));
+            if (false === $result) {
                 Logger::warning('Watchdog',null,null,null,null,null,null,'Table "' . $wpdb->prefix.self::live_weather_station_performance_cron_table() . '" not ready. This is likely a temporary defect.');
             }
         }

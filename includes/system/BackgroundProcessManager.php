@@ -2,14 +2,10 @@
 
 namespace WeatherStation\System\Background;
 
-use WeatherStation\Process;
-use WeatherStation\System\Cache\Cache;
-use WeatherStation\System\Quota\Quota;
 use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\DB\Query;
 use WeatherStation\System\Schedules\Handling as Schedules;
-use WeatherStation\System\Data\Data;
 
 /**
  * The class to perform background process.
@@ -83,7 +79,7 @@ class ProcessManager {
             $process->register($args);
         }
         catch (\Throwable $ex) {
-            Logger::error('Background Process', null, null, null, null, null, 999, 'Unable to run background process with class' . $class_name . '. Message: ' . $ex->getMessage());
+            Logger::error('Background Process', null, null, null, null, null, 999, 'Unable to run background process with class ' . $class_name . '. Message: ' . $ex->getMessage());
         }
     }
 
@@ -116,7 +112,7 @@ class ProcessManager {
                 $p->run(!$only_paused, $process['uuid']);
             }
             catch (\Throwable $ex) {
-                Logger::error('Background Process', null, null, null, null, null, 999, 'Unable to run background process with class' . $class_name . '. Message: ' . $ex->getMessage());
+                Logger::error('Background Process', null, null, null, null, null, 999, 'Unable to run background process with class ' . $class_name . '. Message: ' . $ex->getMessage());
             }
             live_weather_station_renew_lock(self::$lock_name, self::$lock_ttl);
             if ($this->chrono > $this->max_time) {
