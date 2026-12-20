@@ -8,9 +8,7 @@ use WeatherStation\System\Data\Data;
 use WeatherStation\System\Analytics\Performance;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\SDK\MetOffice\Plugin\Pusher as Wow_Pusher;
-use WeatherStation\SDK\OpenWeatherMap\Plugin\Pusher as Owm_Pusher;
 use WeatherStation\SDK\PWSWeather\Plugin\Pusher as Pws_Pusher;
-use WeatherStation\SDK\WeatherUnderground\Plugin\Pusher as Wug_Pusher;
 use WeatherStation\SDK\Netatmo\Plugin\Updater as Netatmo_Updater;
 use WeatherStation\SDK\Netatmo\Plugin\HCUpdater as Netatmo_HCUpdater;
 use WeatherStation\SDK\Clientraw\Plugin\StationUpdater as Clientraw_Updater;
@@ -88,12 +86,8 @@ trait Handling {
     public static $owm_push_schedule_name = 'lws_owm_current_push';
     public static $pws_push_schedule_name = 'lws_pws_current_push';
     public static $wug_push_schedule_name = 'lws_wug_current_push';
-    public static $cron_push = array('lws_wow_current_push'/*, 'lws_owm_current_push'*/, 'lws_pws_current_push'/*, 'lws_wug_current_push'*/);
+    public static $cron_push = array('lws_wow_current_push', 'lws_pws_current_push');
 
-    // OLD
-    public static $netatmo_push_schedule_name = 'lws_netatmo_push';
-    public static $owm_update_schedule_name = 'lws_owm_update';
-    public static $push_schedule_name = 'lws_current_push';
     // Crons of removed features (OpenWeatherMap station, Weather Underground collection, OpenWeatherMap pollution, plugin statistics).
     // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
     public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
@@ -164,16 +158,12 @@ trait Handling {
         if (self::is_legitimate_cron($cron_id)) {
             $cron = str_replace('lws_', '', $cron_id);
             $launcher = 'launch_' . $cron . '_cron';
-            try {
-                $schedules = wp_get_schedules();
-                if (wp_get_schedule($cron_id) && array_key_exists(wp_get_schedule($cron_id), $schedules)) {
-                    $scheduled = $schedules[wp_get_schedule($cron_id)]['interval'];
-                }
-                else {
-                    $scheduled = 0;
-                }
+            $schedules = wp_get_schedules();
+            $current = wp_get_schedule($cron_id);
+            if ($current && array_key_exists($current, $schedules)) {
+                $scheduled = $schedules[$current]['interval'];
             }
-            catch (\Exception $e){
+            else {
                 $scheduled = 0;
             }
             if (method_exists(get_called_class(), $launcher)) {
@@ -186,7 +176,8 @@ trait Handling {
                     return true;
                 }
                 try {
-                    if (($d = wp_next_scheduled($cron_id)) && ($system != 'Watchdog')) {
+                    $d = wp_next_scheduled($cron_id);
+                    if ($d && ($system != 'Watchdog')) {
                         wp_clear_scheduled_hook($cron_id);
                     }
                     $now = time();
@@ -320,7 +311,7 @@ trait Handling {
                 }
             }
         }
-        return 'unknow';
+        return 'unknown';
     }
 
     /**
@@ -348,23 +339,6 @@ trait Handling {
             default :
                 return __('generic', 'live-weather-station');
         }
-    }
-
-    /**
-     * Get cron pool name.
-     *
-     * @param string $cron_id The cron task identifier.
-     * @return string The cron pool name.
-     *
-     * @since 3.2.0
-     */
-    public static function get_cron_pool_name($cron_id) {
-        $field_names = array('system' => __('system', 'live-weather-station'),
-                             'push' => __('sharing', 'live-weather-station'),
-                             'pull' => __('collection', 'live-weather-station'),
-                             'history' => __('history', 'live-weather-station'),
-                             'unknow' => __('generic', 'live-weather-station'));
-        return $field_names[self::get_cron_pool($cron_id)];
     }
 
     /**
@@ -932,7 +906,7 @@ trait Handling {
      * @since 3.4.0
      */
     protected static function define_history_clean_cron() {
-        $cleaner = new Historycleaner(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
+        $cleaner = new HistoryCleaner(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
         add_action(self::$history_clean_name, array($cleaner, 'cron'));
     }
 
@@ -1057,7 +1031,7 @@ trait Handling {
      * @since 3.2.0
      */
     protected static function define_wow_current_push_cron() {
-        $plugin_wow_push_cron = new Wow_Pusher(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
+        $plugin_wow_push_cron = new Wow_Pusher();
         add_action(self::$wow_push_schedule_name, array($plugin_wow_push_cron, 'cron_run'));
     }
 
@@ -1075,31 +1049,6 @@ trait Handling {
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wow_push_schedule_name).'" (re)scheduled.');
         }
     }
-
-    /**
-     * Define OWM Pusher cron job.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function define_owm_current_push_cron() {
-        $plugin_owm_push_cron = new Owm_Pusher(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
-        add_action(self::$owm_push_schedule_name, array($plugin_owm_push_cron, 'cron_run'));
-    }*/
-
-    /**
-     * Launch the OWM Pusher cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function launch_owm_current_push_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$owm_push_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$owm_push_schedule_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$owm_push_schedule_name).'" (re)scheduled.');
-        }
-    }*/
 
     /**
      * Define PWS Pusher cron job.
@@ -1125,37 +1074,6 @@ trait Handling {
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$pws_push_schedule_name).'" (re)scheduled.');
         }
     }
-
-    /**
-     * Define WUG Pusher cron job.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function define_wug_current_push_cron() {
-        $plugin_wug_push_cron = new Wug_Pusher(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
-        add_action(self::$wug_push_schedule_name, array($plugin_wug_push_cron, 'cron_run'));
-    }*/
-
-    /**
-     * Launch the WUG Pusher cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function launch_wug_current_push_cron($timeshift=0, $system='Watchdog') {
-        if (get_option('live_weather_station_cron_speed', 0) == 0) {
-            $rec = 'six_minutes';
-        }
-        else {
-            $rec = 'two_minutes';
-        }
-        if (!wp_next_scheduled(self::$wug_push_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, $rec, self::$wug_push_schedule_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wug_push_schedule_name).'" (re)scheduled.');
-        }
-    }*/
 
     /**
      * Add a new 3 minutes interval capacity to the WP cron feature.

@@ -700,11 +700,13 @@ trait Storage {
             }
 
             // VERSION 3.3.3
-            update_option('live_weather_station_tempext_min_boundary', -70);
-            update_option('live_weather_station_frost_point_min_boundary', -70);
-            update_option('live_weather_station_wind_chill_min_boundary', -120);
-            update_option('live_weather_station_cbi_min_boundary', -30);
-            update_option('live_weather_station_cbi_max_boundary', 160);
+            if (version_compare($oldversion, '3.3.3', '<')) {
+                update_option('live_weather_station_tempext_min_boundary', -70);
+                update_option('live_weather_station_frost_point_min_boundary', -70);
+                update_option('live_weather_station_wind_chill_min_boundary', -120);
+                update_option('live_weather_station_cbi_min_boundary', -30);
+                update_option('live_weather_station_cbi_max_boundary', 160);
+            }
 
 
             // VERSION 3.4.0
@@ -773,7 +775,9 @@ trait Storage {
             self::create_live_weather_station_maps_table();
 
             // VERSION 3.7.8
-            update_option('live_weather_station_absolute_humidity_min_boundary', 0.00001);
+            if (version_compare($oldversion, '3.7.8', '<')) {
+                update_option('live_weather_station_absolute_humidity_min_boundary', 0.00001);
+            }
 
             // VERSION 3.8.0
             if (version_compare($oldversion, '3.8.0', '<')) {
@@ -801,8 +805,10 @@ trait Storage {
             }
 
             // VERSION 3.8.6
-            update_option('live_weather_station_rain_day_aggregated_max_boundary', 300);
-            update_option('live_weather_station_rain_month_aggregated_max_boundary', 1000);
+            if (version_compare($oldversion, '3.8.6', '<')) {
+                update_option('live_weather_station_rain_day_aggregated_max_boundary', 300);
+                update_option('live_weather_station_rain_month_aggregated_max_boundary', 1000);
+            }
 
             // VERSION 3.9.0
             // Navionics Web API v2 is retired: its API key is removed (idempotent, explicit list of options).
@@ -1000,35 +1006,14 @@ trait Storage {
             if ($field === null) {
                 continue;
             }
-            $sql = "UPDATE " . $table_name . " SET `" . $field . "`=LOWER(`" . $field . "`) WHERE 1";
+            $sql = "UPDATE " . $table_name . " SET `" . $field . "`=LOWER(`" . $field . "`) WHERE BINARY `" . $field . "` <> BINARY LOWER(`" . $field . "`)";
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the column name is validated by Guard::ident() and the table name comes from the live_weather_station_*_table() methods (IdentifierLowercaser), no value, one-shot maintenance
             $wpdb->query($sql);
         }
     }
 
     /**
-     * Count the number of records in a table.
-     *
-     * @param string $table_name The table to count.
-     * @return integer Count of records.
-     * @since 3.5.0
-     */
-    private function count_table($table_name) {
-        $result = -1;
-        global $wpdb;
-        $sql = "SELECT COUNT(*) as CNT FROM `" . $wpdb->prefix . $table_name . "`;";
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: row count of a table whose name is $wpdb->prefix plus an internal live_weather_station_*_table() name, no value, live figure for the statistics
-        $cnt = $wpdb->get_results($sql, ARRAY_A);
-        if (count($cnt) > 0) {
-            if (array_key_exists('CNT', $cnt[0])) {
-                $result = $cnt[0]['CNT'];
-            }
-        }
-        return $result;
-    }
-
-    /**
-     * Count the number of records in a table.
+     * Get the names of the Weather Underground stations.
      *
      * @return array The stations names.
      * @since 3.7.0
@@ -1256,23 +1241,6 @@ trait Storage {
         $table_name = $wpdb->prefix . $table_name;
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the table name is internal and the limit is bound with %d, the list must always be live
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " ORDER BY `timestamp` DESC LIMIT %d", $limit);
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the table name is internal and the limit is bound with %d, the list must always be live
-        return $wpdb->get_results($sql, ARRAY_A);
-    }
-
-    /**
-     * Get the oldest rows in a table.
-     *
-     * @param string $table_name The table to update.
-     * @param int $limit The id to delete.
-     * @return array The $limit newer rows.
-     * @since 3.6.0
-     */
-    protected static function get_oldest_rows($table_name, $limit=30) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . $table_name;
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the table name is internal and the limit is bound with %d, the list must always be live
-        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " ORDER BY `timestamp` ASC LIMIT %d", $limit);
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the table name is internal and the limit is bound with %d, the list must always be live
         return $wpdb->get_results($sql, ARRAY_A);
     }
@@ -1990,6 +1958,27 @@ trait Storage {
     }
 
     /**
+     * Delete the measurements of the stations whose device_id starts with a prefix, except some of them.
+     *
+     * @param string $prefix The device_id prefix (without the colon).
+     * @param array $values The values NOT to delete from the table
+     * @return int|false The number of rows deleted, or false on error.
+     * @since 4.0.0
+     */
+    private static function clean_measurements_by_prefix($prefix, $values) {
+        global $wpdb;
+        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
+        $values = array_values((array)$values);
+        if (count($values) === 0) {
+            $values = array('');
+        }
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
+        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array($prefix . ":%"), $values));
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
+        return $wpdb->query($sql);
+    }
+
+    /**
      * Delete some owm stations.
      *
      * @param array $value The guid to delete from the table
@@ -2036,16 +2025,7 @@ trait Storage {
      * @since    2.7.0
      */
     protected function clean_owm_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("xx:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('xx', $values);
     }
 
     /**
@@ -2056,16 +2036,7 @@ trait Storage {
      * @since 3.0.0
      */
     protected function clean_wflw_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("zy:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('zy', $values);
     }
 
     /**
@@ -2076,16 +2047,7 @@ trait Storage {
      * @since 3.0.0
      */
     protected function clean_piou_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("zz:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('zz', $values);
     }
 
     /**
@@ -2096,16 +2058,7 @@ trait Storage {
      * @since 3.0.0
      */
     protected function clean_clientraw_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("yx:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('yx', $values);
     }
 
     /**
@@ -2116,16 +2069,7 @@ trait Storage {
      * @since 3.0.0
      */
     protected function clean_realtime_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("yy:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('yy', $values);
     }
 
     /**
@@ -2136,16 +2080,7 @@ trait Storage {
      * @since 3.0.0
      */
     protected function clean_stickertags_from_table($values) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $values = array_values((array)$values);
-        if (count($values) === 0) {
-            $values = array('');
-        }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        $sql = $wpdb->prepare("DELETE FROM ".$table_name." WHERE device_id like %s AND device_id NOT IN ( " . Guard::placeholders($values, '%s') . " )", array_merge(array("zx:%"), $values));
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is internal and every value is bound with %s through Guard::placeholders() in prepare() (placeholders are generated for the exact number of values), a delete is not cacheable
-        return $wpdb->query($sql);
+        return self::clean_measurements_by_prefix('zx', $values);
     }
 
     /**

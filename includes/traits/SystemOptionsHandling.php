@@ -125,10 +125,6 @@ trait Handling {
 
     private static $live_weather_station_retention_notifications = 30;
 
-    private static $live_weather_station_styles_chart_opacity_area = 0.4;
-    private static $live_weather_station_styles_chart_opacity_sarea = 0.8;
-    private static $live_weather_station_styles_chart_opacity_bar = 0.9;
-
     private static $live_weather_station_styles_chart_cscheme_key = 'live_weather_station_styles_chart_cschemes';
 
     private static $live_weather_station_w_text_shadow_position = 'bottom-right';
@@ -181,7 +177,7 @@ trait Handling {
         'live_weather_station_stadia_apikey' => 'secret',
         'live_weather_station_unit_temperature' => 'int', 'live_weather_station_unit_pressure' => 'int', 'live_weather_station_unit_wind_strength' => 'int',
         'live_weather_station_unit_altitude' => 'int', 'live_weather_station_unit_distance' => 'int', 'live_weather_station_unit_psychrometry' => 'int',
-        'live_weather_station_unit_rain_snow' => 'int', 'live_weather_station_unit_gas' => 'int', 'live_weather_station_unit_co' => 'int',
+        'live_weather_station_unit_rain_snow' => 'int', 'live_weather_station_unit_gas' => 'int',
         'live_weather_station_measure_only' => 'int', 'live_weather_station_obsolescence' => 'int', 'live_weather_station_min_max_mode' => 'int',
         'live_weather_station_wind_semantics' => 'int', 'live_weather_station_angle_semantics' => 'int', 'live_weather_station_moon_icons' => 'int',
         'live_weather_station_collect_history' => 'bool', 'live_weather_station_build_history' => 'bool', 'live_weather_station_full_history' => 'bool',
@@ -296,8 +292,6 @@ trait Handling {
         return null;
     }
 
-    private static $must_be_unserialized_as_array = array('live_weather_station_styles_chart_cschemes');
-
     /**
      * Get the thresholds options of the plugin.
      *
@@ -365,7 +359,7 @@ trait Handling {
      * Get the color scheme for the plugin.
      *
      * @param string $id The id of the color scheme.
-     * @return array The corresponding scheme.
+     * @return array The corresponding scheme, or an empty array if the id is unknown.
      * @since 3.6.0
      */
     public static function get_cscheme($id) {
@@ -373,6 +367,7 @@ trait Handling {
         if (array_key_exists(strtolower($id), $cschemes)) {
             return array('id' => $id, 'detail' => $cschemes[strtolower($id)]);
         }
+        return array();
     }
 
     /**
@@ -385,8 +380,9 @@ trait Handling {
     public static function update_cscheme($id, $value) {
         $cschemes = self::get_cschemes();
         $id = strtolower((string)$id);
-        if (array_key_exists($id, $cschemes) && self::sanitize_imported_option('cschemes', array($id => $value)) !== null) {
-            $cschemes[$id] = self::sanitize_imported_option('cschemes', array($id => $value))[$id];
+        $sanitized = array_key_exists($id, $cschemes) ? self::sanitize_imported_option('cschemes', array($id => $value)) : null;
+        if ($sanitized !== null) {
+            $cschemes[$id] = $sanitized[$id];
             update_option(self::$live_weather_station_styles_chart_cscheme_key, $cschemes);
         }
     }
@@ -809,6 +805,8 @@ trait Handling {
         delete_option('live_weather_station_fa_mode');
         delete_option('live_weather_station_partial_translation');
         delete_option('live_weather_station_version');
+        delete_option('live_weather_station_last_update');
+        delete_option('live_weather_station_rewrite_flushed');
         delete_option('live_weather_station_logger_level');
         delete_option('live_weather_station_logger_rotate');
         delete_option('live_weather_station_logger_retention');
@@ -1233,26 +1231,6 @@ trait Handling {
     }
 
     /**
-     * Verify (and completes) an array option of the plugin.
-     *
-     * @param string $option_name Name of the option.
-     * @param array $val Default values if option doesn't exists.
-     * @since 2.0.0
-     */
-    private static function verify_options_array($option_name, $val) {
-        $count = count($val);
-        $new_option = array();
-        for ($i=0; $i<$count; $i++) {
-            $current = get_option($option_name);
-            $new_option[$i] = (is_array($current) && array_key_exists($i, $current)) ? $current[$i] : false;
-            if (false === $new_option[$i]) {
-                $new_option[$i] = $val[$i];
-            }
-        }
-        update_option($option_name, $new_option);
-    }
-
-    /**
      * Verify (and completes) a string option of the plugin.
      *
      * @param string $option_name Name of the option.
@@ -1273,9 +1251,7 @@ trait Handling {
      * @since 2.8.0
      */
     private static function verify_option_integer($option_name, $val) {
-        if (false === get_option($option_name)) {
-            update_option($option_name, $val);
-        }
+        self::verify_option_string($option_name, $val);
     }
 
     /**
@@ -1514,7 +1490,7 @@ trait Handling {
         }
         self::verify_options();
         if ($rejected > 0) {
-            Logger::warning('Core', null, null, null, null, null, 601, sprintf('%s unknown or invalid setting(s) ignored during import.', $rejected));
+            Logger::warning('Core', null, null, null, null, null, 602, sprintf('%s unknown or invalid setting(s) ignored during import.', $rejected));
         }
         Logger::notice('Core', null, null, null, null, null, 601, 'Settings successfully imported and verified.');
     }
