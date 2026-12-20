@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: the admin pages and the dashboard widget are titled "Weather Station" instead of "Weather Station 3".
 * Bug fix: the events log no longer cuts a pre-release version number (4.0.0-beta.1 was shown as 4.0.0-beta.).
 * Improvement: the support report (Tools > Site Health > Info) now gives the connection state of each service and the last errors of the events log, with names, keys and addresses hidden, and a "Support report" button on the Events screen shows it in a box ready to copy.
 * Bug fix: graphs, gauges and the other front-end controls no longer disappear when Elementor, a theme or an optimizer defers jQuery and the chart libraries: each control now waits for the scripts it needs.
