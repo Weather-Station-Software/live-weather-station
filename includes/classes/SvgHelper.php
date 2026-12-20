@@ -12,22 +12,6 @@ namespace WeatherStation\UI\SVG;
  */
 class Handling {
 
-    private $Live_Weather_Station;
-    private $version;
-
-    /**
-     * Initialize the class and set its properties.
-     *
-     * @param string $Live_Weather_Station The name of this plugin.
-     * @param string $version The version of this plugin.
-     *
-     * @since 3.0.0
-     */
-    public function __construct($Live_Weather_Station, $version) {
-        $this->Live_Weather_Station = $Live_Weather_Station;
-        $this->version = $version;
-    }
-
     /**
      * Validate a color before it is embedded in a svg resource.
      *
@@ -36,7 +20,7 @@ class Handling {
      * @since 3.8.15
      */
     private static function safe_color($color) {
-        if (is_string($color) && preg_match('/^(#[0-9A-Fa-f]{3,8}|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.,%\s]+\))$/D', $color)) {
+        if (is_string($color) && preg_match('/^(#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.,%\s]+\))$/D', $color)) {
             return $color;
         }
         return '#000';
@@ -67,7 +51,7 @@ class Handling {
      * @since 3.0.0
      */
     public static function get_base64_lws_icon() {
-        return self::get_base64_menu_icon($color1='#FFFFFF', $color2='#ffd200');
+        return self::get_base64_menu_icon('#FFFFFF', '#ffd200');
     }
 
     /**
