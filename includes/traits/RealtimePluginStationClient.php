@@ -60,9 +60,14 @@ trait StationClient {
      * @since 3.0.0
      */
     private function format_and_store($raw_data, $station) {
-        $weather = $this->explode_data($raw_data);
+        if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
+            // The file could not be fetched: get_data() already explains why.
+            throw new \Exception($raw_data);
+        }
+        $error = '';
+        $weather = $this->explode_data($raw_data, $error);
         if ($weather === false) {
-            throw new \Exception('Bad file format.');
+            throw new \Exception('Bad file format: ' . $error);
         }
         Logger::debug($this->facility, $this->service, null, null, null, null, null, Logger::dump($weather));
         $timezone = $station['loc_timezone'];
@@ -383,27 +388,42 @@ trait StationClient {
      * Explode raw data.
      *
      * @param string $raw_data Raw data to explode.
+     * @param string $error Optional. Filled with the reason of the rejection, when the result is false.
      * @return array|boolean Exploded data array if all is ok, false otherwise.
      * @since 3.0.0
      */
-    public function explode_data($raw_data) {
+    public function explode_data($raw_data, &$error = null) {
         $weather = false;
-        $separators = array(' ', '|');
+        $min_fields = 58;
         try {
+            $error = FileClient::diagnose_raw($raw_data);
+            if ($error !== '') {
+                return false;
+            }
+            $error = FileClient::diagnose_separator($raw_data, ' ');
+            if ($error !== '') {
+                return false;
+            }
             $weather = explode(' ', $raw_data);
-            if (count($weather) < 58) {
+            if (count($weather) < $min_fields) {
+                /* translators: 1: the number of fields expected, 2: the number of fields found. */
+                $error = sprintf(__('Wrong number of fields: at least %1$d fields separated by a space are expected, %2$d found.', 'live-weather-station'), $min_fields, count($weather));
                 return false;
             }
             else {
                 if (($weather[57] != 0) && ($weather[57] != 1)) {
+                    /* translators: 1: the field number, 2: the value found. */
+                    $error = sprintf(__('Field %1$d must be 0 or 1, but %2$s was found.', 'live-weather-station'), 58, FileClient::quote_value($weather[57]));
                     return false;
                 }
             }
         }
         catch (\Throwable $ex)
         {
+            $error = __('Unexpected error while reading the file.', 'live-weather-station');
             return false;
         }
+        $error = '';
         return $weather;
     }
 
@@ -422,9 +442,10 @@ trait StationClient {
             $result = live_weather_station_clean_text($raw_data, 200);
         }
         else {
-            $weather = $this->explode_data($raw_data);
+            $error = '';
+            $weather = $this->explode_data($raw_data, $error);
             if (!is_array($weather)) {
-                $result = __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station');
+                $result = ($error !== '' ? $error : __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station'));
             }
         }
         return $result;
