@@ -275,7 +275,7 @@ class Handling {
             add_meta_box('lws-translation', __('Translation', 'live-weather-station'), array($this, 'translation_widget'), 'lws-dashboard', 'side', 'high', array('message' => $intl->get_message()));
         }
         add_meta_box('lws-news', sprintf(/* translators: %s: plugin name */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), array($this, 'news_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-signup', sprintf(__('Subscribe', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), array($this, 'signup_widget'), 'lws-dashboard', 'side');
+        add_meta_box('lws-signup', __('Subscribe', 'live-weather-station'), array($this, 'signup_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-about', __('About', 'live-weather-station'), array($this, 'about_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-licenses', __('Licenses', 'live-weather-station'), array($this, 'licenses_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-disclaimer', __('Disclaimer', 'live-weather-station'), array($this, 'disclaimer_widget'), 'lws-dashboard', 'side');
@@ -302,7 +302,7 @@ class Handling {
         wp_enqueue_style('lws-admin');
         $stations = self::get_stations_count();
         if ($stations > 0) {
-            $s = sprintf( '<a class="lws-station-count" href="admin.php?page=lws-stations">%s</a>', sprintf(/* translators: %s: number of weather stations */ _n('%s Weather station', '%s Weather stations', $stations, 'live-weather-station'),$stations)) . "\n";
+            $s = sprintf( '<a class="lws-station-count" href="admin.php?page=lws-stations">%s</a>', sprintf(/* translators: %s: number of weather stations */ _n('%s Weather station', '%s Weather stations', $stations, 'live-weather-station'), number_format_i18n($stations))) . "\n";
         }
         else {
             $s = sprintf( '<span class="lws-station-count">%s</span>', __('No weather station', 'live-weather-station') ) . "\n";
@@ -311,7 +311,7 @@ class Handling {
 
         $maps = self::get_maps_count();
         if ($maps > 0) {
-            $s = sprintf( '<a class="lws-map-count" href="admin.php?page=lws-maps">%s</a>', sprintf(/* translators: %s: number of weather maps */ _n('%s Weather map', '%s Weather maps', $maps, 'live-weather-station'),$maps)) . "\n";
+            $s = sprintf( '<a class="lws-map-count" href="admin.php?page=lws-maps">%s</a>', sprintf(/* translators: %s: number of weather maps */ _n('%s Weather map', '%s Weather maps', $maps, 'live-weather-station'), number_format_i18n($maps))) . "\n";
         }
         else {
             $s = sprintf( '<span class="lws-map-count">%s</span>', __('No weather map', 'live-weather-station') ) . "\n";

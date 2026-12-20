@@ -15,8 +15,6 @@ use WeatherStation\System\Analytics\Performance;
 
 class Handling {
 
-    private $Live_Weather_Station;
-    private $version;
     private $screen;
 
     /**
@@ -28,8 +26,6 @@ class Handling {
      * @since 3.1.0
      */
     public function __construct($Live_Weather_Station, $version, $analytics) {
-        $this->Live_Weather_Station = $Live_Weather_Station;
-        $this->version = $version;
         $this->screen = $analytics;
         add_action('load-' . $analytics, array($this, 'analytics_add_options'));
         add_action('admin_footer-' . $analytics, array($this, 'analytics_add_footer'));
@@ -41,7 +37,7 @@ class Handling {
      * @since 3.1.0
      */
     public function analytics_add_options() {
-        self::add_metaboxes();
+        $this->add_metaboxes();
     }
 
     /**
@@ -102,7 +98,7 @@ class Handling {
             (bool)get_option('live_weather_station_netatmohc_connected') ||
             get_option('live_weather_station_owm_apikey') != '' ||
             get_option('live_weather_station_wug_apikey') != '') {
-            add_meta_box('lws-perf-quota_24', __('Quota usage', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_quota_widget_24'), 'lws-analytics', 'normal');
+            add_meta_box('lws-perf-quota_24', __('Quota usage', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'normal', 'default', array('kind' => 'quota', 'period' => 'agr24'));
         }
         if ((bool)get_option('live_weather_station_frontend_cache') ||
             (bool)get_option('live_weather_station_widget_cache') ||
@@ -110,16 +106,16 @@ class Handling {
             (bool)get_option('live_weather_station_ygraph_cache') ||
             (bool)get_option('live_weather_station_cgraph_cache') ||
             (bool)get_option('live_weather_station_backend_cache')) {
-            add_meta_box('lws-perf-cache24', __('Cache performance', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_cache_widget_24'), 'lws-analytics', 'normal');
+            add_meta_box('lws-perf-cache24', __('Cache performance', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'normal', 'default', array('kind' => 'cache', 'period' => 'agr24'));
         }
-        add_meta_box('lws-perf-cron24', __('Tasks', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_cron_widget_24'), 'lws-analytics', 'normal');
-        add_meta_box('lws-perf-event24', __('Events', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_event_widget_24'), 'lws-analytics', 'normal');
+        add_meta_box('lws-perf-cron24', __('Tasks', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'normal', 'default', array('kind' => 'cron', 'period' => 'agr24'));
+        add_meta_box('lws-perf-event24', __('Events', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'normal', 'default', array('kind' => 'event', 'period' => 'agr24'));
         // Right column
         if ((bool)get_option('live_weather_station_netatmo_connected') ||
             (bool)get_option('live_weather_station_netatmohc_connected') ||
             get_option('live_weather_station_owm_apikey') != '' ||
             get_option('live_weather_station_wug_apikey') != '') {
-            add_meta_box('lws-perf-quota_30', __('Quota usage', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'perf_quota_widget_30'), 'lws-analytics', 'side');
+            add_meta_box('lws-perf-quota_30', __('Quota usage', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'side', 'default', array('kind' => 'quota', 'period' => 'agr30'));
         }
         if ((bool)get_option('live_weather_station_frontend_cache') ||
             (bool)get_option('live_weather_station_widget_cache') ||
@@ -127,97 +123,43 @@ class Handling {
             (bool)get_option('live_weather_station_ygraph_cache') ||
             (bool)get_option('live_weather_station_cgraph_cache') ||
             (bool)get_option('live_weather_station_backend_cache')) {
-            add_meta_box('lws-perf-cache30', __('Cache performance', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'perf_cache_widget_30'), 'lws-analytics', 'side');
+            add_meta_box('lws-perf-cache30', __('Cache performance', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'side', 'default', array('kind' => 'cache', 'period' => 'agr30'));
         }
-        add_meta_box('lws-perf-cron30', __('Tasks', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'perf_cron_widget_30'), 'lws-analytics', 'side');
-        add_meta_box('lws-perf-event30', __('Events', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'perf_event_widget_30'), 'lws-analytics', 'side');
+        add_meta_box('lws-perf-cron30', __('Tasks', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'side', 'default', array('kind' => 'cron', 'period' => 'agr30'));
+        add_meta_box('lws-perf-event30', __('Events', 'live-weather-station') . ' - ' . __('30 days', 'live-weather-station'), array($this, 'render_performance_box'), 'lws-analytics', 'side', 'default', array('kind' => 'event', 'period' => 'agr30'));
     }
 
     /**
-     * Get content of the Quota Usage box.
+     * Render one of the performance boxes (quota, cache, cron or event).
      *
-     * @since 3.2.0
+     * @param mixed $object The object passed by do_meta_boxes() (unused).
+     * @param array $box The meta box definition, with the callback arguments in $box['args'].
+     * @since 4.0.0
      */
-    public function perf_quota_widget_24() {
-        $val = Performance::get_quota_values()['agr24'];
+    public function render_performance_box($object, $box) {
+        $kind = isset($box['args']['kind']) ? (string)$box['args']['kind'] : '';
+        $period = (isset($box['args']['period']) && $box['args']['period'] === 'agr30') ? 'agr30' : 'agr24';
+        switch ($kind) {
+            case 'quota':
+                $val = Performance::get_quota_values()[$period];
+                $partial = 'DashboardPerformanceQuota.php';
+                break;
+            case 'cache':
+                $val = Performance::get_cache_values()[$period];
+                $partial = 'DashboardPerformanceCache.php';
+                break;
+            case 'cron':
+                $val = Performance::get_cron_values()[$period];
+                $partial = 'DashboardPerformanceCron.php';
+                break;
+            case 'event':
+                $val = Performance::get_event_values()[$period];
+                $partial = 'DashboardPerformanceEvent.php';
+                break;
+            default:
+                return;
+        }
         $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceQuota.php');
-    }
-
-    /**
-     * Get content of the Quota Usage box.
-     *
-     * @since 3.2.0
-     */
-    public function perf_quota_widget_30() {
-        $val = Performance::get_quota_values()['agr30'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceQuota.php');
-    }
-
-    /**
-     * Get content of the Cache Performance box.
-     *
-     * @since 3.1.0
-     */
-    public function perf_cache_widget_24() {
-        $val = Performance::get_cache_values()['agr24'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceCache.php');
-    }
-
-    /**
-     * Get content of the Cache Performance box.
-     *
-     * @since 3.1.0
-     */
-    public function perf_cache_widget_30() {
-        $val = Performance::get_cache_values()['agr30'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceCache.php');
-    }
-
-    /**
-     * Get content of the Cron Performance box.
-     *
-     * @since 3.1.0
-     */
-    public function perf_cron_widget_24() {
-        $val = Performance::get_cron_values()['agr24'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceCron.php');
-    }
-
-    /**
-     * Get content of the Cron Performance box.
-     *
-     * @since 3.1.0
-     */
-    public function perf_cron_widget_30() {
-        $val = Performance::get_cron_values()['agr30'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceCron.php');
-    }
-
-    /**
-     * Get content of the events performance box.
-     *
-     * @since 3.2.0
-     */
-    public function perf_event_widget_24() {
-        $val = Performance::get_event_values()['agr24'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceEvent.php');
-    }
-
-    /**
-     * Get content of the events performance box.
-     *
-     * @since 3.2.0
-     */
-    public function perf_event_widget_30() {
-        $val = Performance::get_event_values()['agr30'];
-        $show_link = false;
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceEvent.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR . 'partials/' . $partial);
     }
 }

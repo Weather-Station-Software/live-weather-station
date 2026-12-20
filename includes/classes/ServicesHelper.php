@@ -39,7 +39,7 @@ class Handling {
      * @since 3.0.0
      */
     public function settings_add_options() {
-        self::add_metaboxes();
+        $this->add_metaboxes();
     }
 
     /**
@@ -95,7 +95,7 @@ class Handling {
      * @since 3.0.0
      */
     public function add_metaboxes() {
-        // Left column
+        // Left column (normal)
         // BloomSky stopped its service in 2022: its box is only shown to disconnect an account which is still stored.
         if (get_option('live_weather_station_bloomsky_connected')) {
             add_meta_box('lws-connect-bloomsky', 'Bloomsky', array($this, 'bloomsky_box'), 'lws-settings', 'normal');
@@ -103,9 +103,10 @@ class Handling {
         add_meta_box('lws-connect-netatmo', 'Netatmo', array($this, 'netatmo_box'), 'lws-settings', 'normal');
         add_meta_box('lws-connect-netatmohc', 'Netatmo (Healthy Home Coach)', array($this, 'netatmohc_box'), 'lws-settings', 'normal');
 
-        // Right column
+        // Right column (side)
         add_meta_box('lws-connect-ambient', 'Ambient Weather Network', array($this, 'ambient_box'), 'lws-settings', 'side');
         add_meta_box('lws-connect-owm', 'OpenWeatherMap', array($this, 'owm_box'), 'lws-settings', 'side');
+        // Third column (column3): maps providers
         add_meta_box('lws-connect-mapbox', 'Mapbox', array($this, 'mapbox_box'), 'lws-settings', 'column3');
         add_meta_box('lws-connect-maptiler', 'MapTiler', array($this, 'maptiler_box'), 'lws-settings', 'column3');
         add_meta_box('lws-connect-stadia', 'Stadia Maps (Stamen)', array($this, 'stadia_box'), 'lws-settings', 'column3');
@@ -132,7 +133,7 @@ class Handling {
     }
 
     /**
-     * Get content of the BloomSky box.
+     * Get content of the Ambient Weather box.
      *
      * @since 3.6.0
      */
@@ -168,7 +169,7 @@ class Handling {
     }
 
     /**
-     * Get content of the Mapbox box.
+     * Get content of the MapTiler box.
      *
      * @since 3.8.0
      */

@@ -2,11 +2,9 @@
 
 namespace WeatherStation\Utilities;
 
-use WeatherStation\Utilities\ColorsManipulation;
-
 
 /**
- * Add features to pages to get options settings.
+ * Builds CSS fragments (text and box shadows).
  *
  * @package Includes\Classes
  * @author Jason Rouet <https://jasonrouet.com/>.
@@ -19,10 +17,10 @@ class CSS {
      * Build shadow string.
      *
      * @param string $position Position of the shadow.
-     * @param string $length Position of the shadow.
-     * @param string $diffusion Position of the shadow.
-     * @param string $obscurity Position of the shadow.
-     * @param string $color Position of the shadow.
+     * @param string $length Length of the shadow: 'medium', 'distant' or 'faraway' (default otherwise).
+     * @param string $diffusion Diffusion of the shadow: 'medium' or 'precise' (default otherwise).
+     * @param string $obscurity Obscurity of the shadow: 'medium' or 'strong' (default otherwise).
+     * @param string $color Color of the shadow.
      *
      * @return string The shadow string.
      * @since 3.7.5
