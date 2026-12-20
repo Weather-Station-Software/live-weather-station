@@ -54,27 +54,27 @@ class OpenweathermapHandling extends BaseHandling {
      * @return array The specific parameters.
      * @since 3.7.0
      */
-// phpcs:disable WordPress.Security.NonceVerification.Missing -- Only called by MapBaseHelper::save_map(), itself reached from MapHelper::edit_map() after wp_verify_nonce() on the map form nonce.
     public function get_specific_post_values() {
         $result = array();
         $result['controls'] = $this->map_params['specific']['controls'];
         $result['options'] = $this->map_params['specific']['options'];
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Only called by MapBaseHelper::save_map(), itself reached from MapHelper::edit_map() after wp_verify_nonce() on the map form nonce.
         if (array_key_exists('controls-zoom', $_POST)) {
             $result['controls']['zoom'] = ($_POST['controls-zoom'] == 'on');
         }
         if (array_key_exists('options-overlay', $_POST)) {
-            if (in_array($_POST['options-overlay'], array('owm:rain', 'owm:snow', 'owm:clouds_new', 'owm:precipitation_new', 'owm:pressure_new', 'owm:wind_new', 'owm:temp_new', 'vane:rgb', 'vane:nir', 'vane:ndvi', 'vane:ndwi'))) {
+            if (is_string($_POST['options-overlay']) && in_array(sanitize_text_field(wp_unslash($_POST['options-overlay'])), array('owm:rain', 'owm:snow', 'owm:clouds_new', 'owm:precipitation_new', 'owm:pressure_new', 'owm:wind_new', 'owm:temp_new', 'vane:rgb', 'vane:nir', 'vane:ndvi', 'vane:ndwi'), true)) {
                 $result['options']['overlay'] = sanitize_text_field(wp_unslash($_POST['options-overlay']));
             }
         }
         if (array_key_exists('options-basemap', $_POST)) {
-            if (in_array($_POST['options-basemap'], array('none', 'carto:light_all', 'carto:light_nolabels', 'carto:light_only_labels', 'carto:dark_all', 'carto:dark_nolabels', 'carto:dark_only_labels'))) {
+            if (is_string($_POST['options-basemap']) && in_array(sanitize_text_field(wp_unslash($_POST['options-basemap'])), array('none', 'carto:light_all', 'carto:light_nolabels', 'carto:light_only_labels', 'carto:dark_all', 'carto:dark_nolabels', 'carto:dark_only_labels'), true)) {
                 $result['options']['basemap'] = sanitize_text_field(wp_unslash($_POST['options-basemap']));
             }
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         return $result;
     }
-// phpcs:enable WordPress.Security.NonceVerification.Missing
 
     /**
      * Output the specific resources.
@@ -135,12 +135,16 @@ class OpenweathermapHandling extends BaseHandling {
             }
             else {
                 $bg_defined = true;
-                $result .= "var bg = new L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {" . PHP_EOL;
+                $result .= "var bg = new L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {" . PHP_EOL;
                 $result .= '  attribution: "Maps &copy; <a href=\"https://openweathermap.org\">OpenWeatherMap</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
                 $result .= '});' . PHP_EOL;
             }
         }
-        $layer = explode(':', $this->map_params['specific']['options']['overlay']);
+        $overlay = $this->map_params['specific']['options']['overlay'];
+        if (!in_array($overlay, array('owm:rain', 'owm:snow', 'owm:clouds_new', 'owm:precipitation_new', 'owm:pressure_new', 'owm:wind_new', 'owm:temp_new', 'vane:rgb', 'vane:nir', 'vane:ndvi', 'vane:ndwi'), true)) {
+            $overlay = 'owm:rain';
+        }
+        $layer = explode(':', $overlay);
         if (!isset($layer[1])) {
             $layer[1] = '';
         }
@@ -179,7 +183,7 @@ class OpenweathermapHandling extends BaseHandling {
         }
         $result .= "  zoom: " . (int)$this->map_params['common']['loc_zoom'] . PHP_EOL;
         $result .= "});" . PHP_EOL;
-        $result .= "map.attributionControl.setPrefix('');";
+        $result .= "map.attributionControl.setPrefix('');" . PHP_EOL;
         if ($quota && $bg_defined) {
             $result .= "map.addLayer(bg);" . PHP_EOL;
         }

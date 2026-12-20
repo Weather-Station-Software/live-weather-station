@@ -242,53 +242,6 @@ class Handling {
     }
 
     /**
-     * Prints the meta box preferences for map screen meta.
-     *
-     * @param string|\WP_Screen $screen Screen object or name.
-     * @param boolean $module Optional. Module boxes only.
-     * @return string The HTML code to append.
-     * @since 3.7.0
-     */
-    public function meta_box_prefs($screen, $module=false) {
-        global $wp_meta_boxes;
-        $result = '';
-        if (empty($wp_meta_boxes[$screen])) {
-            return '';
-        }
-        $hidden = get_hidden_meta_boxes($screen);
-        foreach (array_keys($wp_meta_boxes[$screen]) as $context) {
-            foreach (array('high', 'core', 'default', 'low') as $priority) {
-                if (!isset( $wp_meta_boxes[$screen][$context][$priority])) {
-                    continue;
-                }
-                foreach ($wp_meta_boxes[$screen][$context][$priority] as $box) {
-                    if (false == $box || !$box['title']) {
-                        continue;
-                    }
-                    if ('submitdiv' == $box['id'] || 'linksubmitdiv' == $box['id']) {
-                        continue;
-                    }
-                    if (strpos($box['id'], 's-module-s') > 0) {
-                        if (!$module) {
-                            continue;
-                        }
-                    }
-                    else {
-                        if ($module) {
-                            continue;
-                        }
-                    }
-                    $box_id = $box['id'];
-                    $result .= '<label for="' . esc_attr($box_id) . '-hide">';
-                    $result .= '<input class="hide-postbox-tog" name="' . esc_attr($box_id) . '-hide" type="checkbox" id="' . esc_attr($box_id) . '-hide" value="' . esc_attr($box_id) . '"' . (!in_array($box_id, $hidden) ? ' checked="checked"' : '') . ' />';
-                    $result .= wp_kses_post($box['title']) . '</label>';
-                }
-            }
-        }
-        return $result;
-    }
-
-    /**
      * Get a box.
      *
      * @param string $id The box id.

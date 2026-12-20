@@ -61,7 +61,7 @@ class MaptilerHandling extends BaseHandling {
             $result['controls']['zoom'] = ($_POST['controls-zoom'] == 'on');
         }
         if (array_key_exists('options-overlay', $_POST)) {
-            if (in_array($_POST['options-overlay'], array('styles:basic', 'styles:bright', 'styles:darkmatter', 'styles:hybrid', 'styles:positron', 'styles:streets', 'styles:topo', 'styles:voyager', 'data:hillshades', 'data:terrain-rgb'))) {
+            if (is_string($_POST['options-overlay']) && in_array(sanitize_text_field(wp_unslash($_POST['options-overlay'])), array('styles:basic', 'styles:bright', 'styles:darkmatter', 'styles:hybrid', 'styles:positron', 'styles:streets', 'styles:topo', 'styles:voyager', 'data:hillshades', 'data:terrain-rgb'), true)) {
                 $result['options']['overlay'] = sanitize_text_field(wp_unslash($_POST['options-overlay']));
             }
         }
