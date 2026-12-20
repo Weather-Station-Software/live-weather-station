@@ -56,8 +56,10 @@ trait PublicClient {
             return 'a personal access token is required';
         }
         try {
+            if (!Quota::verify($this->service_name, 'GET')) {
+                return 'the quota of requests to WeatherFlow is reached';
+            }
             $wflw = new WFLWApiClient();
-            Quota::verify(self::$service, 'GET');
             $raw_data = $wflw->getRawPublicStationData($id, $token);
             $weather = json_decode($raw_data, true);
             if (is_array($weather)) {
@@ -108,9 +110,11 @@ trait PublicClient {
             return $result;
         }
         try {
+            if (!Quota::verify($this->service_name, 'GET')) {
+                return $result;
+            }
             $wflw = new WFLWApiClient();
             $this->devices = array();
-            Quota::verify(self::$service, 'GET');
             $raw_data = $wflw->getRawPublicStationMeta($id, $token);
             $data = json_decode($raw_data, true);
             if (is_array($data)) {
@@ -193,9 +197,7 @@ trait PublicClient {
             }
             if (array_key_exists(0, $weather['obs']) && is_array($weather['obs'][0])) {
                 $observation = $weather['obs'][0];
-                if (is_null($observation)) {
-                    $observation = array();
-                }
+                $updates = array();
                 if (array_key_exists('public_name', $weather)) {
                     $station['station_name'] = live_weather_station_clean_text($weather['public_name']);
                 } elseif (array_key_exists('station_name', $weather)) {
@@ -205,20 +207,12 @@ trait PublicClient {
                     $station['station_name'] = '< NO NAME >';
                 }
                 if (array_key_exists('timestamp', $observation) && is_numeric($observation['timestamp'])) {
-                    try {
-                        $timestamp = gmdate('Y-m-d H:i:s', (int)$observation['timestamp']);
-                    } catch (\Throwable $e) {
-                        $timestamp = gmdate('Y-m-d H:i:s');
-                    }
+                    $timestamp = gmdate('Y-m-d H:i:s', (int)$observation['timestamp']);
                 } else {
                     $timestamp = gmdate('Y-m-d H:i:s');
                 }
                 if (array_key_exists('lightning_strike_last_epoch', $observation) && is_numeric($observation['lightning_strike_last_epoch'])) {
-                    try {
-                        $strikestamp = gmdate('Y-m-d H:i:s', (int)$observation['lightning_strike_last_epoch']);
-                    } catch (\Throwable $e) {
-                        $strikestamp = gmdate('Y-m-d H:i:s');
-                    }
+                    $strikestamp = gmdate('Y-m-d H:i:s', (int)$observation['lightning_strike_last_epoch']);
                 } else {
                     $strikestamp = gmdate('Y-m-d H:i:s');
                 }
@@ -361,13 +355,13 @@ trait PublicClient {
                         $updates['measure_value'] = $observation['wind_direction'];
                         $this->update_data_table($updates, $timezone);
                         $updates['measure_type'] = 'winddirection';
-                        $updates['measure_value'] = (int)floor(($observation['wind_direction'] + 180) % 360);
+                        $updates['measure_value'] = (int)fmod((float)$observation['wind_direction'] + 180, 360);
                         $this->update_data_table($updates, $timezone);
                         $updates['measure_type'] = 'gustangle';
                         $updates['measure_value'] = $observation['wind_direction'];
                         $this->update_data_table($updates, $timezone);
                         $updates['measure_type'] = 'gustdirection';
-                        $updates['measure_value'] = (int)floor(($observation['wind_direction'] + 180) % 360);
+                        $updates['measure_value'] = (int)fmod((float)$observation['wind_direction'] + 180, 360);
                         $this->update_data_table($updates, $timezone);
                     }
                     if (array_key_exists('wind_avg', $observation)) {
@@ -491,7 +485,6 @@ trait PublicClient {
                         $updates['measure_value'] = $observation['brightness'];
                         $this->update_data_table($updates, $timezone);
                     }
-                    $this->update_data_table($updates, $timezone);
                     Logger::debug($this->facility, $this->service_name, $updates['device_id'], $updates['device_name'], $updates['module_id'], $updates['module_name'], 0, 'Success while collecting current weather data.');
                 }
 
@@ -522,7 +515,6 @@ trait PublicClient {
                         $updates['measure_timestamp'] = $strikestamp;
                         $this->update_data_table($updates, $timezone);
                     }
-                    $this->update_data_table($updates, $timezone);
                     Logger::debug($this->facility, $this->service_name, $updates['device_id'], $updates['device_name'], $updates['module_id'], $updates['module_name'], 0, 'Success while collecting current weather data.');
                 }
             }
@@ -543,7 +535,7 @@ trait PublicClient {
     public function get_and_store_data() {
         $this->synchronize_wflw_station();
         $stations = $this->get_all_wflw_id_stations();
-        foreach ($stations as $st => $station) {
+        foreach ($stations as $station) {
             $device_id = $station['station_id'];
             $device_name = $station['station_name'];
             $credentials = self::split_wflw_service_id($station['service_id']);
@@ -564,12 +556,11 @@ trait PublicClient {
             }
             catch (\Throwable $ex)
             {
-                if (strpos($ex->getMessage(), 'JSON /') > -1) {
+                if (strpos($ex->getMessage(), 'JSON /') !== false) {
                     Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'WeatherFlow servers has returned empty response. Retry will be done shortly.');
                 }
                 else {
                     Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'Temporary unable to contact WeatherFlow servers. Retry will be done shortly.');
-                    continue;
                 }
             }
         }

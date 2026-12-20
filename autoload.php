@@ -96,7 +96,6 @@ spl_autoload_register(
         case 'WeatherStation\SDK\Generic\Plugin\Ephemeris\Client': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/EphemerisClient.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Common\Utilities': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/CommonUtilities.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Ephemeris\Computer': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/EphemerisComputer.php'; break;
-        case 'WeatherStation\SDK\Generic\Plugin\Health\Client': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/HealthClient.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Health\Computer': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/HealthComputer.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Season\Calculator': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'libraries/misc/SeasonCalculator.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Weather\Current\Pusher': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentAbstractPusher.php'; break;
@@ -231,12 +230,19 @@ spl_autoload_register(
     if ($file !== null && file_exists($file)) {
         require_once $file;
     }
-    elseif (strpos($class, 'eatherStation') > 0) {
+    elseif (strncmp($class, 'WeatherStation\\', 15) === 0) {
         // Log each unresolved class name only once per request (and never more than a few entries) to avoid flooding the log.
         static $reported = array();
         if (!isset($reported[$class]) && count($reported) < 5) {
             $reported[$class] = true;
-            Logger::emergency('Core', null, null, null, null, null, 1, 'Unable to load ' . substr($class, 0, 200) . ' class from ' . ($file === null ? '(no mapped file)' : $file));
+            $message = 'Unable to load ' . substr($class, 0, 200) . ' class from ' . ($file === null ? '(no mapped file)' : $file);
+            // The logger may itself be the missing class: never log through it from inside the autoloader in that case.
+            if ($class !== 'WeatherStation\\System\\Logs\\Logger' && class_exists(Logger::class)) {
+                Logger::emergency('Core', null, null, null, null, null, 1, $message);
+            }
+            else {
+                error_log('Weather Station: ' . $message); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Logger unavailable.
+            }
         }
     }
 });

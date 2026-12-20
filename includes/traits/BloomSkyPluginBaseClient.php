@@ -279,7 +279,7 @@ trait BaseClient {
                         }
                         $dat['windangle'] = $this->get_reverse_wind_angle_text($w);
                         $dat['gustangle'] = $dat['windangle'];
-                        $dat['winddirection'] = (int)floor(($dat['windangle'] + 180) % 360);
+                        $dat['winddirection'] = (int)fmod((float)$dat['windangle'] + 180, 360);
                         $dat['gustdirection'] = $dat['winddirection'];
                     }
                     if (array_key_exists('SustainedWindSpeed', $data)) {

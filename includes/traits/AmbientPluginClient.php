@@ -121,7 +121,7 @@ trait Client {
             $this->get_measurements(false);
             $measurements = $this->ambient_measurements ;
             foreach($measurements as $station){
-                $result[] = array('device_id' => $station['device_id'], 'station_name' => $station['fixed_device_name'], 'installed' => false);
+                $result[] = array('device_id' => $station['device_id'], 'station_name' => $station['fixed_device_name'] ?? '< NO NAME >', 'installed' => false);
             }
             foreach ($this->get_all_ambt_stations() as $item) {
                 foreach ($result as &$station) {

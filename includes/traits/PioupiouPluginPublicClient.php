@@ -2,7 +2,6 @@
 
 namespace WeatherStation\SDK\Pioupiou\Plugin;
 
-use WeatherStation\SDK\Pioupiou\Exception;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\SDK\Pioupiou\PIOUApiClient;
 use WeatherStation\SDK\Generic\Plugin\Ephemeris\Computer as Ephemeris_Computer;
@@ -36,13 +35,15 @@ trait PublicClient {
     public function test_station($id) {
         $result = 'unknown station ID';
         try {
-            Quota::verify(self::$service, 'GET');
+            if (!Quota::verify($this->service_name, 'GET')) {
+                return 'the quota of requests to Pioupiou is reached';
+            }
             $piou = new PIOUApiClient();
             $raw_data = $piou->getRawPublicStationData($id);
             $weather = json_decode($raw_data, true);
             if (is_array($weather)) {
-                if (array_key_exists('data', $weather)) {
-                    if (array_key_exists('meta', $weather['data'])) {
+                if (array_key_exists('data', $weather) && is_array($weather['data'])) {
+                    if (array_key_exists('meta', $weather['data']) && is_array($weather['data']['meta'])) {
                         if (array_key_exists('name', $weather['data']['meta'])) {
                             $this->detected_station_name = live_weather_station_clean_text($weather['data']['meta']['name']);
                         }
@@ -82,8 +83,8 @@ trait PublicClient {
     private function format_and_store($json_weather, $station) {
         $weather = json_decode($json_weather, true);
         if (is_array($weather)) {
-            if (array_key_exists('data', $weather)) {
-                if (array_key_exists('meta', $weather['data'])) {
+            if (array_key_exists('data', $weather) && is_array($weather['data'])) {
+                if (array_key_exists('meta', $weather['data']) && is_array($weather['data']['meta'])) {
                     if (array_key_exists('name', $weather['data']['meta'])) {
                         $this->detected_station_name = live_weather_station_clean_text($weather['data']['meta']['name']);
                     }
@@ -176,18 +177,18 @@ trait PublicClient {
                 else {
                     $away = true;
                     if (array_key_exists('date', $status)) {
-                        if ($status['date']) {
+                        if (is_string($status['date']) && strtotime($status['date']) !== false) {
                             $away = false;
                             $timestamp = gmdate('Y-m-d H:i:s', strtotime($status['date']));
                             $locstamp = $timestamp;
                             $windstamp = $timestamp;
                             if (array_key_exists('date', $location)) {
-                                if ($location['date']) {
+                                if (is_string($location['date']) && strtotime($location['date']) !== false) {
                                     $locstamp = gmdate('Y-m-d H:i:s', strtotime($location['date']));
                                 }
                             }
                             if (array_key_exists('date', $measurements)) {
-                                if ($measurements['date']) {
+                                if (is_string($measurements['date']) && strtotime($measurements['date']) !== false) {
                                     $windstamp = gmdate('Y-m-d H:i:s', strtotime($measurements['date']));
                                 }
                             }
@@ -275,7 +276,7 @@ trait PublicClient {
                                     $updates['measure_type'] = 'gustangle';
                                     $updates['measure_value'] = $value;
                                     $this->update_data_table($updates, $timezone);
-                                    $value = (int)floor(($measurements['wind_heading'] + 180) % 360);
+                                    $value = (int)fmod((float)$measurements['wind_heading'] + 180, 360);
                                     $updates['measure_type'] = 'winddirection';
                                     $updates['measure_value'] = $value;
                                     $this->update_data_table($updates, $timezone);

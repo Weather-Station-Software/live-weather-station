@@ -41,12 +41,12 @@ trait StationClient {
     private function format_and_store($raw_data, $station) {
         if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
             // The file could not be fetched: get_data() already explains why.
-            throw new \Exception($raw_data);
+            throw new \Exception($raw_data); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         $error = '';
         $weather = $this->explode_data($raw_data, $error);
         if (false === $weather) {
-            throw new \Exception('Empty or unreadable file: ' . $error);
+            throw new \Exception('Empty or unreadable file: ' . $error); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         else {
             try {
@@ -190,7 +190,7 @@ trait StationClient {
             $updates['measure_value'] = $weather[3];
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'winddirection';
-            $updates['measure_value'] = (int)floor(($weather[3] + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$weather[3] + 180, 360);
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'windstrength';
             $updates['measure_value'] = $this->get_reverse_wind_speed($weather[2], 4);
@@ -199,7 +199,7 @@ trait StationClient {
             $updates['measure_value'] = $weather[3];
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'gustdirection';
-            $updates['measure_value'] = (int)floor(($weather[3] + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$weather[3] + 180, 360);
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'guststrength';
             $updates['measure_value'] = $this->get_reverse_wind_speed($weather[133], 4);
@@ -523,9 +523,9 @@ trait StationClient {
             $weather = explode(' ', $raw_data);
             Logger::debug($this->facility, $this->service, null, null, null, null, null, sanitize_text_field(Logger::dump($weather)));
             if (count($weather) < $min_fields) {
-                Logger::warning($this->facility, $this->service, null, null, null, null, null, '');
                 /* translators: 1: the number of fields expected, 2: the number of fields found. */
                 $error = sprintf(__('Wrong number of fields: at least %1$d fields separated by a space are expected, %2$d found.', 'live-weather-station'), $min_fields, count($weather));
+                Logger::warning($this->facility, $this->service, null, null, null, null, null, $error);
                 return false;
             }
             else {
@@ -563,7 +563,7 @@ trait StationClient {
     public function test($connection_type, $resource) {
         $result = '';
         $raw_data = $this->get_data($connection_type, $resource);
-        if (strpos($raw_data, 'Err #') !== false) {
+        if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
             $result = live_weather_station_clean_text($raw_data, 200);
         }
         else {

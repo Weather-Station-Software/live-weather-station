@@ -174,7 +174,7 @@ trait CurrentClient {
             Logger::debug($this->facility, $this->service_name, $result['device_id'], $result['device_name'], $result['_id'], $result['module_name'], 0, 'Success while collecting current weather data.');
         }
         else {
-            Logger::notice($this->facility, $this->service_name, $result['device_id'], $result['device_name'], $result['_id'], $result['module_name'], 0, 'Data are empty or irrelevant.');
+            Logger::notice($this->facility, $this->service_name, $device_id, isset($station['device_name']) ? $station['device_name'] : null, null, null, 0, 'Data are empty or irrelevant.');
         }
         return $result;
     }
@@ -197,6 +197,7 @@ trait CurrentClient {
         foreach ($stations as $key => $station) {
             $device_id = $key;
             $device_name = $station['device_name'];
+            $values = null;
             try {
                 if (Quota::verify($this->service_name, 'GET')) {
                     if (array_key_exists('loc_longitude', $station) && array_key_exists('loc_latitude', $station)) {
@@ -207,6 +208,10 @@ trait CurrentClient {
                         continue;
                     }
                     $values = $this->get_owm_measurements_array($raw_data, $station, $key);
+                    if (empty($values)) {
+                        // Nothing usable for this station: do not store an empty record.
+                        continue;
+                    }
                     $place = array();
                     $place['country'] = $station['loc_country'];
                     $place['city'] = $station['loc_city'];
@@ -224,11 +229,11 @@ trait CurrentClient {
             }
             catch(\Throwable $ex)
             {
-                if (strpos($ex->getMessage(), 'Invalid API key') > -1) {
+                if (strpos($ex->getMessage(), 'Invalid API key') !== false) {
                     Logger::critical('Authentication', $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your OpenWeatherMap API key.');
                     return array();
                 }
-                if (strpos($ex->getMessage(), 'JSON /') > -1) {
+                if (strpos($ex->getMessage(), 'JSON /') !== false) {
                     Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'OpenWeatherMap servers has returned empty response. Retry will be done shortly.');
                 }
                 else {

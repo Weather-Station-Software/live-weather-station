@@ -226,15 +226,14 @@ trait BaseClient {
             }
             return __('Temporarily unable to contact Netatmo servers. Please, retry later.', 'live-weather-station');
         }
-        $token_pattern = '/^[\x21-\x7E]{8,512}$/';
         if (!isset($data['access_token'], $data['refresh_token']) || !is_string($data['access_token']) || !is_string($data['refresh_token'])
-            || !preg_match($token_pattern, $data['access_token']) || !preg_match($token_pattern, $data['refresh_token'])) {
+            || !preg_match($pattern, $data['access_token']) || !preg_match($pattern, $data['refresh_token'])) {
             return __('Netatmo answered without usable tokens. Please, retry later.', 'live-weather-station');
         }
         update_option('live_weather_station_' . $prefix . '_client_id', $client_id);
-        update_option('live_weather_station_' . $prefix . '_client_secret', $client_secret);
-        update_option('live_weather_station_' . $prefix . '_refresh_token', $data['refresh_token']);
-        update_option('live_weather_station_' . $prefix . '_access_token', $data['access_token']);
+        update_option('live_weather_station_' . $prefix . '_client_secret', $client_secret, false);
+        update_option('live_weather_station_' . $prefix . '_refresh_token', $data['refresh_token'], false);
+        update_option('live_weather_station_' . $prefix . '_access_token', $data['access_token'], false);
         update_option('live_weather_station_' . $prefix . '_own_keys', 1);
         update_option('live_weather_station_' . $prefix . '_connected', 1);
         return '';

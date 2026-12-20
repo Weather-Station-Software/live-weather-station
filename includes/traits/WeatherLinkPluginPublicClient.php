@@ -395,7 +395,6 @@ trait PublicClient {
                     $updates['measure_value'] = $observation['solar_radiation'];
                     $this->update_data_table($updates, $timezone);
                 }
-                $this->update_data_table($updates, $timezone);
                 Logger::debug($this->facility, $this->service_name, $updates['device_id'], $updates['device_name'], $updates['module_id'], $updates['module_name'], 0, 'Success while collecting current weather data.');
             }
         }
@@ -412,7 +411,7 @@ trait PublicClient {
     public function get_and_store_data() {
         $this->synchronize_wlink_station();
         $stations = $this->get_all_wlink_id_stations();
-        foreach ($stations as $st => $station) {
+        foreach ($stations as $station) {
             $device_id = $station['station_id'];
             $device_name = $station['station_name'];
             try {
@@ -434,7 +433,7 @@ trait PublicClient {
                 }
                 else {
                     Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'Temporary unable to contact WeatherLink servers. Retry will be done shortly.');
-                    return array();
+                    continue;
                 }
             }
         }
