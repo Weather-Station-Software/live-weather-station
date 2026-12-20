@@ -1,22 +1,20 @@
-# Dependabot version updates. Security alerts and security updates are enabled in the repository settings.
 version: 2
 updates:
-  # GitHub Actions used by the CI and release workflows (pinned by commit SHA: Dependabot updates the SHA and its version comment).
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "ci"
+      interval: "monthly"
+      time: "08:00"
+      timezone: "Europe/Paris"
     open-pull-requests-limit: 5
+    assignees:
+      - "jaz-on"
+    commit-message:
+      prefix: "chore(ci)"
     groups:
-      github-actions:
+      github_actions:
         patterns:
           - "*"
-  # Composer (development tools only): add this block once a development-only composer.json exists.
-  # - package-ecosystem: "composer"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   commit-message:
-  #     prefix: "chore"
+        update-types:
+          - "minor"
+          - "patch"
