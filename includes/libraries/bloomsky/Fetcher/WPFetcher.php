@@ -51,8 +51,8 @@ class WPFetcher implements FetcherInterface
             if ($message === '') {
                 $message = 'Unknown error.';
             }
-            $code = wp_remote_retrieve_response_code($response);
-            if ($code === '') {
+            $code = (int)wp_remote_retrieve_response_code($response);
+            if ($code < 1) {
                 $code = 999;
             }
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
