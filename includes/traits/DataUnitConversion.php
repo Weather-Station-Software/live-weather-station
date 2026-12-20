@@ -15,7 +15,6 @@ trait Conversion {
     private $radio_correct_db = 35;
     private $wifi_correct_db = 1;
     private $battery_max = 6000;
-    private $signal_max = 0;
     private $battery_cutoff = 500;
     private $signal_cutoff = 10;
     private $beaufort_thresholds = array(1.1, 5.5, 11.9, 19.7, 28.7, 38.8, 49.9, 61.8, 74.6, 88.1, 102.4, 117.4, 143);
@@ -1078,6 +1077,7 @@ trait Conversion {
                 $result = $result / 1.609344;
                 if ($result < 10) {
                     $format = '%.1F';
+                    $prec = 1;
                 }
                 break;
             case 6:  // V(mph) = V(km/h) / 1.609344
@@ -1107,6 +1107,7 @@ trait Conversion {
                 $result = $result / 1.852;
                 if ($result < 10) {
                     $format = '%.1F';
+                    $prec = 1;
                 }
                 break;
         }
@@ -1313,8 +1314,8 @@ trait Conversion {
             case 'namodule3': // Rain gauge
             case 'namodule2': // Wind gauge
             case 'namodule4': // Additional indoor module
-                $max = \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_0 + $this->signal_cutoff;
-                $min = \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_3 - $this->signal_cutoff;
+                $max = \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_0 + $this->signal_cutoff;
+                $min = \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_3 - $this->signal_cutoff;
                 $val = $value;
                 break;
             default:
@@ -1337,10 +1338,10 @@ trait Conversion {
      */
     protected function get_rf_level($value) {
         $result = -1;
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_0 + $this->radio_correct_db) {$result = 0;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_1) {$result = 1;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_2) {$result = 2;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_3) {$result = 3;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_0 + $this->radio_correct_db) {$result = 0;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_1) {$result = 1;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_2) {$result = 2;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_3) {$result = 3;}
         return $result;
     }
 

@@ -928,8 +928,9 @@ trait Description {
             default:
                 $result = ($abbr ? '?' : __('Unknown measurement', 'live-weather-station'));
         }
-        $spec = (strpos(strtolower($type),'strength_day_') !== false);
-        $t = str_replace('_max', '', $type);
+        $lt = strtolower((string)$type);
+        $spec = (strpos($lt, 'strength_day_') !== false);
+        $t = str_replace('_max', '', $lt);
         $t = str_replace('_min', '', $t);
         $t = str_replace('_trend', '', $t);
         if (in_array($t, array('temp', 'absolute_humidity', 'cloudiness', 'co2', 'guststrength', 'humidity', 'illuminance', 'irradiance', 'moisture_content', 'moisture_tension', 'noise', 'pressure', 'pressure_sl', 'temperature', 'soil_temperature', 'uv_index', 'visibility', 'windstrength'))) {
@@ -937,39 +938,39 @@ trait Description {
         }
         if ($meaning) {
             if ($spec) {
-                if (strpos(strtolower($type),'_max') !== false) {
+                if (strpos($lt,'_max') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s (max)', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_min') !== false) {
+                if (strpos($lt,'_min') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s (min)', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_trend') !== false) {
+                if (strpos($lt,'_trend') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s (trend)', 'live-weather-station'), $result);
                 }
             }
-            if ($type == 'max_temp') {
+            if ($lt == 'max_temp') {
                 $result = sprintf(/* translators: %s: name of a measurement */ __('%s (max)', 'live-weather-station'), $result);
             }
-            if ($type == 'min_temp') {
+            if ($lt == 'min_temp') {
                 $result = sprintf(/* translators: %s: name of a measurement */ __('%s (min)', 'live-weather-station'), $result);
             }
         }
         else {
             if ($spec && !$abbr) {
-                if (strpos(strtolower($type),'_max') !== false) {
+                if (strpos($lt,'_max') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s, maximum value for today', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_min') !== false) {
+                if (strpos($lt,'_min') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s, minimum value for today', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_trend') !== false) {
+                if (strpos($lt,'_trend') !== false) {
                     $result = sprintf(/* translators: %s: name of a measurement */ __('%s, trend', 'live-weather-station'), $result);
                 }
             }
-            if ($type == 'max_temp') {
+            if ($lt == 'max_temp') {
                 $result = sprintf(/* translators: %s: name of a measurement */ __('%s, maximum value for today', 'live-weather-station'), $result);
             }
-            if ($type == 'min_temp') {
+            if ($lt == 'min_temp') {
                 $result = sprintf(/* translators: %s: name of a measurement */ __('%s, minimum value for today', 'live-weather-station'), $result);
             }
         }
@@ -1089,7 +1090,8 @@ trait Description {
         if ($plural) {
             $n = 2;
         }
-        if (strpos((string)$operation, '|') == 0) {
+        $separator = strpos((string)$operation, '|');
+        if ($separator === false || $separator === 0) {
             switch (strtolower((string)$operation)) {
                 case 'min' : $result = _n('minimum value','minimum values', $n, 'live-weather-station'); break;
                 case 'max' : $result = _n('maximum value', 'maximum values', $n, 'live-weather-station'); break;

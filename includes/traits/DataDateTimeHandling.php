@@ -64,33 +64,12 @@ trait Handling {
      * @since 3.8.0
      */
     protected function get_site_timezone() {
+        // wp_timezone_string() exists since WordPress 5.3 (readme still declares 4.9).
+        if (function_exists('wp_timezone_string')) {
+            return wp_timezone_string();
+        }
         $tz = get_option('timezone_string', '');
-        if ($tz != '') {
-            return $tz;
-        }
-        else {
-            $offset = get_option('gmt_offset', '');
-            if ($offset != '') {
-                if ($offset < 0) {
-                    $tz = '-';
-                }
-                else {
-                    $tz = '+';
-                }
-                $t = (string)abs((int)$offset);
-                while (strlen($t) < 2) {
-                    $t = '0' . $t;
-                }
-                $tz = $tz . $t;
-                $minutes = (int)round((abs((float)$offset) - abs((int)$offset)) * 60);
-                if ($minutes < 10) {
-                    $minutes = '0' . $minutes;
-                }
-                $tz = $tz . $minutes;
-                return $tz;
-            }
-        }
-        return 'UTC';
+        return ($tz != '') ? $tz : 'UTC';
     }
 
     /**

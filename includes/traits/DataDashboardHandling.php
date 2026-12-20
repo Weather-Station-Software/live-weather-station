@@ -336,7 +336,7 @@ trait Handling {
                     $updates['module_name'] = $module_name;
                     $updates['measure_type'] = 'video_' . $item_type;
                     if ($station_type === LIVE_WEATHER_STATION_BSKY_SID) {
-                        if (count($measurements['video_' . $item_type]) > 0) {
+                        if (is_array($measurements['video_' . $item_type]) && count($measurements['video_' . $item_type]) > 0) {
                             $video = end($measurements['video_' . $item_type]);
                             // The timestamp is derived from the file name (vendor data): it must be a date, or the video is ignored.
                             $timestamp = str_replace('_C', '', str_replace('.mp4', '', substr((string)$video, ($item_type === 'imperial' ? -14 : -16)))) . ' 12:00:00';
@@ -431,6 +431,7 @@ trait Handling {
         $hi_co2 = null;
         $hi_nse = null;
         $timezone = $this->get_timezone(null, $place, null, $device_id);
+        $time_utc = (is_array($measurements) && isset($measurements['time_utc'])) ? $measurements['time_utc'] : null;
         foreach($types as $type) {
             if (isset($measurements) && is_array($measurements) && array_key_exists($type, $measurements)) {
                 $updates = array();
@@ -439,7 +440,7 @@ trait Handling {
                 $updates['module_id'] = $module_id;
                 $updates['module_type'] = $module_type;
                 $updates['module_name'] = $module_name;
-                $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+                $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
                 $updates['measure_type'] = strtolower($type);
                 $updates['measure_value'] = $measurements[$type];
                 if ($type === 'WindAngle') {
@@ -457,7 +458,7 @@ trait Handling {
                     $updates['measure_value'] = $wind;
                 }
                 if ($type === 'wind_chill' || $type === 'wind_ref') {
-                    $updates['measure_timestamp'] = $this->safe_gmdate($measurements['wind_time_utc']);
+                    $updates['measure_timestamp'] = $this->safe_gmdate($measurements['wind_time_utc'] ?? null);
                 }
                 if ($type === 'Pressure') {
                     $updates['measure_type'] = 'pressure_sl';
@@ -469,12 +470,12 @@ trait Handling {
                 $this->update_data_table($updates, $timezone);
                 if ($type == 'WindAngle') {
                     $updates['measure_type'] = 'winddirection';
-                    $updates['measure_value'] = (int)floor(($wind + 180) % 360);
+                    $updates['measure_value'] = ((int)floor($wind) + 180) % 360;
                     $this->update_data_table($updates, $timezone);
                 }
                 if ($type == 'GustAngle') {
                     $updates['measure_type'] = 'gustdirection';
-                    $updates['measure_value'] = (int)floor(($wind + 180) % 360);
+                    $updates['measure_value'] = ((int)floor($wind) + 180) % 360;
                     $this->update_data_table($updates, $timezone);
                 }
                 if (strtolower($type) == 'temperature') {
@@ -491,6 +492,12 @@ trait Handling {
                 }
             }
         }
+        $updates = array();
+        $updates['device_id'] = $device_id;
+        $updates['device_name'] = $device_name;
+        $updates['module_id'] = $module_id;
+        $updates['module_type'] = $module_type;
+        $updates['module_name'] = $module_name;
         $updates['measure_timestamp'] = gmdate('Y-m-d H:i:s');
         $updates['measure_type'] = 'last_refresh';
         $updates['measure_value'] = gmdate('Y-m-d H:i:s');
@@ -504,7 +511,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_country';
             $updates['measure_value'] = '';
             if (array_key_exists('country', $place)) {
@@ -520,7 +527,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_city';
             $updates['measure_value'] = '';
             if (array_key_exists('city', $place)) {
@@ -536,7 +543,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_altitude';
             $updates['measure_value'] = 0;
             if (array_key_exists('altitude', $place)) {
@@ -552,7 +559,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_latitude';
             $updates['measure_value'] = 0;
             if (isset($place['location']) && is_array($place['location']) && count($place['location'])>1) {
@@ -568,7 +575,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_longitude';
             $updates['measure_value'] = 0;
             if (isset($place['location']) && is_array($place['location']) && count($place['location'])>0) {
@@ -584,7 +591,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'loc_timezone';
             $updates['measure_value'] = 'UTC';
             if (array_key_exists('timezone', $place)) {
@@ -649,7 +656,7 @@ trait Handling {
         $updates['module_id'] = $module_id;
         $updates['module_type'] = $module_type;
         $updates['module_name'] = $module_name;
-        $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+        $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
         $updates['measure_type'] = 'signal';
         $updates['measure_value'] =$signal ;
         $this->update_data_table($updates, $timezone);
@@ -659,7 +666,7 @@ trait Handling {
         $updates['module_id'] = $module_id;
         $updates['module_type'] = $module_type;
         $updates['module_name'] = $module_name;
-        $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+        $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
         $updates['measure_type'] = 'battery';
         $updates['measure_value'] =$battery ;
         $this->update_data_table($updates, $timezone);
@@ -669,7 +676,7 @@ trait Handling {
         $updates['module_id'] = $module_id;
         $updates['module_type'] = $module_type;
         $updates['module_name'] = $module_name;
-        $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+        $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
         $updates['measure_type'] = 'firmware';
         $updates['measure_value'] = (is_numeric($firmware) ? $firmware : live_weather_station_clean_text($firmware, 60));
         $this->update_data_table($updates, $timezone);
@@ -710,7 +717,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'temperature_trend';
             $updates['measure_value'] = $measurements['temp_trend'] ;
             $this->update_data_table($updates, $timezone);
@@ -724,7 +731,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'pressure_trend';
             $updates['measure_value'] = $measurements['pressure_trend'] ;
             $this->update_data_table($updates, $timezone);
@@ -740,7 +747,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'rain_hour_aggregated';
             $updates['measure_value'] =$measurements['sum_rain_1'] ;
             $this->update_data_table($updates, $timezone);
@@ -753,7 +760,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $updates['measure_type'] = 'rain_day_aggregated';
             $updates['measure_value'] =$measurements['sum_rain_24'] ;
             $this->update_data_table($updates, $timezone);
@@ -763,40 +770,43 @@ trait Handling {
             $wsmax=0;
             $wamax=0;
             $wdmax = time();
+            $wvalid = false;
             foreach($measurements['WindHistoric'] as $wind) {
                 if (!is_array($wind) || !isset($wind['WindStrength'], $wind['WindAngle'], $wind['time_utc'])) {
                     continue;
                 }
+                $wvalid = true;
                 if ($wind['WindStrength'] > $wsmax) {
                     $wsmax = $wind['WindStrength'];
                     $wamax = $wind['WindAngle'];
                     $wdmax = $wind['time_utc'];
                 }
             }
-            $updates = array();
-            $updates['device_id'] = $device_id;
-            $updates['device_name'] = $device_name;
-            $updates['module_id'] = $module_id;
-            $updates['module_type'] = $module_type;
-            $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($wdmax);
-            $updates['measure_type'] = 'windangle_hour_max';
-            $updates['measure_value'] = $wamax ;
-            $this->update_data_table($updates, $timezone);
-            $updates['measure_type'] = 'winddirection_hour_max';
-            $updates['measure_value'] = (int)floor(($wamax + 180) % 360); ;
-            $this->update_data_table($updates, $timezone);
-            $updates = array();
-            $updates['device_id'] = $device_id;
-            $updates['device_name'] = $device_name;
-            $updates['module_id'] = $module_id;
-            $updates['module_type'] = $module_type;
-            $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($wdmax);
-            $updates['measure_type'] = 'windstrength_hour_max';
-            $updates['measure_value'] = $wsmax ;
-            $this->update_data_table($updates, $timezone);
-
+            if ($wvalid) {
+                $updates = array();
+                $updates['device_id'] = $device_id;
+                $updates['device_name'] = $device_name;
+                $updates['module_id'] = $module_id;
+                $updates['module_type'] = $module_type;
+                $updates['module_name'] = $module_name;
+                $updates['measure_timestamp'] = $this->safe_gmdate($wdmax);
+                $updates['measure_type'] = 'windangle_hour_max';
+                $updates['measure_value'] = $wamax ;
+                $this->update_data_table($updates, $timezone);
+                $updates['measure_type'] = 'winddirection_hour_max';
+                $updates['measure_value'] = ((int)floor($wamax) + 180) % 360;
+                $this->update_data_table($updates, $timezone);
+                $updates = array();
+                $updates['device_id'] = $device_id;
+                $updates['device_name'] = $device_name;
+                $updates['module_id'] = $module_id;
+                $updates['module_type'] = $module_type;
+                $updates['module_name'] = $module_name;
+                $updates['measure_timestamp'] = $this->safe_gmdate($wdmax);
+                $updates['measure_type'] = 'windstrength_hour_max';
+                $updates['measure_value'] = $wsmax ;
+                $this->update_data_table($updates, $timezone);
+            }
         }
 
         // Additional measurements about wind
@@ -814,7 +824,7 @@ trait Handling {
             $updates['measure_value'] = $measurements['max_wind_angle'] ;
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'winddirection_day_max';
-            $updates['measure_value'] = (int)floor(($measurements['max_wind_angle'] + 180) % 360);
+            $updates['measure_value'] = ((int)floor($measurements['max_wind_angle']) + 180) % 360;
             $this->update_data_table($updates, $timezone);
             $updates = array();
             $updates['device_id'] = $device_id;
@@ -836,9 +846,9 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             $health = $this->compute_health_index($hi_tmp, $hi_hmd, $hi_co2, $hi_nse);
-            if ($is_hc && !get_option('live_weather_station_overload_hc')) {
+            if ($is_hc && !get_option('live_weather_station_overload_hc') && isset($measurements['health_idx'])) {
                 $updates['measure_type'] = 'health_idx';
                 $updates['measure_value'] = 90 - (20*$measurements['health_idx']) ;
                 $this->update_data_table($updates, $timezone);
@@ -859,7 +869,7 @@ trait Handling {
             $updates['module_id'] = $module_id;
             $updates['module_type'] = $module_type;
             $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['time_utc']);
+            $updates['measure_timestamp'] = $this->safe_gmdate($time_utc);
             if (isset($hi_tmp) && isset($this->pressure_ref) && isset($hi_hmd)) {
                 $updates['measure_type'] = 'absolute_humidity';
                 $updates['measure_value'] = $this->compute_partial_absolute_humidity($hi_tmp, 100 * $this->pressure_ref, $hi_hmd);

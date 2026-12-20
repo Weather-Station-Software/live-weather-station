@@ -59,9 +59,9 @@ trait Client {
                 continue;
             }
             $place = array();
-            $place['country'] = $station['loc_country'];
-            $place['city'] = $station['loc_city'];
-            $place['altitude'] = $station['loc_altitude'];
+            $place['country'] = $station['loc_country'] ?? '';
+            $place['city'] = $station['loc_city'] ?? '';
+            $place['altitude'] = $station['loc_altitude'] ?? null;
             $place['timezone'] = $tz;
             $place['location'] = array($lon, $lat);
             $nm = array();
@@ -82,14 +82,13 @@ trait Client {
             $datetime = new \DateTime();
             $datetime->setTimestamp(time());
             $datetime->setTimezone(new \DateTimeZone($tz));
-            $month = $datetime->format('m');
-            $day = $datetime->format('d');
+            $today = $datetime->format('Y-m-d');
             for ($fact = -1; $fact <= 2; $fact++) {
                 $sunrise = live_weather_station_sun_timestamp(time()+(86400*$fact), $lat, $lon, 90+(50/60));
                 $verif = new \DateTime();
                 $verif->setTimestamp($sunrise);
                 $verif->setTimezone(new \DateTimeZone($tz));
-                if ($month == $verif->format('m') && $day == $verif->format('d')) {
+                if ($today === $verif->format('Y-m-d')) {
                     $time_rise = time()+(86400*$fact);
                     break;
                 }
@@ -99,7 +98,7 @@ trait Client {
                 $verif = new \DateTime();
                 $verif->setTimestamp($sunset);
                 $verif->setTimezone(new \DateTimeZone($tz));
-                if ($month == $verif->format('m') && $day == $verif->format('d')) {
+                if ($today === $verif->format('Y-m-d')) {
                     $time_set = time()+(86400*$fact);
                     break;
                 }
@@ -166,8 +165,7 @@ trait Client {
             try {
                 $datetime = new \DateTime(gmdate('Y-m-d H:i:s',time()), new \DateTimeZone('UTC'));
                 $datetime->setTimezone(new \DateTimeZone($tz));
-                $month = $datetime->format('m');
-                $day = $datetime->format('d');
+                $today = $datetime->format('Y-m-d');
                 $moon = MoonRiseSet::calculateMoonTimes($datetime->format('m'), $datetime->format('d'), $datetime->format('Y'), $lat, $lon);
                 $moonrise = $moon->moonrise;
                 $moonset = $moon->moonset;
@@ -183,22 +181,22 @@ trait Client {
                 $moonset_tomorrow = $moon->moonset;
                 $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$moonrise_yesterday), new \DateTimeZone('UTC'));
                 $datetime->setTimezone(new \DateTimeZone($tz));
-                if ($month == $datetime->format('m') && $day == $datetime->format('d')) {
+                if ($today === $datetime->format('Y-m-d')) {
                     $moonrise = $moonrise_yesterday;
                 }
                 $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$moonset_yesterday), new \DateTimeZone('UTC'));
                 $datetime->setTimezone(new \DateTimeZone($tz));
-                if ($month == $datetime->format('m') && $day == $datetime->format('d')) {
+                if ($today === $datetime->format('Y-m-d')) {
                     $moonset = $moonset_yesterday;
                 }
                 $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$moonrise_tomorrow), new \DateTimeZone('UTC'));
                 $datetime->setTimezone(new \DateTimeZone($tz));
-                if ($month == $datetime->format('m') && $day == $datetime->format('d')) {
+                if ($today === $datetime->format('Y-m-d')) {
                     $moonrise = $moonrise_tomorrow;
                 }
                 $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$moonset_tomorrow), new \DateTimeZone('UTC'));
                 $datetime->setTimezone(new \DateTimeZone($tz));
-                if ($month == $datetime->format('m') && $day == $datetime->format('d')) {
+                if ($today === $datetime->format('Y-m-d')) {
                     $moonset = $moonset_tomorrow;
                 }
                 $dashboard['moonrise'] = $moonrise;
@@ -228,28 +226,11 @@ trait Client {
                 $dashboard['sun_diameter'] = -9999;
             }
             $prefs = array('sunrise', 'sunset');
-            $posts = array('', 'c', 'n', 'a');
+            $posts = array('', '_c', '_n', '_a');
             foreach ($prefs as $pref) {
-                if (!isset($dashboard[$pref])) {
-                    $dashboard[$pref] = -1;
-                }
-                else {
-                    if (!($dashboard[$pref])) {
-                        $dashboard[$pref] = -1;
-                    }
-                }
                 foreach ($posts as $post) {
-                    if (!isset($dashboard[$pref . '_' . $post])) {
-                        if ($post != '') {
-                            $dashboard[$pref . '_' . $post] = -1;
-                        }
-                    }
-                    else {
-                        if (!$dashboard[$pref . '_' . $post]) {
-                            if ($post != '') {
-                                $dashboard[$pref . '_' . $post] = -1;
-                            }
-                        }
+                    if (empty($dashboard[$pref . $post])) {
+                        $dashboard[$pref . $post] = -1;
                     }
                 }
             }
@@ -259,9 +240,7 @@ trait Client {
                                      'day_length_a', 'dawn_length_a','dawn_length_n', 'dawn_length_c', 'dusk_length_a',
                                      'dusk_length_n', 'dusk_length_c', 'moon_age', 'moon_phase', 'moon_illumination',
                                      'moon_distance', 'moon_diameter', 'sun_distance', 'sun_diameter');
-            if (count($nm['dashboard_data']) > 0) {
-                $result[] = $nm;
-            }
+            $result[] = $nm;
         }
         foreach ($result as $data) {
             $this->get_dashboard(9999, $data['device_id'], $data['device_name'], $data['_id'], $data['module_name'],
