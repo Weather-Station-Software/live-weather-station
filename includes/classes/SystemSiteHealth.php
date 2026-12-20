@@ -2,6 +2,8 @@
 
 namespace WeatherStation\System\Plugin;
 
+use WeatherStation\System\Logs\Logger;
+
 /**
  * A "Weather Station" section in the Site Health screen of WordPress (Tools, Site Health, Info).
  *
@@ -137,7 +139,7 @@ class SiteHealth {
         if (is_bool($value)) {
             $value = $value ? __('Yes', 'live-weather-station') : __('No', 'live-weather-station');
         }
-        return array('label' => $label, 'value' => (string)$value, 'debug' => (string)$value);
+        return array('label' => $label, 'value' => str_replace("\n", '; ', (string)$value), 'debug' => (string)$value);
     }
 
     /**
@@ -150,6 +152,86 @@ class SiteHealth {
     private static function is_set($option) {
         $value = get_option($option);
         return !($value === false || $value === '' || $value === '0' || $value === 0 || $value === null);
+    }
+
+    /**
+     * The state of each service, as text: connected or not, own keys or shared key, never a key value.
+     *
+     * @return string The text, one service per line.
+     * @since 4.0.0
+     */
+    private static function connections_text() {
+        $yes = __('connected', 'live-weather-station');
+        $no = __('not connected', 'live-weather-station');
+        $own = __('own keys', 'live-weather-station');
+        $shared = __('shared key of the plugin', 'live-weather-station');
+        $key_set = __('key set', 'live-weather-station');
+        $key_unset = __('no key', 'live-weather-station');
+        $lines = array();
+        $lines[] = 'Netatmo: ' . ((bool)get_option('live_weather_station_netatmo_connected') ? $yes : $no) . ', ' . ((bool)get_option('live_weather_station_netatmo_own_keys') ? $own : $shared);
+        $lines[] = 'Netatmo Healthy Home Coach: ' . ((bool)get_option('live_weather_station_netatmohc_connected') ? $yes : $no) . ', ' . ((bool)get_option('live_weather_station_netatmohc_own_keys') ? $own : $shared);
+        $lines[] = 'Ambient Weather: ' . ((bool)get_option('live_weather_station_ambient_connected') ? $yes : $no) . ', ' . (self::is_set('live_weather_station_ambient_application_key') ? $own : $shared);
+        $lines[] = 'OpenWeatherMap: ' . (self::is_set('live_weather_station_owm_apikey') ? $key_set : $key_unset);
+        $lines[] = 'Windy: ' . (self::is_set('live_weather_station_windy_apikey') ? $key_set : $key_unset);
+        return implode("\n", $lines);
+    }
+
+    /**
+     * The last errors of the events log, as text, free text masked.
+     *
+     * Only the date, the level, the system, the service, the code and the message are kept (the name and the identifier of the
+     * station and of the module are not read), and the message goes through the masking of the logger.
+     *
+     * @param integer $count Optional. The number of entries.
+     * @return string The text, one entry per line, "-" if there is none.
+     * @since 4.0.0
+     */
+    private static function errors_text($count = 10) {
+        global $wpdb;
+        $log = $wpdb->prefix . 'live_weather_station_log';
+        $stations = $wpdb->prefix . 'live_weather_station_stations';
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
+        $names = (array)$wpdb->get_col("SELECT station_name FROM " . $stations);
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself; the limit is cast to an integer.
+        $rows = $wpdb->get_results("SELECT timestamp, level, system, service, code, message FROM " . $log . " WHERE level IN ('emergency','alert','critical','error') ORDER BY id DESC LIMIT " . (int)$count, ARRAY_A);
+        $lines = array();
+        foreach ((array)$rows as $row) {
+            $message = trim((string)preg_replace('/\s+/', ' ', Logger::mask_text((string)$row['message'], $names)));
+            if (mb_strlen($message) > 300) {
+                $message = mb_substr($message, 0, 300) . '…';
+            }
+            $lines[] = sprintf('%s UTC | %s | %s | %s | %d | %s',
+                sanitize_text_field((string)$row['timestamp']),
+                sanitize_key((string)$row['level']),
+                sanitize_text_field((string)$row['system']),
+                sanitize_text_field((string)$row['service']),
+                (int)$row['code'],
+                $message);
+        }
+        return count($lines) > 0 ? implode("\n", $lines) : '-';
+    }
+
+    /**
+     * The report for a support request, as plain text (the same content as the section of Site Health).
+     *
+     * Nothing is sent anywhere: the text is only displayed, to be copied by the user.
+     *
+     * @return string The report.
+     * @since 4.0.0
+     */
+    public static function report_text() {
+        global $wp_version;
+        $lines = array('### ' . LIVE_WEATHER_STATION_PLUGIN_NAME . ' ###', '');
+        $lines[] = 'WordPress: ' . (isset($wp_version) ? $wp_version : '-');
+        $lines[] = 'PHP: ' . PHP_VERSION;
+        foreach (self::fields() as $field) {
+            $value = (string)$field['debug'];
+            if (strpos($value, "\n") !== false) {
+                $value = "\n    " . str_replace("\n", "\n    ", $value);
+            }
+            $lines[] = $field['label'] . ': ' . $value;
+        }
+        return implode("\n", $lines) . "\n";
     }
 
     /**
@@ -203,23 +285,8 @@ class SiteHealth {
         $fields['refresh_newest'] = self::field(__('Most recent refresh of a station (UTC)', 'live-weather-station'), $newest !== '' ? $newest : '-');
         $fields['refresh_oldest'] = self::field(__('Oldest last refresh of a station (UTC)', 'live-weather-station'), $oldest !== '' ? $oldest : '-');
 
-        // Connections: only if they are set.
-        $services = array(
-            'Netatmo' => (bool)get_option('live_weather_station_netatmo_connected'),
-            'Netatmo Healthy Home Coach' => (bool)get_option('live_weather_station_netatmohc_connected'),
-            'Netatmo own keys' => (bool)get_option('live_weather_station_netatmo_own_keys'),
-            'Ambient Weather' => (bool)get_option('live_weather_station_ambient_connected'),
-            'Ambient own application key' => self::is_set('live_weather_station_ambient_application_key'),
-            'OpenWeatherMap key' => self::is_set('live_weather_station_owm_apikey'),
-            'Windy key' => self::is_set('live_weather_station_windy_apikey'),
-        );
-        $on = array();
-        foreach ($services as $name => $state) {
-            if ($state) {
-                $on[] = $name;
-            }
-        }
-        $fields['connections'] = self::field(__('Connected services and keys set', 'live-weather-station'), count($on) > 0 ? implode(', ', $on) : '-');
+        // Connections: the state of each service, never a key.
+        $fields['connections'] = self::field(__('Services: connection and keys', 'live-weather-station'), self::connections_text());
 
         // Scheduled jobs.
         $disabled = (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON);
@@ -252,6 +319,7 @@ class SiteHealth {
         }
         $fields['log'] = self::field(__('Last 200 entries of the events log, by level', 'live-weather-station'), count($l) > 0 ? implode(', ', $l) : '-');
         $fields['log_level'] = self::field(__('Level of the events log', 'live-weather-station'), (int)get_option('live_weather_station_logger_level', 6));
+        $fields['log_errors'] = self::field(__('Last errors of the events log (masked)', 'live-weather-station'), self::errors_text());
 
         // Settings which change the behaviour.
         $fields['history'] = self::field(__('Retention of the history (weeks, 0 = unlimited)', 'live-weather-station'), (int)get_option('live_weather_station_retention_history'));

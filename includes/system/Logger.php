@@ -399,6 +399,43 @@ class Logger {
     }
 
     /**
+     * Mask a free text of the events log, so that it can be shared in a support request.
+     *
+     * Always applied (the option of the events log does not turn it off): MAC addresses (only the manufacturer is kept), e-mail
+     * addresses, IP addresses, query strings of the URLs, values given to a key, a token, a secret, a password or a position,
+     * long opaque strings (identifiers, tokens) and the names of the stations given by the caller.
+     *
+     * @param string $text The text.
+     * @param array $names Optional. Names (of stations) to hide.
+     * @return string The masked text.
+     * @since 4.0.0
+     */
+    public static function mask_text($text, $names = array()) {
+        $text = (string)$text;
+        foreach ((array)$names as $name) {
+            $name = trim((string)$name);
+            if (mb_strlen($name) >= 3) {
+                $text = str_ireplace($name, '[station]', $text);
+            }
+        }
+        // URLs: the query string and the credentials are removed.
+        $text = preg_replace('#(https?://)[^/\s@]+@#i', '$1[hidden]@', $text);
+        $text = preg_replace('#(https?://[^\s?\#]+)\?[^\s]*#i', '$1?[hidden]', $text);
+        // Values given to a sensitive key (key=value, key: value, "key":"value").
+        $text = preg_replace('/(["\']?\b(?:[a-z_\-]*(?:key|token|secret|passw(?:or)?d|pwd|auth|bearer|cookie|nonce|salt|signature)|mac|lat|lon|lng|latitude|longitude|alt|altitude|address|city|zip|postcode)["\']?\s*[=:]\s*)(["\']?)[^\s,;&"\']+/i', '$1$2[hidden]', $text);
+        // E-mail addresses.
+        $text = preg_replace('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/', '[e-mail]', $text);
+        // MAC addresses: only the first three bytes (the manufacturer) are kept.
+        $text = preg_replace('/\b([0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2})([:-][0-9A-Fa-f]{2}){3}\b/', '$1:xx:xx:xx', $text);
+        // IP addresses (v4, then v6).
+        $text = preg_replace('/\b\d{1,3}(?:\.\d{1,3}){3}\b/', '[ip]', $text);
+        $text = preg_replace('/\b(?:[0-9A-Fa-f]{1,4}:){3,7}[0-9A-Fa-f]{1,4}\b/', '[ip]', $text);
+        // Long opaque strings (tokens, hashes, identifiers).
+        $text = preg_replace('/\b(?=[A-Za-z0-9_\-|.]*\d)[A-Za-z0-9_\-|.]{24,}\b/', '[hidden]', $text);
+        return $text;
+    }
+
+    /**
      * Hide the position and the identity of a station in a value.
      *
      * @param mixed $value The value.
