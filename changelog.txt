@@ -25,6 +25,8 @@
 * Improvement: the events log keeps every error and marks visibly when messages were skipped during a request.
 * Improvement: the Wunderground unshare action now asks for a confirmation.
 * Bug fix: lightning strike distance thresholds are no longer corrupted when saved in the Thresholds tab.
+* Bug fix: the lightning icon of the outdoor widget shows the strikes again (it read a measurement that does not exist).
+* Bug fix: Mapbox maps load again: they use the current Static Tiles API and styles, and maps saved with a retired style fall back to the nearest current one.
 * Bug fix: the Events page works with MySQL 8.4 (the `system` column is now quoted in SQL queries).
 * Bug fix: climat textual shortcodes and widgets now output their result when called via AJAX.
 * Bug fix: .ndjson files can be uploaded again in Files, whatever mime type the server detects.
