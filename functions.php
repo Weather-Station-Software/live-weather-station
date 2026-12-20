@@ -550,15 +550,17 @@ function live_weather_station_clean_url($value) {
  * jQuery(fn). When the wait times out, fn is run anyway, as before. The definition is idempotent, so it can be
  * printed in each block (blocks may be cached or reordered independently of each other).
  *
+ * The code holds no "&&": WordPress encodes it as "&#038;&" when the script is printed through the_content (shortcodes).
+ *
  * @return string The JS code, to print inside a script tag.
  * @since 4.0.0
  */
 function live_weather_station_ready_helper() {
     return 'window.lwsReady||(window.lwsReady=function(f){var s=String(f),g=["jQuery"],k=["nv","d3","steelseries","JustGage","CalHeatMap","Spinner","ClipboardJS","RadarChart","Windrose","LCDPanel","colorbrewer","L"],i,t=0,e=Date.now();'
-        . 'for(i=0;i<k.length;i++){if(new RegExp("(^|[^\\\\w$.])"+k[i]+"[.(]").test(s)){g.push(k[i]);}}'
+        . 'for(i=0;k.length>i;i++){if(new RegExp("(^|[^\\\\w$.])"+k[i]+"[.(]").test(s)){g.push(k[i]);}}'
         . 'if(/nv\\.models\\.bilineChart/.test(s)){g.push("nv.models.bilineChart");}'
-        . 'function ok(){var i,j,o,p;for(i=0;i<g.length;i++){o=window;p=g[i].split(".");for(j=0;j<p.length&&o;j++){o=o[p[j]];}if(!o){return false;}}return true;}'
-        . 'function go(){if(ok()){jQuery(f);}else if(Date.now()-e<600000){setTimeout(go,Date.now()-e<10000?50:500);}else if(window.jQuery){jQuery(f);}}'
+        . 'function ok(){var i,j,o,p;for(i=0;g.length>i;i++){o=window;p=g[i].split(".");for(j=0;p.length>j;j++){if(!o){break;}o=o[p[j]];}if(!o){return false;}}return true;}'
+        . 'function go(){if(ok()){jQuery(f);}else if(600000>Date.now()-e){setTimeout(go,10000>Date.now()-e?50:500);}else if(window.jQuery){jQuery(f);}}'
         . 'go();});';
 }
 
