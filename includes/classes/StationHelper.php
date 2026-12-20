@@ -4,7 +4,6 @@ namespace WeatherStation\UI\Station;
 
 use WeatherStation\Data\Output;
 use WeatherStation\Engine\Page\Standalone\Framework;
-use WeatherStation\System\Device\Manager;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\Data\Arrays\Generator;
 use WeatherStation\Data\ID\Handling as IDHandling;
@@ -45,7 +44,6 @@ use WeatherStation\Engine\Module\Yearly\StackedAreas as YearlyStackedAreas;
 use WeatherStation\Engine\Module\Yearly\Windrose as YearlyWindrose;
 use WeatherStation\Engine\Module\Yearly\Timelapse;
 use WeatherStation\Engine\Module\Yearly\Radial as YearlyRadial;
-use WeatherStation\System\Plugin\Deactivator;
 use WeatherStation\System\Device\Manager as DeviceManager;
 use WeatherStation\System\Background\ProcessManager;
 use WeatherStation\Engine\Module\Climat\Lines as ClimatLines;
@@ -90,7 +88,7 @@ class Handling {
     private $arg_tab;
     private $arg_action;
     private $service = 'Backend';
-    private $publishable = array(LIVE_WEATHER_STATION_NETATMO_SID, LIVE_WEATHER_STATION_LOC_SID, LIVE_WEATHER_STATION_OWM_SID, LIVE_WEATHER_STATION_RAW_SID, LIVE_WEATHER_STATION_REAL_SID, LIVE_WEATHER_STATION_WUG_SID, LIVE_WEATHER_STATION_WFLW_SID, LIVE_WEATHER_STATION_BSKY_SID, LIVE_WEATHER_STATION_AMBT_SID, LIVE_WEATHER_STATION_WLINK_SID);
+    private $publishable = array(LIVE_WEATHER_STATION_NETATMO_SID, LIVE_WEATHER_STATION_LOC_SID, LIVE_WEATHER_STATION_RAW_SID, LIVE_WEATHER_STATION_REAL_SID, LIVE_WEATHER_STATION_WFLW_SID, LIVE_WEATHER_STATION_AMBT_SID, LIVE_WEATHER_STATION_WLINK_SID);
     private $sharable = array(LIVE_WEATHER_STATION_NETATMO_SID, LIVE_WEATHER_STATION_RAW_SID, LIVE_WEATHER_STATION_REAL_SID, LIVE_WEATHER_STATION_WFLW_SID, LIVE_WEATHER_STATION_BSKY_SID, LIVE_WEATHER_STATION_AMBT_SID, LIVE_WEATHER_STATION_WLINK_SID);
     private $publishing_proto = array('txt', 'raw', 'real', 'yow');
 
@@ -648,9 +646,9 @@ class Handling {
      */
     public function get_options() {
         $result = '<fieldset class="metabox-prefs">';
-        $result .= '<legend>' . __('Boxes', 'live-weather-station') . '</legend>';
+        $result .= '<legend>' . esc_html__('Boxes', 'live-weather-station') . '</legend>';
         $result .= $this->meta_box_prefs($this->screen_id);
-        $result .= '<legend>' . __('Modules', 'live-weather-station') . '</legend>';
+        $result .= '<legend>' . esc_html__('Modules', 'live-weather-station') . '</legend>';
         $result .= $this->meta_box_prefs($this->screen_id, true);
         $result .= '</fieldset>';
         return $result;
@@ -813,7 +811,7 @@ class Handling {
                     add_meta_box('lws-sharing-wug', __('Sharing with Weather Underground', 'live-weather-station'), array($this, 'sharing_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station, 'service' => 'wug'));
                 }
             }
-            add_meta_box('lws-stationpages', __('Stations\'s pages', 'live-weather-station' ), array($this, 'stationpages_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station));
+            add_meta_box('lws-stationpages', __('Station pages', 'live-weather-station' ), array($this, 'stationpages_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station));
             // Right column
             if (count($data) > 0) {
                 if (count($data['module']) > 0) {
@@ -876,12 +874,17 @@ class Handling {
      * @since 3.5.0
      */
     public function tools_widget($n, $args) {
+        $attributes = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer"' : '');
+        $build_link = function($tab, $service, $label) use ($attributes) {
+            $url = add_query_arg(array('page' => 'lws-stations', 'action' => 'form', 'tab' => $tab, 'service' => $service, 'id' => (string)$this->station_guid), admin_url('admin.php'));
+            return '<a href="' . esc_url($url) . '"' . $attributes . '>' . esc_html($label) . '</a>';
+        };
         $manage_link_icn = $this->output_iconic_value(0, 'module', false, false, '#999');
-        $manage_link = sprintf('<a href="?page=lws-stations&action=form&tab=manage&service=modules&id=%s" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>%s</a>', rawurlencode($this->station_guid), esc_html__('Manage modules', 'live-weather-station'));
+        $manage_link = $build_link('manage', 'modules', __('Manage modules', 'live-weather-station'));
         $import_link_icn = $this->output_iconic_value(0, 'import', false, false, '#999');
-        $import_link = sprintf('<a href="?page=lws-stations&action=form&tab=import&service=data&id=%s" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>%s</a>', rawurlencode($this->station_guid), esc_html__('Import historical data', 'live-weather-station'));
+        $import_link = $build_link('import', 'data', __('Import historical data', 'live-weather-station'));
         $export_link_icn = $this->output_iconic_value(0, 'export', false, false, '#999');
-        $export_link = sprintf('<a href="?page=lws-stations&action=form&tab=export&service=data&id=%s" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>%s</a>', rawurlencode($this->station_guid), esc_html__('Export historical data', 'live-weather-station'));
+        $export_link = $build_link('export', 'data', __('Export historical data', 'live-weather-station'));
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/StationTools.php');
     }
 
@@ -912,7 +915,7 @@ class Handling {
     }
 
     /**
-     * Get content of the stations's pages widget box.
+     * Get content of the station pages widget box.
      *
      * @since 3.8.0
      */
@@ -964,7 +967,7 @@ class Handling {
     }
 
     /**
-     * Get content of the news box.
+     * Get content of the module widget box.
      *
      * @since 3.0.0
      */

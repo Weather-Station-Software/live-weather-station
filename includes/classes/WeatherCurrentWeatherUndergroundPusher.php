@@ -70,9 +70,6 @@ class Pusher extends Abstract_Pusher {
             $result['dewptf'] = $this->get_temperature($data['dew_point'], 1);
         }
         $result['dateutc'] = gmdate('Y-m-d H:i:s', time()-60);
-        /*if (array_key_exists('timestamp', $data)) {
-            $result['dateutc'] = $data['timestamp'];
-        }*/
         return $result;
     }
 
@@ -87,8 +84,8 @@ class Pusher extends Abstract_Pusher {
     protected function complete_pushed_data($device, $station) {
         $result = $device;
         $result['ID'] = $station['wug_user'];
-        $result['PASSWORD'] = ($station['wug_password']);
-        $result['softwaretype'] = (LIVE_WEATHER_STATION_PLUGIN_SIGNATURE);
+        $result['PASSWORD'] = $station['wug_password'];
+        $result['softwaretype'] = LIVE_WEATHER_STATION_PLUGIN_SIGNATURE;
         $result['action'] = 'updateraw';
         return $result;
     }

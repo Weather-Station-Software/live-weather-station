@@ -21,77 +21,6 @@ use WeatherStation\Data\DateTime\Conversion;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-function live_weather_station_array_average($arr, $type) {
-    $result = 0;
-    if (count($arr) > 0) {
-        if (in_array($type, array('winddirection', 'gustdirection','windangle', 'gustangle'))) {
-            $angles = array_map('deg2rad', $arr);
-            $s_ = 0;
-            $c_ = 0;
-            $len = count($angles);
-            for ($i = 0; $i < $len; $i++) {
-                $s_ += sin($angles[$i]);
-                $c_ += cos($angles[$i]);
-            }
-            $result = rad2deg(atan2($s_, $c_));
-            if ($result < 0) {
-                $result = 360 + $result;
-            }
-            //error_log($type . ' : angular='.$result. ' / avg='.array_sum($arr) / count($arr));
-        }
-        else {
-            $result = array_sum($arr) / count($arr);
-        }
-    }
-    return $result;
-}
-
-function live_weather_station_array_median($arr) {
-    if($arr && is_array($arr)){
-        $count = count($arr);
-        sort($arr);
-        $mid = (int)floor(($count-1)/2);
-        return ($arr[$mid]+$arr[$mid+1-$count%2])/2;
-    }
-    return 0;
-}
-
-function live_weather_station_array_sd($arr, $type) {
-    $n = count($arr);
-    if ($n < 2) {
-        return 0;
-    }
-    if (in_array($type, array('winddirection', 'gustdirection','windangle', 'gustangle'))) {
-        $angles = array_map('deg2rad', $arr);
-        $s_ = 0;
-        $c_ = 0;
-        $len = count($angles);
-        for ($i = 0; $i < $len; $i++) {
-            $s_ += sin($angles[$i]);
-            $c_ += cos($angles[$i]);
-        }
-        $s_ = $s_ / $n;
-        $c_ = $c_ / $n;
-        $v = -log($s_ * $s_ + $c_ * $c_);
-        if ($v > 0) {
-            $result = rad2deg(sqrt($v));
-        }
-        else {
-            $result = 0;
-        }
-    }
-    else {
-        $mean = live_weather_station_array_average($arr, $type);
-        $carry = 0.0;
-        foreach ($arr as $val) {
-            $d = ((float)$val) - $mean;
-            $carry += $d * $d;
-        }
-        $result =  sqrt($carry / $n);
-    }
-    return $result;
-}
-
 class Builder
 {
 
@@ -140,13 +69,106 @@ class Builder
     }
 
     /**
+     * Average of values (circular mean for angles).
+     *
+     * @param array $arr Values.
+     * @param string $type Measurement type.
+     * @return float|int The average.
+     * @since 3.3.2
+     */
+    private static function array_average($arr, $type) {
+        $result = 0;
+        if (count($arr) > 0) {
+            if (in_array($type, array('winddirection', 'gustdirection','windangle', 'gustangle'))) {
+                $angles = array_map('deg2rad', $arr);
+                $s_ = 0;
+                $c_ = 0;
+                $len = count($angles);
+                for ($i = 0; $i < $len; $i++) {
+                    $s_ += sin($angles[$i]);
+                    $c_ += cos($angles[$i]);
+                }
+                $result = rad2deg(atan2($s_, $c_));
+                if ($result < 0) {
+                    $result = 360 + $result;
+                }
+            }
+            else {
+                $result = array_sum($arr) / count($arr);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * Median of values.
+     *
+     * @param array $arr Values.
+     * @return float|int The median.
+     * @since 3.3.2
+     */
+    private static function array_median($arr) {
+        if($arr && is_array($arr)){
+            $count = count($arr);
+            sort($arr);
+            $mid = (int)floor(($count-1)/2);
+            return ($arr[$mid]+$arr[$mid+1-$count%2])/2;
+        }
+        return 0;
+    }
+
+    /**
+     * Standard deviation of values (circular for angles).
+     *
+     * @param array $arr Values.
+     * @param string $type Measurement type.
+     * @return float|int The standard deviation.
+     * @since 3.3.2
+     */
+    private static function array_sd($arr, $type) {
+        $n = count($arr);
+        if ($n < 2) {
+            return 0;
+        }
+        if (in_array($type, array('winddirection', 'gustdirection','windangle', 'gustangle'))) {
+            $angles = array_map('deg2rad', $arr);
+            $s_ = 0;
+            $c_ = 0;
+            $len = count($angles);
+            for ($i = 0; $i < $len; $i++) {
+                $s_ += sin($angles[$i]);
+                $c_ += cos($angles[$i]);
+            }
+            $s_ = $s_ / $n;
+            $c_ = $c_ / $n;
+            $v = -log($s_ * $s_ + $c_ * $c_);
+            if ($v > 0) {
+                $result = rad2deg(sqrt($v));
+            }
+            else {
+                $result = 0;
+            }
+        }
+        else {
+            $mean = self::array_average($arr, $type);
+            $carry = 0.0;
+            foreach ($arr as $val) {
+                $d = ((float)$val) - $mean;
+                $carry += $d * $d;
+            }
+            $result =  sqrt($carry / $n);
+        }
+        return $result;
+    }
+
+    /**
      * Cron to execute 6 times a day to execute the full build.
      *
      * @since 3.3.2
      */
     public function cron() {
         $cron_id = Watchdog::init_chrono(Watchdog::$history_build_name);
-        $this->__full_build();
+        $this->full_build();
         Watchdog::stop_chrono($cron_id);
     }
 
@@ -176,7 +198,7 @@ class Builder
      *
      * @since 3.3.2
      */
-    private function __full_build() {
+    private function full_build() {
         $stations = $this->get_stations_list();
         foreach ($stations as $station) {
             $this->build_for($station);
@@ -195,39 +217,30 @@ class Builder
             if ($this->count_daily_values($device_id, $station['loc_timezone']) > 0) {
                 $measures = $this->get_available_measurements($device_id, $station['loc_timezone']);
                 if (count($measures) > 0) {
+                    $compiled = 0;
                     foreach ($measures as $measure) {
                         $operations = $this->get_measurements_operations_type($measure['measure_type'], $measure['module_type'], (bool)get_option('live_weather_station_full_history'));
                         if ($this->perform_standard_aggregation($device_id, $measure['module_id'], $measure['module_type'], $measure['measure_type'], $station['loc_timezone'], $operations)) {
+                            $compiled++;
                             $this->delete_daily_values($device_id, $measure['module_id'], $measure['measure_type'], $station['loc_timezone']);
                         }
                     }
-                    Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Daily data compiled.');
-                    $this->delete_remaining_daily_values($device_id, $station['loc_timezone']);
-                    Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Old daily data cleaned.');
+                    if ($compiled > 0) {
+                        Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Daily data compiled.');
+                    }
+                    $deleted = $this->delete_remaining_daily_values($device_id, $station['loc_timezone']);
+                    if ($deleted !== false && (int)$deleted > 0) {
+                        Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Old daily data cleaned.');
+                    }
                 }
             }
         }
         else {
-            $this->delete_remaining_daily_values($device_id, $station['loc_timezone']);
-            Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Old daily data cleaned.');
+            $deleted = $this->delete_remaining_daily_values($device_id, $station['loc_timezone']);
+            if ($deleted !== false && (int)$deleted > 0) {
+                Logger::notice($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, 'Old daily data cleaned.');
+            }
         }
-    }
-
-    /**
-     * Add a record from an imported module.
-     *
-     * @param string $timestamp
-     * @param string $device_id
-     * @param string $module_id
-     * @param string $module_type
-     * @param string $measure_type
-     * @param string $measure_set
-     * @param mixed $measure_value
-     * @param boolean $force Optional. Force the overriding of data already in database.
-     * @since 3.7.0
-     */
-    private function _add_record($timestamp, $device_id, $module_id, $module_type, $measure_type, $measure_set, $measure_value, $force=false) {
-        self::add_record($timestamp, $device_id, $module_id, $module_type, $measure_type, $measure_set, $measure_value, $force);
     }
 
     /**
@@ -340,19 +353,19 @@ class Builder
                                     $v = min($d);
                                     break;
                                 case 'avg':
-                                    $v = live_weather_station_array_average($d, $type);
+                                    $v = self::array_average($d, $type);
                                     break;
                                 case 'med':
-                                    $v = live_weather_station_array_median($d);
+                                    $v = self::array_median($d);
                                     break;
                                 case 'dev':
-                                    $v = live_weather_station_array_sd($d, $type);
+                                    $v = self::array_sd($d, $type);
                                     break;
                                 default:
                                     $v = $no_value;
                             }
                             if ($v !== $no_value) {
-                                $this->_add_record($index, $data['meta']['device_id'], $data['meta']['module_id'], $data['meta']['module_type'], $type, $set, $v, $force);
+                                self::add_record($index, $data['meta']['device_id'], $data['meta']['module_id'], $data['meta']['module_type'], $type, $set, $v, $force);
                                 $count = true;
                             }
                         }
@@ -511,16 +524,7 @@ class Builder
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_daily_table();
         $sql = $wpdb->prepare("SELECT COUNT(*) FROM ".$table_name." WHERE `timestamp`>=%s AND `timestamp`<=%s AND `device_id`=%s;", $min, $max, $device_id); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is $wpdb->prefix plus a constant from DBStorage, selected columns and sort order are hard-coded aggregation operations, every value goes through prepare()
-        try {
-            $query = (array)$wpdb->get_results($sql); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- query already prepared above, custom plugin table live_weather_station_measurements_day, aggregation must read live measurements (no cache)
-            $query_a = (array)$query;
-            $query_t = (array)$query_a[0];
-            $result = $query_t['COUNT(*)'];
-            return $result;
-        }
-        catch(\Exception $ex) {
-            return 0;
-        }
+        return (int)$wpdb->get_var($sql); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- query already prepared above, custom plugin table live_weather_station_measurements_day, aggregation must read live measurements (no cache)
     }
 
     /**
@@ -779,7 +783,7 @@ class Builder
      * @param string $module_id The module.
      * @param string $measure_type The measure.
      * @param string $tz The timezone.
-     * @return bool True if operation was fully done, false otherwise.
+     * @return int|false The number of rows deleted, false on error.
      * @since 3.4.0
      */
     private function delete_daily_values($device_id, $module_id, $measure_type, $tz) {
@@ -795,7 +799,7 @@ class Builder
      *
      * @param string $device_id The station.
      * @param string $tz The timezone.
-     * @return bool True if operation was fully done, false otherwise.
+     * @return int|false The number of rows deleted, false on error.
      * @since 3.4.0
      */
     private function delete_remaining_daily_values($device_id, $tz) {

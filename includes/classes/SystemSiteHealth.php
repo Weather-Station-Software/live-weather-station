@@ -137,9 +137,20 @@ class SiteHealth {
      */
     private static function field($label, $value) {
         if (is_bool($value)) {
-            $value = $value ? __('Yes', 'live-weather-station') : __('No', 'live-weather-station');
+            $value = self::yes_no($value);
         }
         return array('label' => $label, 'value' => str_replace("\n", '; ', (string)$value), 'debug' => (string)$value);
+    }
+
+    /**
+     * Translated Yes or No.
+     *
+     * @param bool $value The value.
+     * @return string The text.
+     * @since 4.0.0
+     */
+    private static function yes_no($value) {
+        return $value ? __('Yes', 'live-weather-station') : __('No', 'live-weather-station');
     }
 
     /**
@@ -172,6 +183,10 @@ class SiteHealth {
         $lines[] = 'Netatmo Healthy Home Coach: ' . ((bool)get_option('live_weather_station_netatmohc_connected') ? $yes : $no) . ', ' . ((bool)get_option('live_weather_station_netatmohc_own_keys') ? $own : $shared);
         $lines[] = 'Ambient Weather: ' . ((bool)get_option('live_weather_station_ambient_connected') ? $yes : $no) . ', ' . (self::is_set('live_weather_station_ambient_application_key') ? $own : $shared);
         $lines[] = 'OpenWeatherMap: ' . (self::is_set('live_weather_station_owm_apikey') ? $key_set : $key_unset);
+        $lines[] = 'Mapbox: ' . (self::is_set('live_weather_station_mapbox_apikey') ? $key_set : $key_unset);
+        $lines[] = 'MapTiler: ' . (self::is_set('live_weather_station_maptiler_apikey') ? $key_set : $key_unset);
+        $lines[] = 'Stadia Maps: ' . (self::is_set('live_weather_station_stadia_apikey') ? $key_set : $key_unset);
+        $lines[] = 'Thunderforest: ' . (self::is_set('live_weather_station_thunderforest_apikey') ? $key_set : $key_unset);
         $lines[] = 'Windy: ' . (self::is_set('live_weather_station_windy_apikey') ? $key_set : $key_unset);
         return implode("\n", $lines);
     }
@@ -323,7 +338,7 @@ class SiteHealth {
 
         // Settings which change the behaviour.
         $fields['history'] = self::field(__('Retention of the history (weeks, 0 = unlimited)', 'live-weather-station'), (int)get_option('live_weather_station_retention_history'));
-        $fields['caches'] = self::field(__('Caches: frontend, backend', 'live-weather-station'), (get_option('live_weather_station_frontend_cache') ? __('Yes', 'live-weather-station') : __('No', 'live-weather-station')) . ', ' . (get_option('live_weather_station_backend_cache') ? __('Yes', 'live-weather-station') : __('No', 'live-weather-station')));
+        $fields['caches'] = self::field(__('Caches: frontend, backend', 'live-weather-station'), self::yes_no((bool)get_option('live_weather_station_frontend_cache')) . ', ' . self::yes_no((bool)get_option('live_weather_station_backend_cache')));
         $fields['limits'] = self::field(__('Limits (requests per minute: controls, feeds; cache entries per hour)', 'live-weather-station'), (int)get_option('live_weather_station_rate_limit_public', 120) . ', ' . (int)get_option('live_weather_station_rate_limit_feed', 0) . '; ' . (int)get_option('live_weather_station_cache_budget', 6000));
         $fields['partial_translation'] = self::field(__('Partial translation', 'live-weather-station'), (bool)get_option('live_weather_station_partial_translation'));
         $fields['mask'] = self::field(__('Personal data masked in the events log', 'live-weather-station'), (bool)get_option('live_weather_station_logger_mask_sensitive'));

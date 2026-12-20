@@ -60,11 +60,11 @@ class Handling {
      * @since 3.8.15
      */
     private function reset_partial_translation() {
-        if (!(is_admin() || is_blog_admin())) {
+        if (!is_admin()) {
             return;
         }
         $reset = function() {
-            if (current_user_can('manage_options')) {
+            if ((int)get_option('live_weather_station_partial_translation') !== 0 && current_user_can('manage_options')) {
                 update_option('live_weather_station_partial_translation', 0);
             }
         };
@@ -144,7 +144,7 @@ class Handling {
     /**
      * Delete all the mo files of the current branch.
      *
-     * @return boolean True if if has been downloaded, false otherwise.
+     * @return boolean True if all the files have been deleted, false otherwise.
      * @since 3.0.0
      */
     public function delete_mo_files() {
@@ -152,7 +152,7 @@ class Handling {
         if (!EnvManager::is_plugin_in_production_mode()) {
             $branch = 'dev';
         }
-        $target = self::get_languages_dir() . LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN . '-' . $branch . '-??_??.mo';
+        $target = self::get_languages_dir() . LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN . '-' . $branch . '-*.mo';
         $files = glob($target);
         $ok = true;
         foreach ((is_array($files) ? $files : array()) as $file) {
@@ -193,14 +193,11 @@ class Handling {
                 Logger::error($this->service_name, null, null, null, null, null, 666, 'Translation file source rejected.');
                 return false;
             }
-            $file = download_url($url, 30);
             if (!wp_mkdir_p($target)) {
                 Logger::error($this->service_name, null, null, null, null, null, 1, 'Unable to create the translation files directory in uploads.');
-                if (!is_wp_error($file)) {
-                    wp_delete_file($file);
-                }
                 return false;
             }
+            $file = download_url($url, 30);
             $target .= LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN . '-' . $branch . '-' . $this->locale . '.mo';
             if (is_wp_error($file)) {
                 Logger::error($this->service_name, null, null, null, null, null, 300, 'Unable to download ' . $this->locale_name . ' translation file from WordPress.org. Error was: ' . substr(sanitize_text_field(implode(' / ', $file->get_error_messages())), 0, 300));
@@ -208,7 +205,8 @@ class Handling {
             }
             else {
                 // Cheap integrity check: size cap and gettext magic number.
-                $head = (@filesize($file) > 0 && @filesize($file) <= 5242880) ? @file_get_contents($file, false, null, 0, 4) : false;
+                $size = is_readable($file) ? filesize($file) : false;
+                $head = ($size !== false && $size > 0 && $size <= 5242880) ? file_get_contents($file, false, null, 0, 4) : false;
                 if ($head !== "\x95\x04\x12\xde" && $head !== "\xde\x12\x04\x95") {
                     Logger::error($this->service_name, null, null, null, null, null, 1, 'Downloaded ' . $this->locale_name . ' translation file is not a valid .mo file.');
                     wp_delete_file($file);
@@ -226,6 +224,7 @@ class Handling {
                 }
             }
         }
+        return false;
     }
 
     /**
@@ -252,11 +251,11 @@ class Handling {
     /**
      * Get the message to display.
      *
-     * @return bool|string The message.
+     * @return string The message (empty when there is nothing to say).
      * @since 3.0.0
      */
     public function get_message() {
-        $message = false;
+        $message = '';
         $locale = $this->locale_name;
         if ($this->translation_exists && $this->percent_translated < $this->percent_min) {
             if ((bool)get_option('live_weather_station_partial_translation')) {
@@ -342,17 +341,19 @@ class Handling {
                 $body = json_decode($body);
                 $this->cpt = 0;
                 if (is_object($body) && isset($body->translation_sets) && is_array($body->translation_sets)) {
+                    $found = null;
                     foreach ($body->translation_sets as $set) {
-                        if ($set->percent_translated >= $this->percent_min) {
-                            $this->cpt += 1;
-                        }
-                        if (!property_exists($set, 'wp_locale')) {
+                        if (!is_object($set)) {
                             continue;
                         }
-                        if ($this->locale == $set->wp_locale) {
-                            return $set;
+                        if (isset($set->percent_translated) && $set->percent_translated >= $this->percent_min) {
+                            $this->cpt += 1;
+                        }
+                        if (is_null($found) && property_exists($set, 'wp_locale') && $this->locale == $set->wp_locale) {
+                            $found = $set;
                         }
                     }
+                    return $found;
                 }
             }
             return null;
@@ -387,7 +388,7 @@ class Handling {
         else {
             $this->locale_native_name = (isset($translations[$this->locale]['native_name']) ? $translations[$this->locale]['native_name'] : $this->locale);
             $this->locale_name = (isset($translations[$this->locale]['language']) ? $translations[$this->locale]['language'] : $this->locale);
-            $this->percent_translated = '';
+            $this->percent_translated = 0;
             $this->locale_path = false;
             $this->last_modified = false;
         }
@@ -402,6 +403,7 @@ class Handling {
      * @since 3.5.4
      */
     public static function get_language_markup($langs=array()){
+        $langs = array_map('esc_html', array_map('strval', (array)$langs));
         return '<span style="font-size:65%;vertical-align: super;line-height: 1em;">&nbsp;(' . implode('/', $langs) . ')</span>';
     }
 }

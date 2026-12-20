@@ -89,7 +89,8 @@ class Core {
 
         // ERROR
         if ($reference % 30 == 0) {
-            if (get_transient('lws_warning_reference') != $reference) {
+            $last_warning = get_transient('lws_warning_reference');
+            if ($last_warning === false || (int)$last_warning !== $reference) {
                 if (!Env::is_php_version_uptodate()) {
                     Logger::error('Core', null, null, null, null, null, 122, 'Your PHP version is deprecated. It is no longer supported and can not even receive security fixes from many months. You should seriously consider to update it.');
                 }
@@ -97,17 +98,18 @@ class Core {
                 if (!Env::is_wp_version_uptodate()) {
                     Logger::error('Core', null, null, null, null, null, 121, 'Your WordPress version is old. You should seriously consider to update it.');
                 }
-                set_transient('lws_warning_reference', $reference);
+                set_transient('lws_warning_reference', $reference, HOUR_IN_SECONDS);
             }
         }
 
         // NOTICE
         if ($reference % 5 == 0) {
-            if (get_transient('lws_notice_reference') != $reference) {
+            $last_notice = get_transient('lws_notice_reference');
+            if ($last_notice === false || (int)$last_notice !== $reference) {
                 if (!LIVE_WEATHER_STATION_I18N_LOADED) {
                     Logger::notice('Core', null, null, null, null, null, 333, 'Internationalization support is not installed on your server. ' . LIVE_WEATHER_STATION_PLUGIN_NAME . ' runs in degraded mode...');
                 }
-                set_transient('lws_notice_reference', $reference);
+                set_transient('lws_notice_reference', $reference, HOUR_IN_SECONDS);
             }
         }
 

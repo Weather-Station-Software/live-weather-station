@@ -2,8 +2,6 @@
 
 namespace WeatherStation\Engine\Page\Standalone;
 
-use WeatherStation\Data\Output;
-
 /**
  * Abstract class to generate text files.
  *
