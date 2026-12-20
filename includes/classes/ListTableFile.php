@@ -24,7 +24,6 @@ class File extends Base {
     private $limit = 25;
 
     public function __construct(){
-        global $status, $page;
         parent::__construct(array('singular' => 'file', 'plural' => 'files', 'ajax' => true));
     }
 
@@ -55,7 +54,7 @@ class File extends Base {
             }
         }
         else {
-            $result = esc_html__('In progress...', 'live-weather-station') . ' ' . esc_html($item['progress']) . '%';
+            $result = esc_html__('In progress…', 'live-weather-station') . ' ' . esc_html($item['progress']) . '%';
         }
         return sprintf('%1$s %2$s', $result, $this->row_actions($actions));
     }
@@ -75,7 +74,7 @@ class File extends Base {
     }
 
     protected function column_date($item){
-        $result = date_i18n(get_option('date_format'), $item['date']);
+        $result = wp_date(get_option('date_format'), (int)$item['date']);
         $result .='<br /><span style="color:silver">' . $this->get_time_diff_from_utc($item['date']) . '</span>';
         return $result;
     }
@@ -100,7 +99,12 @@ class File extends Base {
             $orderby = 'date';
         }
         $order = (!empty($_REQUEST['order']) && strtolower(sanitize_key(wp_unslash($_REQUEST['order']))) === 'asc') ? 'asc' : 'desc';
-        $result = strcmp(strtolower($a[$orderby]), strtolower($b[$orderby]));
+        if ($orderby === 'date') {
+            $result = (int)$a[$orderby] <=> (int)$b[$orderby];
+        }
+        else {
+            $result = strnatcasecmp((string)$a[$orderby], (string)$b[$orderby]);
+        }
         return ($order==='asc') ? $result : -$result;
     }
 
@@ -114,7 +118,6 @@ class File extends Base {
     }
 
     protected function init_values() {
-        $this->filters = array();
         if (isset($_GET['limit'])) {
             $this->limit = intval(sanitize_text_field(wp_unslash($_GET['limit'])));
             if (!in_array($this->limit, [25, 50, 100, 250, 500], true)) {
@@ -138,24 +141,8 @@ class File extends Base {
         $this->set_pagination_args(array('total_items' => $total_items, 'per_page' => $this->limit, 'total_pages' => ceil($total_items/$this->limit)));
     }
 
-    private function get_page_url($filters) {
-        $args = array('page' => 'lws-files', 'view' => 'list-table-files');
-        if (count($filters) > 0) {
-            foreach ($filters as $key => $filter) {
-                if ($filter != '') {
-                    $args[$key] = $filter;
-                }
-            }
-        }
-        if ($this->limit != 25) {
-            $args['limit'] = $this->limit;
-        }
-        $url = add_query_arg($args, admin_url('admin.php'));
-        return $url;
-    }
-
     public function get_views() {
-        return '';
+        return array();
     }
 
     public function extra_tablenav($which) {
@@ -172,7 +159,7 @@ class File extends Base {
         foreach ($_disp as $d) {
             $l = array();
             $l['value'] = $d;
-            $l['text'] = sprintf(/* translators: %d: Number of lines displayed per page. */ esc_html__('Show %d lines per page', 'live-weather-station'), $d);
+            $l['text'] = sprintf(/* translators: %d: Number of lines displayed per page. */ __('Show %d lines per page', 'live-weather-station'), $d);
             $l['selected'] = ($d == $this->limit ? 'selected="selected" ' : '');
             $result[] = $l;
         }

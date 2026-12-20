@@ -50,13 +50,13 @@ class Log extends Base {
         $s = esc_url(add_query_arg(array('page' => 'lws-events', 'view' => 'log-detail', 'log-entry' => absint($item['id'])), admin_url('admin.php')));
         $result = '<i ' . $color . ' class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw fa-lg ' . Logger::get_icon($item['level']) . '"></i>&nbsp;';
         $result .= '&nbsp;<a class="row-title" href="' . $s . '" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . 'title="'. esc_attr(ucfirst(__('see details', 'live-weather-station'))) . '">' . esc_html($item['system'] . ' ' . $item['version']) . '</a>';
-        $result .= '<br /><span style="color:silver">Event ' . absint($item['id']) . ', ' . esc_html(Logger::get_name($item['level'])) . ' ' . esc_html__('code', 'live-weather-station') . ' ' . esc_html($item['code']) . '</span>';
+        $result .= '<br /><span style="color:silver">' . esc_html__('Event', 'live-weather-station') . ' ' . absint($item['id']) . ', ' . esc_html(Logger::get_name($item['level'])) . ' ' . esc_html__('code', 'live-weather-station') . ' ' . esc_html($item['code']) . '</span>';
         return $result;
     }
 
     protected function column_service($item){
         if ($item['service'] == 'N/A') {
-            return '<span style="color:silver">' . __('N/A', 'live-weather-station') . '</span>';
+            return '<span style="color:silver">' . esc_html__('N/A', 'live-weather-station') . '</span>';
         }
         else {
             return esc_html($item['service']);
@@ -65,8 +65,8 @@ class Log extends Base {
 
     protected function column_message($item){
         $trunc = 50;
-        if (strlen($item['message']) > $trunc) {
-            return esc_html(substr($item['message'],0 , $trunc - 1)) . '...';
+        if (mb_strlen($item['message']) > $trunc) {
+            return esc_html(mb_substr($item['message'], 0, $trunc - 1)) . '…';
         }
         else {
             return esc_html($item['message']);
@@ -74,14 +74,14 @@ class Log extends Base {
     }
 
     protected function column_timestamp($item){
-        $result = $this->get_date_from_mysql_utc($item['timestamp'], '', 'Y-m-d H:i:s') ;
+        $result = $this->get_date_from_mysql_utc($item['timestamp'], '', get_option('date_format') . ' ' . get_option('time_format')) ;
         $result .='<br /><span style="color:silver">' . $this->get_positive_time_diff_from_mysql_utc($item['timestamp']) . '</span>';
         return $result;
     }
 
     protected function column_device_name($item){
         if ($item['device_name'] == 'N/A') {
-            return '<span style="color:silver">' . __('N/A', 'live-weather-station') . '</span>';
+            return '<span style="color:silver">' . esc_html__('N/A', 'live-weather-station') . '</span>';
         }
         else {
             if ($item['module_name'] != 'N/A') {
@@ -123,8 +123,7 @@ class Log extends Base {
             }
         }
         if (isset($_GET['level'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The value is unslashed, URL decoded then sanitized by sanitize_text_field() (the urldecode() call in between hides it from the sniff).
-            $this->level = strtolower(sanitize_text_field(urldecode(wp_unslash($_GET['level']))));
+            $this->level = strtolower(sanitize_text_field((wp_unslash($_GET['level']))));
             if (!array_key_exists($this->level, Logger::$severity)) {
                 $this->level = '';
             }
@@ -135,8 +134,7 @@ class Log extends Base {
             }
         }
         if (isset($_GET['station'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The value is unslashed, URL decoded then sanitized by sanitize_text_field() (the urldecode() call in between hides it from the sniff).
-            $this->station = sanitize_text_field(urldecode(wp_unslash($_GET['station'])));
+            $this->station = sanitize_text_field((wp_unslash($_GET['station'])));
             if (!array_key_exists($this->station, $this->stations)) {
                 $this->station = '';
             }
@@ -147,8 +145,7 @@ class Log extends Base {
             }
         }
         if (isset($_GET['system'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The value is unslashed, URL decoded then sanitized by sanitize_text_field() (the urldecode() call in between hides it from the sniff).
-            $this->system = sanitize_text_field(urldecode(wp_unslash($_GET['system'])));
+            $this->system = sanitize_text_field((wp_unslash($_GET['system'])));
             if (!array_key_exists($this->system, $this->systems)) {
                 $this->system = '';
             }
@@ -159,8 +156,7 @@ class Log extends Base {
             }
         }
         if (isset($_GET['service'])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The value is unslashed, URL decoded then sanitized by sanitize_text_field() (the urldecode() call in between hides it from the sniff).
-            $this->service = sanitize_text_field(urldecode(wp_unslash($_GET['service'])));
+            $this->service = sanitize_text_field((wp_unslash($_GET['service'])));
             if (!array_key_exists($this->service, $this->services)) {
                 $this->service = '';
             }

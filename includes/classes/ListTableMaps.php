@@ -192,7 +192,6 @@ class Maps extends Base {
     }
 
     protected function init_values() {
-        $this->filters = array();
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination parameter of the list table (intval), it changes no state
         if (isset($_GET['limit'])) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination parameter of the list table (intval), it changes no state
@@ -219,24 +218,8 @@ class Maps extends Base {
         $this->set_pagination_args(array('total_items' => $total_items, 'per_page' => $this->limit, 'total_pages' => ceil($total_items/$this->limit)));
     }
 
-    private function get_page_url($filters) {
-        $args = array('page' => 'lws-maps', 'view' => 'list-table-maps');
-        if (count($filters) > 0) {
-            foreach ($filters as $key => $filter) {
-                if ($filter != '') {
-                    $args[$key] = $filter;
-                }
-            }
-        }
-        if ($this->limit != 25) {
-            $args['limit'] = $this->limit;
-        }
-        $url = add_query_arg($args, admin_url('admin.php'));
-        return $url;
-    }
-
     public function get_views() {
-        return '';
+        return array();
     }
 
     public function extra_tablenav($which) {
