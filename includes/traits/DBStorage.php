@@ -413,7 +413,7 @@ trait Storage {
         $sql .= " `timestamp` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',";
         $sql .= " `level` enum('emergency','alert','critical','error','warning','notice','info','debug','unknown') NOT NULL DEFAULT 'unknown',";
         $sql .= " `plugin` varchar(20) NOT NULL DEFAULT '" . LIVE_WEATHER_STATION_PLUGIN_NAME . "',";
-        $sql .= " `version` varchar(11) NOT NULL DEFAULT 'N/A',";
+        $sql .= " `version` varchar(20) NOT NULL DEFAULT 'N/A',";
         $sql .= " `system` varchar(50) NOT NULL DEFAULT 'N/A',";
         $sql .= " `service` varchar(50) NOT NULL DEFAULT 'N/A',";
         $sql .= " `device_id` varchar(17) NOT NULL DEFAULT '00:00:00:00:00:00',";
@@ -725,7 +725,7 @@ trait Storage {
                 $wpdb->query($sql);
                 self::create_live_weather_station_log_table();
             } else {
-                $sql = "ALTER TABLE " . $table_name . " MODIFY COLUMN version varchar(11) NOT NULL DEFAULT 'N/A';";
+                $sql = "ALTER TABLE " . $table_name . " MODIFY COLUMN version varchar(20) NOT NULL DEFAULT 'N/A';";
                 // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
                 $wpdb->query($sql);
             }
