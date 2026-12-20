@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Weather Station 3.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-station\n"
-"POT-Creation-Date: 2026-12-20T21:31:16+00:00\n"
+"POT-Creation-Date: 2026-12-20T21:38:44+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -874,7 +874,7 @@ msgid "Connected services:"
 msgstr "Services connectés :"
 
 #. translators: %s: name of the item that has been reset, for example "Cache"
-#: admin/partials/DashboardSummary.php:75 admin/partials/ListTableLogs.php:20
+#: admin/partials/DashboardSummary.php:75 admin/partials/ListTableLogs.php:29
 #: admin/SystemPluginAdmin.php:1637 admin/SystemPluginAdmin.php:1659
 #: admin/SystemPluginAdmin.php:2719 includes/system/Data.php:89
 msgid "Events log"
@@ -932,8 +932,8 @@ msgstr "Mises à jour automatiques de %s désactivés dans les réglages"
 msgid "All automatic updates are deactivated by WordPress configuration"
 msgstr "Les mises à jour automatiques sont désactivées par la configuration de WordPress"
 
-#: admin/partials/DashboardVersions.php:55 includes/system/Logger.php:546
-#: includes/system/Logger.php:626
+#: admin/partials/DashboardVersions.php:55 includes/system/Logger.php:583
+#: includes/system/Logger.php:663
 msgid "Warning"
 msgstr "Avertissement"
 
@@ -943,8 +943,8 @@ msgstr "Avertissement"
 msgid "This version of %s is not production-ready. It is a development preview. Use it at your own risk!"
 msgstr "Cette version de %s n’est pas destinée à être mise en production. Il s’agit d’une « development preview ». Utilisez-la à vos risques et périls !"
 
-#: admin/partials/DashboardVersions.php:58 includes/system/Logger.php:552
-#: includes/system/Logger.php:632
+#: admin/partials/DashboardVersions.php:58 includes/system/Logger.php:589
+#: includes/system/Logger.php:669
 msgid "Information"
 msgstr "Information"
 
@@ -1812,7 +1812,7 @@ msgstr "Cochez cette case pour importer ces réglages dans %s. Notez qu’ils re
 #: admin/partials/FormImportConfiguration.php:42
 #: admin/partials/ListTableStations.php:20 admin/SystemPluginAdmin.php:1620
 #: includes/classes/ListTableMaps.php:165 includes/classes/MapHelper.php:422
-#: includes/classes/SystemSiteHealth.php:195
+#: includes/classes/SystemSiteHealth.php:277
 msgid "Stations"
 msgstr "Stations"
 
@@ -1883,6 +1883,19 @@ msgstr "Nombre de lignes à afficher"
 #: admin/partials/ListTableStationsBottom.php:21
 msgid "Apply"
 msgstr "Appliquer"
+
+#: admin/partials/ListTableLogs.php:30 admin/partials/ListTableLogs.php:35
+msgid "Support report"
+msgstr "Rapport d’assistance"
+
+#: admin/partials/ListTableLogs.php:34
+msgid "This report can be pasted in a support request. It holds no key, token, station name, address or e-mail, and nothing is sent anywhere: it is only displayed here."
+msgstr "Ce rapport peut être collé dans une demande d’assistance. Il ne contient ni clé, ni jeton, ni nom de station, ni adresse, ni e-mail, et rien n’est envoyé nulle part : il est seulement affiché ici."
+
+#: admin/partials/ListTableLogs.php:37 includes/classes/MapHelper.php:344
+#: includes/classes/Module.php:684
+msgid "Copy"
+msgstr "Copier"
 
 #: admin/partials/ListTableLogsTop.php:15
 msgid "Filter systems to display"
@@ -3989,7 +4002,7 @@ msgid "no name"
 msgstr "sans nom"
 
 #. translators: %s: name of the PHP constant
-#: functions.php:1098
+#: functions.php:1120
 #, php-format
 msgid "Defined in wp-config.php (%s): change it in that file."
 msgstr "Défini dans wp-config.php (%s) : modifiez-le dans ce fichier."
@@ -4574,10 +4587,6 @@ msgstr "Impossible d’effectuer cette opération."
 #: includes/classes/MapHelper.php:342
 msgid "Shortcode"
 msgstr "Code court"
-
-#: includes/classes/MapHelper.php:344 includes/classes/Module.php:684
-msgid "Copy"
-msgstr "Copier"
 
 #: includes/classes/MapHelper.php:359
 msgid "Back to the maps list"
@@ -5685,130 +5694,158 @@ msgstr "Clé d’authentification"
 msgid "This station is currently shared on"
 msgstr "Cette station est actuellement partagée sur"
 
-#: includes/classes/SystemSiteHealth.php:44
+#: includes/classes/SystemSiteHealth.php:46
 msgid "Information about the plugin for a support request: counts, dates and settings only, no name, identifier, address or credential."
 msgstr "Informations sur l’extension pour une demande de support : uniquement des nombres, des dates et des réglages, aucun nom, identifiant, adresse ni identifiant de connexion."
 
-#: includes/classes/SystemSiteHealth.php:60
-#: includes/classes/SystemSiteHealth.php:80
+#: includes/classes/SystemSiteHealth.php:62
+#: includes/classes/SystemSiteHealth.php:82
 msgid "Weather Station data are up to date"
 msgstr "Les données de Weather Station sont à jour"
 
-#: includes/classes/SystemSiteHealth.php:83
+#: includes/classes/SystemSiteHealth.php:85
 msgid "Every station has been refreshed recently."
 msgstr "Toutes les stations ont été actualisées récemment."
 
-#: includes/classes/SystemSiteHealth.php:88
+#: includes/classes/SystemSiteHealth.php:90
 msgid "The warning about late data is turned off in the settings of the plugin."
 msgstr "L’avertissement de données en retard est désactivé dans les réglages de l’extension."
 
-#: includes/classes/SystemSiteHealth.php:114
+#: includes/classes/SystemSiteHealth.php:116
 msgid "Weather Station data are late"
 msgstr "Les données de Weather Station sont en retard"
 
 #. translators: 1: number of stations, 2: number of minutes, 3: names of the stations
-#: includes/classes/SystemSiteHealth.php:118
+#: includes/classes/SystemSiteHealth.php:120
 #, php-format
 msgid "%1$d station has not been refreshed for more than %2$d minutes: %3$s."
 msgid_plural "%1$d stations have not been refreshed for more than %2$d minutes: %3$s."
 msgstr[0] "%1$d station n’a pas été actualisée depuis plus de %2$d minutes : %3$s."
 msgstr[1] "%1$d stations n’ont pas été actualisées depuis plus de %2$d minutes : %3$s."
 
-#: includes/classes/SystemSiteHealth.php:121
+#: includes/classes/SystemSiteHealth.php:123
 msgid "WP-Cron is disabled by the configuration of this site: a task of your server must call wp-cron.php regularly, otherwise the plugin cannot collect data."
 msgstr "WP-Cron est désactivé par la configuration de ce site : une tâche de votre serveur doit appeler wp-cron.php régulièrement, sinon l’extension ne peut pas collecter de données."
 
-#: includes/classes/SystemSiteHealth.php:124
+#: includes/classes/SystemSiteHealth.php:126
 msgid "Open the scheduled tasks of Weather Station"
 msgstr "Ouvrir les tâches planifiées de Weather Station"
 
-#: includes/classes/SystemSiteHealth.php:138
-#: includes/classes/SystemSiteHealth.php:258
+#: includes/classes/SystemSiteHealth.php:140
+#: includes/classes/SystemSiteHealth.php:326
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/classes/SystemSiteHealth.php:138
-#: includes/classes/SystemSiteHealth.php:258
+#: includes/classes/SystemSiteHealth.php:140
+#: includes/classes/SystemSiteHealth.php:326
 msgid "No"
 msgstr "Non"
 
 #: includes/classes/SystemSiteHealth.php:164
+msgid "connected"
+msgstr "connecté"
+
+#: includes/classes/SystemSiteHealth.php:165
+msgid "not connected"
+msgstr "non connecté"
+
+#: includes/classes/SystemSiteHealth.php:166
+msgid "own keys"
+msgstr "clés propres"
+
+#: includes/classes/SystemSiteHealth.php:167
+msgid "shared key of the plugin"
+msgstr "clé partagée de l’extension"
+
+#: includes/classes/SystemSiteHealth.php:168
+msgid "key set"
+msgstr "clé renseignée"
+
+#: includes/classes/SystemSiteHealth.php:169
+msgid "no key"
+msgstr "aucune clé"
+
+#: includes/classes/SystemSiteHealth.php:246
 msgid "Version"
 msgstr "Version"
 
-#: includes/classes/SystemSiteHealth.php:165
+#: includes/classes/SystemSiteHealth.php:247
 msgid "Advanced mode"
 msgstr "Mode avancé"
 
-#: includes/classes/SystemSiteHealth.php:166
+#: includes/classes/SystemSiteHealth.php:248
 msgid "Multisite"
 msgstr "Multisite"
 
-#: includes/classes/SystemSiteHealth.php:181
+#: includes/classes/SystemSiteHealth.php:263
 msgid "Unknown type"
 msgstr "Type inconnu"
 
-#: includes/classes/SystemSiteHealth.php:200
+#: includes/classes/SystemSiteHealth.php:282
 msgid "Stations by type"
 msgstr "Stations par type"
 
-#: includes/classes/SystemSiteHealth.php:201
+#: includes/classes/SystemSiteHealth.php:283
 msgid "Public stations"
 msgstr "Stations publiques"
 
-#: includes/classes/SystemSiteHealth.php:202
+#: includes/classes/SystemSiteHealth.php:284
 msgid "Stations which share their data (feeds, services)"
 msgstr "Stations qui partagent leurs données (flux, services)"
 
-#: includes/classes/SystemSiteHealth.php:203
+#: includes/classes/SystemSiteHealth.php:285
 msgid "Most recent refresh of a station (UTC)"
 msgstr "Actualisation la plus récente d’une station (UTC)"
 
-#: includes/classes/SystemSiteHealth.php:204
+#: includes/classes/SystemSiteHealth.php:286
 msgid "Oldest last refresh of a station (UTC)"
 msgstr "Dernière actualisation la plus ancienne d’une station (UTC)"
 
-#: includes/classes/SystemSiteHealth.php:222
-msgid "Connected services and keys set"
-msgstr "Services connectés et clés renseignées"
+#: includes/classes/SystemSiteHealth.php:289
+msgid "Services: connection and keys"
+msgstr "Services : connexion et clés"
 
-#: includes/classes/SystemSiteHealth.php:226
+#: includes/classes/SystemSiteHealth.php:293
 msgid "WP-Cron disabled by the configuration"
 msgstr "WP-Cron désactivé par la configuration"
 
-#: includes/classes/SystemSiteHealth.php:242
+#: includes/classes/SystemSiteHealth.php:309
 msgid "Scheduled jobs of the plugin"
 msgstr "Tâches planifiées de l’extension"
 
-#: includes/classes/SystemSiteHealth.php:243
+#: includes/classes/SystemSiteHealth.php:310
 msgid "Jobs more than 15 minutes late"
 msgstr "Tâches en retard de plus de 15 minutes"
 
-#: includes/classes/SystemSiteHealth.php:253
+#: includes/classes/SystemSiteHealth.php:320
 msgid "Last 200 entries of the events log, by level"
 msgstr "200 dernières entrées du journal des évènements, par niveau"
 
-#: includes/classes/SystemSiteHealth.php:254
+#: includes/classes/SystemSiteHealth.php:321
 msgid "Level of the events log"
 msgstr "Niveau du journal des évènements"
 
-#: includes/classes/SystemSiteHealth.php:257
+#: includes/classes/SystemSiteHealth.php:322
+msgid "Last errors of the events log (masked)"
+msgstr "Dernières erreurs du journal des évènements (masquées)"
+
+#: includes/classes/SystemSiteHealth.php:325
 msgid "Retention of the history (weeks, 0 = unlimited)"
 msgstr "Conservation de l’historique (semaines, 0 = illimitée)"
 
-#: includes/classes/SystemSiteHealth.php:258
+#: includes/classes/SystemSiteHealth.php:326
 msgid "Caches: frontend, backend"
 msgstr "Caches : public, administration"
 
-#: includes/classes/SystemSiteHealth.php:259
+#: includes/classes/SystemSiteHealth.php:327
 msgid "Limits (requests per minute: controls, feeds; cache entries per hour)"
 msgstr "Limites (requêtes par minute : contrôles, flux ; entrées de cache par heure)"
 
-#: includes/classes/SystemSiteHealth.php:260
+#: includes/classes/SystemSiteHealth.php:328
 msgid "Partial translation"
 msgstr "Traduction partielle"
 
-#: includes/classes/SystemSiteHealth.php:261
+#: includes/classes/SystemSiteHealth.php:329
 msgid "Personal data masked in the events log"
 msgstr "Données personnelles masquées dans le journal des évènements"
 
@@ -7497,31 +7534,31 @@ msgstr "Votre installation de WordPress ne respecte pas les exigences minimales 
 msgid "Plugin requirements"
 msgstr "Prérequis techniques pour l’extension"
 
-#: includes/system/Logger.php:534 includes/system/Logger.php:614
+#: includes/system/Logger.php:571 includes/system/Logger.php:651
 msgid "Emergency"
 msgstr "Urgence"
 
-#: includes/system/Logger.php:537 includes/system/Logger.php:617
+#: includes/system/Logger.php:574 includes/system/Logger.php:654
 msgid "Alert"
 msgstr "Alerte"
 
-#: includes/system/Logger.php:540 includes/system/Logger.php:620
+#: includes/system/Logger.php:577 includes/system/Logger.php:657
 msgid "Critical error"
 msgstr "Erreur critique"
 
-#: includes/system/Logger.php:543 includes/system/Logger.php:623
+#: includes/system/Logger.php:580 includes/system/Logger.php:660
 msgid "Error"
 msgstr "Erreur"
 
-#: includes/system/Logger.php:549 includes/system/Logger.php:629
+#: includes/system/Logger.php:586 includes/system/Logger.php:666
 msgid "Notice"
 msgstr "Notification"
 
-#: includes/system/Logger.php:555 includes/system/Logger.php:635
+#: includes/system/Logger.php:592 includes/system/Logger.php:672
 msgid "Debug information"
 msgstr "Information de déboggage"
 
-#: includes/system/Logger.php:558 includes/system/Logger.php:638
+#: includes/system/Logger.php:595 includes/system/Logger.php:675
 #: includes/traits/DataOutput.php:12415
 #: includes/traits/DataTypeDescription.php:1065
 msgid "Unknown"
@@ -13216,6 +13253,9 @@ msgstr "Vous n’êtes pas autorisé à faire cela."
 #: public/SystemPluginFrontend.php:442
 msgid "File is accessible and its format seems good."
 msgstr "Le fichier est accessible et son format semble correct."
+
+#~ msgid "Connected services and keys set"
+#~ msgstr "Services connectés et clés renseignées"
 
 #, php-format
 #~ msgid "To date, %1$s users rated %2$s and awarded it %3$s stars out of 5."
