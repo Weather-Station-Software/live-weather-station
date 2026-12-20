@@ -129,7 +129,6 @@ class Admin {
     public function enqueue_styles() {
         wp_enqueue_style('lws-admin');
         wp_enqueue_style('lws-public');
-        //wp_enqueue_style('thickbox');
         live_weather_station_font_awesome(true);
         wp_enqueue_style('lws-weather-icons');
         wp_enqueue_style('lws-weather-icons-wind');
@@ -166,9 +165,8 @@ class Admin {
         live_weather_station_register_script('lws-steelseries', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/steelseries.min.js', array('lws-tween'));
         live_weather_station_register_script('lws-radarchart', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/radarchart.min.js', array('lws-d3'));
         live_weather_station_register_script('lws-bilinechart', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/bilinechart.min.js', array('lws-nvd3'));
-        live_weather_station_register_script('lws-scale-radial', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/d3-scale-radial.min.js');
-        live_weather_station_register_script('lws-windrose', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/windrose.min.js', array('lws-d3', 'lws-scale-radial'));
-        live_weather_station_register_script('lws-windrose-debug', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/windrose.js', array('lws-d3', 'lws-scale-radial'));
+        live_weather_station_register_script('lws-scale-radial', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/d3-scale-radial.min.js', array('lws-d4'));
+        live_weather_station_register_script('lws-windrose', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/windrose.min.js', array('lws-d3', 'lws-d4', 'lws-scale-radial'));
         wp_register_script('lws-clipboard', false, array('clipboard', 'jquery'), LIVE_WEATHER_STATION_VERSION, false); // the copy of clipboard.js shipped with WordPress is used (the plugin no longer bundles its own)
         live_weather_station_register_script('lws-raphael', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/raphael.min.js', array('jquery'));
         live_weather_station_register_script('lws-justgage', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/justgage.min.js', array('lws-raphael'));
@@ -196,7 +194,6 @@ class Admin {
     public function enqueue_scripts() {
         wp_enqueue_script('lws-admin');
         live_weather_station_font_awesome(true);
-        //wp_enqueue_script('thickbox');
     }
 
     /**
@@ -217,7 +214,6 @@ class Admin {
         add_settings_section('lws_tasks_section', null, array($this, 'tasks_section_callback'), 'lws_tasks');
         $this->init_system_settings();
         $this->init_display_settings();
-        $this->init_styles_settings();
         $this->init_thresholds_settings();
         $this->init_history_settings();
     }
@@ -259,7 +255,7 @@ class Admin {
             }
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the page slug only decides whether notices are displayed on the plugin screens, nothing is changed.
-        $plugin_screen = isset($_GET['page']) && strpos(sanitize_key($_GET['page']), 'lws-') === 0;
+        $plugin_screen = isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'lws-') === 0;
         if (($plugin_screen || (isset($GLOBALS['pagenow']) && $GLOBALS['pagenow'] === 'index.php')) && self::netatmo_uses_shared_keys()) {
             $s = '<strong>' . esc_html__('This site still uses the Netatmo key provided by the plugin.', 'live-weather-station') . '</strong> ';
             $s .= esc_html__('This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
@@ -354,7 +350,6 @@ class Admin {
     }
 
     public function general_section_callback() {
-        //echo '<p>General.</p>';
     }
 
     public function services_section_callback() {
@@ -393,8 +388,7 @@ class Admin {
     }
 
     public function tasks_section_callback() {
-        $h = '';//InlineHelp::get(15, __('You can find help on these maintenance operations on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . esc_html__('Here, you can view all scheduled tasks, force their execution or reschedule them.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . esc_html__('Here, you can view all scheduled tasks, force their execution or reschedule them.', 'live-weather-station') . '</p>';
     }
 
     /**
@@ -562,10 +556,6 @@ class Admin {
             array($this, 'lws_display_windsemantics_callback'), 'lws_display', 'lws_display_section',
             array(__('Semantics of the icon representing the wind direction in widgets.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_windsemantics', array('sanitize_callback' => 'sanitize_text_field'));
-        /*add_settings_field('lws_display_anglesemantics', __('Angle semantics', 'live-weather-station'),
-            array($this, 'lws_display_anglesemantics_callback'), 'lws_display', 'lws_display_section',
-            array(__('Semantics of the angle direction in graphs and charts.', 'live-weather-station')));
-        register_setting('lws_display', 'lws_display_anglesemantics');*/
         add_settings_field('lws_display_moonicons', __('Moon icon set', 'live-weather-station'),
             array($this, 'lws_display_moonicons_callback'), 'lws_display', 'lws_display_section',
             array(__('Type of icons to illustrate moon age and phase in widgets.', 'live-weather-station')));
@@ -575,20 +565,6 @@ class Admin {
             array());
         register_setting('lws_display', 'lws_system_frontend_style', array('sanitize_callback' => 'sanitize_text_field'));
     }
-
-    /**
-     * Initializes system fields.
-     *
-     * @since 3.6.0
-     */
-    public function init_styles_settings() {
-        /*add_settings_field('lws_chart_styles_area_opacity', __('Opacity', 'live-weather-station'),
-            array($this, 'lws_chart_styles_area_opacity_callback'), 'lws_chart_styles', 'lws_chart_styles_section',
-            array(__('Semantics of the icon representing the wind direction in widgets.', 'live-weather-station')));
-        register_setting('lws_chart_styles', 'lws_chart_styles_area_opacity');*/
-
-    }
-
 
     /**
      * Initializes thresholds fields.
@@ -1206,16 +1182,6 @@ class Admin {
      * Renders the interface elements for the corresponding field.
      *
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
-     * @since 3.5.0
-     */
-    public function lws_display_anglesemantics_callback($args) {
-        echo $this->field_radio($this->get_windsemantics_array(), get_option('live_weather_station_angle_semantics'), 'lws_display_anglesemantics', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
-    }
-
-    /**
-     * Renders the interface elements for the corresponding field.
-     *
-     * @param array $args An array of arguments which first element is the description to be displayed next to the control.
      * @since 3.0.0
      */
     public function lws_display_moonicons_callback($args) {
@@ -1284,9 +1250,6 @@ class Admin {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- the only caller, check_options(), has already verified the nonce of the posted section with wp_verify_nonce() before calling this method.
         $result = true;
         $this->reload = false;
-        if ($section == 'styles') {
-            // TODO
-        }
         if ($section == 'display') {
             if (array_key_exists('submit', $_POST)) {
                 update_option('live_weather_station_unit_temperature', $this->posted_int('lws_display_temperature_unit'));
@@ -1299,7 +1262,6 @@ class Admin {
                 update_option('live_weather_station_unit_rain_snow', $this->posted_int('lws_display_rain_snow_unit'));
                 update_option('live_weather_station_measure_only', (!array_key_exists('lws_display_viewing_options', $_POST) ? 1 : 0));
                 update_option('live_weather_station_wind_semantics', $this->posted_int('lws_display_windsemantics'));
-                //update_option('live_weather_station_angle_semantics', (int)$_POST['lws_display_anglesemantics']);
                 update_option('live_weather_station_moon_icons', $this->posted_int('lws_display_moonicons'));
                 update_option('live_weather_station_min_max_mode', (array_key_exists('lws_display_minmax', $_POST) ? 1 : 0));
                 update_option('live_weather_station_obsolescence', $this->posted_int('lws_display_obsolescence'));
@@ -1607,8 +1569,8 @@ class Admin {
         $icon_svg = SVG::get_base64_menu_icon();
         $manage_options_cap = $this->get_manage_options_cap();
         if (LIVE_WEATHER_STATION_REQUIREMENTS_OK) {
-            $count = Notifier::count();
-            if ($count > 0 && (bool)get_option('live_weather_station_advanced_mode')) {
+            $count = (bool)get_option('live_weather_station_advanced_mode') ? Notifier::count() : 0;
+            if ($count > 0) {
                 $bubble = ' <span class="lws-notification count-' . $count . '"><span class="plugin-count">' . number_format_i18n($count) . '</span></span>';
             }
             else {
@@ -1858,7 +1820,7 @@ class Admin {
                                 $station = $this->get_station_information_by_guid($id);
                             }
                             else {
-                                $station = $this->get_wlink_station();
+                                $station = $this->get_wflw_station();
                             }
                             $countries = $this->get_country_names();
                             $error = 0;
@@ -2351,7 +2313,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now runs in simplified mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now runs in simplified mode.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2371,7 +2333,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now runs in extended mode.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2391,7 +2353,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now displays its data in the metric system.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now displays its data in the metric system.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2411,7 +2373,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now displays its data in the imperial system.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now displays its data in the imperial system.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2433,7 +2395,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s no longer uses partial translations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station no longer uses partial translations.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2455,7 +2417,7 @@ class Admin {
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now uses a partial translation.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now uses a partial translation.');
         } else {
-            wp_die('NOPE');
+            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }
     }
 
@@ -2745,7 +2707,7 @@ class Admin {
         }
         
         // Credentials are excluded from the export unless explicitly requested (same nonce, no other way to get them).
-        $include_credentials = (isset($_GET['include-credentials']) && $_GET['include-credentials'] === '1');
+        $include_credentials = (isset($_GET['include-credentials']) && is_string($_GET['include-credentials']) && wp_unslash($_GET['include-credentials']) === '1');
         ProcessManager::register('ConfigurationExporter', array('include_credentials' => $include_credentials));
         $message = __('Configuration export has been launched. You will be notified by email of the end of treatment.', 'live-weather-station');
         add_settings_error('lws_nonce_success', 200, $message, 'updated');
@@ -2949,18 +2911,9 @@ class Admin {
         if (array_key_exists('reconnect', $_POST)) {
             $action = 'reconnect';
         }
-        $login = '';
-        if (array_key_exists('login', $_POST)) {
-            $login = sanitize_email(wp_unslash($_POST['login']));  // Could be email for some services
-        }
         $apikey = '';
         if (array_key_exists('apikey', $_POST)) {
             $apikey = sanitize_text_field(wp_unslash($_POST['apikey']));
-        }
-        $password = '';
-        if (array_key_exists('password', $_POST)) {
-            // Raw value (never printed, only sent to the service): sanitize_text_field() would alter a password containing <, > or %xx.
-            $password = (is_string($_POST['password']) ? wp_unslash($_POST['password']) : ''); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a password must not be altered by sanitize_text_field().
         }
         $key = '';
         if (array_key_exists('key', $_POST)) {
@@ -3280,7 +3233,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No station to remove.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No station to remove.', 'live-weather-station'), 'error');
             Logger::error('Security', null, null, null, null, null, null, 'An attempt was made to remove a station without ID.');
         }
     }
@@ -3356,7 +3309,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No configuration file to import.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No configuration file to import.', 'live-weather-station'), 'error');
             Logger::error('Security', null, null, null, null, null, null, 'An attempt was made to import a configuration without ID.');
         }
     }
@@ -3386,7 +3339,7 @@ class Admin {
                     Logger::notice($this->service, null, null, null, null, null, null, 'The file has been correctly added.');
                 }
                 else {
-                    $message = __('Unable to add this file: ', 'live-weather-station') . esc_html($success['error']);
+                    $message = sprintf(/* translators: %s: reason why the file could not be added */ __('Unable to add this file: %s', 'live-weather-station'), esc_html($success['error']));
                     add_settings_error('lws_nonce_error', 403, $message, 'error');
                     Logger::error($this->service, null, null, null, null, null, null, 'Unable to add this file: ' . $success['error']);
                 }
@@ -3452,7 +3405,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No map to remove.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No map to remove.', 'live-weather-station'), 'error');
             Logger::error('Security', null, null, null, null, null, null, 'An attempt was made to remove a map without ID.');
         }
     }
@@ -3567,7 +3520,7 @@ class Admin {
     }
 
     /**
-     * First getting of data for WetaherFlow station.
+     * First getting of data for WeatherFlow station.
      *
      * @since 3.3.0
      */
@@ -3578,7 +3531,7 @@ class Admin {
     }
 
     /**
-     * First getting of data for WetaherFlow station.
+     * First getting of data for WeatherFlow station.
      *
      * @since 3.8.0
      */
@@ -3640,10 +3593,10 @@ class Admin {
      */
     protected function disconnect_bloomsky($delete=true) {
         self::init_bloomsky_options();
-        Logger::notice('Authentication', 'BloomSky', null, null, null, null, null, 'Correctly disconnected from service.');
+        Logger::notice('Authentication', 'Bloomsky', null, null, null, null, null, 'Correctly disconnected from service.');
         if ($delete) {
             $this->clear_all_bsky_stations();
-            Logger::notice('Backend', 'BloomSky', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'Bloomsky', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -3680,7 +3633,7 @@ class Admin {
         Logger::notice('Authentication', 'Ambient', null, null, null, null, null, 'Correctly disconnected from service.');
         if ($delete) {
             $this->clear_all_ambt_stations();
-            Logger::notice('Backend', 'Ambient', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'Ambient', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -3861,7 +3814,7 @@ class Admin {
             return;
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only the page is read, to show the notice on the plugin settings.
-        if (!isset($_GET['page']) || $_GET['page'] !== 'lws-settings') {
+        if (!isset($_GET['page']) || !is_string($_GET['page']) || sanitize_key(wp_unslash($_GET['page'])) !== 'lws-settings') {
             return;
         }
         delete_transient($key);
@@ -3889,7 +3842,7 @@ class Admin {
         Logger::notice('Authentication', 'Netatmo', null, null, null, null, null, 'Correctly disconnected from service.');
         if ($delete) {
             $this->clear_all_netatmo_stations();
-            Logger::notice('Backend', 'Netatmo', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'Netatmo', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -3903,7 +3856,7 @@ class Admin {
         Logger::notice('Authentication', 'Netatmo', null, null, null, null, null, 'Correctly disconnected from service.');
         if ($delete) {
             $this->clear_all_netatmo_hc_stations();
-            Logger::notice('Backend', 'Netatmo', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'Netatmo', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -3939,7 +3892,7 @@ class Admin {
         if ($delete) {
             $this->clear_all_owm_stations();
             $this->clear_all_owm_id_stations();
-            Logger::notice('Backend', 'OpenWeatherMap', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'OpenWeatherMap', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -4031,7 +3984,7 @@ class Admin {
         Logger::notice('Authentication', 'Weather Underground', null, null, null, null, null, 'Correctly disconnected from service.');
         if ($delete) {
             $this->clear_all_wug_id_stations();
-            Logger::notice('Backend', 'Weather Underground', null, null, null, null, null, 'All stations have been remove from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
+            Logger::notice('Backend', 'Weather Underground', null, null, null, null, null, 'All stations have been removed from ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.');
         }
     }
 
@@ -4151,7 +4104,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No station to add.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No station to add.', 'live-weather-station'), 'error');
             Logger::error('Security', 'Netatmo', null, null, null, null, null, 'An attempt was made to add a station without ID.');
         }
     }
@@ -4209,7 +4162,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No station to add.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No station to add.', 'live-weather-station'), 'error');
             Logger::error('Security', 'Bloomsky', null, null, null, null, null, 'An attempt was made to add a station without ID.');
         }
     }
@@ -4264,7 +4217,7 @@ class Admin {
                 }
                 if (array_key_exists('loc_latitude', $_POST) &&
                     array_key_exists('loc_longitude', $_POST)) {
-                    if (is_numeric($_POST['loc_latitude']) && is_numeric($_POST['loc_longitude'])) {
+                    if (is_numeric(wp_unslash($_POST['loc_latitude'])) && is_numeric(wp_unslash($_POST['loc_longitude']))) {
                         $station['loc_latitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_latitude']));
                         $station['loc_longitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_longitude']));
                         if ($station['loc_latitude'] < -90 || $station['loc_latitude'] > 90) {
@@ -4342,7 +4295,7 @@ class Admin {
             }
         }
         else {
-            add_settings_error('lws_nonce_error', 403, 'No station to add.', 'error');
+            add_settings_error('lws_nonce_error', 403, __('No station to add.', 'live-weather-station'), 'error');
             Logger::error('Security', 'Ambient', null, null, null, null, null, 'An attempt was made to add a station without ID.');
         }
     }
@@ -4402,7 +4355,7 @@ class Admin {
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add located station.');
-            return;
+            return array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
         }
         
         // Verify the security token before any input processing or remote call
@@ -4443,7 +4396,7 @@ class Admin {
             }
             if (array_key_exists('loc_latitude', $_POST) &&
                 array_key_exists('loc_longitude', $_POST)) {
-                if (is_numeric($_POST['loc_latitude']) && is_numeric($_POST['loc_longitude'])) {
+                if (is_numeric(wp_unslash($_POST['loc_latitude'])) && is_numeric(wp_unslash($_POST['loc_longitude']))) {
                     $station['loc_latitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_latitude']));
                     $station['loc_longitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_longitude']));
                     if ($station['loc_latitude'] < -90 || $station['loc_latitude'] > 90) {
@@ -4545,9 +4498,6 @@ class Admin {
                 Logger::critical('Security', 'OpenWeatherMap', $station_id, $station_name, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
                 Logger::error($this->service, 'OpenWeatherMap', $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
-        }
-        else {
-            $result['error'] = $error;
         }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
@@ -4688,9 +4638,6 @@ class Admin {
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
         }
-        else {
-            $result['error'] = $error;
-        }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
         }
@@ -4821,9 +4768,6 @@ class Admin {
                 Logger::critical('Security', null, $station_id, $station_name, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
-        }
-        else {
-            $result['error'] = $error;
         }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
@@ -4973,9 +4917,6 @@ class Admin {
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
         }
-        else {
-            $result['error'] = $error;
-        }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
         }
@@ -5124,9 +5065,6 @@ class Admin {
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
         }
-        else {
-            $result['error'] = $error;
-        }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
         }
@@ -5266,9 +5204,6 @@ class Admin {
                 Logger::critical('Security', null, $station_id, $station_name, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
-        }
-        else {
-            $result['error'] = $error;
         }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;
@@ -5427,9 +5362,6 @@ class Admin {
                 Logger::critical('Security', null, $station_id, $station_name, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
                 Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
             }
-        }
-        else {
-            $result['error'] = $error;
         }
         if (!array_key_exists('guid', $station)) {
             $station['guid'] = 0;

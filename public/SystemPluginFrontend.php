@@ -69,10 +69,12 @@ class Frontend {
 	/**
 	 * Enqueues the scripts for the public-front side of the site.
 	 *
+	 * No public script is enqueued globally: every script is registered, then enqueued on demand when rendering
+	 * shortcodes. The method is kept because SystemPluginCore still hooks it on wp_enqueue_scripts.
+	 *
 	 * @since 1.0.0
 	 */
 	public function enqueue_scripts() {
-		//wp_enqueue_script('lws-public');
 	}
 
     /**
@@ -100,14 +102,13 @@ class Frontend {
      * @since 1.0.0
      */
     public function register_scripts() {
-        live_weather_station_register_script('lws-public', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/live-weather-station-public.min.js');
         live_weather_station_register_script('lws-lcd', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/lws-lcd.min.js', array('jquery'));
         live_weather_station_register_script('lws-tween', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/tween.min.js');
         live_weather_station_register_script('lws-steelseries', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/steelseries.min.js', array('lws-tween'));
         live_weather_station_register_script('lws-radarchart', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/radarchart.min.js', array('lws-d3'));
         live_weather_station_register_script('lws-bilinechart', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/bilinechart.min.js', array('lws-nvd3'));
-        live_weather_station_register_script('lws-scale-radial', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/d3-scale-radial.min.js', array('lws-d3'));
-        live_weather_station_register_script('lws-windrose', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/windrose.min.js', array('lws-d3', 'lws-scale-radial'));
+        live_weather_station_register_script('lws-scale-radial', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/d3-scale-radial.min.js', array('lws-d4'));
+        live_weather_station_register_script('lws-windrose', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/windrose.min.js', array('lws-d3', 'lws-d4', 'lws-scale-radial'));
         wp_register_script('lws-clipboard', false, array('clipboard', 'jquery'), LIVE_WEATHER_STATION_VERSION, false); // the copy of clipboard.js shipped with WordPress is used (the plugin no longer bundles its own)
         live_weather_station_register_script('lws-raphael', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/raphael.min.js', array('jquery'));
         live_weather_station_register_script('lws-justgage', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/justgage.min.js', array('lws-raphael'));
@@ -514,9 +515,5 @@ class Frontend {
      */
     private function lws_rate_limit($action) {
         live_weather_station_public_rate_limit($action);
-    }
-
-    public static function lws_widget_callback() {
-        exit ('D O N E !');
     }
 }
