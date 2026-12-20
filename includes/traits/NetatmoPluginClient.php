@@ -59,6 +59,9 @@ trait Client {
         $access_token = get_option('live_weather_station_netatmo_access_token');
         $this->last_netatmo_error = '';
         $this->last_netatmo_warning = '';
+        if ($refresh_token != '' && $access_token != '' && $this->netatmo_backoff_skip()) {
+            return false;
+        }
         if ($refresh_token != '' && $access_token != '') {
             if (!isset($this->netatmo_client)) {
                 $config = array();
@@ -79,6 +82,7 @@ trait Client {
                         update_option('live_weather_station_netatmo_refresh_token', $this->netatmo_client->getRefreshToken());
                         update_option('live_weather_station_netatmo_access_token', $this->netatmo_client->getAccessToken()['access_token']);
                         update_option('live_weather_station_netatmo_connected', 1);
+                        $this->netatmo_backoff_clear();
                         if (isset($config)) {
                             if (array_key_exists('access_token', $config)) {
                                 if ($config['access_token'] != $this->netatmo_client->getAccessToken()['access_token']) {
@@ -101,6 +105,10 @@ trait Client {
                 }
             }
             catch (\Throwable $ex) {
+                if ($this->netatmo_is_rate_limited($ex)) {
+                    $this->netatmo_backoff_start($ex);
+                    return false;
+                }
                 switch ($ex->getCode()) {
                     case 2:
                     case 23:
@@ -152,6 +160,9 @@ trait Client {
         $access_token = get_option('live_weather_station_netatmo_access_token');
         $this->last_netatmo_error = '';
         $this->last_netatmo_warning = '';
+        if ($refresh_token != '' && $access_token != '' && $this->netatmo_backoff_skip()) {
+            return array();
+        }
         if ($refresh_token != '' && $access_token != '') {
             if (!isset($this->netatmo_client)) {
                 $config = array();
@@ -175,6 +186,7 @@ trait Client {
                         update_option('live_weather_station_netatmo_refresh_token', $this->netatmo_client->getRefreshToken());
                         update_option('live_weather_station_netatmo_access_token', $this->netatmo_client->getAccessToken()['access_token']);
                         update_option('live_weather_station_netatmo_connected', 1);
+                        $this->netatmo_backoff_clear();
                         if (isset($config)) {
                             if (array_key_exists('access_token', $config)) {
                                 if ($config['access_token'] != $this->netatmo_client->getAccessToken()['access_token']) {
@@ -200,6 +212,10 @@ trait Client {
                 }
             }
             catch (\Throwable $ex) {
+                if ($this->netatmo_is_rate_limited($ex)) {
+                    $this->netatmo_backoff_start($ex);
+                    return array();
+                }
                 switch ($ex->getCode()) {
                     case 2:
                     case 23:
