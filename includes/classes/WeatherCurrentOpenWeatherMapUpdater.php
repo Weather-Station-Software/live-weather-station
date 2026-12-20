@@ -2,10 +2,6 @@
 
 namespace WeatherStation\SDK\OpenWeatherMap\Plugin;
 
-use WeatherStation\System\Logs\Logger;
-use WeatherStation\SDK\Generic\Plugin\Ephemeris\Computer as Ephemeris_Computer;
-use WeatherStation\SDK\Generic\Plugin\Weather\Index\Computer as Weather_Index_Computer;
-
 /**
  * This class is responsible for all the croned updates from OpenWeatherMap current weather data.
  *

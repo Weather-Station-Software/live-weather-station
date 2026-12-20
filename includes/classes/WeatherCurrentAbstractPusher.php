@@ -181,7 +181,7 @@ abstract class Pusher {
                     }
                 }
                 else {
-                    Logger::warning($this->facility, $this->get_service_name(), null, null, null, null, 0, 'Quota manager has forbidden to post data.');
+                    Logger::warning($this->facility, $this->get_service_name(), $sid, $sname, null, null, 0, 'Quota manager has forbidden to post data.');
                 }
 
             }

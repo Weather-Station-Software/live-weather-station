@@ -3,7 +3,6 @@
 namespace WeatherStation\System\Plugin;
 
 use WeatherStation\System\Logs\Logger;
-use WeatherStation\System\Quota\Quota;
 use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\URL\Handling as Url;
 use WeatherStation\DB\Storage as Storage;

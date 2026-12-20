@@ -30,7 +30,7 @@ class HCInitiator {
     }
 
     /**
-     * Detect the Netatmo stations.
+     * Detect the Netatmo Healthy Home Coach stations.
      *
      * @return array An array containing stations details.
      *

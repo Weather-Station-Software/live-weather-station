@@ -36,9 +36,6 @@ class Pusher extends Abstract_Pusher {
     protected function process_data($data) {
         $result = array();
         $result['dateutc'] = gmdate('Y-m-d H:i:s', time()-60);
-        /*if (array_key_exists('timestamp', $data)) {
-            $result['dateutc'] = $data['timestamp'];
-        }*/
         if (array_key_exists('pressure', $data)) {
             $result['baromin'] = $this->get_pressure($data['pressure'], 1);
         }
@@ -136,11 +133,7 @@ class Pusher extends Abstract_Pusher {
      * @since   2.5.0
      */
     protected function process_result($content, $station) {
-        $response = $content['response'];
-        if ($response['code'] != 200) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is cleaned by sanitize_remote_message() (sanitize_text_field, 200 characters) and the exception is caught in WeatherCurrentAbstractPusher::push_data(), which logs it or returns the sanitized text
-            throw new \Exception($this->sanitize_remote_message($response['message']), $response['code']);
-        }
+        // Nothing to do: the HTTP status is already checked by the parent class before this method is called.
     }
 
     /**
