@@ -1,4 +1,19 @@
 #4.0.0 / not released yet
+* Bug fix: the new WeatherFlow station form no longer starts with WeatherLink defaults, and several chart display errors (windrose redraw, radar chart with empty data, LCD canvas state) are fixed.
+* Bug fix: invalid HTML, missing labels and stray characters fixed on several admin screens (settings, connection and station forms), and the Healthy Home Coach link points to dev.netatmo.com.
+* Bug fix: removed a PHP 8.2 deprecation and a broken fallback in the admin list tables, and event texts are now translatable.
+* Bug fix: map popup link hover style, duplicated markers and the OpenWeatherMap overlay script are fixed.
+* Bug fix: Fire widget location and risk background, series labels in the control forms and duplicate field ids are fixed.
+* Bug fix: translation files of every locale are now cleaned up, history log messages are accurate, and Site Health lists the map services connection state.
+* Bug fix: graph cache invalidation for climate graphs and help texts are corrected.
+* Bug fix: history exports no longer drop the last row of each 21-day chunk, and Netatmo history import no longer fails on stations without importable modules.
+* Improvement: removed unused code from the bundled API clients and fixed a PHP 8.1 deprecation in the Netatmo client.
+* Bug fix: gauge and windrose shortcodes with non-standard sizes, aggregated minimum and maximum values, density abbreviation and the settings of non-public stations are fixed.
+* Bug fix: signal level helpers no longer raise a fatal error, wind speed precision in mph and knots, and the area line mode label are fixed.
+* Bug fix: option resets during upgrade no longer overwrite settings, uninstall removes two leftover options, and station type filtering in station lists is fixed.
+* Bug fix: pressure of Realtime and Stickertags stations is computed from altitude, and one failing WeatherLink station no longer stops collection for the others.
+* Security: hardening of stored service credentials and error output.
+* Improvement: readme sharing and external services lists match the services really offered, and the rate limiter handles IPv4-mapped addresses.
 * Improvement: the old direct feed address (…/live-weather-station/generator.php?type=…&station=…) still works: it now redirects to the same feed served by WordPress.
 * Improvement: the admin pages and the dashboard widget are titled "Weather Station" instead of "Weather Station 3".
 * Bug fix: the events log no longer cuts a pre-release version number (4.0.0-beta.1 was shown as 4.0.0-beta.).
