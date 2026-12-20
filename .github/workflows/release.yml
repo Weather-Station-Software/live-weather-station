@@ -60,7 +60,11 @@ jobs:
 
           { echo "## Changelog"; echo; cat /tmp/changelog-section.md; } > /tmp/notes.md
 
+          # Accounts that are never thanked in the notes (space-separated, case-insensitive). Bots are always skipped.
+          MAINTAINERS="jaz-on"
+
           CONTRIBUTORS_FILE=$(mktemp)
+          FORUM_FILE=$(mktemp)
           if [ -n "$PREV_TAG" ]; then
             PREV_DATE=$(git log -1 --format=%cI "$PREV_TAG")
             gh issue list --repo "$GITHUB_REPOSITORY" --state closed --limit 200 \
@@ -71,6 +75,26 @@ jobs:
             jq -r '.[].author.login' /tmp/issues.json >> "$CONTRIBUTORS_FILE"
             gh api "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_REF_NAME" \
               --jq '.commits[].author.login | select(. != null)' >> "$CONTRIBUTORS_FILE"
+
+            # Commenters of the closed issues, and forum threads (wordpress.org support, community forum) linked in them.
+            for N in $(jq -r '.[].number' /tmp/issues.json); do
+              gh issue view "$N" --repo "$GITHUB_REPOSITORY" --json body,comments > /tmp/issue.json
+              jq -r '.comments[].author.login | select(. != null)' /tmp/issue.json >> "$CONTRIBUTORS_FILE"
+              jq -r '.body, (.comments[].body)' /tmp/issue.json \
+                | grep -oE 'https://(wordpress\.org/support/topic|weather\.station\.software/community)/[^][:space:])<>"]+' \
+                | sed -E 's/#.*$//; s/[].,;:!?*_]+$//; s|/*$|/|; s/$/ '"$N"'/' >> "$FORUM_FILE" || true
+            done
+          fi
+
+          # Drop bots and maintainers from the contributors.
+          MAINTAINERS_RE=$(echo "$MAINTAINERS" | tr ' ' '\n' | sed '/^$/d' | paste -sd'|')
+          grep -viE "(\[bot\]$|^github-actions$|^dependabot$|^(${MAINTAINERS_RE:-^$})$)" "$CONTRIBUTORS_FILE" > "$CONTRIBUTORS_FILE.clean" || true
+          mv "$CONTRIBUTORS_FILE.clean" "$CONTRIBUTORS_FILE"
+
+          if [ -s "$FORUM_FILE" ]; then
+            { echo; echo "## Also reported on the forums"; echo; } >> /tmp/notes.md
+            # One line per thread, with the issue numbers it came from.
+            sort -u "$FORUM_FILE" | awk '{ n[$1] = n[$1] (n[$1] ? ", " : "") "#" $2 } END { for (u in n) print "- " u " (" n[u] ")" }' | sort >> /tmp/notes.md
           fi
 
           { echo; echo "## Contributors"; echo; echo "Thanks to everyone who took part in the issues and commits of this version."; echo; } >> /tmp/notes.md
