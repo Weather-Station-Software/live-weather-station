@@ -39,9 +39,14 @@ trait StationClient {
      * @since 3.0.0
      */
     private function format_and_store($raw_data, $station) {
-        $weather = $this->explode_data($raw_data);
+        if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
+            // The file could not be fetched: get_data() already explains why.
+            throw new \Exception($raw_data);
+        }
+        $error = '';
+        $weather = $this->explode_data($raw_data, $error);
         if (false === $weather) {
-            throw new \Exception('Empty or unreadable file.');
+            throw new \Exception('Empty or unreadable file: ' . $error);
         }
         else {
             try {
@@ -50,7 +55,7 @@ trait StationClient {
                 $timestamp = gmdate('Y-m-d H:i:s', $this->get_date_from_tz($locat_ts, $timezone));
             }
             catch (\Throwable $e) {
-                throw new \Exception('Bad file format.');
+                throw new \Exception('Bad file format: the date and time fields (30 to 32, 36, 37 and 142) cannot be read.');
             }
         }
 
@@ -499,20 +504,34 @@ trait StationClient {
      * Explode raw data.
      *
      * @param array $raw_data Raw data to explode.
+     * @param string $error Optional. Filled with the reason of the rejection, when the result is false.
      * @return array|boolean Exploded data array if all is ok, false otherwise.
      * @since 3.0.0
      */
-    public function explode_data($raw_data) {
+    public function explode_data($raw_data, &$error = null) {
         $weather = false;
+        $min_fields = 167;
         try {
+            $error = FileClient::diagnose_raw($raw_data);
+            if ($error !== '') {
+                return false;
+            }
+            $error = FileClient::diagnose_separator($raw_data, ' ');
+            if ($error !== '') {
+                return false;
+            }
             $weather = explode(' ', $raw_data);
             Logger::debug($this->facility, $this->service, null, null, null, null, null, sanitize_text_field(Logger::dump($weather)));
-            if (count($weather) < 167) {
+            if (count($weather) < $min_fields) {
                 Logger::warning($this->facility, $this->service, null, null, null, null, null, '');
+                /* translators: 1: the number of fields expected, 2: the number of fields found. */
+                $error = sprintf(__('Wrong number of fields: at least %1$d fields separated by a space are expected, %2$d found.', 'live-weather-station'), $min_fields, count($weather));
                 return false;
             }
             else {
                 if ($weather[0] != '12345') {
+                    /* translators: 1: the field number, 2: the value expected, 3: the value found. */
+                    $error = sprintf(__('Field %1$d must be %2$s (signature of a clientraw file), but %3$s was found.', 'live-weather-station'), 1, '12345', FileClient::quote_value($weather[0]));
                     return false;
                 }
                 // Only numeric values are kept (the last field carries the firmware text), a third-party feed must not store free text as a measurement.
@@ -526,8 +545,10 @@ trait StationClient {
         }
         catch (\Throwable $ex)
         {
+            $error = __('Unexpected error while reading the file.', 'live-weather-station');
             return false;
         }
+        $error = '';
         return $weather;
     }
 
@@ -545,13 +566,11 @@ trait StationClient {
         if (strpos($raw_data, 'Err #') !== false) {
             $result = live_weather_station_clean_text($raw_data, 200);
         }
-        elseif (strpos($raw_data, '2345 ') != 1) {
-            $result = __('The source you specified is not in the correct format or is corrupted.', 'live-weather-station');
-        }
         else {
-            $weather = $this->explode_data($raw_data);
+            $error = '';
+            $weather = $this->explode_data($raw_data, $error);
             if (!is_array($weather)) {
-                $result = __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station');
+                $result = ($error !== '' ? $error : __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station'));
             }
         }
         return $result;

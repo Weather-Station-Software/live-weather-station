@@ -139,4 +139,62 @@ class FileClient
         }
         return $result;
     }
+
+    /**
+     * Checks that a fetched resource is usable at all, before it is parsed.
+     *
+     * @param mixed $raw The raw content.
+     * @return string Empty string if the content may be parsed, a message explaining what is wrong otherwise.
+     * @since 4.0.0
+     */
+    public static function diagnose_raw($raw) {
+        if (!is_string($raw) || trim($raw) === '') {
+            return __('The file is empty.', 'live-weather-station');
+        }
+        if (preg_match('/^\s*<(!doctype|html|head|body|\?xml)/i', $raw)) {
+            return __('The address returns a web page (HTML) and not a data file.', 'live-weather-station');
+        }
+        return '';
+    }
+
+    /**
+     * Detects a wrong field separator.
+     *
+     * @param string $raw The raw content.
+     * @param string $expected The separator expected by the format.
+     * @return string Empty string if the separator looks right, a message otherwise.
+     * @since 4.0.0
+     */
+    public static function diagnose_separator($raw, $expected) {
+        $names = array(' ' => __('space', 'live-weather-station'), ',' => __('comma', 'live-weather-station'), ';' => __('semicolon', 'live-weather-station'), '|' => __('vertical bar', 'live-weather-station'), "\t" => __('tab', 'live-weather-station'));
+        $best = null;
+        $best_count = substr_count((string)$raw, $expected);
+        foreach ($names as $sep => $name) {
+            $count = substr_count((string)$raw, $sep);
+            if ($sep !== $expected && $count >= 5 && $count > $best_count) {
+                $best = $sep;
+                $best_count = $count;
+            }
+        }
+        if ($best === null) {
+            return '';
+        }
+        /* translators: 1: the separator found (comma, tab...), 2: the separator expected. */
+        return sprintf(__('Wrong separator: the fields are separated by a %1$s, but a %2$s is expected.', 'live-weather-station'), $names[$best], $names[$expected]);
+    }
+
+    /**
+     * Shortens a value read in a file, to quote it in a message.
+     *
+     * @param mixed $value The value.
+     * @return string The sanitized and shortened value.
+     * @since 4.0.0
+     */
+    public static function quote_value($value) {
+        $value = sanitize_text_field((string)$value);
+        if (strlen($value) > 20) {
+            $value = substr($value, 0, 20) . '…';
+        }
+        return '"' . $value . '"';
+    }
 }

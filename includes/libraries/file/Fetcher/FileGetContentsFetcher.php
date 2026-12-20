@@ -142,17 +142,41 @@ class FileGetContentsFetcher implements FetcherInterface
                 'redirection' => 3,
                 'limit_response_size' => self::MAX_SIZE,
             ));
-            if (is_wp_error($response) || (int)wp_remote_retrieve_response_code($response) !== 200) {
-                throw new \Exception('Unable to access file', 12);
+            if (is_wp_error($response)) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are fixed strings or sanitized.
+                throw new \Exception('Unable to access file (' . substr(sanitize_text_field($response->get_error_message()), 0, 120) . ')', 12);
+            }
+            if ((int)wp_remote_retrieve_response_code($response) !== 200) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are fixed strings or sanitized.
+                throw new \Exception('Unable to access file (HTTP ' . (int)wp_remote_retrieve_response_code($response) . ')', 12);
             }
             $result = wp_remote_retrieve_body($response);
         }
         else {
             $context = stream_context_create(array('ftp' => array('proxy' => null), 'http' => array('timeout' => 10)));
-            $result = @file_get_contents($url, false, $context, 0, self::MAX_SIZE);
+            $result = ($kind === 'local' && is_dir($url)) ? false : @file_get_contents($url, false, $context, 0, self::MAX_SIZE);
+            if ($result === false) {
+                if ($kind === 'local') {
+                    if (is_dir($url)) {
+                        $reason = 'the path is a folder, not a file';
+                    }
+                    elseif (!file_exists($url)) {
+                        $reason = 'the file does not exist at this path';
+                    }
+                    else {
+                        $reason = 'the file is not readable, check its permissions';
+                    }
+                }
+                else {
+                    $reason = 'the FTP server refused the connection or the file';
+                }
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are fixed strings or sanitized.
+                throw new \Exception('Unable to access file (' . $reason . ')', 12);
+            }
         }
         if (!$result) {
-            throw new \Exception('Unable to access file', 12);
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are fixed strings or sanitized.
+            throw new \Exception('Unable to access file (the file is empty)', 12);
         }
         return $result;
     }
