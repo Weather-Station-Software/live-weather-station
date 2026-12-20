@@ -44,3 +44,7 @@ Thumbs.db
 *.rej
 .phpunit.result.cache
 usedby.json
+.phpcs.xml
+phpcs.xml
+phpstan.neon
+.phpstan/
