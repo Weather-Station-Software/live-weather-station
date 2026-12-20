@@ -444,7 +444,7 @@ abstract class BaseHandling {
     protected function output_script() {
         $jsInitId = md5(random_bytes(18));
         $result = live_weather_station_print_begin_script($jsInitId);
-        $result .= 'jQuery(document).ready(function($) {';
+        $result .= 'lwsReady(function($) {';
         $result .= $this->specific_script();
         $result .= '});';
         $result .= live_weather_station_print_end_script($jsInitId);

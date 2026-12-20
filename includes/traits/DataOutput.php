@@ -5117,7 +5117,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
             $result .= '    var data'.$uniq.' =' . $values['values'] . ';' . PHP_EOL;
@@ -5706,7 +5706,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
             $result .= '    var data'.$uniq.' =' . self::json_inline($values['values']) . ';' . PHP_EOL;
@@ -6141,7 +6141,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
             $result .= $body;
@@ -7208,7 +7208,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg style="overflow:visible;"></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['count'][$_attributes['metric']]) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.multiBarChart()' . PHP_EOL;
@@ -7277,7 +7277,7 @@ trait Output {
                 $result .= '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 foreach ($services as $service) {
                     $s = str_replace(' ', '', strtolower($service));
                     $s = str_replace('.', '', $s);
@@ -7334,7 +7334,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg style="overflow:visible;"></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat'][$_attributes['metric']]) . ';' . PHP_EOL;
                 //$result .= '    var xValues'.$uniq.' = ' . self::json_inline($perf['dat'][$_attributes['metric'].'_values']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
@@ -7390,7 +7390,7 @@ trait Output {
                 $result .= '<div id="' . $uniq . '" ></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '      var chart'.$uniq.' = new CalHeatMap();' . PHP_EOL;
                 $result .= '      var today_date= new Date();' . PHP_EOL;
                 $result .= '      var min_date= new Date(' . $min_date. ');' . PHP_EOL;
@@ -7440,7 +7440,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['count_by_pool']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.stackedAreaChart()' . PHP_EOL;
@@ -7470,7 +7470,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['time_by_pool']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.lineChart()' . PHP_EOL;
@@ -7506,7 +7506,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat'][$_attributes['metric']]) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.lineChart()' . PHP_EOL;
@@ -7541,7 +7541,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['count']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.stackedAreaChart()' . PHP_EOL;
@@ -7571,7 +7571,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['time']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.multiBarChart()' . PHP_EOL;
@@ -7597,7 +7597,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['efficiency']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.lineChart()' . PHP_EOL;
@@ -7625,7 +7625,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat']['time_saving']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.lineChart()' . PHP_EOL;
@@ -7661,7 +7661,7 @@ trait Output {
                 $result = '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-                $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+                $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat'][$_attributes['metric']]) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.stackedAreaChart()' . PHP_EOL;
@@ -7860,7 +7860,7 @@ trait Output {
         $result = $this->snapshot_shortcodes($_attributes);
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ((string)$_attributes['size']) {
             case 'micro': $scale = '0.2'; break;
             case 'small': $scale = '0.4'; break;
@@ -7928,7 +7928,7 @@ trait Output {
         $result  = '<div id="'.$uniq.'"></div>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var c'.$uniq.' = new lws_lcd.LCDPanel({'.PHP_EOL;
         $result .= '                    id              : "id'.$uniq.'",'.PHP_EOL;
         $result .= '                    parentId        : "'.$uniq.'",'.PHP_EOL;
@@ -8557,7 +8557,7 @@ trait Output {
         $result  = '<div id="'.$uniq.'" style="'.$style.'"></div>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var g'.$uniq.' = new JustGage('.$values.');'.PHP_EOL;
         $result .= '  setInterval(function() {'.PHP_EOL;
         $result .= '    var http = new XMLHttpRequest();'.PHP_EOL;
@@ -9203,7 +9203,7 @@ trait Output {
         $result  = '<canvas id="'.$uniq.'" style="'.$style.'"></canvas>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var g'.$uniq.' = new steelseries.'.$control.'('.$uniq.', '.$params.');'.PHP_EOL;
         if ($aux) {
             $result .= '      g'.$uniq.'.setValueAnimatedLatest('.$value['value'].');'.PHP_EOL;
@@ -9681,7 +9681,7 @@ trait Output {
         $result = '<span id="' . $uniq . '" class="lws-livetextual lws-measurement-type-' . esc_attr(str_replace('_', '-', $_attributes['measure_type'])) . '">' . do_shortcode('[' . $shortcode . ']') . '</span>';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');
@@ -9769,7 +9769,7 @@ trait Output {
         $result = '<span id="' . $uniq . '" class="lws-liveicon-value lws-measurement-type-' . esc_attr(str_replace('_', '-', $_attributes['measure_type'])) . '">' . do_shortcode('[' . $shortcode . ']') . '</span>';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
-        $result .= '  jQuery(document).ready(function($) {'.PHP_EOL;
+        $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');

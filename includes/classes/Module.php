@@ -475,7 +475,7 @@ abstract class Maintainer {
         $result .= '</tr>';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId);
-        $result .= 'jQuery(document).ready(function($) {';
+        $result .= 'lwsReady(function($) {';
         for ($i=1 ; $i<=count($args) ; $i++) {
             $result .= '$(".' . $tab_id . $i . '").click(function() {';
             $result .= '$(".lws-group-selected").removeClass("lws-group-selected").addClass("lws-group-unselected");';
@@ -639,7 +639,7 @@ abstract class Maintainer {
         $result = '';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId);
-        $result .= 'jQuery(document).ready(function($) {';
+        $result .= 'lwsReady(function($) {';
         // copy button attach action
         $result .= 'new ClipboardJS(".' . $this->module_id . '-cpy-' . $this->station_guid . '");';
         // wrapping control
