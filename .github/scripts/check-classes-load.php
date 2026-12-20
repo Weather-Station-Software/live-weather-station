@@ -2,6 +2,10 @@
 // Loads one plugin class, interface or trait through the plugin autoloader, outside WordPress.
 // Composition errors (two traits defining the same method, a missing parent, ...) are fatal errors that `php -l` cannot see.
 // Usage: php check-classes-load.php <repo-root> <fully\qualified\Name>
+if ($argc < 3) {
+    fwrite(STDERR, "Usage: php check-classes-load.php <repo-root> <fully\\qualified\\Name>\n");
+    exit(64);
+}
 $root = rtrim($argv[1], '/');
 define('ABSPATH', $root . '/');
 define('LIVE_WEATHER_STATION_INCLUDES_DIR', $root . '/includes/');

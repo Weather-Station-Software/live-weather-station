@@ -43,8 +43,10 @@ Weather Station supports:
 
 If you want, Weather Station can send outdoor data to the following services:
 
-* [Met Office](https://wow.metoffice.gov.uk/) weather observations website
+* [Weather Underground](https://www.wunderground.com/)
 * [PWS Weather](https://www.pwsweather.com/)
+* [WOW-BE](https://wow.meteo.be/)
+* [OpenWeatherMap](https://openweathermap.org/)
 
 = Instructions =
 You can find a more in-depth description and instructions to configure [in the handbook](https://weather.station.software/handbook/).
@@ -147,6 +149,7 @@ A map loads its tiles or its script from the provider you choose. It is the brow
 * Mapbox: [terms](https://www.mapbox.com/legal/tos), [privacy policy](https://www.mapbox.com/legal/privacy).
 * MapTiler: [terms](https://www.maptiler.com/terms/), [privacy policy](https://www.maptiler.com/privacy-policy/).
 * Thunderforest: [terms](https://www.thunderforest.com/terms/), [privacy policy](https://www.thunderforest.com/privacy/).
+* OpenWeatherMap weather layers (tile.openweathermap.org, with your OpenWeatherMap key): [terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
 * Stadia Maps (Stamen maps): [terms](https://stadiamaps.com/terms-of-service/), [privacy policy](https://stadiamaps.com/privacy/privacy-policy/).
 * Windy (script api.windy.com, only on a page with a Windy map, with your Windy key): [terms](https://account.windy.com/agreements/windy-terms-of-use), [privacy policy](https://account.windy.com/agreements/windy-privacy-policy).
 

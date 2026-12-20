@@ -36,7 +36,6 @@ use WeatherStation\System\Storage\Manager as FS;
 //---------------------------------------------------------------------------------------------------
 
 define('LIVE_WEATHER_STATION_VERSION', '4.0.0-beta.1');
-define('LIVE_WEATHER_STATION_PREVIEW', false);
 
 define('LIVE_WEATHER_STATION_CODENAME', '"Danakil"');
 define('LIVE_WEATHER_STATION_WHATSNEW', 'https://weather.station.software/blog/weather-station-3-8-danakil/');
@@ -54,8 +53,6 @@ define('LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN', 'live-weather-station');
 define('LIVE_WEATHER_STATION_PLUGIN_NAME', 'Weather Station');
 define('LIVE_WEATHER_STATION_PLUGIN_SIGNATURE', LIVE_WEATHER_STATION_PLUGIN_NAME . ' v' . LIVE_WEATHER_STATION_VERSION);
 define('LIVE_WEATHER_STATION_PLUGIN_DIR', plugin_dir_path(__FILE__));
-define('LIVE_WEATHER_STATION_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('LIVE_WEATHER_STATION_RELATIVE_PLUGIN_URL', str_replace(get_site_url().'/', '', plugin_dir_url(__FILE__)));
 define('LIVE_WEATHER_STATION_ADMIN_DIR', plugin_dir_path(__FILE__).'admin/');
 define('LIVE_WEATHER_STATION_ADMIN_URL', plugin_dir_url(__FILE__).'admin/');
 define('LIVE_WEATHER_STATION_PUBLIC_DIR', plugin_dir_path(__FILE__).'public/');

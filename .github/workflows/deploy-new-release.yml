@@ -23,6 +23,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that the release tag matches every version in the plugin
+        if: ${{ github.event_name == 'release' }}
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          HEADER=$(sed -n 's/^ \* Version: *//p' live-weather-station.php | head -1)
+          CONST=$(sed -n "s/^define('LIVE_WEATHER_STATION_VERSION', '\(.*\)');/\1/p" init.php)
+          STABLE=$(sed -n 's/^Stable tag: *//p' readme.txt | head -1)
+          for v in "$HEADER" "$CONST" "$STABLE"; do
+            if [ "$v" != "$TAG" ]; then
+              echo "::error::Release tag ($TAG) differs from header=$HEADER, LIVE_WEATHER_STATION_VERSION=$CONST, Stable tag=$STABLE"
+              exit 1
+            fi
+          done
       - name: Remove the Git Updater headers from the wordpress.org package
         # Those headers let a site install the plugin from GitHub; the wordpress.org package is updated by wordpress.org itself.
         run: |
