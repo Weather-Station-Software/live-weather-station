@@ -41,10 +41,14 @@ class Thunderstorm extends Base {
             array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display thunderstorm conditions recorded by a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -96,7 +100,7 @@ class Thunderstorm extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.3.0
      */
     public function form($instance) {
@@ -139,15 +143,7 @@ class Thunderstorm extends Base {
      */
     public function css($instance, $uid, $flat_design, $dawndusk, $background, $attachment) {
         live_weather_station_font_awesome();
-        try
-        {
-            $maxwidth = is_numeric($instance['width']) ? (int)round($instance['width']) : 0;
-
-        }
-        catch(\Exception $ex)
-        {
-            $maxwidth = 0;
-        }
+        $maxwidth = is_numeric($instance['width']) ? (int)round($instance['width']) : 0;
         $txt_color = self::sanitize_color($instance['txt_color'], '');
         $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {

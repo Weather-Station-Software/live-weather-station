@@ -86,7 +86,7 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
                 $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
 
         }

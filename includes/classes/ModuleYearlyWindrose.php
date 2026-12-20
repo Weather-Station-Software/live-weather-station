@@ -49,14 +49,7 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_yearlyline = $this->get_all_stations_array(false, false, true, true, true, false, true, true, array($this->station_guid));
-        if (array_key_exists($this->station_guid, $js_array_yearlyline)) {
-            if (array_key_exists(2, $js_array_yearlyline[$this->station_guid])) {
-                $this->data = $js_array_yearlyline[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_yearlyline[$this->station_guid][2] ?? null);
         $this->period = $this->get_period_value_js_array($this->station_information);
     }
 
@@ -81,14 +74,15 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
             }
             else {
                 $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-mode-' . $i . '-' . $this->station_guid, __('Breakdown', 'live-weather-station'), $this->get_color_threshold_js_array(), true, 'color-step-4');
-            }$group .= $this->get_key_value_option_select('yearly-windrose-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
+            }
+            $group .= $this->get_key_value_option_select('yearly-windrose-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
             $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-style-' . $i . '-' . $this->station_guid, __('Line style', 'live-weather-station'), $this->get_line_style_js_array(), true, 'solid', true, false);
             $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-size-' . $i . '-' . $this->station_guid, __('Line size', 'live-weather-station'), $this->get_line_size_js_array(), true, 'regular', true, false);
             if ($i == 1) {
                 $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
 
         }

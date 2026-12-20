@@ -105,7 +105,7 @@ class Gauge extends \WeatherStation\Engine\Module\Maintainer {
         $content .= $this->get_color_picker('current-justgage-measurements-fc-label-'. $this->station_guid, __('Override label color', 'live-weather-station'));
         $content .= $this->get_color_picker('current-justgage-measurements-fc-value-'. $this->station_guid, __('Override value color', 'live-weather-station'));
         $content .= '<style>.wp-picker-container .wp-color-result.button {width: 100% !important;}</style>';
-        $jsInitId = md5(random_bytes(18));
+        $jsInitId = wp_unique_id('lws');
         $content .= live_weather_station_print_begin_script($jsInitId);
         $content .= '    ( function( $ ){';
         $content .= '        function initColorPicker( widget ) {';

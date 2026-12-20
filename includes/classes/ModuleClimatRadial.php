@@ -40,7 +40,6 @@ class Radial extends \WeatherStation\Engine\Module\Maintainer {
      * @since 3.8.0
      */
     protected function enqueue_resources() {
-        wp_enqueue_style('lws-d4');
         wp_enqueue_script('lws-d4');
         wp_enqueue_script('lws-spin');
     }

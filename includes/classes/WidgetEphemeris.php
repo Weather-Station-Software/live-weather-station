@@ -41,10 +41,14 @@ class Ephemeris extends Base {
             array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display ephemeris for sun and moon at the location of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -88,7 +92,7 @@ class Ephemeris extends Base {
      * Get the settings form.
      *
      * @param    array  $instance   An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since    2.0.0
      */
     public function form($instance) {
@@ -139,7 +143,7 @@ class Ephemeris extends Base {
         $txt_color = self::sanitize_color($instance['txt_color'], '');
         $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {
-            $txt_color = '#444444';
+            $txt_color = '#ffffff';
         }
         if (!$bg_color) {
             $txt_color = '#FFFFFF';

@@ -81,7 +81,7 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
                 $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
         }
         $content .= $this->get_group('daily-valuerc-measurements-measure-group-', $a_group);

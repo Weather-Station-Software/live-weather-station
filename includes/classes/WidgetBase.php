@@ -68,14 +68,14 @@ abstract class Base extends \WP_Widget {
             if (!$result) {
                 $fingerprint = uniqid('', true);
                 $uuid = substr ($fingerprint, strlen($fingerprint)-6, 80);
-                $widget = strtolower(str_replace('weatherstation\ui\widget\\', '', strtolower(static::class)));
+                $widget = str_replace('weatherstation\ui\widget\\', '', strtolower(static::class));
                 $uniq = 'widget-' . $widget . '-' . $uuid;
                 $id = 'id="' . $uniq . '"';
                 $before = '<div id="' . $uniq . '" class="widget lws-widget-wrapper">';
                 $after = '</div>';
                 if (array_key_exists('before_widget', $args) && array_key_exists('after_widget', $args)) {
-                    if (strpos($args['before_widget'], 'id=') != false) {
-                        $before = preg_replace('/(id=".*")/iU', $id,  $args['before_widget'], 1);
+                    if (str_contains($args['before_widget'], 'id=')) {
+                        $before = preg_replace('/(?<![\w-])id="[^"]*"/i', $id,  $args['before_widget'], 1);
                     }
                     else {
                         $before = str_replace('class=', $id . ' class=', $args['before_widget']);
@@ -83,7 +83,7 @@ abstract class Base extends \WP_Widget {
                     $after = $args['after_widget'];
                 }
                 $result = $before . '&nbsp;';
-                $jsInitId = md5(random_bytes(18));
+                $jsInitId = wp_unique_id('lws');
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
                 $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: ' . Guard::js('lws_w_' . $widget) . ', wnum: ' . $number . '}).done(function(data) {$("#' . $uniq . '").html(data);})';
