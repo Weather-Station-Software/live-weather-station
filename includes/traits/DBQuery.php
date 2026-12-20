@@ -27,7 +27,7 @@ trait Query {
                                  'temperature_max', 'temperature_trend', 'irradiance_min', 'irradiance_max', 'irradiance_trend', 'uv_index_min', 'uv_index_max',
                                  'uv_index_trend', 'illuminance_min', 'illuminance_max', 'illuminance_trend', 'soil_temperature_min', 'soil_temperature_max',
                                  'soil_temperature_trend', 'moisture_content_min', 'moisture_content_max', 'moisture_content_trend', 'moisture_tension_min',
-                                 'moisture_tension_max', 'moisture_tension_trend', 'windstrength_day_trend', 'absolute_humidity_min', 'absolute_humidity_max',
+                                 'moisture_tension_max', 'moisture_tension_trend', 'absolute_humidity_min', 'absolute_humidity_max',
                                  'absolute_humidity_trend', 'loc_city', 'loc_country', 'loc_timezone', 'cloudiness_min', 'cloudiness_max', 'cloudiness_trend',
                                  'guststrength_day_min', 'guststrength_day_max', 'guststrength_day_trend', 'visibility_min', 'visibility_max', 'visibility_trend',
                                  'windstrength_day_min', 'windstrength_day_max', 'windstrength_day_trend');
@@ -175,7 +175,7 @@ trait Query {
         }
         if (in_array($attributes['measure_type'], $this->min_max_trend)) {
             $sub_attributes[] = $attributes['measure_type'];
-            if (strpos($attributes['measure_type'], 'strength')) {
+            if (str_contains($attributes['measure_type'], 'strength')) {
                 $sub_attributes[] = $attributes['measure_type'] . '_day_min';
                 $sub_attributes[] = $attributes['measure_type'] . '_day_max';
                 if ($full_mode) {
@@ -420,10 +420,11 @@ trait Query {
         foreach ($result as $res) {
             $rq_ids[] = $res['device_id'];
         }
-        if (count($rq_ids) > 0) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per id), ids are bound by prepare()
-            $rq = $wpdb->prepare(" AND (device_id IN (" . Guard::placeholders($rq_ids, '%s') . "))", $rq_ids);
+        if (count($rq_ids) === 0) {
+            return array();
         }
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per id), ids are bound by prepare()
+        $rq = $wpdb->prepare(" AND (device_id IN (" . Guard::placeholders($rq_ids, '%s') . "))", $rq_ids);
         $sql = "SELECT device_id, device_name, measure_type, measure_value FROM ".$table_name." WHERE (module_type='NAMain') AND (measure_type LIKE 'loc_%')".$rq ;
         try {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); $rq is built by prepare() above; uncached, live measurements must be current
@@ -529,9 +530,9 @@ trait Query {
             $ref_max = 1050;
             if ((bool)get_option('live_weather_station_build_history')) {
                 $ret = get_option('live_weather_station_retention_history');
-                if ($ret == 0 || $ret > 52) {
+                if ((int)$ret === 0 || (int)$ret > 52) {
                     $station = $this->get_station_information_by_station_id($device_id);
-                    if (array_key_exists('oldest_data', $station) && $station['oldest_data'] != '0000-00-00') {
+                    if (array_key_exists('oldest_data', $station) && $station['oldest_data'] !== '0000-00-00') {
                         $old = \DateTime::createFromFormat('Y-m-d', $station['oldest_data']);
                         if ($old !== false && time() - $old->getTimestamp() > 60 * 60 * 24 * 365) {
                             $table_name = $wpdb->prefix.self::live_weather_station_histo_yearly_table();
@@ -720,7 +721,7 @@ trait Query {
     }
 
     /**
-     * Get outdoor measurements.
+     * Get indoor measurements.
      *
      * @param string $_id The module ID.
      * @param boolean $obsolescence_filtering Don't return obsolete data.
@@ -732,7 +733,6 @@ trait Query {
         if (count($a) < 2) {
             return array();
         }
-        $device_id = $a[0];
         $module_id = $a[1];
         return $this->get_module_measurements($module_id, $obsolescence_filtering);
     }
@@ -975,14 +975,12 @@ trait Query {
         try {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
             $query = (array)$wpdb->get_results($sql);
-            $i = 0;
             foreach ($query as $q) {
                 $tmp = (array)$q;
-                $result['result'][$tmp['measure_type']] = $tmp[$attributes['element']];
+                $result['result'][$tmp['measure_type']] = $tmp[$element];
                 if ($attributes['measure_type']==$tmp['measure_type']) {
                     $result['module_type'] = $tmp['module_type'];
                 }
-                $i++;
             }
             // The rows of $result carry no timestamp and obsolescence_filtering() expects a list of rows: filtering this shape would raise a TypeError on PHP 8, so $obsolescence_filtering is not applied here.
             return $result;
@@ -1404,7 +1402,9 @@ trait Query {
             $sql = "SELECT AVG(loc_latitude) as latitude, AVG(loc_longitude) as longitude FROM " . $table_name . " WHERE guid IN (" . Guard::placeholders($guids, '%d') . ");";
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders( $guids, %d ) and bound as integers
             $sql = $wpdb->prepare($sql, array_map('intval', array_values($guids)));
-            $cache_id = 'stations_barycenter_' . implode('', $guids);
+            $sorted_guids = array_map('intval', array_values($guids));
+            sort($sorted_guids);
+            $cache_id = 'stations_barycenter_' . implode('_', $sorted_guids);
         }
         try {
 
@@ -1412,6 +1412,9 @@ trait Query {
             if ($query === false) {
                 // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
                 $query = $wpdb->get_results($sql, ARRAY_A);
+                if (!is_array($query)) {
+                    $query = array();
+                }
                 if (count($query) > 0 && isset($query[0]['latitude']) && isset($query[0]['longitude'])) {
                     Cache::set_query($cache_id, $query);
                 }
@@ -1547,42 +1550,6 @@ trait Query {
     }
 
     /**
-     * Get modules information.
-     *
-     * @param string $device_id The station device id.
-     * @return array An array containing the modules details.
-     * @since  3.5.0
-     */
-    protected static function get_modules_information($device_id) {
-        global $wpdb;
-        $table_name = $wpdb->prefix . self::live_weather_station_module_detail_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s", $device_id);
-        try {
-            $cache_id = 'get_modules'.$device_id;
-            $query = Cache::get_query($cache_id);
-            if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table module details (name from the internal self::live_weather_station_module_detail_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
-                $query = (array)$wpdb->get_results($sql);
-                Cache::set_query($cache_id, $query);
-            }
-            $query_a = (array)$query;
-            $result = array();
-            foreach ($query_a as $val) {
-                $result[] = (array)$val;
-            }
-            if (is_array($result) && !empty($result)) {
-                return $result[0];
-            }
-            else {
-                return array();
-            }
-        } catch (\Exception $ex) {
-            return array();
-        }
-    }
-
-    /**
      * Get the ordered list of background processes to execute.
      *
      * @param boolean $only_paused Optional. Only the paused processes.
@@ -1666,59 +1633,6 @@ trait Query {
             return $result;
         } catch (\Exception $ex) {
             return array();
-        }
-    }
-
-    /**
-     * Get the name of a station in infos table.
-     *
-     * @param integer $guid The station guid.
-     * @return string The name of the station.
-     * @since 3.0.0
-     */
-    protected function get_infos_station_name_by_guid($guid) {
-        global $wpdb;
-        $table_name = $wpdb->prefix.self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-        $sql = $wpdb->prepare("SELECT DISTINCT station_name FROM ".$table_name. " WHERE guid=%s", $guid);
-        try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            if (!isset($query_a[0])) {
-                return '';
-            }
-            $query_t = (array)$query_a[0];
-            $result = $query_t['station_name'];
-            return $result;
-        }
-        catch(\Exception $ex) {
-            return '';
-        }
-    }
-
-    /**
-     * Get OpenWeatherMap stations list.
-     *
-     * @return  array   An array containing the available stations.
-     * @since    2.0.0
-     */
-    protected function get_owm_stations_list() {
-        global $wpdb;
-        $table_name = $wpdb->prefix.self::live_weather_station_stations_table();
-        $sql = "SELECT * FROM " . $table_name . " WHERE station_type=" . (int)LIVE_WEATHER_STATION_LOC_SID;
-        try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, configuration must be current
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            $result = array();
-            foreach ($query_a as $val) {
-                $result[] = (array)$val;
-            }
-            return $result;
-        }
-        catch(\Exception $ex) {
-            return array() ;
         }
     }
 
@@ -1981,54 +1895,6 @@ trait Query {
     }
 
     /**
-     * Get a WeatherFlow station.
-     *
-     * @param integer $guid Optional. The station guid.
-     * @return array An array containing the station details.
-     * @since 3.3.0
-     */
-    protected function get_wflw_station($guid=0) {
-        if ($guid == 0) {
-            $ccs = '';
-            $cc = explode ('_', live_weather_station_get_display_locale());
-            if (count($cc) > 1) {
-                $ccs = strtoupper(substr($cc[1], 0, 2));
-            }
-            $nothing = array();
-            $nothing['guid'] = 0;
-            $nothing['station_id'] = 'TMP-' . substr(uniqid('', true), 10, 13);
-            $nothing['station_type'] = LIVE_WEATHER_STATION_WFLW_SID;
-            $nothing['station_name'] = '';
-            $nothing['loc_city'] = '';
-            $nothing['loc_country_code'] = $ccs;
-            $nothing['loc_timezone'] = '';
-            $nothing['loc_latitude'] = '';
-            $nothing['loc_longitude'] = '';
-            $nothing['loc_altitude'] = '';
-            $nothing['service_id'] = '';
-            return $nothing;
-        }
-        else {
-            global $wpdb;
-            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-            $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
-            try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
-                $query = (array)$wpdb->get_results($sql);
-                $query_a = (array)$query;
-                $result = array();
-                foreach ($query_a as $val) {
-                    $result[] = (array)$val;
-                }
-                return isset($result[0]) ? $result[0] : array();
-            } catch (\Exception $ex) {
-                return array();
-            }
-        }
-    }
-
-    /**
      * Get a WeatherLink station.
      *
      * @param integer $guid Optional. The station guid.
@@ -2171,38 +2037,6 @@ trait Query {
             } catch (\Exception $ex) {
                 return array();
             }
-        }
-    }
-
-    /**
-     * Get an OpenWeatherMap stations list.
-     *
-     * @param array $guids The array of stations guid.
-     * @return array An array containing the stations details.
-     * @since 2.0.0
-     */
-    protected function get_owm_stations($guids) {
-        if (count($guids) > 0) {
-            global $wpdb;
-            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            $sql = "SELECT * FROM " . $table_name . " WHERE guid IN (" . Guard::placeholders($guids, '%d') . ")";
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders( $guids, %d ) and bound as integers
-            $sql = $wpdb->prepare($sql, array_map('intval', array_values($guids)));
-            try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
-                $query = (array)$wpdb->get_results($sql);
-                $query_a = (array)$query;
-                $result = array();
-                foreach ($query_a as $val) {
-                    $result[] = (array)$val;
-                }
-                return $result;
-            } catch (\Exception $ex) {
-                return array();
-            }
-        }
-        else {
-            return array();
         }
     }
 
@@ -2427,15 +2261,6 @@ trait Query {
     }
 
     /**
-     * Delete all WeatherFlow (by Id) stations.
-     *
-     * @since 3.3.0
-     */
-    protected function clear_all_wflw_id_stations() {
-        $this->clear_all_stations_by_type(LIVE_WEATHER_STATION_WFLW_SID);
-    }
-
-    /**
      * Get a list of all clientraw (by Id) stations.
      *
      * @return array An array containing the details of all stations.
@@ -2443,15 +2268,6 @@ trait Query {
      */
     protected function get_all_clientraw_id_stations() {
         return $this->get_all_stations_by_type(LIVE_WEATHER_STATION_RAW_SID);
-    }
-
-    /**
-     * Delete all clientraw (by Id) stations.
-     *
-     * @since 3.0.0
-     */
-    protected function clear_all_clientraw_id_stations() {
-        $this->clear_all_stations_by_type(LIVE_WEATHER_STATION_RAW_SID);
     }
 
     /**
@@ -2465,15 +2281,6 @@ trait Query {
     }
 
     /**
-     * Delete all realtime (by Id) stations.
-     *
-     * @since 3.0.0
-     */
-    protected function clear_all_realtime_id_stations() {
-        $this->clear_all_stations_by_type(LIVE_WEATHER_STATION_REAL_SID);
-    }
-
-    /**
      * Get a list of all stickertags (by Id) stations.
      *
      * @return array An array containing the details of all stations.
@@ -2481,15 +2288,6 @@ trait Query {
      */
     protected function get_all_stickertags_id_stations() {
         return $this->get_all_stations_by_type(LIVE_WEATHER_STATION_TXT_SID);
-    }
-
-    /**
-     * Delete all stickertags (by Id) stations.
-     *
-     * @since 3.0.0
-     */
-    protected function clear_all_stickertags_id_stations() {
-        $this->clear_all_stations_by_type(LIVE_WEATHER_STATION_TXT_SID);
     }
 
     /**
@@ -2648,11 +2446,7 @@ trait Query {
         $sql = "SELECT COUNT(*) FROM " . $table_name . " " . $this->get_log_where_clause($filters);
         try {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table log (name from the internal self::live_weather_station_log_table() method prefixed by $wpdb->prefix); where clause built by get_log_where_clause() (columns allowlisted by Guard::ident, values prepared), LIMIT prepared; uncached, the log must always be current
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            $query_t = isset($query_a[0]) ? (array)$query_a[0] : array();
-            $result = isset($query_t['COUNT(*)']) ? $query_t['COUNT(*)'] : 0;
-            return $result;
+            return (int)$wpdb->get_var($sql);
         }
         catch(\Exception $ex) {
             return 0;
@@ -2951,7 +2745,7 @@ trait Query {
             }
             if ($table === self::live_weather_station_maps_table() && isset($row['params']) && $row['params'] !== '') {
                 // Map parameters are PHP serialized data: only plain arrays (no object) are acceptable.
-                $params = (is_string($row['params']) ? @unserialize($row['params'], array('allowed_classes' => false)) : false);
+                $params = (is_string($row['params']) && is_serialized($row['params']) ? unserialize($row['params'], array('allowed_classes' => false)) : false);
                 if (!is_array($params) || self::contains_incomplete_object($params)) {
                     return false;
                 }
@@ -2964,7 +2758,7 @@ trait Query {
      * Set maps table of the plugin - for restore purpose.
      * The whole structure is validated before the current table is replaced.
      *
-     * @@param array $rows An array containing all rows of the maps table.
+     * @param array $rows An array containing all rows of the maps table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
@@ -2989,7 +2783,7 @@ trait Query {
      * Set modules table of the plugin - for restore purpose.
      * The whole structure is validated before the current table is replaced.
      *
-     * @@param array $rows An array containing all rows of the modules table.
+     * @param array $rows An array containing all rows of the modules table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
@@ -3015,7 +2809,7 @@ trait Query {
      * The whole structure is validated before the current table is replaced. Credentials which are missing
      * (or empty) in the imported rows are kept from the current stations having the same station_id.
      *
-     * @@param array $rows An array containing all rows of the stations table.
+     * @param array $rows An array containing all rows of the stations table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
