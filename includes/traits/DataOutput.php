@@ -512,7 +512,7 @@ trait Output {
                 return false;
             }
         }
-        $fingerprint = md5(json_encode($attributes));
+        $fingerprint = md5(wp_json_encode($attributes));
         if ($attributes['cache'] != 'no_cache') {
             $result = Cache::get_graph($fingerprint, $attributes['mode']);
         }
@@ -5109,7 +5109,7 @@ trait Output {
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
-            $result .= '    var data'.$uniq.' =' . $values['values'] . ';' . PHP_EOL;
+            $result .= '    var data'.$uniq.' =' . self::json_inline($values['values']) . ';' . PHP_EOL;
             $result .= $body;
         }
         elseif ($data == 'ajax' || $data == 'ajax_refresh') {
@@ -6197,7 +6197,7 @@ trait Output {
                 $_fingerprint_attributes[$_key] = is_numeric($_attributes[$_key]) ? (string)(float)$_attributes[$_key] : '';
             }
         }
-        $fingerprint = md5(json_encode($_fingerprint_attributes));
+        $fingerprint = md5(wp_json_encode($_fingerprint_attributes));
         if ($_attributes['cache'] != 'no_cache') {
             $result = Cache::get_graph($fingerprint, 'climat');
             if ($result) {
@@ -7261,7 +7261,7 @@ trait Output {
                     $s = preg_replace('/[^a-z0-9_]/', '', $s);
                     $result .= '<div id="selector-'.$s.'-'.$uniq.'" class="button" style="margin-right: 6px; margin-bottom:10px;">' . esc_html($service) . '</div>' . PHP_EOL;
                 }
-                $result .= '<div>' . PHP_EOL;
+                $result .= '</div>' . PHP_EOL;
                 $result .= '<div id="' . $uniq . '" style="height: ' . $height . ';"><svg></svg></div>' . PHP_EOL;
                 $jsInitId = md5(random_bytes(18));
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
@@ -7735,7 +7735,7 @@ trait Output {
                     }
             }
             if ($width > 0 && $width < 641) {
-                $attr .= ' width="' . $width . 'px"';
+                $attr .= ' width="' . $width . '"';
             }
             $attr .=  ($_attributes['autoplay'] === 'auto' ? ' autoplay' : '');
             $attr .=  ($_attributes['mode'] === 'loop' ? ' loop' : '');
@@ -7862,7 +7862,7 @@ trait Output {
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
                 $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
                 break;
             case 'spin':
                 wp_enqueue_script('jquery-color');
@@ -7872,13 +7872,13 @@ trait Output {
                 $result .= '  var opts = {lines: 15, length: 28, width: 8, radius: 42, scale: ' . $scale . ', corners: 1, color: "#ffffff", opacity: 0.2, rotate: 0, direction: 1, speed: 1, trail: 60, fps: 20, zIndex: 2e9, className: "c_' . $spinner .'", top: "50%", left: "50%", shadow: false, hwaccel: false, position: "relative"};' . PHP_EOL;
                 $result .= '  var target = document.getElementById("' . $uniq . '");' . PHP_EOL;
                 $result .= '  var ' . $spinner . ' = new Spinner(opts);' . PHP_EOL;
-                $result .= '  setInterval(function() {' . $spinner . '.spin(target); $.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {' . $spinner . '.spin(target); $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
                 break;
             default:
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
                 $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;
@@ -7897,7 +7897,7 @@ trait Output {
         }
         $_attributes = shortcode_atts( array('device_id' => '','module_id' => '','measure_type' => '','design' => '','size' => '','speed' => ''), $attributes );
         foreach (array('device_id', 'module_id', 'measure_type', 'design', 'size', 'speed') as $_key) {
-            $_attributes[$_key] = \WeatherStation\System\Output\Guard::token($_attributes[$_key], '');
+            $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
         $fingerprint = uniqid('', true);
         $uniq = 'lcd'.substr ($fingerprint, strlen($fingerprint)-6, 80);
@@ -7910,7 +7910,7 @@ trait Output {
         if (is_array($name)) {
             return __('Weather Station', 'live-weather-station').' - '.$name['condition']['message'];
         }
-        $name = function_exists('mb_substr') ? mb_substr($name, 0, 20) : substr($name, 0, 20);
+        $name = mb_substr($name, 0, 20);
         wp_enqueue_style('lws-lcd');
         wp_enqueue_script('lws-lcd');
         $result  = '<div id="'.$uniq.'"></div>'.PHP_EOL;
@@ -7920,15 +7920,15 @@ trait Output {
         $result .= '    var c'.$uniq.' = new lws_lcd.LCDPanel({'.PHP_EOL;
         $result .= '                    id              : "id'.$uniq.'",'.PHP_EOL;
         $result .= '                    parentId        : "'.$uniq.'",'.PHP_EOL;
-        $result .= '                    upperCenterText : '.\WeatherStation\System\Output\Guard::js($name).','.PHP_EOL;
-        $result .= '                    qDevice         : '.\WeatherStation\System\Output\Guard::js($_attributes['device_id']).','.PHP_EOL;
-        $result .= '                    qModule         : '.\WeatherStation\System\Output\Guard::js($_attributes['module_id']).','.PHP_EOL;
-        $result .= '                    qMeasure        : '.\WeatherStation\System\Output\Guard::js($_attributes['measure_type']).','.PHP_EOL;
-        $result .= '                    qPostUrl        : '.\WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL).','.PHP_EOL;
-        $result .= '                    design          : '.\WeatherStation\System\Output\Guard::js($_attributes['design']).','.PHP_EOL;
-        $result .= '                    size            : '.\WeatherStation\System\Output\Guard::js($_attributes['size']).','.PHP_EOL;
+        $result .= '                    upperCenterText : '.Guard::js($name).','.PHP_EOL;
+        $result .= '                    qDevice         : '.Guard::js($_attributes['device_id']).','.PHP_EOL;
+        $result .= '                    qModule         : '.Guard::js($_attributes['module_id']).','.PHP_EOL;
+        $result .= '                    qMeasure        : '.Guard::js($_attributes['measure_type']).','.PHP_EOL;
+        $result .= '                    qPostUrl        : '.Guard::js(LIVE_WEATHER_STATION_AJAX_URL).','.PHP_EOL;
+        $result .= '                    design          : '.Guard::js($_attributes['design']).','.PHP_EOL;
+        $result .= '                    size            : '.Guard::js($_attributes['size']).','.PHP_EOL;
         $result .= '                    scalable        : '.(string)$scalable.','.PHP_EOL;
-        $result .= '                    cycleSpeed      : '.\WeatherStation\System\Output\Guard::js($_attributes['speed']).''.PHP_EOL;
+        $result .= '                    cycleSpeed      : '.Guard::js($_attributes['speed']).''.PHP_EOL;
         $result .= '    });'.PHP_EOL;
         $result .= '  });'.PHP_EOL;
         $result .= live_weather_station_print_end_script($jsInitId);
@@ -7951,7 +7951,7 @@ trait Output {
             'device_id' => Guard::token(isset($attributes['device_id']) ? $attributes['device_id'] : '', ''),
             'module_id' => Guard::token(isset($attributes['module_id']) ? $attributes['module_id'] : '', ''),
             'measure_type' => Guard::token(isset($attributes['measure_type']) ? $attributes['measure_type'] : '', ''));
-        $fingerprint = md5(json_encode($attributes));
+        $fingerprint = md5(wp_json_encode($attributes));
         $response = Cache::get_frontend($fingerprint);
         if ($response) {
             return $response;
@@ -8076,7 +8076,7 @@ trait Output {
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $fingerprint = md5(($full?'full':'partial').json_encode($_attributes));
+        $fingerprint = md5(($full?'full':'partial').wp_json_encode($_attributes));
         $result = Cache::get_frontend($fingerprint);
         if ($result) {
             return $result;
@@ -8448,7 +8448,7 @@ trait Output {
                 $forced = explode('-',$attributes['force']);
                 foreach ($forced as $f) {
                     $col = explode(':',$f);
-                    if (!isset($col[1]) || \WeatherStation\System\Output\Guard::color($col[1], '') === '') {
+                    if (!isset($col[1]) || Guard::color($col[1], '') === '') {
                         continue;
                     }
                     switch ($col[0]) {
@@ -8470,6 +8470,9 @@ trait Output {
         }
 
         $values = $this->justgage_value($attributes, true);
+        if (empty($values)) {
+            return array();
+        }
 
         // measurements
         $result['value'] = $values['value'];
@@ -8515,14 +8518,18 @@ trait Output {
         $time = 1000 * (120 + wp_rand(-20, 20));
         $_attributes = shortcode_atts( array('id' => $uniq,'device_id' => '','module_id' => '','measure_type' => '','design' => '','color' => '','force' => '','pointer' => '','title' => '','subtitle' => '','unit' => '','size' => ''), $attributes );
         foreach (array('id', 'device_id', 'module_id', 'measure_type', 'design', 'color', 'title', 'subtitle', 'unit', 'size') as $_key) {
-            $_attributes[$_key] = \WeatherStation\System\Output\Guard::token($_attributes[$_key], '');
+            $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $_attributes['pointer'] = \WeatherStation\System\Output\Guard::enum($_attributes['pointer'], array('', 'none', 'external', 'internal'), '');
+        $_attributes['pointer'] = Guard::enum($_attributes['pointer'], array('', 'none', 'external', 'internal'), '');
         $sc_device = $_attributes['device_id'];
         $sc_module = $_attributes['module_id'];
         $sc_measurement = $_attributes['measure_type'];
-        $values = \WeatherStation\System\Output\Guard::js($this->justgage_attributes($_attributes));
+        $values = Guard::js($this->justgage_attributes($_attributes));
         switch ($_attributes['size']) {
+            case 'micro':
+                $h = '75px';
+                $w = '75px';
+                break;
             case 'small':
                 $h = '100px';
                 $w = '100px';
@@ -8539,6 +8546,9 @@ trait Output {
                 $h = '100%';
                 $w = '100%';
                 break;
+            default:
+                $h = '225px';
+                $w = '225px';
         }
         $style = 'width:'.$w.';height:'.$h.';';
         wp_enqueue_script('lws-justgage');
@@ -8550,10 +8560,10 @@ trait Output {
         $result .= '  setInterval(function() {'.PHP_EOL;
         $result .= '    var http = new XMLHttpRequest();'.PHP_EOL;
         $result .= '    var params = "action=lws_query_justgage_measurements";'.PHP_EOL;
-        $result .= '    params = params+"&device_id="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_device).');'.PHP_EOL;
-        $result .= '    params = params+"&module_id="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_module).');'.PHP_EOL;
-        $result .= '    params = params+"&measure_type="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_measurement).');'.PHP_EOL;
-        $result .= '    http.open("POST", '.\WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
+        $result .= '    params = params+"&device_id="+encodeURIComponent('.Guard::js($sc_device).');'.PHP_EOL;
+        $result .= '    params = params+"&module_id="+encodeURIComponent('.Guard::js($sc_module).');'.PHP_EOL;
+        $result .= '    params = params+"&measure_type="+encodeURIComponent('.Guard::js($sc_measurement).');'.PHP_EOL;
+        $result .= '    http.open("POST", '.Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
         $result .= '    http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");'.PHP_EOL;
         $result .= '    http.onreadystatechange = function () {'.PHP_EOL;
         $result .= '      if (http.readyState == 4 && http.status == 200) {'.PHP_EOL;
@@ -8585,7 +8595,7 @@ trait Output {
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $fingerprint = md5(($full?'full':'partial').json_encode($_attributes));
+        $fingerprint = md5(($full?'full':'partial').wp_json_encode($_attributes));
         $result = Cache::get_frontend($fingerprint);
         if ($result) {
             return $result;
@@ -8779,6 +8789,9 @@ trait Output {
         $knob = explode('-', (string)($attributes['knob'] ?? ''));
         $attributes['knob'] = $const($knob[0], 'STANDARD_KNOB') . '-' . $const($knob[1] ?? '', 'BLACK');
         $values = $this->steelmeter_value($attributes, true);
+        if (empty($values)) {
+            return array();
+        }
         $values['min'] = (is_numeric($values['min']) ? $values['min'] + 0 : 0);
         $values['max'] = (is_numeric($values['max']) ? $values['max'] + 0 : 0);
         $result['minValue'] = $values['min'];
@@ -9031,12 +9044,12 @@ trait Output {
             $result['valueColor'] = 'steelseries.ColorDef.WHITE';
         }
         $result['lcdDecimals'] = $values['decimals'];
-        $result['titleString'] = \WeatherStation\System\Output\Guard::js($values['type']);
-        $result['unitString'] = \WeatherStation\System\Output\Guard::js('• '.$values['unit'].' •');
+        $result['titleString'] = Guard::js($values['type']);
+        $result['unitString'] = Guard::js('• '.$values['unit'].' •');
         $result['digitalFont'] = true;
         if (strpos($attributes['design'], 'digital') !== false ) {
             unset($result['titleString']);
-            $result['unitString'] = \WeatherStation\System\Output\Guard::js($values['type'].' • '.$values['unit']);
+            $result['unitString'] = Guard::js($values['type'].' • '.$values['unit']);
         }
         if (strpos($attributes['design'], 'meter-') !== false ) {
             unset($result['titleString']);
@@ -9045,11 +9058,11 @@ trait Output {
         if (strpos($attributes['design'], 'windcompass') !== false ) {
             unset($result['titleString']);
             unset($result['unitString']);
-            $result['lcdTitleStrings'] = '['.\WeatherStation\System\Output\Guard::js(__('Wind', 'live-weather-station')).', '.\WeatherStation\System\Output\Guard::js(__('Gust', 'live-weather-station')).']';
+            $result['lcdTitleStrings'] = '['.Guard::js(__('Wind', 'live-weather-station')).', '.Guard::js(__('Gust', 'live-weather-station')).']';
         }
         if (strpos($attributes['design'], 'altimeter') !== false ) {
             unset($result['titleString']);
-            $result['unitString'] = \WeatherStation\System\Output\Guard::js($values['type']);
+            $result['unitString'] = Guard::js($values['type']);
         }
 
         if (strpos($attributes['design'], 'windcompass-vintage') !== false ) {
@@ -9097,7 +9110,7 @@ trait Output {
         $_attributes['index_color'] = strtoupper($_attributes['index_color']);
         $_attributes['glass'] = strtoupper($_attributes['glass']);
         foreach (array('device_id', 'module_id', 'measure_type', 'design', 'minmax', 'index_style', 'index_color', 'size') as $_key) {
-            $_attributes[$_key] = \WeatherStation\System\Output\Guard::token($_attributes[$_key], '');
+            $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
         $sc_device = $_attributes['device_id'];
         $sc_module = $_attributes['module_id'];
@@ -9112,7 +9125,7 @@ trait Output {
             elseif (is_int($_val) || is_float($_val) || (is_string($_val) && is_numeric($_val))) {
                 $_val = json_encode($_val + 0);
             }
-            $params[] = \WeatherStation\System\Output\Guard::js((string)$_key) . ':' . $_val;
+            $params[] = Guard::js((string)$_key) . ':' . $_val;
         }
         $params = '{' . implode(',', $params) . '}';
         $value = $this->steelmeter_value($_attributes, true);
@@ -9214,15 +9227,15 @@ trait Output {
             }
         }
         if ($trend) {
-            $result .= '        g'.$uniq.'.setTrend(steelseries.TrendState.'.\WeatherStation\System\Output\Guard::enum(strtoupper($value['value_trend']), array('UP', 'DOWN', 'STEADY'), 'STEADY').');'.PHP_EOL;
+            $result .= '        g'.$uniq.'.setTrend(steelseries.TrendState.'.Guard::enum(strtoupper($value['value_trend']), array('UP', 'DOWN', 'STEADY'), 'STEADY').');'.PHP_EOL;
         }
         $result .= '        setInterval(function() {'.PHP_EOL;
         $result .= '          var http = new XMLHttpRequest();'.PHP_EOL;
         $result .= '          var params = "action=lws_query_steelmeter_measurements";'.PHP_EOL;
-        $result .= '          params = params+"&device_id="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_device).');'.PHP_EOL;
-        $result .= '          params = params+"&module_id="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_module).');'.PHP_EOL;
-        $result .= '          params = params+"&measure_type="+encodeURIComponent('.\WeatherStation\System\Output\Guard::js($sc_measurement).');'.PHP_EOL;
-        $result .= '          http.open("POST", '.\WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
+        $result .= '          params = params+"&device_id="+encodeURIComponent('.Guard::js($sc_device).');'.PHP_EOL;
+        $result .= '          params = params+"&module_id="+encodeURIComponent('.Guard::js($sc_module).');'.PHP_EOL;
+        $result .= '          params = params+"&measure_type="+encodeURIComponent('.Guard::js($sc_measurement).');'.PHP_EOL;
+        $result .= '          http.open("POST", '.Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
         $result .= '          http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");'.PHP_EOL;
         $result .= '          http.onreadystatechange = function () {'.PHP_EOL;
         $result .= '            if (http.readyState == 4 && http.status == 200) {'.PHP_EOL;
@@ -9272,14 +9285,14 @@ trait Output {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
         if ($_attributes['device_id'] === '') {
-            return;
+            return '';
         }
         // The picture or video of a station does not depend on the module: one cache entry per station, not one per module_id typed by the visitor.
         $_fingerprint_attributes = $_attributes;
         if ($_attributes['format'] === 'medias:item_url') {
             $_fingerprint_attributes['module_id'] = '';
         }
-        $fingerprint = md5(json_encode($_fingerprint_attributes));
+        $fingerprint = md5(wp_json_encode($_fingerprint_attributes));
         $result = Cache::get_frontend($fingerprint);
         if ($result) {
             return $result;
@@ -9656,10 +9669,10 @@ trait Output {
         wp_enqueue_script('jquery');
         $_attributes = shortcode_atts( array('device_id' => '','module_id' => '','measure_type' => '','element' => '','format' => '', 'fx'=>'','color'=>'','speed'=>''), $attributes );
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
-            $_attributes[$_key] = \WeatherStation\System\Output\Guard::token($_attributes[$_key], '');
+            $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $_attributes['fx'] = \WeatherStation\System\Output\Guard::enum($_attributes['fx'], array('fade-to-initial', 'glow', 'blink'), '');
-        $_attributes['color'] = \WeatherStation\System\Output\Guard::color($_attributes['color'], '');
+        $_attributes['fx'] = Guard::enum($_attributes['fx'], array('fade-to-initial', 'glow', 'blink'), '');
+        $_attributes['color'] = Guard::color($_attributes['color'], '');
         $fingerprint = uniqid('', true);
         $uuid = substr ($fingerprint, strlen($fingerprint)-6, 80);
         $uniq = 'live-textual-' . $uuid;
@@ -9673,18 +9686,18 @@ trait Output {
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'glow':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'blink':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
                 break;
             default:
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;
@@ -9709,7 +9722,7 @@ trait Output {
         $args = $_attributes;
         if ($_attributes['format'] !== 'none') {
             $args['element'] = 'measure_value';
-            $text = '&nbsp;' . $this->textual_shortcodes($args);
+            $text = $this->textual_shortcodes($args);
             $text = '<span class="lws-text" style="vertical-align: baseline;">&nbsp;' . $text . '</span>';
         }
         else {
@@ -9744,10 +9757,10 @@ trait Output {
         live_weather_station_font_awesome();
         $_attributes = shortcode_atts( array('device_id' => '','module_id' => '','measure_type' => '','element' => '','format' => '', 'fx'=>'','color'=>'','speed'=>''), $attributes );
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
-            $_attributes[$_key] = \WeatherStation\System\Output\Guard::token($_attributes[$_key], '');
+            $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $_attributes['fx'] = \WeatherStation\System\Output\Guard::enum($_attributes['fx'], array('fade-to-initial', 'glow', 'blink'), '');
-        $_attributes['color'] = \WeatherStation\System\Output\Guard::color($_attributes['color'], '');
+        $_attributes['fx'] = Guard::enum($_attributes['fx'], array('fade-to-initial', 'glow', 'blink'), '');
+        $_attributes['color'] = Guard::color($_attributes['color'], '');
         $fingerprint = uniqid('', true);
         $uuid = substr ($fingerprint, strlen($fingerprint)-6, 80);
         $uniq = 'live-icon-' . $uuid;
@@ -9761,18 +9774,18 @@ trait Output {
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'glow':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'blink':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . \WeatherStation\System\Output\Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
                 break;
             default:
-                $result .= '  setInterval(function() {$.post( ' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . \WeatherStation\System\Output\Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;
@@ -10371,8 +10384,8 @@ trait Output {
                         'degrees' => 'text-top',);
         $icons = array( 'absolute_humidity' => 'wi-raindrop',
                         'air_density' => 'fa-adjust',
-                        'alt_pressure' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'fa-arrow-circle-o-up'),
-                        'alt_density' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'fa-arrow-circle-up'),
+                        'alt_pressure' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'arrow-circle-o-up'),
+                        'alt_density' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'arrow-circle-up'),
                         'altitude' => 'fa-rotate-315 fa-location-arrow',
                         'cbi' => 'wi-fire',
                         'city' => 'fa-globe',
@@ -10405,13 +10418,13 @@ trait Output {
                         'illuminance' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'long-arrow-alt-down':'long-arrow-down'),
                         'import' => 'fa-download',
                         'irradiance' => 'fa-rotate-90 fa-' . (LIVE_WEATHER_STATION_FA5?'sign-in-alt':'sign-in'),
-                        'last_refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt ':'refresh'),
+                        'last_refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt':'refresh'),
                         'last_upgrade' => 'fa-cog',
                         'last_seen' => 'fa-eye',
                         'last_setup' => 'fa-wrench',
-                        'leaf_wetness' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'leaf ':'envira'),
+                        'leaf_wetness' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'leaf':'envira'),
                         'loc_altitude' => 'fa-rotate-315 fa-location-arrow',
-                        'loc_timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock ':'clock-o'),
+                        'loc_timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock':'clock-o'),
                         'loc_latitude' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
                         'loc_longitude' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
                         'location' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
@@ -10442,7 +10455,7 @@ trait Output {
                         'rain_season_aggregated' => 'wi-umbrella',
                         'rain_year_aggregated' => 'wi-umbrella',
                         'rain_yesterday_aggregated' => 'wi-umbrella',
-                        'refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt ':'refresh'),
+                        'refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt':'refresh'),
                         'saturation_absolute_humidity' => 'wi-raindrop',
                         'so2' => 'wi-smoke',
                         'snow' => 'wi-snowflake-cold',
@@ -10464,7 +10477,7 @@ trait Output {
                         'tempint' => 'wi-thermometer',
                         'tempext' => 'wi-thermometer',
                         'temperature_ref' => 'wi-thermometer',
-                        'timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock ':'clock-o'),
+                        'timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock':'clock-o'),
                         'uv_index' => 'wi-horizon-alt',
                         'video' => 'fa-film',
                         'video_imperial' => 'fa-film',
@@ -11717,7 +11730,7 @@ trait Output {
             case 'alt_pressure':
                 $result = live_weather_station_lcfirst(__('Pressure alt.', 'live-weather-station'));
                 break;
-            case 'density_pressure':
+            case 'alt_density':
                 $result = live_weather_station_lcfirst(__('Density alt.', 'live-weather-station'));
                 break;
             case 'zcast_live':
@@ -11929,7 +11942,7 @@ trait Output {
             case 802 : $result = __('scattered clouds', 'live-weather-station'); break;
             case 803 : $result = __('broken clouds', 'live-weather-station'); break;
             case 804 : $result = __('overcast clouds', 'live-weather-station'); break;
-            default : $result = 'unknown'; break;
+            default : $result = __('unknown', 'live-weather-station'); break;
         }
         return $result;
     }
@@ -11970,7 +11983,7 @@ trait Output {
             __('Rain, very unsettled', 'live-weather-station'),
             __('Stormy, may improve', 'live-weather-station'),
             __('Stormy, much rain', 'live-weather-station'));
-        $f = explode(':', $value);
+        $f = explode(':', (string)$value);
         if (count($f) == 2) {
             if ((int)$f[1] >= 0 && (int)$f[1] <= 25) {
                 if ($f[0] == 'X') {
@@ -11997,7 +12010,7 @@ trait Output {
         if ($weather) {
             $result[] = (int)$weather;
         }
-        $f = explode(':', $value);
+        $f = explode(':', (string)$value);
         if (count($f) == 2) {
             switch ((int)$f[1]) {
                 case 0:
@@ -12551,7 +12564,7 @@ trait Output {
      */
     protected function get_lunation_icon($value) {
         $lunation = 29.56;
-        $phase = 1 - (($lunation - $value) / $lunation);
+        $phase = 1 - (($lunation - (is_numeric($value) ? (float)$value : 0.0)) / $lunation);
         return $this->get_moon_phase_icon($phase);
     }
 
@@ -14182,10 +14195,10 @@ trait Output {
      */
     public function admin_historical_capabilities_shortcodes($attributes) {
         $result = '';
-        $_attributes = shortcode_atts( array('item' => 'daily', 'mode' => 'current', 'style' => 'icon', 'column' => 3, 'border_color' => '#2D7DD2', 'background_color' => 'rgba(45,125,210,0.1)', 'font_color' => '#FFFFFF'), $attributes );
-        $item = \WeatherStation\System\Output\Guard::enum($_attributes['item'], array('daily', 'yearly'), '');
-        $column = max(1, min(12, \WeatherStation\System\Output\Guard::int($_attributes['column'], 3)));
-        $style = \WeatherStation\System\Output\Guard::enum($_attributes['style'], array('icon', 'check'), 'icon');
+        $_attributes = shortcode_atts( array('item' => 'daily', 'mode' => 'current', 'style' => 'icon', 'column' => 3, 'border_color' => '#2D7DD2', 'background_color' => 'rgba(45,125,210,0.1)', 'font_color' => '#FFFFFF'), $attributes, 'live-weather-station-historical-capabilities' );
+        $item = Guard::enum($_attributes['item'], array('daily', 'yearly'), '');
+        $column = max(1, min(12, Guard::int($_attributes['column'], 3)));
+        $style = Guard::enum($_attributes['style'], array('icon', 'check'), 'icon');
         // Colors end up in inline style attributes: only #hex, names and rgb()/rgba() are accepted.
         $color_pattern = '/^(#[0-9A-Fa-f]{3,8}|[A-Za-z]{3,30}|rgba?\([0-9 ,.%]+\))$/';
         $bcol = (preg_match($color_pattern, (string)$_attributes['border_color']) === 1 ? (string)$_attributes['border_color'] : '#2D7DD2');
@@ -14196,7 +14209,7 @@ trait Output {
             $current = true;
         }
         else {
-            $type = \WeatherStation\System\Output\Guard::enum(strtolower($_attributes['mode']), array('standard', 'extended'), 'standard');
+            $type = Guard::enum(strtolower($_attributes['mode']), array('standard', 'extended'), 'standard');
             $current = false;
         }
         $_measurements = $this->get_historical_measurements($current, $type, $style=='check' || ($item=='yearly' && $column==3));
@@ -14283,10 +14296,10 @@ trait Output {
                     $result .= '<div class="lws-histo-cap-table-3c-row">';
                     $result .= '<div class="lws-histo-cap-table-3c-row-item" style="border-bottom: 1px solid ' . $bcol . ';">&nbsp;</div>';
                     $result .= '<div class="lws-histo-cap-table-3c-row-item-header" style="background-color: ' . $bcol . ';border-left: 1px solid ' . $bcol . ';">';
-                    $result .= '<span style="color: ' . $fcol . ';">' . __('Standard', 'live-weather-station') . '</span>';
+                    $result .= '<span style="color: ' . $fcol . ';">' . esc_html__('Standard', 'live-weather-station') . '</span>';
                     $result .= '</div>';
                     $result .= '<div class="lws-histo-cap-table-3c-row-item-header" style="background-color: ' . $bcol . ';border-left: 1px solid ' . $bcol . ';">';
-                    $result .= '<span style="color: ' . $fcol . ';">' . __('Scientific', 'live-weather-station') . '</span>';
+                    $result .= '<span style="color: ' . $fcol . ';">' . esc_html__('Scientific', 'live-weather-station') . '</span>';
                     $result .= '</div>';
                     $result .= '</div>';
                     $itr = 0;
@@ -14317,7 +14330,7 @@ trait Output {
                             $cap = '-';
                         }
                         else {
-                            $cap = ucfirst($cap) . '.';
+                            $cap = mb_strtoupper(mb_substr($cap, 0, 1)) . mb_substr($cap, 1) . '.';
                         }
                         $result .= esc_html($cap) . '</div>';
                         $result .= '<div class="lws-histo-cap-table-3c-row-item" style="border-left: 1px solid ' . $bcol . '; border-right: 1px solid ' . $bcol . ';">';
@@ -14329,7 +14342,7 @@ trait Output {
                             $cap = '-';
                         }
                         else {
-                            $cap = ucfirst($cap) . '.';
+                            $cap = mb_strtoupper(mb_substr($cap, 0, 1)) . mb_substr($cap, 1) . '.';
                         }
                         $result .= esc_html($cap) . '</div>';
                         $result .= '</div>';
@@ -14344,7 +14357,7 @@ trait Output {
                 }
                 break;
             default:
-                $result = '<p>' . __('Malformed shortcode. Please verify it!', 'live-weather-station') . '</p>';
+                $result = '<p>' . esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station') . '</p>';
         }
         wp_enqueue_style('lws-weather-icons');
         wp_enqueue_style('lws-weather-icons-wind');
@@ -14432,12 +14445,13 @@ trait Output {
      * @since 3.7.9
      */
     protected function get_month_names() {
+        global $wp_locale;
         $result = array();
         for ($i=1; $i<=12; $i++) {
-            $ts = 86400 + ($i - 1 ) * 31 * 86400;
+            $month = $wp_locale->get_month($i);
             $m = array();
-            $m['F'] = date_i18n('F', $ts);
-            $m['M'] = date_i18n('M', $ts);
+            $m['F'] = $month;
+            $m['M'] = $wp_locale->get_month_abbrev($month);
             $result[$i] = $m;
         }
         return $result;
