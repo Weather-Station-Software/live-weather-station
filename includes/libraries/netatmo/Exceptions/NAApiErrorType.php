@@ -15,8 +15,16 @@ class NAApiErrorType extends NAClientException
     public $http_code;
     public $http_message;
     public $result;
-    function __construct($code, $message, $result)
+    /**
+     * Seconds to wait before the next call, as asked by the Retry-After header (0 if none).
+     *
+     * @var int
+     * @since 4.0.0
+     */
+    public $retry_after = 0;
+    function __construct($code, $message, $result, $retry_after = 0)
     {
+        $this->retry_after = max(0, (int)$retry_after);
         $this->http_code = $code;
         $this->http_message = $message;
         $this->result = $result;
@@ -63,7 +71,8 @@ class NAApiErrorType extends NAClientException
             }
         }
         $t = $m . PHP_EOL . 'Type: ' . $r . PHP_EOL .  'Detail: ' . $s;
-        if ($r == 'unknown' && $c == 2) {
+        if ($r == 'unknown' && ($c == 2 || $c == 26 || $c == 429)) {
+            // Rate limit (26 or 429): the client logs one single warning when it pauses the collection.
             Logger::debug('API / SDK', 'Netatmo', null, null, null, null, $c, $t);
         }
         else {

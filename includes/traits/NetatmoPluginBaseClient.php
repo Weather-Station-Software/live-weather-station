@@ -56,6 +56,83 @@ trait BaseClient {
     }
 
     /**
+     * The name of the transient holding the end of the pause caused by the rate limit of this service.
+     *
+     * @return string The transient name.
+     * @since 4.0.0
+     */
+    protected function netatmo_backoff_key() {
+        return 'live_weather_station_' . ($this->netatmo_type == LIVE_WEATHER_STATION_NETATMOHC_SID ? 'netatmohc' : 'netatmo') . '_backoff';
+    }
+
+    /**
+     * The time until which the calls to Netatmo are skipped.
+     *
+     * @return int The timestamp, 0 if the collection is not paused.
+     * @since 4.0.0
+     */
+    protected function netatmo_backoff_until() {
+        $until = (int)get_transient($this->netatmo_backoff_key());
+        return $until > time() ? $until : 0;
+    }
+
+    /**
+     * Is this exception the answer of Netatmo saying that the rate limit is reached?
+     *
+     * @param \Throwable $ex The exception.
+     * @return boolean True if it is the case.
+     * @since 4.0.0
+     */
+    protected function netatmo_is_rate_limited($ex) {
+        return (int)$ex->getCode() === 26 || (int)$ex->getCode() === 429;
+    }
+
+    /**
+     * Pause the calls to Netatmo, and log one warning.
+     *
+     * @param \Throwable $ex The exception caused by the rate limit.
+     * @return int The time until which the calls are skipped.
+     * @since 4.0.0
+     */
+    protected function netatmo_backoff_start($ex) {
+        $delay = (isset($ex->retry_after) && (int)$ex->retry_after > 0) ? min((int)$ex->retry_after, NAWSApiClient::RATE_LIMIT_MAX_PAUSE) : NAWSApiClient::RATE_LIMIT_PAUSE;
+        $until = time() + $delay;
+        set_transient($this->netatmo_backoff_key(), $until, $delay);
+        $when = gmdate('Y-m-d H:i:s', $until) . ' UTC';
+        /* translators: %s: date and time. */
+        $this->last_netatmo_warning = sprintf(__('Netatmo rate limit reached. The collection is paused until %s.', 'live-weather-station'), $when);
+        Logger::warning($this->facility, $this->service_name, null, null, null, null, (int)$ex->getCode(), 'Netatmo rate limit reached. Collection is paused until ' . $when . '.');
+        return $until;
+    }
+
+    /**
+     * Forget the pause, after a successful call.
+     *
+     * @since 4.0.0
+     */
+    protected function netatmo_backoff_clear() {
+        delete_transient($this->netatmo_backoff_key());
+    }
+
+    /**
+     * Is the collection paused? If so, it is noted (at debug level) and the caller must skip the call.
+     *
+     * @return boolean True if the call must be skipped.
+     * @since 4.0.0
+     */
+    protected function netatmo_backoff_skip() {
+        $until = $this->netatmo_backoff_until();
+        if ($until > 0) {
+            $when = gmdate('Y-m-d H:i:s', $until) . ' UTC';
+            /* translators: %s: date and time. */
+            $this->last_netatmo_warning = sprintf(__('Netatmo rate limit reached. The collection is paused until %s.', 'live-weather-station'), $when);
+            Logger::debug($this->facility, $this->service_name, null, null, null, null, 0, 'Netatmo call skipped: collection is paused until ' . $when . '.');
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * The scope asked to Netatmo by this service.
      *
      * @return string The scope.

@@ -33,6 +33,20 @@ define('LIVE_WEATHER_STATION_NETATMO_BACKEND_AUTHORIZE_URI', "https://api.netatm
 class NAApiClient
 {
     /**
+     * Default pause, in seconds, when Netatmo answers that the rate limit is reached without saying when to retry.
+     *
+     * @since 4.0.0
+     */
+    const RATE_LIMIT_PAUSE = 3600;
+
+    /**
+     * Longest pause, in seconds, accepted from a Retry-After header.
+     *
+     * @since 4.0.0
+     */
+    const RATE_LIMIT_MAX_PAUSE = 86400;
+
+    /**
    * Array of persistent variables stored.
    */
     protected $conf = array();
@@ -194,6 +208,28 @@ class NAApiClient
 
 
     /**
+     * Converts a Retry-After header (delay in seconds or HTTP date) into a delay in seconds.
+     *
+     * @param mixed $value The raw header value.
+     * @return int The delay in seconds, 0 if absent or unusable.
+     * @since 4.0.0
+     */
+    private static function parseRetryAfter($value) {
+        if (is_array($value)) {
+            $value = reset($value);
+        }
+        $value = trim((string)$value);
+        if ($value === '') {
+            return 0;
+        }
+        if (ctype_digit($value)) {
+            return (int)$value;
+        }
+        $date = strtotime($value);
+        return $date === false ? 0 : max(0, $date - time());
+    }
+
+    /**
     * Makes an HTTP request.
     *
     * @param string $path The target path, relative to base_path/service_uri or an absolute URI.
@@ -250,7 +286,7 @@ class NAApiClient
             }
             elseif (isset($http_code)){
                 // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
-                throw new  NAApiErrorType($http_code, 'HTTP error.', $decode);
+                throw new  NAApiErrorType($http_code, 'HTTP error.', $decode, self::parseRetryAfter(wp_remote_retrieve_header($response, 'retry-after')));
             }
             else {
                 // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
