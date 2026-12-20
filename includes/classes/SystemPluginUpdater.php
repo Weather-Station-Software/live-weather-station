@@ -91,6 +91,10 @@ class Updater {
         // The public CDN option (jsDelivr) and the hoster lookup (ip-api.com) were removed.
         delete_option('live_weather_station_use_cdn');
         delete_option('live_weather_station_hoster_lookup');
+        // The plugin statistics (setting, daily job and cached WordPress.org data) only fed the plugin website (#209).
+        delete_option('live_weather_station_plugin_stat');
+        delete_option('live_weather_station_misc_stat');
+        delete_option('live_weather_station_translation_stat');
         // The plugin no longer forces its own automatic update: the sites that relied on it (the default) are added to the
         // list of WordPress itself, where the setting is visible and can be changed on the Plugins screen.
         if (get_option('live_weather_station_auto_update')) {

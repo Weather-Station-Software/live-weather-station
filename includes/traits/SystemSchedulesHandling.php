@@ -23,7 +23,6 @@ use WeatherStation\SDK\BloomSky\Plugin\StationUpdater as BSKY_Updater;
 use WeatherStation\SDK\Ambient\Plugin\StationUpdater as AMBT_Updater;
 use WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentUpdater as Owm_Current_Updater;
 use WeatherStation\System\I18N\Handling as i18n;
-use WeatherStation\System\Plugin\Stats;
 use WeatherStation\Data\History\Builder as HistoryBuilder;
 use WeatherStation\Data\History\Cleaner as HistoryCleaner;
 use WeatherStation\System\Device\Manager as DeviceManager;
@@ -55,11 +54,10 @@ trait Handling {
     public static $cache_flush_name = 'lws_cache_flush';
     public static $stats_clean_name = 'lws_stats_clean';
     public static $integrity_check_name = 'lws_integrity_check';
-    public static $plugin_stat_name = 'lws_plugin_stat';
     public static $device_management_name = 'lws_device_management';
     public static $background_process_name = 'lws_background_process';
     public static $cron_system = array('lws_watchdog', 'lws_translation_update', 'lws_log_rotate', 'lws_cache_flush',
-                                        'lws_stats_clean', 'lws_integrity_check', 'lws_plugin_stat', 'lws_device_management',
+                                        'lws_stats_clean', 'lws_integrity_check', 'lws_device_management',
                                         'lws_background_process', 'lws_notif_rotate', 'lws_file_rotate');
 
     // HISTORY
@@ -96,10 +94,11 @@ trait Handling {
     public static $netatmo_push_schedule_name = 'lws_netatmo_push';
     public static $owm_update_schedule_name = 'lws_owm_update';
     public static $push_schedule_name = 'lws_current_push';
-    // Crons of removed features (OpenWeatherMap station, Weather Underground collection, OpenWeatherMap pollution).
+    // Crons of removed features (OpenWeatherMap station, Weather Underground collection, OpenWeatherMap pollution, plugin statistics).
     // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
     public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
-                                    'lws_owm_station_update', 'lws_wug_station_update', 'lws_owm_pollution_update');
+                                    'lws_owm_station_update', 'lws_wug_station_update', 'lws_owm_pollution_update',
+                                    'lws_plugin_stat');
 
 
     /**
@@ -458,9 +457,6 @@ trait Handling {
                 break;
             case 'lws_wug_current_push':
                 return __('Weather Underground - Outdoor data', 'live-weather-station');
-                break;
-            case 'lws_plugin_stat':
-                return __('Plugin statistics', 'live-weather-station');
                 break;
             default :
                 return __('unknown', 'live-weather-station');
@@ -903,30 +899,7 @@ trait Handling {
         }
     }
 
-    /**
-     * Define plugin stats cron job.
-     *
-     * @since 3.4.0
-     */
-    protected static function define_plugin_stat_cron() {
-        $stats = new Stats(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
-        add_action(self::$plugin_stat_name, array($stats, 'cron'));
-    }
 
-    /**
-     * Launch the plugin stats cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.4.0
-     */
-    protected static function launch_plugin_stat_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$plugin_stat_name)) {
-            wp_schedule_event(time() + $timeshift, 'daily', self::$plugin_stat_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$plugin_stat_name).'" (re)scheduled.');
-        }
-    }
 
     /**
      * Define device management cron job.

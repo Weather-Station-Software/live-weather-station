@@ -57,7 +57,6 @@ trait Handling {
     private static $live_weather_station_show_tasks = false;
     private static $live_weather_station_cron_speed = 0;
     private static $live_weather_station_show_update = true;
-    private static $live_weather_station_plugin_stat = false;
     private static $live_weather_station_keep_tables = true;
     private static $live_weather_station_ajax_widget = false;
     private static $live_weather_station_collection_http_timeout = 45;
@@ -144,7 +143,7 @@ trait Handling {
     private static $live_weather_station_w_box_shadow_color = '#000000';
     private static $live_weather_station_w_box_radius = 'medium';
 
-    private static $do_not_export_import = array('live_weather_station_version', 'live_weather_station_logger_installed', 'live_weather_station_misc_stat', 'live_weather_station_version');
+    private static $do_not_export_import = array('live_weather_station_version', 'live_weather_station_logger_installed', 'live_weather_station_version');
 
     /**
      * Options that can be exported and imported, with the type of their value.
@@ -164,7 +163,7 @@ trait Handling {
         'live_weather_station_time_shift_threshold' => 'int', 'live_weather_station_auto_manage_netatmo' => 'bool', 'live_weather_station_auto_manage_bloomsky' => 'bool',
         'live_weather_station_auto_manage_ambient' => 'bool', 'live_weather_station_overload_hc' => 'bool', 'live_weather_station_show_technical' => 'bool',
         'live_weather_station_show_analytics' => 'bool', 'live_weather_station_show_tasks' => 'bool', 
-        'live_weather_station_cron_speed' => 'int', 'live_weather_station_show_update' => 'bool', 'live_weather_station_plugin_stat' => 'bool',
+        'live_weather_station_cron_speed' => 'int', 'live_weather_station_show_update' => 'bool',
         'live_weather_station_keep_tables' => 'bool', 'live_weather_station_ajax_widget' => 'bool', 'live_weather_station_collection_http_timeout' => 'int', 'live_weather_station_rate_limit_public' => 'int', 'live_weather_station_rate_limit_feed' => 'int', 'live_weather_station_cache_budget' => 'int', 'live_weather_station_cache_budget_text' => 'int', 'live_weather_station_late_collection_minutes' => 'int',
         'live_weather_station_sharing_http_timeout' => 'int', 'live_weather_station_system_http_timeout' => 'int', 'live_weather_station_picture_retention' => 'int',
         'live_weather_station_video_retention' => 'int', 'live_weather_station_retention_notifications' => 'int', 'live_weather_station_partial_translation' => 'bool',
@@ -297,7 +296,7 @@ trait Handling {
         return null;
     }
 
-    private static $must_be_unserialized_as_array = array('live_weather_station_styles_chart_cschemes', 'live_weather_station_translation_stat');
+    private static $must_be_unserialized_as_array = array('live_weather_station_styles_chart_cschemes');
 
     /**
      * Get the thresholds options of the plugin.
@@ -888,6 +887,8 @@ trait Handling {
         delete_option('live_weather_station_show_update');
         delete_option('live_weather_station_wow_be_notice');
         delete_option('live_weather_station_plugin_stat');
+        delete_option('live_weather_station_misc_stat');
+        delete_option('live_weather_station_translation_stat');
         delete_option('live_weather_station_keep_tables');
         delete_option('live_weather_station_ajax_widget');
         delete_option('live_weather_station_collection_http_timeout');
@@ -1071,7 +1072,6 @@ trait Handling {
         update_option('live_weather_station_show_technical', self::$live_weather_station_show_technical);
         update_option('live_weather_station_show_analytics', self::$live_weather_station_show_analytics);
         update_option('live_weather_station_show_tasks', self::$live_weather_station_show_tasks);
-        update_option('live_weather_station_plugin_stat', self::$live_weather_station_plugin_stat);
         update_option('live_weather_station_keep_tables', self::$live_weather_station_keep_tables);
         update_option('live_weather_station_ajax_widget', self::$live_weather_station_ajax_widget);
         update_option('live_weather_station_analytics_cutoff', self::$live_weather_station_analytics_cutoff);
@@ -1370,7 +1370,6 @@ trait Handling {
         self::verify_option_boolean('live_weather_station_advanced_mode', self::$live_weather_station_advanced_mode);
         self::verify_option_boolean('live_weather_station_partial_translation', self::$live_weather_station_partial_translation);
         self::verify_option_boolean('live_weather_station_show_update', self::$live_weather_station_show_update);
-        self::verify_option_boolean('live_weather_station_plugin_stat', self::$live_weather_station_plugin_stat);
         self::verify_option_boolean('live_weather_station_keep_tables', self::$live_weather_station_keep_tables);
         self::verify_option_boolean('live_weather_station_ajax_widget', self::$live_weather_station_ajax_widget);
         self::verify_option_integer('live_weather_station_quota_mode', self::$live_weather_station_quota_mode);

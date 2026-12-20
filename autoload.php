@@ -171,7 +171,6 @@ spl_autoload_register(
         case 'WeatherStation\System\Plugin\SiteHealth': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemSiteHealth.php'; break;
         case 'WeatherStation\System\Plugin\I18n': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemPluginI18n.php'; break;
         case 'WeatherStation\System\Plugin\Loader': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemPluginLoader.php'; break;
-        case 'WeatherStation\System\Plugin\Stats': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemPluginStats.php'; break;
         case 'WeatherStation\System\Plugin\Uninstaller': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemPluginUninstaller.php'; break;
         case 'WeatherStation\System\Plugin\Updater': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemPluginUpdater.php'; break;
         case 'WeatherStation\System\Quota\Quota': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Quota.php'; break;

@@ -14362,54 +14362,9 @@ trait Output {
      * @since 3.4.0
      */
     public function admin_translations_shortcodes($attributes) {
-        $_attributes = shortcode_atts( array('min' => 0, 'max' => 100, 'style' => 'multi-icon', 'column' => 2), $attributes );
-        $min = (int)$_attributes['min'];
-        $max = (int)$_attributes['max'];
-        $column = max(1, min(12, \WeatherStation\System\Output\Guard::int($_attributes['column'], 2)));
-        $style = \WeatherStation\System\Output\Guard::enum($_attributes['style'], array('multi-icon', 'icon'), '');
-        $langs = array_values(EnvManager::stat_translation_by_locale($min, $max));
-        $cnt = count($langs);
-        $itr = 0;
-        $result = '<div class="lws-lang-cap-table">';
-        while ($itr < $cnt) {
-            if (($itr % $column) == 0) {
-                $result .= '<div class="lws-lang-cap-table-row">';
-            }
-            $result .= '<div class="lws-lang-cap-table-row-item">';
-            $link = esc_url('https://translate.wordpress.org/locale/' . rawurlencode($langs[$itr]['locale_code']) . '/default/wp-plugins/live-weather-station');
-            if ($style == 'multi-icon') {
-                $shadow = 'box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.18), 0 6px 20px 0 rgba(0, 0, 0, 0.15);';
-                $result .= '<a href="' . $link . '" style="' . $shadow . 'margin-right:16px; width:80px;" class="flag-icon ' . esc_attr($langs[$itr]['svg-class']) . '"></a>';
-                $result .= '<span>' . esc_html($langs[$itr]['name']).'<br/>';
-                $result .= '<span style="color:#63748a">' . __('Translation:', 'live-weather-station') . ' ' . esc_html($langs[$itr]['translated']) . '%</span></span>';
-            }
-            elseif ($style == 'icon') {
-                $result .= '<a href="' . $link . '" style="margin-right:10px;" class="flag-icon ' . esc_attr($langs[$itr]['svg-class']) . '"></a>';
-                $result .= '<span>' . esc_html($langs[$itr]['name']).'</span>';
-            }
-            else {
-                $result .= '<span style="vertical-align:middle">' . esc_html($langs[$itr]['name']).'</span>';
-            }
-            $result .= '</div>';
-            $itr += 1;
-            if (($itr % $column) == 0) {
-                $result .= '</div>';
-            }
-        }
-        while (($itr % $column) != 0) {
-            $result .= '<div class="lws-lang-cap-table-row-item">&nbsp;</div>';
-            $itr += 1;
-            if (($itr % $column) == 0) {
-                $result .= '</div>';
-            }
-        }
-        $result .= '</div>';
-        wp_enqueue_style('lws-table');
-        if ($style == 'icon' || $style == 'multi-icon') {
-            // The flags (flag-icon-css, MIT licence) are shipped with the plugin: no request to another domain.
-            wp_enqueue_style('flags', LIVE_WEATHER_STATION_PUBLIC_URL . 'flags/css/flag-icon.min.css', array(), LIVE_WEATHER_STATION_VERSION);
-        }
-        return $result;
+        // Only the plugin website used this shortcode: it moved to the website's own plugin (#209). The name is kept so that
+        // a page still holding it shows nothing instead of the raw shortcode.
+        return '';
     }
 
     /**
@@ -14420,24 +14375,9 @@ trait Output {
      * @since 3.4.0
      */
     public function admin_statistics_shortcodes($attributes) {
-        $_attributes = shortcode_atts(array('item' => 'downloaded'), $attributes);
-        switch ($_attributes['item']) {
-            case 'active_installs':
-                $result = EnvManager::stat_active_installs();
-                break;
-            case 'downloaded':
-                $result = EnvManager::stat_downloaded();
-                break;
-            case 'num_ratings':
-                $result = EnvManager::stat_num_ratings();
-                break;
-            case 'rating':
-                $result = EnvManager::stat_rating();
-                break;
-            default:
-                $result = 0;
-        }
-        return (is_scalar($result) ? esc_html((string)$result) : 0);
+        // Only the plugin website used this shortcode: it moved to the website's own plugin (#209). The name is kept so that
+        // a page still holding it shows nothing instead of the raw shortcode.
+        return '';
     }
     /**
      * Get the cbi color.
