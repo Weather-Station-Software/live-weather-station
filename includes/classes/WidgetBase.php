@@ -74,7 +74,7 @@ abstract class Base extends \WP_Widget {
                 $before = '<div id="' . $uniq . '" class="widget lws-widget-wrapper">';
                 $after = '</div>';
                 if (array_key_exists('before_widget', $args) && array_key_exists('after_widget', $args)) {
-                    if (str_contains($args['before_widget'], 'id=')) {
+                    if (preg_match('/(?<![\w-])id="/i', $args['before_widget'])) {
                         $before = preg_replace('/(?<![\w-])id="[^"]*"/i', $id,  $args['before_widget'], 1);
                     }
                     else {
