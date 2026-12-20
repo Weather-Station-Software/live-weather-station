@@ -2,7 +2,6 @@
 
 namespace WeatherStation\Data;
 
-use Monolog\Handler\PHPConsoleHandler;
 use WeatherStation\Data\DateTime\Conversion as Datetime_Conversion;
 use WeatherStation\Data\Type\Description as Type_Description;
 use WeatherStation\Data\Unit\Description as Unit_Description;
@@ -912,13 +911,13 @@ trait Output {
                                             $final[$i]['min'] = (float)$this->output_value($min, $args[2]['measurement'], false, false, $module_type);
                                         }
                                         if (is_null($max)) {
-                                            $final[$i]['min'] = null;
+                                            $final[$i]['max'] = null;
                                         }
                                         else {
                                             $final[$i]['max'] = (float)$this->output_value($max, $args[2]['measurement'], false, false, $module_type);
                                         }
                                         if (is_null($avg)) {
-                                            $final[$i]['min'] = null;
+                                            $final[$i]['avg'] = null;
                                         }
                                         else {
                                             $final[$i]['avg'] = (float)$this->output_value($avg/count($values[$i]) , $args[2]['measurement'], false, false, $module_type);
@@ -1021,7 +1020,7 @@ trait Output {
                                         $period_name = date_i18n('F Y', $now->getTimestamp());
                                         $period_range = 1;
                                     } elseif ($is_year) {
-                                        $period_name = sprintf(/* translators: %s: year, like 2024 */ __('Year %s', 'live-weather-station'), $year);
+                                        $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
                                         $period_range = 12;
                                     } elseif ($is_mseason) {
                                         $period_name = ucfirst(Calculator::meteorologicalSeasonName($month, $station['loc_latitude'] > 0)) . ' ' . $year;
@@ -1336,7 +1335,7 @@ trait Output {
                                             $period_name = date_i18n('F Y', $now->getTimestamp());
                                             $period_range = 1;
                                         } elseif ($is_year) {
-                                            $period_name = sprintf(/* translators: %s: year, like 2024 */ __('Year %s', 'live-weather-station'), $year);
+                                            $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
                                             $period_range = 12;
                                         } elseif ($is_mseason) {
                                             $period_name = ucfirst(Calculator::meteorologicalSeasonName($month, $station['loc_latitude'] > 0)) . ' ' . $year;
@@ -1438,7 +1437,7 @@ trait Output {
                                                 $period_name = date_i18n('F Y', $now->getTimestamp());
                                                 $period_range = 1;
                                             } elseif ($is_year) {
-                                                $period_name = sprintf(/* translators: %s: year, like 2024 */ __('Year %s', 'live-weather-station'), $year);
+                                                $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
                                                 $period_range = 12;
                                             } elseif ($is_mseason) {
                                                 $period_name = ucfirst(Calculator::meteorologicalSeasonName($month, $station['loc_latitude'] > 0)) . ' ' . $year;
@@ -1604,7 +1603,7 @@ trait Output {
                                     $period_name = date_i18n('F Y', $now->getTimestamp());
                                     $period_range = 1;
                                 } elseif ($is_year) {
-                                    $period_name = sprintf(/* translators: %s: year, like 2024 */ __('Year %s', 'live-weather-station'), $year);
+                                    $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
                                     $period_range = 12;
                                 } elseif ($is_mseason) {
                                     $period_name = ucfirst(Calculator::meteorologicalSeasonName($month, $station['loc_latitude'] > 0)) . ' ' . $year;
@@ -1901,7 +1900,6 @@ trait Output {
                                 $select .= " OR " . $s;
                             }
                         }
-                        $step['end_prepare'] = gmdate('H:i:s');
                         $yearmin = substr($min, 0, 4);
                         $yearmax = substr($max, 0, 4);
                         if ($aggregated) {
@@ -2351,7 +2349,7 @@ trait Output {
                                         $period_name = date_i18n('F Y', $now->getTimestamp());
                                         $period_range = 1;
                                     } elseif ($is_year) {
-                                        $period_name = sprintf(/* translators: %s: year, like 2024 */ __('Year %s', 'live-weather-station'), $year);
+                                        $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
                                         $period_range = 12;
                                     } elseif ($is_mseason) {
                                         $period_name = ucfirst(Calculator::meteorologicalSeasonName($month, $station['loc_latitude'] > 0)) . ' ' . $year;
@@ -2701,9 +2699,6 @@ trait Output {
                     if ($wind) {
                         $name = __('Wind', 'live-weather-station');
                     }
-                    if ($wind) {
-                        $name = __('Wind', 'live-weather-station');
-                    }
                 }
                 if ($mode == 'yearly' && $type != 'valuerc') {
                     $rain = false;
@@ -2767,7 +2762,7 @@ trait Output {
                     $result = ucwords($values['extras'][0]['station_loc']) . $sep . ucwords($name);
                     break;
                 case 'coord':
-                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . $result = ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
+                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
                     break;
                 case 'full':
                     $result = ucwords($values['extras'][0]['station_name'])  . $sep . ucwords($values['extras'][0]['module_name']) . $sep . ucwords($name);
@@ -2792,7 +2787,7 @@ trait Output {
                     $result = ucwords($values['extras'][0]['station_loc']) . ', ' . ucwords($values['extras'][0]['period_name']) . $sep . ucwords($name);
                     break;
                 case 'coord':
-                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . $result = ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
+                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
                     break;
                 case 'full':
                     $result = ucwords($values['extras'][0]['station_name'])  . $sep . ucwords($values['extras'][0]['module_name']) . $sep . ucwords($name);
@@ -2814,7 +2809,7 @@ trait Output {
                     $result = ucwords($values['extras'][0]['station_loc']) . $sep . ucwords($name);
                     break;
                 case 'coord':
-                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . $result = ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
+                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
                     break;
                 case 'full':
                     $result = ucwords($values['extras'][0]['station_name'])  . $sep . ucwords($values['extras'][0]['module_name']) . $sep . ucwords($name);
@@ -2839,7 +2834,7 @@ trait Output {
                     $result = ucwords($values['extras'][0]['station_loc']) . ', ' . ucwords($values['extras'][0]['period_name']) . $sep . ucwords($name);
                     break;
                 case 'coord':
-                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . $result = ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
+                    $result = ucwords($values['extras'][0]['station_coord']) . $sep . ucwords($values['extras'][0]['station_alt']) . $sep . ucwords($name);
                     break;
                 case 'full':
                     $result = ucwords($values['extras'][0]['station_name'])  . $sep . ucwords($values['extras'][0]['module_name']) . $sep . ucwords($name);
@@ -3042,10 +3037,10 @@ trait Output {
     }
 
     /**
-     * Get the Y ticks array.
+     * Get the value scale mode of a measurement.
      *
      * @param string $measurement The measurement.
-     * @return string The computed value scale.
+     * @return string The computed value scale ('percentage', 'angle', 'base-11', 'top' or 'fixed').
      * @since 3.4.0
      */
     private function graph_valuescale($measurement) {
@@ -3091,7 +3086,7 @@ trait Output {
     /**
      * Get the template properties.
      *
-     * @param integer $id The id of the template.
+     * @param string $id The slug of the template (for instance 'neutral').
      * @return array The properties of the template.
      * @since 3.4.0
      */
@@ -3827,12 +3822,6 @@ trait Output {
             wp_enqueue_script('lws-colorbrewer');
             wp_enqueue_script('lws-spin');
             $cpt = self::graph_sectors(isset($items[1]['line_mode']) ? $items[1]['line_mode'] : '', 4);
-            if (!is_null($values) && isset($values['extras']) && array_key_exists(0, $values['extras'])) {
-                $unit = $values['extras'][0]['unit']['unit'];
-            }
-            else {
-                $unit = '';
-            }
             $legendColors = array();
             if ($color == 'self' || $custom) {
                 if ($color == 'self') {
@@ -4820,10 +4809,10 @@ trait Output {
                 }
                 for ($i = 1; $i < $step; $i++) {
                     $legend[] = $domain['min'] + ($i * $amplitude);
-                    $c = '#' . $col_array[$i-1];
+                    $c = '#' . ($col_array[$i-1] ?? '000000');
                     $legendColors[] = 'div#'.$calendar.' .q' . $i . '{background-color: ' . $c . ' !important;fill: ' . $c . ' !important;}';
                 }
-                $c = '#' . $col_array[$step-1];
+                $c = '#' . ($col_array[$step-1] ?? '000000');
                 $legendColors[] = 'div#'.$calendar.' .q' . $i . '{background-color: ' . $c . ' !important;fill: ' . $c . ' !important;}';
             }
             else {
@@ -4991,7 +4980,6 @@ trait Output {
                     $size = 140;
                     break;
                 case '200px':
-                    $clevel=3;
                     if ($label == 'none') {
                         $titlestyle = 'display:none;';
                         $size = 184;
@@ -5033,6 +5021,7 @@ trait Output {
                     break;
                 default:
                     $titlestyle = '';
+                    $size = max(100, min(600, (int)$height - ($label == 'none' ? 16 : 36)));
             }
             $legendColors = array();
             if ($color === 'self') {
@@ -5048,7 +5037,7 @@ trait Output {
             if ($custom) {
                 $col = Options::get_cschemes_palette($color);
                 for ($i=0 ; $i < $steps ; $i++) {
-                    $legendColors[] = self::js_palette_color($col[$i]);
+                    $legendColors[] = self::js_palette_color($col[$i] ?? '000000');
                 }
                 if ($inverted) {
                     $legendColors = array_reverse($legendColors);
@@ -5434,7 +5423,6 @@ trait Output {
         $uniq = 'graph' . $uuid;
         $container = 'lws-container-' . $uuid;
         $svg = 'svg' . $uuid;
-        $titl = 'titl' . $uuid;
         $spinner = 'spinner' . $uuid;
         $inter = 'inter' . $uuid;
 
