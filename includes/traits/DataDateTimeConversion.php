@@ -706,30 +706,6 @@ trait Conversion {
     }
 
     /**
-     * Get the difference between now and a date, in minutes.
-     *
-     * @param   integer     $from The UTC timestamp from which the difference must be computed (as today).
-     * @return  integer     Time difference in minutes.
-     * @since    2.0.0
-     * @access   protected
-     */
-    public static function get_minute_diff_from_utc($from) {
-        return round ((abs( strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s'))) - $from ))/60);
-    }
-
-    /**
-     * Get the difference between now and a date, in minutes.
-     *
-     * @param   integer     $from The UTC timestamp from which the difference must be computed (as today).
-     * @return  integer     Time difference in minutes.
-     * @since    2.0.0
-     * @access   protected
-     */
-    public static function get_minute_diff_from_mysql_utc($from) {
-        return round ((abs( strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s'))) - strtotime(get_date_from_gmt($from))))/60);
-    }
-
-    /**
      * Converts an UTC time into the correct format (all ephemeris timestamps are UTC).
      *
      * @param   integer     $ts The UTC timestamp to be converted.
@@ -1045,6 +1021,8 @@ trait Conversion {
                     $max = 1;
                     $start = $date;
                     $last = $date;
+                    $maxstart = $date;
+                    $maxend = $date;
                 }
             }
             $result['length'] = $max;
