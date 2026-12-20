@@ -1,4 +1,10 @@
 #4.0.0 / not released yet
+* Bug fix: the station type choices when adding a station can now be reached and activated with the keyboard, have a visible focus style and a text alternative for their logos.
+* Bug fix: the outdoor and thunderstorm widgets no longer raise PHP warnings when lightning measurements are partially missing.
+* Bug fix: in double-line charts, two series with the same unit (like wind and gust strength) now share one scale, so a gust is no longer drawn below a weaker average wind.
+* Improvement: the unused Leaflet 0.7.7 files left in the plugin are removed.
+* Improvement: when Netatmo answers that the rate limit is reached (error 26 or HTTP 429), collection pauses for the delay Netatmo gives (one hour by default) instead of calling again at every run, and a single warning is logged.
+* Improvement: when a realtime.txt, clientraw.txt or stickertags source is rejected, the station form and the events log now say which check failed (unreachable file with the HTTP status or the path problem, empty file, HTML page, wrong separator, wrong number of fields, invalid value).
 * Bug fix: WeatherLink (Davis) station forms accept the full length of the API token and of the account password (they were cut at 20 characters).
 * Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaced the Met Office WOW closed on 1 December 2025; X
 * Bug fix: WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
