@@ -11,33 +11,13 @@ function Windrose() {
     }
 
     var chart_node;
-    var hover_node;
-    var tooltip_node;
     var legend_node;
     var axisGrid;
 
-    // DEFINABLE EVENTS
-    // Define with ACCESSOR function chart.events()
-    var events = {
-        'update': { 'begin': null, 'end': null },
-        'gridCircle': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'axisLabel': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'line': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'legend': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'axisLegend': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'pieArea': { 'mouseover': null, 'mouseout': null, 'mouseclick': null },
-        'radarInvisibleCircle': { 'mouseover': null, 'mouseout': null, 'mouseclick': null }
-    };
-
-    // functions which should be accessible via ACCESSORS
+    // function which is accessible via the chart.update() accessor
     var update;
 
-    // helper functions
-    var tooltip;
-
-
     // programmatic
-    var _data = [];
     var standard = ["#4242f4", "#42c5f4", "#42f4ce", "#42f456", "#adf442", "#f4e242", "#f4a142", "#f44242"];
     var series = [];
     var legend = [];
@@ -52,8 +32,6 @@ function Windrose() {
     var y = d4.scaleLinear().range([innerRadius, outerRadius]);
     var z = d4.scaleOrdinal().range(standard);
     var dom_parent;
-    var transition_time = 0;
-    var legend_toggles = [];
 
 
     if (options.scale != 'linear') {
@@ -117,6 +95,9 @@ function Windrose() {
                 radius.domain([0, d4.max(series, function(d) { return d.y0 + d.y; })]);
                 var angleOffset = -360.0/series.length/2.0;
 
+                // Rendering again (for example when a hidden container becomes visible) must not stack a second svg.
+                dom_parent.selectAll('svg').remove();
+
                 var masterRoot = dom_parent.append('svg')
                     .attr('overflow', 'visible')
                     .attr('width', options.size)
@@ -130,16 +111,6 @@ function Windrose() {
                 chart_node = svg.append('g').attr('class', options.classed + 'WindroseNode');
                 axisGrid = svg.append("g").attr("class", options.classed + "AxisWrapper");
                 legend_node = svg.append("g").attr("class", options.classed + "Legend");
-                hover_node = svg.append('g').attr('class', options.classed + 'HoverNode');
-                tooltip_node = svg.append('g').attr('class', options.classed + 'TooltipNode');
-
-                tooltip = tooltip_node.append('foreignObject')
-                    .attr('class', options.classed + 'Tooltip')
-                    .style("opacity", 0)
-                    .style("padding-top", '10px')
-                    .style("padding-left", '20px')
-                    .style("width", "200")
-                    .style("height", "200");
 
                 // Axis
                 axisGrid.selectAll('.axis')
@@ -252,20 +223,11 @@ function Windrose() {
     // ACCESSORS
     // ---------
     chart.update = function() {
-        if (events.update.begin) events.update.begin(_data);
         if (typeof update === 'function') update();
-        setTimeout(function() {
-            if (events.update.end) events.update.end(_data);
-        }, transition_time);
     }
 
     chart.data = function(value) {
         if (!arguments.length) return data;
-        if (legend_toggles.length) {
-            var keys = _data.map(function(m) {return m.key});
-            legend_toggles.forEach(function (e, i) { chart.filterAreas(keys[i]); })
-        }
-        legend_toggles = [];
         data = value;
         return chart;
     };

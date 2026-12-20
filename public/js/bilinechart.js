@@ -114,7 +114,7 @@ nv.models.bilineChart = function() {
 
             if (xDomain) {
                 for (var i = 0; i < charts.length; i++) {
-                    if (!(i === 4 || i === 5)) {
+                    if (charts[i] !== bars1 && charts[i] !== bars2) {
                         charts[i].xDomain(xDomain);
                     }
                 }
@@ -231,10 +231,10 @@ nv.models.bilineChart = function() {
                 .datum(dataStack2.filter(function(d){return !d.disabled}));
 
             var extraValue1 = dataStack1.length ? dataStack1.map(function(a){return a.values}).reduce(function(a,b){
-                return a.map(function(aVal,i){return {x: aVal.x, y: aVal.y + b[i].y}})
+                return a.map(function(aVal,i){return {x: getX(aVal), y: getY(aVal) + (b[i] ? getY(b[i]) : 0)}})
             }).concat([{x:0, y:0}]) : [];
             var extraValue2 = dataStack2.length ? dataStack2.map(function(a){return a.values}).reduce(function(a,b){
-                return a.map(function(aVal,i){return {x: aVal.x, y: aVal.y + b[i].y}})
+                return a.map(function(aVal,i){return {x: getX(aVal), y: getY(aVal) + (b[i] ? getY(b[i]) : 0)}})
             }).concat([{x:0, y:0}]) : [];
 
             yScale1 .domain(yDomain1 || d3.extent(d3.merge(series1).concat(extraValue1), function(d) { return d.y } ))
@@ -436,11 +436,11 @@ nv.models.bilineChart = function() {
 
                             pointIndex = nv.interactiveBisect(currentValues, e.pointXValue, chart.x());
                             var point = currentValues[pointIndex];
+                            if (point === undefined) return;
                             var pointYValue = chart.y()(point, pointIndex);
                             if (pointYValue !== null) {
                                 highlightPoint(i, pointIndex, true);
                             }
-                            if (point === undefined) return;
                             if (singlePoint === undefined) singlePoint = point;
                             if (pointXLocation === undefined) pointXLocation = x(chart.x()(point,pointIndex));
                             allData.push({
