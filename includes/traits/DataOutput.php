@@ -4380,8 +4380,18 @@ trait Output {
             else {
                 $domain2 = $domain1;
             }
+            // Two series with the same unit (e.g. wind and gust strength) must share one scale, otherwise a higher value could be drawn below a lower one.
+            $same_unit = array_key_exists(1, $values['extras'])
+                && isset($values['extras'][0]['unit']['unit'], $values['extras'][1]['unit']['unit'])
+                && $values['extras'][0]['unit']['unit'] !== ''
+                && $values['extras'][0]['unit']['unit'] === $values['extras'][1]['unit']['unit'];
+            if ($same_unit) {
+                $domain1['min'] = min($domain1['min'], $domain2['min']);
+                $domain1['max'] = max($domain1['max'], $domain2['max']);
+                $domain2 = $domain1;
+            }
             $ticks1 = $this->graph_ticks($domain1, $valuescale, $measurement1, $height, $forcefactor);
-            $ticks2 = $this->graph_ticks($domain2, $valuescale2, $measurement2, $height, $forcefactor);
+            $ticks2 = $same_unit ? $ticks1 : $this->graph_ticks($domain2, $valuescale2, $measurement2, $height, $forcefactor);
             $legendColors = array();
             if ($color == 'self' || $custom) {
                 if ($color == 'self') {
