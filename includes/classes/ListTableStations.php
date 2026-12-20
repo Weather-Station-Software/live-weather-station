@@ -29,11 +29,8 @@ class Stations extends Base {
     }
 
     private $limit = 10;
-    private $filters = array();
-    private $active_guid = array();
     private $show_publishing = false;
     private $show_sharing = false;
-    private $show_time = false;
 
 
     public function __construct(){
@@ -283,9 +280,7 @@ class Stations extends Base {
             'composition' => __('Composition', 'live-weather-station'),
             'shortcode' => __('Shortcodes', 'live-weather-station'),
             'data' => __('Data', 'live-weather-station'));
-        if ($this->show_time) {
-            $columns['time'] = __('Freshness', 'live-weather-station');
-        }
+        $columns['time'] = __('Freshness', 'live-weather-station');
         return $columns;
     }
 
@@ -303,7 +298,6 @@ class Stations extends Base {
     }
 
     protected function init_values() {
-        $this->filters = array();
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination parameter, nothing is modified.
         if (isset($_GET['limit'])) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only pagination parameter, cast to integer.
@@ -338,7 +332,6 @@ class Stations extends Base {
         }
         $this->show_sharing = $count_share > 0;
         $this->show_publishing = $count_publish > 0;
-        $this->show_time = true;
         $this->init_values();
         $columns = $this->get_columns();
         $hidden = $this->get_hidden_columns();
@@ -358,24 +351,7 @@ class Stations extends Base {
         $total_items = count($data);
         $data = array_slice($data,(($current_page-1)*$this->limit),$this->limit);
         $this->items = $data;
-        $this->active_guid = array();
         $this->set_pagination_args(array('total_items' => $total_items, 'per_page' => $this->limit, 'total_pages' => ceil($total_items/$this->limit)));
-    }
-
-    private function get_page_url($filters) {
-        $args = array('page' => 'lws-stations', 'view' => 'list-table-stations');
-        if (count($filters) > 0) {
-            foreach ($filters as $key => $filter) {
-                if ($filter != '') {
-                    $args[$key] = $filter;
-                }
-            }
-        }
-        if ($this->limit != 10) {
-            $args['limit'] = $this->limit;
-        }
-        $url = add_query_arg($args, admin_url('admin.php'));
-        return $url;
     }
 
     public function extra_tablenav($which) {

@@ -102,7 +102,7 @@ class Base {
             $args['total_pages'] = ceil( $args['total_items'] / $args['per_page'] );
 
         // Redirect if page number is invalid and headers are not already sent.
-        if ( ! headers_sent() && ( ! defined( 'DOING_AJAX' ) || ! DOING_AJAX ) && $args['total_pages'] > 0 && $this->get_pagenum() > $args['total_pages'] ) {
+        if ( ! headers_sent() && ! wp_doing_ajax() && $args['total_pages'] > 0 && $this->get_pagenum() > $args['total_pages'] ) {
             wp_safe_redirect( add_query_arg( 'paged', $args['total_pages'] ) );
             exit;
         }
@@ -223,7 +223,7 @@ class Base {
         }
         $out .= '</div>';
 
-        $out .= '<button type="button" class="toggle-row"><span class="screen-reader-text">' . __( 'Show more details' ) . '</span></button>';
+        $out .= '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details' ) . '</span></button>';
 
         return $out;
     }
@@ -311,7 +311,7 @@ class Base {
         } else {
             $page_links[] = sprintf( "<a class='first-page button' href='%s'><span class='screen-reader-text'>%s</span><span aria-hidden='true'>%s</span></a>",
                 esc_url( remove_query_arg( 'paged', $current_url ) ),
-                __( 'First page' ),
+                esc_html__( 'First page' ),
                 '&laquo;'
             );
         }
@@ -321,17 +321,17 @@ class Base {
         } else {
             $page_links[] = sprintf( "<a class='prev-page button' href='%s'><span class='screen-reader-text'>%s</span><span aria-hidden='true'>%s</span></a>",
                 esc_url( add_query_arg( 'paged', max( 1, $current-1 ), $current_url ) ),
-                __( 'Previous page' ),
+                esc_html__( 'Previous page' ),
                 '&lsaquo;'
             );
         }
 
         if ( 'bottom' == $which ) {
             $html_current_page  = $current;
-            $total_pages_before = '<span class="screen-reader-text">' . __( 'Current Page' ) . '</span><span id="table-paging" class="paging-input">';
+            $total_pages_before = '<span class="screen-reader-text">' . esc_html__( 'Current Page' ) . '</span><span id="table-paging" class="paging-input">';
         } else {
             $html_current_page = sprintf( "%s<input class='current-page' id='current-page-selector' type='text' name='paged' value='%s' size='%d' aria-describedby='table-paging' />",
-                '<label for="current-page-selector" class="screen-reader-text">' . __( 'Current Page' ) . '</label>',
+                '<label for="current-page-selector" class="screen-reader-text">' . esc_html__( 'Current Page' ) . '</label>',
                 $current,
                 strlen( $total_pages )
             );
@@ -344,7 +344,7 @@ class Base {
         } else {
             $page_links[] = sprintf( "<a class='next-page button' href='%s'><span class='screen-reader-text'>%s</span><span aria-hidden='true'>%s</span></a>",
                 esc_url( add_query_arg( 'paged', min( $total_pages, $current+1 ), $current_url ) ),
-                __( 'Next page' ),
+                esc_html__( 'Next page' ),
                 '&rsaquo;'
             );
         }
@@ -354,14 +354,14 @@ class Base {
         } else {
             $page_links[] = sprintf( "<a class='last-page button' href='%s'><span class='screen-reader-text'>%s</span><span aria-hidden='true'>%s</span></a>",
                 esc_url( add_query_arg( 'paged', $total_pages, $current_url ) ),
-                __( 'Last page' ),
+                esc_html__( 'Last page' ),
                 '&raquo;'
             );
         }
 
         $pagination_links_class = 'pagination-links';
         if ( ! empty( $infinite_scroll ) ) {
-            $pagination_links_class = ' hide-if-js';
+            $pagination_links_class .= ' hide-if-js';
         }
         $output .= "\n<span class='$pagination_links_class'>" . join( "\n", $page_links ) . '</span>';
 
@@ -405,7 +405,13 @@ class Base {
         // If the primary column doesn't exist fall back to the
         // first non-checkbox column.
         if ( ! isset( $columns[ $default ] ) ) {
-            $default = Live_Weather_Station_List_Table::get_default_primary_column_name();
+            $default = '';
+            foreach ( array_keys( $columns ) as $col ) {
+                if ( 'cb' !== $col ) {
+                    $default = $col;
+                    break;
+                }
+            }
         }
 
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Same hook name as the core WP_List_Table, kept so that code written for core list tables keeps working.
@@ -477,7 +483,7 @@ class Base {
 
         if ( ! empty( $columns['cb'] ) ) {
             static $cb_counter = 1;
-            $columns['cb'] = '<label class="screen-reader-text" for="cb-select-all-' . $cb_counter . '">' . __( 'Select All' ) . '</label>'
+            $columns['cb'] = '<label class="screen-reader-text" for="cb-select-all-' . $cb_counter . '">' . esc_html__( 'Select All' ) . '</label>'
                 . '<input id="cb-select-all-' . $cb_counter . '" type="checkbox" />';
             $cb_counter++;
         }
@@ -648,6 +654,6 @@ class Base {
         }
     }
     protected function handle_row_actions( $item, $column_name, $primary ) {
-        return $column_name == $primary ? '<button type="button" class="toggle-row"><span class="screen-reader-text">' . __( 'Show more details' ) . '</span></button>' : '';
+        return $column_name == $primary ? '<button type="button" class="toggle-row"><span class="screen-reader-text">' . esc_html__( 'Show more details' ) . '</span></button>' : '';
     }
 }
