@@ -237,8 +237,8 @@ class PressureExpander extends Process {
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin history table (name from self::live_weather_station_histo_*_table()), SQL prepared above; uncached because this one-shot fix process must read the current rows it is rewriting
         $query = $wpdb->get_results($sql, ARRAY_A);
         $temperature = 15.0;
-        if (is_array($query) && !empty($query)) {
-            $temperature = $query[0]['temperature'];
+        if (is_array($query) && !empty($query) && isset($query[0]['temperature'])) {
+            $temperature = (float)$query[0]['temperature'];
         }
         $fields = array('pressure', 'air_density', 'specific_enthalpy', 'potential_temperature', 'equivalent_potential_temperature');
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name passed by the two callers from self::live_weather_station_histo_*_table(), prefixed by $wpdb->prefix, IN() list built by Guard::placeholders() with one bound value per placeholder

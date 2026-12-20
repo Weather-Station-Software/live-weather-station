@@ -5,7 +5,6 @@ use WeatherStation\System\Background\ProcessManager as DB;
 use WeatherStation\System\Plugin\Core as Options;
 use WeatherStation\System\Storage\Manager as FS;
 use WeatherStation\System\Logs\Logger;
-use WeatherStation\Data\DateTime\Handling as DateTimeHandling;
 
 /**
  * A process to export data line after line.
@@ -16,8 +15,6 @@ use WeatherStation\Data\DateTime\Handling as DateTimeHandling;
  * @since 3.8.0
  */
 class ConfigurationExporter extends Process {
-
-    use DateTimeHandling;
 
     protected $extension = 'wsconf.json';
     protected $fullfilename = null;
@@ -141,8 +138,7 @@ class ConfigurationExporter extends Process {
      */
     protected function init_core(){
         $this->uuid = $this->meta_uuid();
-        $datetime = new \DateTime('now', new \DateTimeZone($this->get_site_timezone()));
-        $date = $datetime->format('Y-m-d');
+        $date = wp_date('Y-m-d');
         $this->params['init']['station_name'] = trim(get_bloginfo('name'));
         $this->params['todo'] = 1;
         $this->params['done'] = 0;

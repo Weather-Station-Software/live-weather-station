@@ -94,7 +94,7 @@ abstract class NetatmoImporter extends Process {
         if ($this->terminated) {
             return true;
         }
-        return (count($this->params['todo_ext'] + $this->params['todo_int']) === 0);
+        return (empty($this->params['todo_ext']) && empty($this->params['todo_int']));
     }
 
     /**
@@ -234,7 +234,7 @@ abstract class NetatmoImporter extends Process {
                 $this->params['summary'][$row['module_id']]['days_todo'] = $days_todo;
             }
         }
-        $this->params['process']['start_date'] = max(min($old_dates), $this->params['init']['start_date']);
+        $this->params['process']['start_date'] = empty($old_dates) ? $this->params['init']['start_date'] : max(min($old_dates), $this->params['init']['start_date']);
         $this->params['process']['end_date'] = $this->params['init']['end_date'];
         $this->params['process']['now_ext_date'] = $this->params['process']['start_date'];
         $this->params['process']['now_int_date'] = $this->params['process']['start_date'];
@@ -373,14 +373,14 @@ abstract class NetatmoImporter extends Process {
             foreach ($this->netatmo_measurements[$cpt_type] as $ts => $dummy) {
                 if (array_key_exists($ts, $this->netatmo_measurements['windangle'])) {
                     $result['windangle'][$ts] = $this->netatmo_measurements['windangle'][$ts];
-                    $result['winddirection'][$ts] = (int)floor(($this->netatmo_measurements['windangle'][$ts] + 180) % 360);
+                    $result['winddirection'][$ts] = ((int)round($this->netatmo_measurements['windangle'][$ts]) + 180) % 360;
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['windstrength'])) {
                     $result['windstrength'][$ts] = $this->netatmo_measurements['windstrength'][$ts];
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['gustangle'])) {
                     $result['gustangle'][$ts] = $this->netatmo_measurements['gustangle'][$ts];
-                    $result['gustdirection'][$ts] = (int)floor(($this->netatmo_measurements['gustangle'][$ts] + 180) % 360);
+                    $result['gustdirection'][$ts] = ((int)round($this->netatmo_measurements['gustangle'][$ts]) + 180) % 360;
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['guststrength'])) {
                     $result['guststrength'][$ts] = $this->netatmo_measurements['guststrength'][$ts];
