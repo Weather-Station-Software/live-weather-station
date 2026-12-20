@@ -85,7 +85,7 @@ class OWMApiClient
     public function __construct($fetcher = null, $cacheClass = false, $seconds = 600)
     {
         if ($cacheClass !== false && !($cacheClass instanceof AbstractCache)) {
-            throw new \Exception("The cache class must implement the FetcherInterface!");
+            throw new \Exception("The cache class must extend AbstractCache!");
         }
         if (!is_numeric($seconds)) {
             throw new \Exception("\$seconds must be numeric.");
@@ -611,15 +611,15 @@ class OWMApiClient
      */
     private function buildQueryUrlParameter($query)
     {
-        switch ($query) {
-            case (is_array($query) && isset($query['lat']) && isset($query['lon']) && is_numeric($query['lat']) && is_numeric($query['lon'])):
-                return "lat={$query['lat']}&lon={$query['lon']}";
-            case (is_numeric($query)):
-                return "id=$query";
-            case (is_string($query)):
-                return "q=" . urlencode($query);
-            default:
-                throw new \InvalidArgumentException('Error: $query has the wrong format. See the documentation of OpenWeatherMap::getRawData() to read about valid formats.');
+        if (is_array($query) && isset($query['lat']) && isset($query['lon']) && is_numeric($query['lat']) && is_numeric($query['lon'])) {
+            return "lat={$query['lat']}&lon={$query['lon']}";
         }
+        if (is_numeric($query)) {
+            return "id=$query";
+        }
+        if (is_string($query)) {
+            return "q=" . urlencode($query);
+        }
+        throw new \InvalidArgumentException('Error: $query has the wrong format. See the documentation of OpenWeatherMap::getRawData() to read about valid formats.');
     }
 }

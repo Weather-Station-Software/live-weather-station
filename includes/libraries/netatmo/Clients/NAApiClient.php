@@ -5,7 +5,6 @@ namespace WeatherStation\SDK\Netatmo\Clients;
 use WeatherStation\SDK\Netatmo\Exceptions\NASDKException;
 use WeatherStation\SDK\Netatmo\Exceptions\NAClientException;
 use WeatherStation\SDK\Netatmo\Exceptions\NAApiErrorType;
-use WeatherStation\SDK\Netatmo\Exceptions\NAWPErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NAJsonErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NAInternalErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NANotLoggedErrorType;
@@ -254,7 +253,7 @@ class NAApiClient
 
             switch ($method) {
                 case 'GET':
-                    $path .= '?' . http_build_query($params, NULL, '&');
+                    $path .= '?' . http_build_query($params, '', '&');
                     $response = wp_remote_get($path, $args);
                     break;
                 case 'POST':
@@ -267,7 +266,7 @@ class NAApiClient
                         // NOT SUPPORTED FOR NOW
                     }
                     else {
-                        //$postFields = http_build_query($params, NULL, '&');
+                        //$postFields = http_build_query($params, '', '&');
                         // NOT SUPPORTED FOR NOW
                     }
                     break;
@@ -723,7 +722,7 @@ class NAApiClient
           parse_str($parts['query'], $params);
           $params = array_filter($params);
           if (!empty($params)) {
-            $query = '?' . http_build_query($params, NULL, '&');
+            $query = '?' . http_build_query($params, '', '&');
           }
         }
 
@@ -780,7 +779,7 @@ class NAApiClient
                 $url = rtrim($url, '/') . '/' . ltrim($path, '/');
 
         if (!empty($params))
-            $url .= '?' . http_build_query($params, NULL, '&');
+            $url .= '?' . http_build_query($params, '', '&');
 
         return $url;
     }

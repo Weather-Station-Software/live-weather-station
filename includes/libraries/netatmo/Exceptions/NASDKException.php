@@ -18,7 +18,7 @@ class NASDKException extends \Exception
         if (!is_numeric($code)) {
             $code = 505;
         }
-        parent::__construct($message, $code);
+        parent::__construct($message, (int)$code);
     }
 }
 

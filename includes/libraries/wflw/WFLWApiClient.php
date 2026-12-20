@@ -126,20 +126,6 @@ class WFLWApiClient
     }
 
     /**
-     * Get the string returned by WeatherFlow for a specific private station.
-     *
-     * @param string $id The station id to get weather information for.
-     * @param string $key The personal access token of the station owner (sent in a header, never in the URL).
-     *
-     * @return bool|string Returns false on failure and the fetched data in the format you specified on success.
-     * @since 3.3.0
-     */
-    public function getRawPrivateStationData($id, $key) {
-        $command = 'observations/station/' . rawurlencode((string)$id);
-        return $this->cacheOrFetchResult($this->buildUrl($command), $this->authHeaders($key));
-    }
-
-    /**
      * Build the authorization header: the token is never put in the URL (it would end in logs).
      *
      * @param string $key The personal access token.
