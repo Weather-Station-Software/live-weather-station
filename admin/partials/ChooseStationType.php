@@ -99,19 +99,21 @@ $wlink_t = '_self';
         <div style="width: 100%;text-align: center;padding: 0px;" class="inside">
             <div style="display:flex;flex-direction:row;flex-wrap:wrap;">
                 <style>
+                    button.actionable {padding:0;margin:0;font:inherit;line-height:0;}
+                    button.actionable:focus-visible {outline:2px solid #2271b1;outline-offset:2px;}
                     .actionable:hover {border-radius:6px;cursor:pointer; -moz-transition: all .2s ease-in; -o-transition: all .2s ease-in; -webkit-transition: all .2s ease-in; transition: all .2s ease-in; background: #f5f5f5;border:1px solid #e0e0e0;}
                     .actionable {border-radius:6px;cursor:pointer; -moz-transition: all .5s ease-in; -o-transition: all .5s ease-in; -webkit-transition: all .5s ease-in; transition: all .5s ease-in; background: transparent;border:1px solid transparent;}
                 </style>
-                <div style="flex:auto;padding:14px;"><img id="netatmo" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_netatmo_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="netatmohc" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_netatmo_hc_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="weatherflow" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherflow_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="pioupiou" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_piou_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="weatherlink" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherlink_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="loc" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_loc_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="ambient" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_ambient_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="real" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_real_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="raw" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_raw_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="txt" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_txt_color_logo()));?>" /></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="netatmo" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Netatmo - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_netatmo_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="netatmohc" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Netatmo - Healthy Home Coach', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_netatmo_hc_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="weatherflow" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('WeatherFlow - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherflow_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="pioupiou" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Pioupiou - Sensor', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_piou_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="weatherlink" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('WeatherLink - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherlink_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="loc" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Location', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_loc_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="ambient" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Ambient - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_ambient_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="real" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(wp_strip_all_tags(__('Add a station via <em>realtime</em> file', 'live-weather-station')));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_real_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="raw" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(wp_strip_all_tags(__('Add a station via <em>clientraw</em> file', 'live-weather-station')));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_raw_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="txt" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(wp_strip_all_tags(__('Add a station via <em>stickertags</em> file', 'live-weather-station')));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_txt_color_logo()));?>" /></button></div>
             </div>
         </div>
         <div id="major-publishing-actions">
@@ -123,6 +125,12 @@ $wlink_t = '_self';
         jQuery(document).ready(function($) {
             $(".actionable").mouseout(function() {
                 $("#tip-text").html("&nbsp;");
+            });
+            // Keyboard users get the same hint as mouse users.
+            $(".actionable").on("focus", function() {
+                $(this).trigger("mouseover");
+            }).on("blur", function() {
+                $(this).trigger("mouseout");
             });
             $("#netatmo").mouseover(function() {
                 $("#tip-text").html(<?php echo Guard::js($netatmo_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
