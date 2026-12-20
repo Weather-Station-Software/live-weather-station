@@ -536,14 +536,14 @@ class Outdoor extends Base {
                         }
                         break;
                     case 'NAModule7': // Thunderstorm
-                        if (array_key_exists('strike_count', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_count']['value'], $module['measurements']['strike_count']['unit']['unit'], $module['measurements']['strike_count']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strike'] = array();
                             $measurements['strike']['value'] = $module['measurements']['strike_count']['value'];
                             $measurements['strike']['unit'] = $module['measurements']['strike_count']['unit']['unit'];
                             $measurements['strike']['icon'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
-                        elseif (array_key_exists('strike_instant', $module['measurements'])) {
+                        elseif (isset($module['measurements']['strike_instant']['value'], $module['measurements']['strike_instant']['unit']['unit'], $module['measurements']['strike_instant']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strike'] = array();
                             $measurements['strike']['value'] = $module['measurements']['strike_instant']['value'];
@@ -553,13 +553,13 @@ class Outdoor extends Base {
                         else {
                             $show_strike = false;
                         }
-                        if (array_key_exists('strike_bearing', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_bearing']['raw_value'])) {
                             $bearing = $this->get_angle_text($module['measurements']['strike_bearing']['raw_value']) . ', ';
                         }
                         else {
                             $bearing = '';
                         }
-                        if (array_key_exists('strike_distance', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_distance']['value'], $module['measurements']['strike_distance']['unit']['unit'], $module['measurements']['strike_distance']['raw_value'], $module['measurements']['strike_distance']['timestamp'])) {
                             $measurements['strike_distance'] = array();
                             $measurements['strike_distance']['value'] = $bearing . $module['measurements']['strike_distance']['value'];
                             $measurements['strike_distance']['unit'] = $module['measurements']['strike_distance']['unit']['unit'];

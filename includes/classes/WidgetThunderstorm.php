@@ -349,7 +349,7 @@ class Thunderstorm extends Base {
                         }
                         break;
                     case 'NAModule7': // Thunderstorm
-                        if (array_key_exists('strike_count', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_count']['value'], $module['measurements']['strike_count']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikecount'] = array();
                             $measurements['strikecount']['value'] = $module['measurements']['strike_count']['value'];
@@ -357,7 +357,7 @@ class Thunderstorm extends Base {
                             $measurements['strikecount']['icon'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-big-icon-' . $id);
                             $measurements['strikecount']['icon2'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
-                        elseif (array_key_exists('strike_instant', $module['measurements'])) {
+                        elseif (isset($module['measurements']['strike_instant']['value'], $module['measurements']['strike_instant']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikecount'] = array();
                             $measurements['strikecount']['value'] = $module['measurements']['strike_instant']['value'];
@@ -369,7 +369,7 @@ class Thunderstorm extends Base {
                             $show_strikecount = false;
                         }
 
-                        if (array_key_exists('strike_bearing', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_bearing']['value'], $module['measurements']['strike_bearing']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikebearing'] = array();
                             $measurements['strikebearing']['value'] = $module['measurements']['strike_bearing']['value'];
@@ -379,7 +379,7 @@ class Thunderstorm extends Base {
                         else {
                             $show_strikebearing = false;
                         }
-                        if (array_key_exists('strike_distance', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_distance']['value'], $module['measurements']['strike_distance']['unit']['unit'], $module['measurements']['strike_distance']['raw_value'], $module['measurements']['strike_distance']['timestamp'])) {
                             $measurements['strikedistance'] = array();
                             $measurements['strikedistance']['value'] = $module['measurements']['strike_distance']['value'];
                             $measurements['strikedistance']['unit'] = $module['measurements']['strike_distance']['unit']['unit'];
