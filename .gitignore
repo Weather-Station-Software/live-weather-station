@@ -48,3 +48,4 @@ usedby.json
 phpcs.xml
 phpstan.neon
 .phpstan/
+.phpunit.cache

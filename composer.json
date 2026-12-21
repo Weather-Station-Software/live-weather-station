@@ -4,12 +4,15 @@
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
-		"wp-coding-standards/wpcs": "^3.4",
-		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
-		"phpstan/phpstan": "^2.3",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
 		"phpstan/extension-installer": "^1.4",
-		"szepeviktor/phpstan-wordpress": "^2.0"
+		"phpstan/phpstan": "^2.3",
+		"phpunit/phpunit": "^11",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-coding-standards/wpcs": "^3.4",
+		"wp-phpunit/wp-phpunit": "^7.2",
+		"yoast/phpunit-polyfills": "^4"
 	},
 	"config": {
 		"allow-plugins": {
@@ -21,6 +24,7 @@
 	"scripts": {
 		"lint": "find . -name '*.php' -not -path './vendor/*' -not -path './.git/*' -not -path './.claude/*' -print0 | xargs -0 -n1 -P4 php -d error_reporting=-1 -d display_errors=1 -l | { grep -v '^No syntax errors detected' || true; } | tee lint.log; test ! -s lint.log; rc=$?; rm -f lint.log; exit $rc",
 		"phpcs": "phpcs",
-		"phpstan": "phpstan analyse --memory-limit=1G"
+		"phpstan": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit"
 	}
 }

@@ -15,3 +15,6 @@ phpcs.xml.dist
 phpstan.neon.dist
 phpstan-baseline.neon
 vendor
+tests
+phpunit.xml.dist
+.phpunit.cache
