@@ -49,3 +49,4 @@ phpcs.xml
 phpstan.neon
 .phpstan/
 .phpunit.cache
+tests/record.ini

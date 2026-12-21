@@ -1,0 +1,4 @@
+{
+    "code": 200,
+    "body": "{\"coord\":{\"lon\":4.84,\"lat\":45.76},\"weather\":[{\"id\":804,\"main\":\"Clouds\",\"description\":\"overcast clouds\",\"icon\":\"04d\"}],\"base\":\"stations\",\"main\":{\"temp\":7.71,\"feels_like\":5.98,\"temp_min\":7.16,\"temp_max\":8.23,\"pressure\":1010,\"humidity\":89,\"sea_level\":1010,\"grnd_level\":980},\"visibility\":10000,\"wind\":{\"speed\":2.68,\"deg\":309,\"gust\":0},\"clouds\":{\"all\":100},\"dt\":1797866063,\"sys\":{\"type\":2,\"id\":2101774,\"country\":\"FR\",\"sunrise\":1797837515,\"sunset\":1797868717},\"timezone\":3600,\"id\":6454573,\"name\":\"Lyon\",\"cod\":200}"
+}

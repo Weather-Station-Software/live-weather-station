@@ -18,3 +18,5 @@ composer test
 ```
 
 `tests/unit/CalculationsTest.php` pins every calculation to what 3.8.13 returned (`tests/fixtures/calculations-3.8.13.json`, recorded by `tests/tools/make-golden-calculations.php`). When a formula is fixed on purpose, list it in `INTENDED_CHANGES` with the reason.
+
+No test calls a real weather service: their answers are recorded once in `tests/fixtures/http/` and replayed (`tests/HttpFixtures.php`); a request without a recording makes the test fail. To record again, create `tests/record.ini` (ignored by git) with `LWS_RECORD=1` and the keys of the services, for example `LWS_OWM_KEY=…`, then run the tests. Keys are removed from the recorded file names; check the recorded bodies before committing them.
