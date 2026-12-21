@@ -67,7 +67,7 @@ class Handling {
      * @since 3.0.0
      **/
     public function get() {
-        echo '<form name="lws_services" method="post">';
+        // No form around the panels: each panel has its own form, and a form inside a form is dropped by the browsers.
         echo '<div id="services-widgets-wrap">';
         wp_nonce_field('closedpostboxes', 'closedpostboxesnonce', false);
         wp_nonce_field('meta-box-order', 'meta-box-order-nonce', false);
@@ -86,7 +86,6 @@ class Handling {
         echo '        </div>';
         echo '    </div>';
         echo '</div>';
-        echo '</form>';
     }
 
     /**
