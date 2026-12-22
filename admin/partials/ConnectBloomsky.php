@@ -55,7 +55,7 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <input type="submit" name="reconnect" id="bloomsky-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button" onclick="lws_bloomsky_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>">
+                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button" onclick="lws_bloomsky_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>">
             </div>
         </div>
     <?php } ?>

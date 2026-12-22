@@ -88,7 +88,7 @@ $warning = sprintf( /* translators: %s: name of the plugin */ __('All stations a
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="reconnect" id="owm-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="disconnect" id="owm-disconnect" class="button" onclick="lws_owm_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the string with wp_json_encode() and JSON_HEX_TAG|AMP|APOS|QUOT, safe in an inline attribute ?>); return lws_owm_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="disconnect" id="owm-disconnect" class="button" onclick="lws_owm_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the string with wp_json_encode() and JSON_HEX_TAG|AMP|APOS|QUOT, safe in an inline attribute ?>); return lws_owm_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
         </div>
     <?php } ?>

@@ -101,7 +101,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
             <div class="lws-service-actions-buttons">
                 <input type="submit" name="reconnect" id="netatmohc-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a wp_json_encode() literal with JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT, safe inside an inline script and inside this double-quoted attribute ?>
-                <input type="submit" name="disconnect" id="netatmohc-disconnect" class="button" onclick="lws_netatmohc_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_netatmohc_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <input type="submit" name="disconnect" id="netatmohc-disconnect" class="button" onclick="lws_netatmohc_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_netatmohc_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
             </div>
         </div>
 </form>
