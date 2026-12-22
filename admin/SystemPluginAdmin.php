@@ -1638,6 +1638,7 @@ class Admin {
         $content .= '<p>' . esc_html__('The plugin stores in your database the station settings you enter (names, locations and coordinates of stations, and the credentials needed to query or feed the weather services you connect) as well as the collected measurements. Station credentials are only used server-side and are never displayed on the public pages.', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('Depending on the stations you configure, your server sends requests (and, for the publishing features, station measurements) to third-party services such as Netatmo, WeatherFlow, WeatherLink, Ambient Weather, BloomSky, Pioupiou, Weather Underground, OpenWeatherMap or PWS/WOW-type services. Your server address is visible to these services.', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('Maps displayed on your pages load tiles and scripts from the tile provider you select (OpenStreetMap, Thunderforest, Mapbox, MapTiler, Stadia Maps, Windy, OpenWeatherMap...). The browser of your visitors therefore sends its IP address and user agent to this provider. Please refer to their privacy policies.', 'live-weather-station') . '</p>';
+        $content .= '<p>' . esc_html__('Windy maps also send usage statistics from the browser of your visitors to Windy.', 'live-weather-station') . '</p>';
         wp_add_privacy_policy_content(LIVE_WEATHER_STATION_PLUGIN_NAME, wp_kses_post(wpautop($content, false)));
     }
 

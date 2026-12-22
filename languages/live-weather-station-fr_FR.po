@@ -13356,3 +13356,10 @@ msgstr "Le fichier est accessible et son format semble correct."
 
 #~ msgid "Plugin statistics"
 #~ msgstr "Statistiques de l’extension"
+
+#. translators: 1: domain name of the site, 2: link to the page of the Windy API keys
+msgid "Windy only accepts the key on the domains listed for it: add %1$s (the bare domain, without https:// or a slash) to your key on %2$s."
+msgstr "Windy n’accepte la clé que sur les domaines déclarés pour elle : ajoutez %1$s (le domaine seul, sans https:// ni barre oblique) à votre clé sur %2$s."
+
+msgid "Windy maps also send usage statistics from the browser of your visitors to Windy."
+msgstr "Les cartes Windy envoient aussi des statistiques d’utilisation à Windy depuis le navigateur de vos visiteurs."

@@ -80,6 +80,11 @@ $warning = __('All the maps associated to this service will no longer be display
             </tbody>
         </table>
         <p class="description" style="margin-top:10px;"><?php esc_html_e('A Windy Professional key is required for a site in production: the free "Testing" version of the Windy API is not allowed in production.', 'live-weather-station');?></p>
+        <p class="description"><?php
+        /* translators: 1: domain name of the site, 2: link to the page of the Windy API keys */
+        $windy_domain = __('Windy only accepts the key on the domains listed for it: add %1$s (the bare domain, without https:// or a slash) to your key on %2$s.', 'live-weather-station');
+        echo wp_kses(sprintf($windy_domain, '<code>' . esc_html((string) wp_parse_url(home_url(), PHP_URL_HOST)) . '</code>', '<a href="' . esc_url('https://api.windy.com/keys') . '" target="_blank" rel="noopener noreferrer">api.windy.com/keys</a>'), array('code' => array(), 'a' => array('href' => array(), 'target' => array(), 'rel' => array())));
+        ?></p>
     </div>
     <?php if (!$has_key) { ?>
         <div class="lws-service-actions">
