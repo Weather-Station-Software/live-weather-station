@@ -87,19 +87,21 @@ else {
         <div style="width: 100%;text-align: center;padding: 0px;" class="inside">
             <div style="display:flex;flex-direction:row;flex-wrap:wrap;">
                 <style>
+                    button.actionable {padding:0;margin:0;font:inherit;line-height:0;}
+                    button.actionable:focus-visible {outline:2px solid #2271b1;outline-offset:2px;}
                     .actionable:hover {border-radius:6px;cursor:pointer; -moz-transition: all .2s ease-in; -o-transition: all .2s ease-in; -webkit-transition: all .2s ease-in; transition: all .2s ease-in; background: #f5f5f5;border:1px solid #e0e0e0;}
                     .actionable {border-radius:6px;cursor:pointer; -moz-transition: all .5s ease-in; -o-transition: all .5s ease-in; -webkit-transition: all .5s ease-in; transition: all .5s ease-in; background: transparent;border:1px solid transparent;}
                 </style>
-                <div style="flex:auto;padding:14px;"><img id="owm" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_owm_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="mapbox" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_mapbox_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="maptiler" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_maptiler_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="stamen" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_stamen_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="thunderforest" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_thunderforest_color_logo()));?>" /></div>
-                <div style="flex:auto;padding:14px;"><img id="windy" class="actionable" style="width:80px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_windy_color_logo()));?>" /></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="owm" class="actionable"><img style="width:80px;display:block;" alt="OpenWeatherMap" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_owm_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="mapbox" class="actionable"><img style="width:80px;display:block;" alt="Mapbox" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_mapbox_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="maptiler" class="actionable"><img style="width:80px;display:block;" alt="MapTiler" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_maptiler_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="stamen" class="actionable"><img style="width:80px;display:block;" alt="Stamen (Stadia Maps)" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_stamen_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="thunderforest" class="actionable"><img style="width:80px;display:block;" alt="Thunderforest" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_thunderforest_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="windy" class="actionable"><img style="width:80px;display:block;" alt="Windy" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_windy_color_logo()));?>" /></button></div>
             </div>
         </div>
         <div id="major-publishing-actions">
-            <div id="tip-text">&nbsp;</div>
+            <div id="tip-text" aria-live="polite">&nbsp;</div>
             <div class="clear"></div>
         </div>
     </div>
@@ -107,6 +109,12 @@ else {
         jQuery(document).ready(function($) {
             $(".actionable").mouseout(function() {
                 $("#tip-text").html("&nbsp;");
+            });
+            // Keyboard users get the same hint as mouse users.
+            $(".actionable").on("focus", function() {
+                $(this).trigger("mouseover");
+            }).on("blur", function() {
+                $(this).trigger("mouseout");
             });
             $("#windy").mouseover(function() {
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a wp_json_encode() literal with JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT, safe inside an inline script ?>
