@@ -60,14 +60,10 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
             <p><button type="submit" name="action" value="live_weather_station_netatmo_token" id="netatmohc-connect-token" class="button"><?php esc_html_e('Connect with this token', 'live-weather-station');?></button></p>
         </details>
     </div>
-    <div id="major-publishing-actions">
-        <div id="publishing-action">
-            <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                <span id="netatmohc-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Connecting...', 'live-weather-station');?></strong></span>
-            </div>
+    <div class="lws-service-actions">
+        <div class="lws-service-actions-buttons">
             <button type="submit" name="action" value="live_weather_station_netatmo_start" id="netatmohc-connect" class="button button-primary"><?php esc_html_e('Connect with Netatmo', 'live-weather-station');?></button>
         </div>
-        <div class="clear"></div>
     </div>
 </form>
 <?php } else { ?>
@@ -101,16 +97,12 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
             </tbody>
         </table>
     </div>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="reconnect" id="netatmohc-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="netatmohc-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span>
-                </div>
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a wp_json_encode() literal with JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT, safe inside an inline script and inside this double-quoted attribute ?>
-                <input type="submit" name="disconnect" id="netatmohc-disconnect" class="button button-primary" onclick="lws_netatmohc_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_netatmohc_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <input type="submit" name="disconnect" id="netatmohc-disconnect" class="button" onclick="lws_netatmohc_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_netatmohc_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
 </form>
 <?php } ?>

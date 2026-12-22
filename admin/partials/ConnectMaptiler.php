@@ -79,25 +79,17 @@ $warning = __('All the maps associated to this service will no longer be display
         </table>
     </div>
     <?php if (get_option('live_weather_station_maptiler_apikey') == '') { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="maptiler-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="maptiler-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="reconnect" id="maptiler-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="maptiler-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="disconnect" id="maptiler-disconnect" class="button button-primary" onclick="lws_maptiler_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with JSON_HEX_QUOT, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_TAG, so the literal is safe inside an HTML attribute and no quote can end it ?>); return lws_maptiler_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="disconnect" id="maptiler-disconnect" class="button" onclick="lws_maptiler_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with JSON_HEX_QUOT, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_TAG, so the literal is safe inside an HTML attribute and no quote can end it ?>); return lws_maptiler_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>

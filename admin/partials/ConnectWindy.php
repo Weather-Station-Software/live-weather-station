@@ -82,25 +82,17 @@ $warning = __('All the maps associated to this service will no longer be display
         <p class="description" style="margin-top:10px;"><?php esc_html_e('A Windy Professional key is required for a site in production: the free "Testing" version of the Windy API is not allowed in production.', 'live-weather-station');?></p>
     </div>
     <?php if (!$has_key) { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="windy-span-sync" style="display: none;"><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="windy-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="reconnect" id="windy-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="windy-span-sync" style="display: none;"><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span>
-                </div>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="disconnect" id="windy-disconnect" class="button button-primary" onclick="lws_windy_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_windy_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="disconnect" id="windy-disconnect" class="button" onclick="lws_windy_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_windy_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>"><?php } ?>
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>

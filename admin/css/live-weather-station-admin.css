@@ -366,3 +366,7 @@ div.lws-brandicon {
 .lws-input-field {
     width: 70% !important;
 }
+/* Service panels footer (Settings > Services) */
+.lws-service-actions{display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid #dcdcde;background:#f6f7f7}
+.lws-service-actions-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.lws-service-actions:not(:has(input,button)){display:none}

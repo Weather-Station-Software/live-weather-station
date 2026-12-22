@@ -79,25 +79,17 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
         </table>
     </div>
     <?php if (get_option('live_weather_station_ambient_connected') == 0) { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="ambient-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="ambient-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?><input type="submit" name="reconnect" id="ambient-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="ambient-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span>
-                </div>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?><input type="submit" name="disconnect" id="ambient-disconnect" class="button button-primary" onclick="lws_ambient_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_ambient_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_ambient_key') === null) { ?><input type="submit" name="disconnect" id="ambient-disconnect" class="button" onclick="lws_ambient_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT, a safe JS literal in an HTML attribute ?>); return lws_ambient_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>

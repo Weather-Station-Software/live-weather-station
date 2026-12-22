@@ -51,25 +51,17 @@ $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' 
         <p class="description" style="margin-top:10px;"><?php esc_html_e('A Stadia Maps API key is required to display the Stamen maps (terrain, toner and watercolor). Without it, these maps are displayed with OpenStreetMap.', 'live-weather-station');?></p>
     </div>
     <?php if (get_option('live_weather_station_stadia_apikey') == '') { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="stadia-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="stadia-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="reconnect" id="stadia-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="stadia-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="disconnect" id="stadia-disconnect" class="button button-primary" onclick="lws_stadia_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script and in an HTML attribute ?>); return lws_stadia_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="disconnect" id="stadia-disconnect" class="button" onclick="lws_stadia_confirmation = confirm(<?php echo Guard::js($warning); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script and in an HTML attribute ?>); return lws_stadia_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>

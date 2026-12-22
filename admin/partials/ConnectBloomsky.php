@@ -46,25 +46,17 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
         </table>
     </div>
     <?php if (get_option('live_weather_station_bloomsky_connected') == 0) { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="bloomsky-span-sync" style="display: none;"><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="bloomsky-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="reconnect" id="bloomsky-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="bloomsky-span-sync" style="display: none;"><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
-                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button button-primary" onclick="lws_bloomsky_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>">
+                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button" onclick="lws_bloomsky_confirmation = confirm(<?php echo Guard::js($warning); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>
