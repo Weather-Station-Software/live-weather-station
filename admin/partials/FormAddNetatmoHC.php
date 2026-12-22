@@ -26,6 +26,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 
 <div class="wrap">
     <h2><?php esc_html_e('Add a Netatmo "Healthy Home Coach" device', 'live-weather-station');?></h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php if ($can_add) { ?>
         <form method="post" name="add-netatmohc" id="add-netatmohc" action="<?php echo esc_url(live_weather_station_get_admin_page_url($url)); ?>">
             <input name="service" type="hidden" value="Netatmo" />

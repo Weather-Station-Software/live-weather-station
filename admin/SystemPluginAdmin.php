@@ -226,8 +226,89 @@ class Admin {
     public function admin_notice_update_done() {
         $s = sprintf(/* translators: %s: name of the plugin */ esc_html__('%s has been updated.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) ;
         $s .= ' '. sprintf(/* translators: %s: version number of the plugin */ esc_html__('Your site now uses version %s.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_VERSION)) ;
-        $n = wp_nonce_field( 'lws-whatsnew-nonce', 'lwswhatsnewnonce', false );
+        $n = wp_nonce_field( 'lws-whatsnew-nonce', 'lwswhatsnewnonce', false, false );
         print('<div id="whatsnew" class="notice notice-info is-dismissible">' . $n . '<p>' . $s . ' ' . InlineHelp::whats_new() . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $n is the output of wp_nonce_field(), $s is built just above from esc_html__() and esc_html(), InlineHelp::whats_new() returns a link whose URL goes through esc_url().
+    }
+
+    /**
+     * Notices of the plugin waiting to be printed under the title of a plugin screen.
+     *
+     * @since 4.0.0
+     */
+    private static $deferred_notices = '';
+
+    /**
+     * Whether the deferred notices were already printed.
+     *
+     * @since 4.0.0
+     */
+    private static $deferred_notices_printed = false;
+
+    /**
+     * Is the current admin page a screen of the plugin?
+     *
+     * @since 4.0.0
+     */
+    public static function is_plugin_screen() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the page slug only decides where notices are printed, nothing is changed.
+        return isset($_GET['page']) && is_string($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'lws-') === 0;
+    }
+
+    /**
+     * Collects the notices of the plugin (hooked on admin_notices).
+     *
+     * WordPress prints admin notices before the content of the page, then moves them under the title once the page
+     * is loaded: the whole page jumps. On the plugin screens, the notices are kept and printed directly under the
+     * title by print_header_end(). On the other admin pages, they are printed as usual.
+     *
+     * @since 4.0.0
+     */
+    public function plugin_notices() {
+        ob_start();
+        $this->netatmo_result_notice();
+        $this->admin_notice_dead_services();
+        if ((bool)get_option('live_weather_station_show_update', 1)) {
+            $this->admin_notice_update_done();
+        }
+        $html = (string)ob_get_clean();
+        if (self::is_plugin_screen() && !self::$deferred_notices_printed) {
+            self::$deferred_notices .= $html;
+            return;
+        }
+        echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods above, each of them escapes what it prints.
+    }
+
+    /**
+     * Prints the end of the header of a plugin screen, and the notices of the plugin under it.
+     *
+     * The notices get the "inline" class so that WordPress does not move them again.
+     *
+     * @since 4.0.0
+     */
+    public static function print_header_end() {
+        echo '<hr class="wp-header-end">';
+        if (self::$deferred_notices_printed) {
+            return;
+        }
+        self::$deferred_notices_printed = true;
+        echo str_replace('class="notice ', 'class="notice inline ', self::$deferred_notices); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods collected by plugin_notices(), each of them escapes what it prints.
+        self::$deferred_notices = '';
+    }
+
+    /**
+     * Prints the notices which were kept for a plugin screen that has no header end (hooked on admin_footer).
+     *
+     * WordPress then moves them under the title, as for any other notice: they are never lost.
+     *
+     * @since 4.0.0
+     */
+    public static function print_deferred_notices() {
+        if (self::$deferred_notices_printed || self::$deferred_notices === '') {
+            return;
+        }
+        self::$deferred_notices_printed = true;
+        echo self::$deferred_notices; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods collected by plugin_notices(), each of them escapes what it prints.
+        self::$deferred_notices = '';
     }
 
     /**
@@ -2246,6 +2327,7 @@ class Admin {
     protected function lws_view_unknown_station() {
         echo '<div class="wrap">';
         echo '<h1>' . esc_html__('Station', 'live-weather-station') . '</h1>';
+        live_weather_station_admin_header_end();
         echo '<div class="notice notice-error"><p>' . esc_html__('This station does not exist.', 'live-weather-station') . '</p></div>';
         echo '<p><a class="button button-primary" href="' . esc_url(live_weather_station_get_admin_page_url('lws-stations')) . '">' . esc_html__('Back to the stations list', 'live-weather-station') . '</a></p>';
         echo '</div>';

@@ -23,6 +23,7 @@ $file_list_table->prepare_items();
     <?php } else { ?>
         <h2><?php esc_html_e('Export/Import files', 'live-weather-station');?> </h2>
     <?php } ?>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php settings_errors(); ?>
     <?php if ($upload_allowed) { ?>
         <div class="add-text" id="lws-add-panel" style="display:none;">

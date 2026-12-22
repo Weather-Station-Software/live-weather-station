@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap">
     <h2><?php echo esc_html__('Changelog', 'live-weather-station'); ?></h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <div class="markdown">
         <style type="text/css">
             .markdown ul {

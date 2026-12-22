@@ -32,6 +32,7 @@ if (!isset($station['station_model'])) {
     <?php if ($station['guid'] != 0) { ?>
         <h1><?php esc_html_e('Edit a Pioupiou sensor as a station', 'live-weather-station');?></h1>
     <?php } ?>
+    <?php live_weather_station_admin_header_end(); ?>
     <form method="post" name="add-edit-piou-form" id="add-edit-piou-form" action="<?php echo esc_url(live_weather_station_get_admin_page_url($url)); ?>">
         <input name="station_id" type="hidden" value="<?php echo esc_attr($station['station_id']); ?>" />
         <input name="guid" type="hidden" value="<?php echo esc_attr($station['guid']); ?>" />

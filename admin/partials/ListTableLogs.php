@@ -29,6 +29,7 @@ if (current_user_can(live_weather_station_manage_capability()) && isset($_GET['l
     <h2><?php esc_html_e('Events log', 'live-weather-station');?>
         <a href="<?php echo esc_url($report_url);?>" class="page-title-action"><?php esc_html_e('Support report', 'live-weather-station');?></a>
     </h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php if ($show_report) : ?>
         <div class="notice notice-info inline" style="padding-bottom:12px;">
             <p><?php esc_html_e('This report can be pasted in a support request. It holds no key, token, station name, address or e-mail, and nothing is sent anywhere: it is only displayed here.', 'live-weather-station');?></p>

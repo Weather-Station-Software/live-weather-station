@@ -155,7 +155,6 @@ class Core {
         $this->loader->add_action('admin_post_live_weather_station_netatmo_start', $plugin_admin, 'netatmo_oauth_start');
         $this->loader->add_action('admin_post_live_weather_station_netatmo_callback', $plugin_admin, 'netatmo_oauth_callback');
         $this->loader->add_action('admin_post_live_weather_station_netatmo_token', $plugin_admin, 'netatmo_token_connect');
-        $this->loader->add_action('admin_notices', $plugin_admin, 'netatmo_result_notice');
         $this->loader->add_action('admin_init', $plugin_admin, 'force_resync_if_needed' );
         $this->loader->add_action('admin_init', $plugin_admin, 'add_privacy_policy_content' );
         $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'register_scripts', 1);
@@ -174,10 +173,10 @@ class Core {
         $this->loader->add_action('wp_ajax_update_lws_welcome_panel', 'WeatherStation\UI\Dashboard\Handling', 'update_lws_welcome_panel_callback' );
         $this->loader->add_action('wp_ajax_delete_notification', 'WeatherStation\UI\Dashboard\Handling', 'delete_notification_callback' );
         $this->loader->add_action('shutdown', '\WeatherStation\System\Analytics\Performance', 'store' );
-        $this->loader->add_action('admin_notices', $plugin_admin, 'admin_notice_dead_services');
+        $this->loader->add_action('admin_notices', $plugin_admin, 'plugin_notices');
+        $this->loader->add_action('admin_footer', $plugin_admin, 'print_deferred_notices');
         $this->loader->add_action('wp_ajax_hide_lws_wow_be_notice', $plugin_admin, 'hide_lws_wow_be_notice_callback');
         if (((bool)get_option('live_weather_station_show_update', 1))) {
-            $this->loader->add_action('admin_notices', $plugin_admin, 'admin_notice_update_done');
             $this->loader->add_action('wp_ajax_hide_lws_whatsnew', $plugin_admin, 'hide_lws_whatsnew_callback' );
         }
 

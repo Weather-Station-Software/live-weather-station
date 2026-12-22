@@ -31,6 +31,7 @@ if ((bool)get_option('live_weather_station_advanced_mode')) {
 <div class="wrap">
 
     <h1><?php esc_html_e('Settings', 'live-weather-station');?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php settings_errors(); ?>
 
     <nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e('Settings', 'live-weather-station'); ?>">

@@ -213,6 +213,7 @@ class Handling {
     public function get() {
         echo '<div class="wrap">';
         echo '<h1>' . esc_html(sprintf(/* translators: %s: plugin name */ __('%s Dashboard', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)) . '</h1>';
+        live_weather_station_admin_header_end();
         settings_errors();
         echo '<form name="lws_dashboard" method="post">';
         $this->welcome_panel();

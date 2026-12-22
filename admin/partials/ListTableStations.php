@@ -18,6 +18,7 @@ $stationsListTable->prepare_items();
 ?>
 <div class="wrap">
     <h2><?php esc_html_e('Stations', 'live-weather-station');?> <a href="#" class="page-title-action add-trigger" role="button" aria-expanded="false" aria-controls="lws-add-panel"><?php esc_html_e('Add', 'live-weather-station'); ?></a></h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php settings_errors(); ?>
     <div class="add-text" id="lws-add-panel" style="display:none;">
         <div class="metabox-holder">

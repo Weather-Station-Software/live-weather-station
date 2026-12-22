@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="wrap">
     <h2><?php echo esc_html__('Server Configuration', 'live-weather-station');?></h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <div>
         <div id="wpcom-stats-meta-box-container" class="metabox-holder">
             <?php

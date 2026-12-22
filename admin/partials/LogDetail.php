@@ -23,6 +23,7 @@ $title = '<i ' . $color . ' class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw ' . es
 
 <div class="wrap">
     <h2><?php echo wp_kses_post($title);?></h2>
+    <?php live_weather_station_admin_header_end(); ?>
     <br />
     <p>
         <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Timestamp', 'live-weather-station'))); ?></strong>&nbsp;<?php echo esc_html($log['displayed_timestamp']);?>

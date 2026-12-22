@@ -34,6 +34,7 @@ if (!isset($station['station_model'])) {
     <?php if ($station['guid'] != 0) { ?>
         <h1><?php echo wp_kses(__('Edit a station via <em>clientraw</em> file', 'live-weather-station'), array('em' => array()));?></h1>
     <?php } ?>
+    <?php live_weather_station_admin_header_end(); ?>
     <form method="post" name="add-edit-raw-form" id="add-edit-raw-form" action="<?php echo esc_url(live_weather_station_get_admin_page_url($url)); ?>">
         <input name="station_id" type="hidden" value="<?php echo esc_attr($station['station_id']); ?>" />
         <input name="guid" type="hidden" value="<?php echo esc_attr($station['guid']); ?>" />

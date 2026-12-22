@@ -16,10 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wrap">
 <?php if ($configuration['uuid'] == 'error') { ?>
     <h1><?php esc_html_e('Unable to import this file', 'live-weather-station');?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <p><?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __('There\'s something wrong with this file, %s can\'t read it.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></p>
     <p><a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-files')); ?>" class="button" ><?php esc_html_e('Cancel', 'live-weather-station');?></a></p>
 <?php } else { ?>
     <h1><?php esc_html_e('Import configuration', 'live-weather-station');?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <form name="import-configuration" id="import-configuration" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-files', 'do', 'import', 'configuration', false, null, $configuration['uuid'])); ?>" method="POST" style="margin:0px;padding:0px;">
         <input type="hidden" name="xid" value="<?php echo esc_attr($configuration['uuid']); ?>" />
         <?php wp_nonce_field('import-configuration'); ?>

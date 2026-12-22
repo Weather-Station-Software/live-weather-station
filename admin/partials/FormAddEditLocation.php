@@ -25,6 +25,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
     <?php if ($station['guid'] != 0) { ?>
         <h1><?php esc_html_e( 'Edit a "virtual" weather station', 'live-weather-station' );?></h1>
     <?php } ?>
+    <?php live_weather_station_admin_header_end(); ?>
     <?php if ($error == 3) { ?>
         <p style="color:red;"><?php esc_html_e( 'Some required fields are missing!', 'live-weather-station' );?></p>
     <?php } ?>

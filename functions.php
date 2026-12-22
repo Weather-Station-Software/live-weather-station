@@ -1040,3 +1040,14 @@ function live_weather_station_config_credential_row($option) {
     $text = sprintf(__('Defined in wp-config.php (%s): change it in that file.', 'live-weather-station'), '<code>' . esc_html(strtoupper($option)) . '</code>');
     return '<tr><td colspan="3"><p class="description">' . wp_kses($text, array('code' => array())) . '</p></td></tr>';
 }
+
+/**
+ * Prints the end of the header of a plugin screen, and the notices of the plugin under it.
+ *
+ * To call right after the title of the page, so that notices are not moved by WordPress once the page is loaded.
+ *
+ * @since 4.0.0
+ */
+function live_weather_station_admin_header_end() {
+    \WeatherStation\System\Plugin\Admin::print_header_end();
+}

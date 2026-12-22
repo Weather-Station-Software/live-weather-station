@@ -34,6 +34,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
     <?php if ($station['guid'] !== 0) { ?>
         <h1><?php esc_html_e('Edit a weather station published on Ambient Weather Network', 'live-weather-station');?></h1>
     <?php } ?>
+    <?php live_weather_station_admin_header_end(); ?>
 
     <?php if ($can_add || $station['guid'] !== 0) { ?>
         <form method="post" name="add-edit-ambient-form" id="add-edit-ambient-form" action="<?php echo esc_url(live_weather_station_get_admin_page_url($url)); ?>">

@@ -709,6 +709,7 @@ class Handling {
     public function get() {
         echo '<div class="wrap">';
         echo '<h1>' . esc_html($this->station_name) . '</h1>';
+        live_weather_station_admin_header_end();
         if ($this->station_type == LIVE_WEATHER_STATION_WUG_SID) {
             $this->wug_warning();
         }

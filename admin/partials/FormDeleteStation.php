@@ -20,6 +20,7 @@ $histo_icn = $this->output_iconic_value(0, 'historical', false, false, '#999');
 
 <div class="wrap">
     <h1><?php echo esc_html(sprintf(/* translators: %s: name of the plugin */ __('Remove from %s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <form method="post" name="remove-station" id="remove-station" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations')); ?>">
         <input name="service" type="hidden" value="station" />
         <input name="tab" type="hidden" value="delete" />

@@ -44,6 +44,7 @@ $zoom_icn = $this->output_iconic_value(0, 'zoom', false, false, '#999');
 
 <div class="wrap">
     <h1><?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __('Remove from %s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <form method="post" name="remove-map" id="remove-map" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-maps')); ?>">
         <input name="service" type="hidden" value="map" />
         <input name="tab" type="hidden" value="delete" />

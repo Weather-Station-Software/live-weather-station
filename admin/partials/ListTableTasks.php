@@ -19,6 +19,7 @@ $tasksListTable->prepare_items();
 
     <div class="wrap">
         <h2><?php echo esc_html__('Scheduled tasks', 'live-weather-station');?></h2>
+        <?php live_weather_station_admin_header_end(); ?>
         <?php settings_errors(); ?>
         <?php $tasksListTable->display(); ?>
     </div>

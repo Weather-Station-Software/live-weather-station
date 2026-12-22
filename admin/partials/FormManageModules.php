@@ -21,6 +21,7 @@ $manage_modules = true;
 
 <div class="wrap">
     <h1><?php echo esc_html__('Manage modules', 'live-weather-station');?></h1>
+    <?php live_weather_station_admin_header_end(); ?>
     <form name="manage-modules" id="manage-modules" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-stations', 'manage', 'view', 'station', false, $station['guid'])); ?>" method="POST" style="margin:0px;padding:0px;">
         <input type="hidden" name="guid" value="<?php echo esc_attr($station['guid']); ?>" />
         <?php wp_nonce_field('manage-station-modules'); ?>

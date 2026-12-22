@@ -308,6 +308,7 @@ class Handling {
             // Unknown map id, invalid creation nonce or unknown service: nothing to edit or to preview.
             echo '<div class="wrap">';
             echo '<h1>' . esc_html__('Map', 'live-weather-station') . '</h1>';
+            live_weather_station_admin_header_end();
             echo '<div class="notice notice-error"><p>' . esc_html__('This map does not exist.', 'live-weather-station') . '</p></div>';
             echo '<p><a class="button button-primary" href="' . esc_url(live_weather_station_get_admin_page_url('lws-maps')) . '">' . esc_html__('Back to the maps list', 'live-weather-station') . '</a></p>';
             echo '</div>';
@@ -315,6 +316,7 @@ class Handling {
         }
         echo '<div class="wrap">';
         echo '<h1>' . esc_html($this->map_name) . '</h1>';
+        live_weather_station_admin_header_end();
         if ($this->arg_tab === 'add-edit') {
             settings_errors();
             echo '<form name="lws-map" id="lws-map" method="post">';
