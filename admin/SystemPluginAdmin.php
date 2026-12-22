@@ -279,20 +279,21 @@ class Admin {
     }
 
     /**
-     * Prints the end of the header of a plugin screen, and the notices of the plugin under it.
+     * Prints the notices of the plugin under the title of a plugin screen, then the end of its header.
      *
      * The notices get the "inline" class so that WordPress does not move them again.
      *
      * @since 4.0.0
      */
     public static function print_header_end() {
-        echo '<hr class="wp-header-end">';
-        if (self::$deferred_notices_printed) {
-            return;
+        // The notices of the plugin come before the header end: WordPress puts the other notices
+        // (settings_errors() of the screen, other plugins) right after it, so nothing swaps places once loaded.
+        if (!self::$deferred_notices_printed) {
+            self::$deferred_notices_printed = true;
+            echo str_replace('class="notice ', 'class="notice inline ', self::$deferred_notices); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods collected by plugin_notices(), each of them escapes what it prints.
+            self::$deferred_notices = '';
         }
-        self::$deferred_notices_printed = true;
-        echo str_replace('class="notice ', 'class="notice inline ', self::$deferred_notices); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods collected by plugin_notices(), each of them escapes what it prints.
-        self::$deferred_notices = '';
+        echo '<hr class="wp-header-end">';
     }
 
     /**

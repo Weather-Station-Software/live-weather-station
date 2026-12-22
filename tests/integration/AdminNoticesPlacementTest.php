@@ -41,7 +41,7 @@ class AdminNoticesPlacementTest extends WP_UnitTestCase {
 		$admin        = new Admin( 'live-weather-station', '4.0.0' );
 		$this->assertSame( '', $this->capture( array( $admin, 'plugin_notices' ) ), 'A notice is printed before the content of a plugin screen' );
 		$header = $this->capture( array( Admin::class, 'print_header_end' ) );
-		$this->assertStringStartsWith( '<hr class="wp-header-end">', $header );
+		$this->assertStringEndsWith( '<hr class="wp-header-end">', $header, 'The plugin notices must come before the header end, where WordPress puts the other notices' );
 		$this->assertStringContainsString( 'id="whatsnew" class="notice inline ', $header );
 		$this->assertSame( 1, substr_count( $header, 'id="lwswhatsnewnonce"' ), 'The nonce of the notice is printed more than once' );
 		$this->assertSame( '<hr class="wp-header-end">', $this->capture( array( Admin::class, 'print_header_end' ) ), 'The notices are printed twice' );

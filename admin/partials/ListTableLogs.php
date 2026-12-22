@@ -26,9 +26,8 @@ if (current_user_can(live_weather_station_manage_capability()) && isset($_GET['l
 
 ?>
 <div class="wrap">
-    <h2><?php esc_html_e('Events log', 'live-weather-station');?>
-        <a href="<?php echo esc_url($report_url);?>" class="page-title-action"><?php esc_html_e('Support report', 'live-weather-station');?></a>
-    </h2>
+    <h1 class="wp-heading-inline"><?php esc_html_e('Events log', 'live-weather-station');?></h1>
+    <a href="<?php echo esc_url($report_url);?>" class="page-title-action"><?php esc_html_e('Support report', 'live-weather-station');?></a>
     <?php live_weather_station_admin_header_end(); ?>
     <?php if ($show_report) : ?>
         <div class="notice notice-info inline" style="padding-bottom:12px;">
