@@ -126,7 +126,10 @@ class Admin {
      *
      * @since 1.0.0
      */
-    public function enqueue_styles() {
+    public function enqueue_styles($hook_suffix = '') {
+        if (!self::needs_assets((string)$hook_suffix)) {
+            return;
+        }
         wp_enqueue_style('lws-admin');
         wp_enqueue_style('lws-public');
         live_weather_station_font_awesome(true);
@@ -191,7 +194,10 @@ class Admin {
      *
      * @since 1.0.0
      */
-    public function enqueue_scripts() {
+    public function enqueue_scripts($hook_suffix = '') {
+        if (!self::needs_assets((string)$hook_suffix)) {
+            return;
+        }
         wp_enqueue_script('lws-admin');
         live_weather_station_font_awesome(true);
     }
@@ -255,6 +261,20 @@ class Admin {
     }
 
     /**
+     * Does the current admin screen need the stylesheets and scripts of the plugin?
+     *
+     * They are loaded on the plugin screens, on the dashboard of WordPress (glance items and widget of the plugin)
+     * and on the screens where its widgets are set. The other admin pages do not load them.
+     *
+     * @param string $hook_suffix The hook suffix of the current admin page.
+     * @return boolean True if the assets are needed.
+     * @since 4.0.0
+     */
+    public static function needs_assets($hook_suffix) {
+        return self::is_plugin_screen() || in_array($hook_suffix, array('index.php', 'widgets.php', 'customize.php', 'site-editor.php'), true);
+    }
+
+    /**
      * Collects the notices of the plugin (hooked on admin_notices).
      *
      * WordPress prints admin notices before the content of the page, then moves them under the title once the page
@@ -274,6 +294,10 @@ class Admin {
         if (self::is_plugin_screen() && !self::$deferred_notices_printed) {
             self::$deferred_notices .= $html;
             return;
+        }
+        if ($html !== '') {
+            // The dismiss button of these notices is handled by the admin script, which other pages do not load.
+            wp_enqueue_script('lws-admin');
         }
         echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of the notice methods above, each of them escapes what it prints.
     }
