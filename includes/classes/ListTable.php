@@ -298,11 +298,11 @@ class Base {
         if ( $current == 2 ) {
             $disable_first = true;
         }
-        if ( $current == $total_pages ) {
+        if ( $current >= $total_pages ) {
             $disable_last = true;
             $disable_next = true;
         }
-        if ( $current == $total_pages - 1 ) {
+        if ( $current >= $total_pages - 1 ) {
             $disable_last = true;
         }
 
