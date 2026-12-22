@@ -13363,3 +13363,18 @@ msgstr "Windy n’accepte la clé que sur les domaines déclarés pour elle : 
 
 msgid "Windy maps also send usage statistics from the browser of your visitors to Windy."
 msgstr "Les cartes Windy envoient aussi des statistiques d’utilisation à Windy depuis le navigateur de vos visiteurs."
+
+msgid "Weather stations"
+msgstr "Stations météo"
+
+msgid "Accounts of the stations whose data the plugin collects."
+msgstr "Comptes des stations dont l’extension collecte les données."
+
+msgid "Weather data"
+msgstr "Données météo"
+
+msgid "Data of the stations created from a location, and the OpenWeatherMap maps."
+msgstr "Données des stations créées à partir d’un lieu, et cartes OpenWeatherMap."
+
+msgid "Map providers: a type of map can be added once its provider is connected."
+msgstr "Fournisseurs de cartes : un type de carte peut être ajouté une fois son fournisseur connecté."

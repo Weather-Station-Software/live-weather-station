@@ -29,88 +29,54 @@ class Handling {
         $this->Live_Weather_Station = $Live_Weather_Station;
         $this->version = $version;
         $this->screen = $settings;
-        add_action('load-' . $settings, array($this, 'settings_add_options'));
-        add_action('admin_footer-' . $settings, array($this, 'settings_add_footer'));
-    }
-
-    /**
-     * Add options.
-     *
-     * @since 3.0.0
-     */
-    public function settings_add_options() {
-        $this->add_metaboxes();
-    }
-
-    /**
-     * Add footer scripts.
-     *
-     * @since 3.0.0
-     */
-    public function settings_add_footer() {
-        $result = '';
-        $jsInitId = md5(random_bytes(18));
-        $result .= live_weather_station_print_begin_script($jsInitId);
-        $result .= "    jQuery(document).ready( function($) {";
-        $result .= "        $('.if-js-closed').removeClass('if-js-closed').addClass('closed');";
-        $result .= "        if(typeof postboxes !== 'undefined')";
-        $result .= "            postboxes.add_postbox_toggles('lws-settings');";
-        $result .= "    });";
-        $result .= live_weather_station_print_end_script($jsInitId);
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static JavaScript written in this method plus the script tags of live_weather_station_print_begin_script() and live_weather_station_print_end_script(), which sanitise the init id; no dynamic value
-        echo $result;
     }
 
     /**
      * Get the full content of services tab (in settings page).
      *
+     * The services are grouped by use, each group in a grid of panels of the same height. Each panel
+     * keeps its own form: a form inside another form is dropped by the browsers.
+     *
      * @since 3.0.0
      **/
     public function get() {
-        // No form around the panels: each panel has its own form, and a form inside a form is dropped by the browsers.
-        echo '<div id="services-widgets-wrap">';
-        wp_nonce_field('closedpostboxes', 'closedpostboxesnonce', false);
-        wp_nonce_field('meta-box-order', 'meta-box-order-nonce', false);
-        echo '    <div id="dashboard-widgets" class="metabox-holder">';
-        echo '        <div id="postbox-container-1" class="postbox-container">';
-        do_meta_boxes('lws-settings','normal',null);
-        echo '        </div>';
-        echo '        <div id="postbox-container-2" class="postbox-container">';
-        do_meta_boxes('lws-settings','side',null);
-        echo '        </div>';
-        echo '        <div id="postbox-container-3" class="postbox-container">';
-        do_meta_boxes('lws-settings','column3',null);
-        echo '        </div>';
-        echo '        <div id="postbox-container-4" class="postbox-container">';
-        do_meta_boxes('lws-settings','column4',null);
-        echo '        </div>';
-        echo '    </div>';
-        echo '</div>';
-    }
-
-    /**
-     * Add all the needed meta boxes.
-     *
-     * @since 3.0.0
-     */
-    public function add_metaboxes() {
-        // Left column (normal)
-        // BloomSky stopped its service in 2022: its box is only shown to disconnect an account which is still stored.
+        $stations = array();
+        $stations[] = array('netatmo', 'Netatmo', 'netatmo_box');
+        $stations[] = array('netatmohc', 'Netatmo (Healthy Home Coach)', 'netatmohc_box');
+        $stations[] = array('ambient', 'Ambient Weather Network', 'ambient_box');
+        // BloomSky stopped its service in 2022: its panel is only shown to disconnect an account which is still stored.
         if (get_option('live_weather_station_bloomsky_connected')) {
-            add_meta_box('lws-connect-bloomsky', 'Bloomsky', array($this, 'bloomsky_box'), 'lws-settings', 'normal');
+            $stations[] = array('bloomsky', 'Bloomsky', 'bloomsky_box');
         }
-        add_meta_box('lws-connect-netatmo', 'Netatmo', array($this, 'netatmo_box'), 'lws-settings', 'normal');
-        add_meta_box('lws-connect-netatmohc', 'Netatmo (Healthy Home Coach)', array($this, 'netatmohc_box'), 'lws-settings', 'normal');
-
-        // Right column (side)
-        add_meta_box('lws-connect-ambient', 'Ambient Weather Network', array($this, 'ambient_box'), 'lws-settings', 'side');
-        add_meta_box('lws-connect-owm', 'OpenWeatherMap', array($this, 'owm_box'), 'lws-settings', 'side');
-        // Third column (column3): maps providers
-        add_meta_box('lws-connect-mapbox', 'Mapbox', array($this, 'mapbox_box'), 'lws-settings', 'column3');
-        add_meta_box('lws-connect-maptiler', 'MapTiler', array($this, 'maptiler_box'), 'lws-settings', 'column3');
-        add_meta_box('lws-connect-stadia', 'Stadia Maps (Stamen)', array($this, 'stadia_box'), 'lws-settings', 'column3');
-        add_meta_box('lws-connect-thunderforest', 'Thunderforest', array($this, 'thunderforest_box'), 'lws-settings', 'column3');
-        add_meta_box('lws-connect-windy', 'Windy', array($this, 'windy_box'), 'lws-settings', 'column3');
+        $sections = array(
+            array(__('Weather stations', 'live-weather-station'), __('Accounts of the stations whose data the plugin collects.', 'live-weather-station'), $stations),
+            array(__('Weather data', 'live-weather-station'), __('Data of the stations created from a location, and the OpenWeatherMap maps.', 'live-weather-station'), array(
+                array('owm', 'OpenWeatherMap', 'owm_box'),
+            )),
+            array(__('Maps', 'live-weather-station'), __('Map providers: a type of map can be added once its provider is connected.', 'live-weather-station'), array(
+                array('mapbox', 'Mapbox', 'mapbox_box'),
+                array('maptiler', 'MapTiler', 'maptiler_box'),
+                array('stadia', 'Stadia Maps (Stamen)', 'stadia_box'),
+                array('thunderforest', 'Thunderforest', 'thunderforest_box'),
+                array('windy', 'Windy', 'windy_box'),
+            )),
+        );
+        echo '<div id="services-widgets-wrap" class="lws-services">';
+        foreach ($sections as $section) {
+            echo '<section class="lws-services-section">';
+            echo '<h2>' . esc_html($section[0]) . '</h2>';
+            echo '<p class="description">' . esc_html($section[1]) . '</p>';
+            echo '<div class="lws-services-grid">';
+            foreach ($section[2] as $panel) {
+                echo '<div id="lws-connect-' . esc_attr($panel[0]) . '" class="postbox lws-service-card">';
+                echo '<div class="postbox-header"><h3>' . esc_html($panel[1]) . '</h3></div>';
+                call_user_func(array($this, $panel[2]));
+                echo '</div>';
+            }
+            echo '</div>';
+            echo '</section>';
+        }
+        echo '</div>';
     }
 
     /**

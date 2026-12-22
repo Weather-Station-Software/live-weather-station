@@ -14,7 +14,6 @@ class ServicesPanelsFormsTest extends WP_UnitTestCase {
 		set_current_screen( 'lws-settings' );
 		live_weather_station_font_awesome();
 		$services = new Handling( 'live-weather-station', '4.0.0', 'lws-settings' );
-		$services->settings_add_options();
 		ob_start();
 		$services->get();
 		$html = ob_get_clean();
