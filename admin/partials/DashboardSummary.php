@@ -39,37 +39,7 @@ if (LIVE_WEATHER_STATION_REQUIREMENTS_OK) {
         $processes_str = '';
     }
     $services_str = __('none', 'live-weather-station');
-    $services = array();
-    if (get_option('live_weather_station_ambient_connected')) {
-        $services[] = 'Ambient';
-    }
-    if (get_option('live_weather_station_bloomsky_connected')) {
-        $services[] = 'BloomSky';
-    }
-    if (get_option('live_weather_station_mapbox_apikey') != '') {
-        $services[] = 'Mapbox';
-    }
-    if (get_option('live_weather_station_maptiler_apikey') != '') {
-        $services[] = 'MapTiler';
-    }
-    if ((bool)get_option('live_weather_station_netatmo_connected') || (bool)get_option('live_weather_station_netatmohc_connected')) {
-        $services[] = 'Netatmo';
-    }
-    if (get_option('live_weather_station_owm_apikey') != '') {
-        $services[] = 'OpenWeatherMap';
-    }
-    if (get_option('live_weather_station_stadia_apikey') != '') {
-        $services[] = 'Stadia Maps';
-    }
-    if (get_option('live_weather_station_thunderforest_apikey') != '') {
-        $services[] = 'ThunderForest';
-    }
-    if (get_option('live_weather_station_wug_apikey') != '') {
-        $services[] = 'Weather Underground';
-    }
-    if (get_option('live_weather_station_windy_apikey') != '') {
-        $services[] = 'Windy';
-    }
+    $services = \WeatherStation\UI\Dashboard\Handling::get_connected_services();
     if (count($services) > 0) {
         $services_str = implode(', ', $services);
     }

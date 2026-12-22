@@ -13363,3 +13363,49 @@ msgstr "Windy n’accepte la clé que sur les domaines déclarés pour elle : 
 
 msgid "Windy maps also send usage statistics from the browser of your visitors to Windy."
 msgstr "Les cartes Windy envoient aussi des statistiques d’utilisation à Windy depuis le navigateur de vos visiteurs."
+
+msgid "Connect a service"
+msgstr "Connecter un service"
+
+msgid "Netatmo, Ambient, OpenWeatherMap…"
+msgstr "Netatmo, Ambient, OpenWeatherMap…"
+
+msgid "Manage services"
+msgstr "Gérer les services"
+
+msgid "Add a station"
+msgstr "Ajouter une station"
+
+msgid "Your own station, or one created from a location."
+msgstr "Votre propre station, ou une station créée à partir d’un lieu."
+
+msgid "Show it on your site"
+msgstr "L’afficher sur votre site"
+
+msgid "Use a widget or a shortcode."
+msgstr "Utilisez un widget ou un code court."
+
+msgid "See how"
+msgstr "Voir comment"
+
+msgid "Three steps to show your weather data on your site."
+msgstr "Trois étapes pour afficher vos données météo sur votre site."
+
+msgid "(done)"
+msgstr "(fait)"
+
+msgid "Need help?"
+msgstr "Besoin d’aide ?"
+
+msgid "Getting started guide"
+msgstr "Guide de démarrage"
+
+msgid "%s service connected."
+msgid_plural "%s services connected."
+msgstr[0] "%s service connecté."
+msgstr[1] "%s services connectés."
+
+msgid "%s station."
+msgid_plural "%s stations."
+msgstr[0] "%s station."
+msgstr[1] "%s stations."

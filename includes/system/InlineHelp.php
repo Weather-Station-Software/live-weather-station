@@ -114,6 +114,17 @@ class InlineHelp {
     }
 
     /**
+     * Get the url of a help article.
+     *
+     * @param integer $number The number of the article in the links table.
+     * @return string The url of the article, or the home of the documentation if the number is unknown.
+     * @since 4.0.0
+     */
+    public static function url($number) {
+        return 'https://weather.station.software/' . (self::$links['en'][$number] ?? '');
+    }
+
+    /**
      * Get the what's new string.
      *
      * @return string The complete icon string, ready to print.

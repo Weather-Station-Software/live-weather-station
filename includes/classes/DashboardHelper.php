@@ -449,6 +449,66 @@ class Handling {
     }
 
     /**
+     * Names of the connected services, as shown in the dashboard.
+     *
+     * @return array The names of the connected services.
+     * @since 4.0.0
+     */
+    public static function get_connected_services() {
+        $services = array();
+        if (get_option('live_weather_station_ambient_connected')) {
+            $services[] = 'Ambient';
+        }
+        if (get_option('live_weather_station_bloomsky_connected')) {
+            $services[] = 'BloomSky';
+        }
+        if (get_option('live_weather_station_mapbox_apikey') != '') {
+            $services[] = 'Mapbox';
+        }
+        if (get_option('live_weather_station_maptiler_apikey') != '') {
+            $services[] = 'MapTiler';
+        }
+        if ((bool)get_option('live_weather_station_netatmo_connected') || (bool)get_option('live_weather_station_netatmohc_connected')) {
+            $services[] = 'Netatmo';
+        }
+        if (get_option('live_weather_station_owm_apikey') != '') {
+            $services[] = 'OpenWeatherMap';
+        }
+        if (get_option('live_weather_station_stadia_apikey') != '') {
+            $services[] = 'Stadia Maps';
+        }
+        if (get_option('live_weather_station_thunderforest_apikey') != '') {
+            $services[] = 'ThunderForest';
+        }
+        if (get_option('live_weather_station_wug_apikey') != '') {
+            $services[] = 'Weather Underground';
+        }
+        if (get_option('live_weather_station_windy_apikey') != '') {
+            $services[] = 'Windy';
+        }
+        return $services;
+    }
+
+    /**
+     * Is the weather data shown on the site, by a widget or a shortcode of a published content?
+     *
+     * @return boolean True if a widget of the plugin is placed or a published content holds one of its shortcodes.
+     * @since 4.0.0
+     */
+    public static function is_data_shown() {
+        global $wp_widget_factory, $wpdb;
+        if (isset($wp_widget_factory) && is_array($wp_widget_factory->widgets)) {
+            foreach ($wp_widget_factory->widgets as $widget) {
+                if ($widget instanceof \WeatherStation\UI\Widget\Base && is_active_widget(false, false, $widget->id_base, true)) {
+                    return true;
+                }
+            }
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one light query, only on the dashboard of the plugin while its welcome panel is shown.
+        return (bool)$wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like('[live-weather-station') . '%'));
+    }
+
+    /**
      * Get the welcome panel of the dashboard.
      *
      * @since 3.0.0
