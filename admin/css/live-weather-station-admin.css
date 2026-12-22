@@ -371,16 +371,6 @@ div.lws-brandicon {
 .lws-service-actions-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .lws-service-actions:not(:has(input,button)){display:none}
 
-/* Settings > Services: services grouped by use, panels of the same height in a grid */
-.lws-services-section{margin:20px 0 8px}
-.lws-services-section>h2{font-size:1.3em;margin:0 0 4px}
-.lws-services-section>.description{margin:0 0 12px}
-.lws-services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.lws-service-card{display:flex;flex-direction:column;margin:0;min-width:0}
-.lws-service-card>.postbox-header h3{margin:0;padding:10px 12px;font-size:14px;line-height:1.4}
-.lws-service-card>form{display:flex;flex-direction:column;flex:1}
-.lws-service-card>form>.inside{flex:1;margin:0}
-.lws-service-card th.lws-login{width:30%}
 
 /* Dashboard welcome panel: logo, welcome and main button, then two columns of links */
 #welcome-panel .lws-welcome{display:grid;grid-template-columns:minmax(320px,2fr) 1fr 1fr;gap:24px 40px;padding:24px 48px 24px 24px;align-items:start}
