@@ -564,16 +564,26 @@ class Base {
         return array( 'widefat', 'fixed', 'striped', $this->_args['plural'] );
     }
     protected function display_tablenav( $which ) {
-        /*if ( 'top' == $which )
-            wp_nonce_field( 'bulk-' . $this->_args['plural'] );*/
+        ob_start();
+        $this->bulk_actions( $which );
+        $bulk = trim( (string) ob_get_clean() );
+        ob_start();
+        $this->extra_tablenav( $which );
+        $extra = trim( (string) ob_get_clean() );
+        // Above the table, a bar with nothing but the count of a single page is only an empty band:
+        // the count stays under the table.
+        $pages = isset( $this->_pagination_args['total_pages'] ) ? (int) $this->_pagination_args['total_pages'] : 0;
+        if ( 'top' === $which && '' === $bulk && '' === $extra && $pages <= 1 ) {
+            return;
+        }
         ?>
         <div class="tablenav <?php echo esc_attr( $which ); ?>">
 
             <div class="alignleft actions bulkactions">
-                <?php $this->bulk_actions( $which ); ?>
+                <?php echo $bulk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of bulk_actions(), which escapes what it prints. ?>
             </div>
             <?php
-            $this->extra_tablenav( $which );
+            echo $extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of extra_tablenav(), which escapes what it prints.
             $this->pagination( $which );
             ?>
 
