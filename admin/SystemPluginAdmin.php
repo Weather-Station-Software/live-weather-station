@@ -513,7 +513,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_resources', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_quota', __('API quota policy', 'live-weather-station'),
             array($this, 'lws_system_quota_callback'), 'lws_system', 'lws_system_section',
-            array(__('Operation performed when the API usage exceeds quotas allowed by the services.', 'live-weather-station')));
+            array(__('Operation performed when the API usage exceeds quotas allowed by the services.', 'live-weather-station'), 'label_for' => 'lws_system_quota'));
         register_setting('lws_system', 'lws_system_quota', array('sanitize_callback' => 'sanitize_text_field'));
 
         add_settings_field('lws_system_rate_limit', __('Public requests limit', 'live-weather-station'),
@@ -530,7 +530,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_late_collection', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_log_level', __('Logging policy', 'live-weather-station'),
             array($this, 'lws_system_log_level_callback'), 'lws_system', 'lws_system_section',
-            array(__('Minimum level of severity that will be recorded in the events log.', 'live-weather-station')));
+            array(__('Minimum level of severity that will be recorded in the events log.', 'live-weather-station'), 'label_for' => 'lws_system_log_level'));
         register_setting('lws_system', 'lws_system_log_level', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_log_mask', '',
             array($this, 'lws_system_log_mask_callback'), 'lws_system', 'lws_system_section',
@@ -560,7 +560,7 @@ class Admin {
 
         add_settings_field('lws_system_cron_speed', __('Task scheduler activity', 'live-weather-station'),
             array($this, 'lws_system_cron_speed_callback'), 'lws_system', 'lws_system_section',
-            array(sprintf(/* translators: %s: name of the fastest scheduler option */ __('Speed of the task scheduler. Selecting "%s" requires you to have configured an efficient cron.', 'live-weather-station') . InlineHelp::article(0), $this->get_cron_speed_array()[1][1])));
+            array(sprintf(/* translators: %s: name of the fastest scheduler option */ __('Speed of the task scheduler. Selecting "%s" requires you to have configured an efficient cron.', 'live-weather-station') . InlineHelp::article(0), $this->get_cron_speed_array()[1][1]), 'label_for' => 'lws_system_cron_speed'));
         register_setting('lws_system', 'lws_system_cron_speed', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_auto_manage', __('Automatic management', 'live-weather-station'),
             array($this, 'lws_system_auto_manage_callback'), 'lws_system', 'lws_system_section',
@@ -584,7 +584,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_show_technical', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_fa_mode', __('Font Awesome', 'live-weather-station'),
             array($this, 'lws_system_fa_mode_callback'), 'lws_system', 'lws_system_section',
-            array(__('How Font Awesome (used by Weather Station) is enqueued, and which version.', 'live-weather-station')));
+            array(__('How Font Awesome (used by Weather Station) is enqueued, and which version.', 'live-weather-station'), 'label_for' => 'lws_system_fa_mode'));
         register_setting('lws_system', 'lws_system_fa_mode', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_compatibility', __('Compatibility modes', 'live-weather-station'),
             array($this, 'lws_system_compatibility_callback'), 'lws_system', 'lws_system_section',
@@ -616,19 +616,19 @@ class Admin {
     public function init_display_settings() {
         add_settings_field('lws_display_temperature_unit', __('Temperature unit', 'live-weather-station'),
             array($this, 'lws_display_temperature_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Unit of measurement in which temperatures are expressed.', 'live-weather-station')));
+            array(__('Unit of measurement in which temperatures are expressed.', 'live-weather-station'), 'label_for' => 'lws_display_temperature_unit'));
         register_setting('lws_display', 'lws_display_temperature_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_pressure_unit', __('Pressure unit', 'live-weather-station'),
             array($this, 'lws_display_pressure_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Unit of measurement in which pressures are expressed.', 'live-weather-station')));
+            array(__('Unit of measurement in which pressures are expressed.', 'live-weather-station'), 'label_for' => 'lws_display_pressure_unit'));
         register_setting('lws_display', 'lws_display_pressure_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_wind_strength_unit', __('Wind speed unit', 'live-weather-station'),
             array($this, 'lws_display_wind_strength_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Unit of measurement in which wind speeds are expressed.', 'live-weather-station')));
+            array(__('Unit of measurement in which wind speeds are expressed.', 'live-weather-station'), 'label_for' => 'lws_display_wind_strength_unit'));
         register_setting('lws_display', 'lws_display_wind_strength_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_gas_unit', __('Gases', 'live-weather-station'),
             array($this, 'lws_display_gas_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Way to express the concentrations of gases.', 'live-weather-station')));
+            array(__('Way to express the concentrations of gases.', 'live-weather-station'), 'label_for' => 'lws_display_gas_unit'));
         register_setting('lws_display', 'lws_display_gas_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_distance_unit', __('Distances', 'live-weather-station'),
             array($this, 'lws_display_distance_unit_callback'), 'lws_display', 'lws_display_section',
@@ -656,7 +656,7 @@ class Admin {
         register_setting('lws_display', 'lws_display_minmax', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_obsolescence', __('Data obsolescence', 'live-weather-station'),
             array($this, 'lws_display_obsolescence_callback'), 'lws_display', 'lws_display_section',
-            array(__('Duration beyond which a data is considered stale (and will therefore neither be shown nor used in computations).', 'live-weather-station')));
+            array(__('Duration beyond which a data is considered stale (and will therefore neither be shown nor used in computations).', 'live-weather-station'), 'label_for' => 'lws_display_obsolescence'));
         register_setting('lws_display', 'lws_display_obsolescence', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_windsemantics', __('Wind icon', 'live-weather-station'),
             array($this, 'lws_display_windsemantics_callback'), 'lws_display', 'lws_display_section',
@@ -699,11 +699,11 @@ class Admin {
     public function init_history_settings() {
         add_settings_field('lws_history_collect', __('Data category', 'live-weather-station'),
             array($this, 'lws_history_collect_callback'), 'lws_history', 'lws_history_section',
-            array(sprintf(/* translators: %s: name of the plugin */ __('Category of data compiled by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
+            array(sprintf(/* translators: %s: name of the plugin */ __('Category of data compiled by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'label_for' => 'lws_history_collect'));
         register_setting('lws_history', 'lws_history_collect', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_history_full', __('Compilation mode', 'live-weather-station'),
             array($this, 'lws_history_full_callback'), 'lws_history', 'lws_history_section',
-            array(sprintf(/* translators: %s: name of the plugin */ __('Types of compiled data and operations computed by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
+            array(sprintf(/* translators: %s: name of the plugin */ __('Types of compiled data and operations computed by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'label_for' => 'lws_history_full'));
         register_setting('lws_history', 'lws_history_full', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_history_retention', __('Retention period', 'live-weather-station'),
             array($this, 'lws_history_retention_callback'), 'lws_history', 'lws_history_section',

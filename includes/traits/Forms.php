@@ -60,7 +60,7 @@ trait Handling {
             foreach ($arg['list'] as $val) {
                 $thtml .= '<option value="' . esc_attr($val[0]) . '"' . ( $val[0] == $arg['value'] ? ' selected="selected"' : '') . '>' . esc_html($val[1]) . '</option>';
             }
-            $html .= '<select name="' . esc_attr($arg['id']) . '" id="' . esc_attr($arg['id']) . '">' . $thtml . '</select>';
+            $html .= '<select name="' . esc_attr($arg['id']) . '" id="' . esc_attr($arg['id']) . '" aria-label="' . esc_attr($arg['text']) . '">' . $thtml . '</select>';
             if ($arg['description'] != '') {
                 $html .= '<p class="description">' . wp_kses_post($arg['description']) . '</p>';
             }
