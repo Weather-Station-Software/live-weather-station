@@ -392,3 +392,10 @@ div.lws-brandicon {
 .lws-welcome-desc{display:block;color:#50575e}
 .lws-welcome-steps .button{flex:none}
 .lws-welcome-foot{margin:12px 0 0;color:#50575e}
+
+/* Settings > Services: the panels flow in columns, each one with its own height, in a fixed order */
+.lws-services-flow{padding-top:8px}
+.lws-services-flow .meta-box-sortables{columns:3 380px;column-gap:16px;min-height:0}
+.lws-services-flow .postbox{display:inline-block;width:100%;margin:0 0 16px;break-inside:avoid}
+.lws-services-flow .postbox-header .hndle{cursor:default}
+.lws-services-flow .handle-actions{display:none}
