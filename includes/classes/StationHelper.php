@@ -330,6 +330,13 @@ class Handling {
                                 $station['pws_password'] = '';
                                 $save = true;
                             }
+                            if (array_key_exists('owm-unshare', $_POST)) {
+                                // The station stays registered in the OpenWeather account of the site key: only the upload stops.
+                                $station['owm_sync'] = 0;
+                                $station['owm_user'] = '';
+                                $station['owm_password'] = '';
+                                $save = true;
+                            }
                             if (array_key_exists('wug-unshare', $_POST)) {
                                 $station['wug_sync'] = 0;
                                 $station['wug_user'] = '';
@@ -353,6 +360,14 @@ class Handling {
                                     $pws = true;
                                     $connect = true;
                                 }
+                            }
+                            if (array_key_exists('owm-share', $_POST)) {
+                                // No user and no password: the API key of the site (Settings > Services) is used.
+                                $station['owm_user'] = '';
+                                $station['owm_password'] = '';
+                                $station['owm_sync'] = 1;
+                                $owm = true;
+                                $connect = true;
                             }
                             if (array_key_exists('wug-share', $_POST)) {
                                 if (array_key_exists('user', $_POST) && array_key_exists('password', $_POST)) {
@@ -807,6 +822,7 @@ class Handling {
             if (in_array($station['station_type'], $this->sharable)) {
                 add_meta_box('lws-sharing-wow', __('Sharing with WOW-BE', 'live-weather-station'), array($this, 'sharing_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station, 'service' => 'wow'));
                 add_meta_box('lws-sharing-pws', __('Sharing with PWS Weather', 'live-weather-station'), array($this, 'sharing_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station, 'service' => 'pws'));
+                add_meta_box('lws-sharing-owm', __('Sharing with OpenWeatherMap', 'live-weather-station'), array($this, 'sharing_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station, 'service' => 'owm'));
                 if (LIVE_WEATHER_STATION_WU_ACTIVE) {
                     add_meta_box('lws-sharing-wug', __('Sharing with Weather Underground', 'live-weather-station'), array($this, 'sharing_widget'), $this->screen_id, 'advanced', 'default', array('station' => $station, 'service' => 'wug'));
                 }
@@ -944,6 +960,7 @@ class Handling {
         $connected = $station[$service.'_sync'];
         $user = $station[$service.'_user'];
         $password = $station[$service.'_password'];
+        $needs_key = false;
         switch ($service) {
             case 'wow':
                 $f1 = __('Station ID', 'live-weather-station');
@@ -954,6 +971,12 @@ class Handling {
                 $f1 = __('Station ID', 'live-weather-station');
                 $f2 = __('Password', 'live-weather-station');
                 $url = 'https://www.pwsweather.com/station/pws/' . rawurlencode($station['pws_user']);
+                break;
+            case 'owm':
+                $f1 = '';
+                $f2 = '';
+                $url = 'https://home.openweathermap.org/';
+                $needs_key = (get_option('live_weather_station_owm_apikey') == '');
                 break;
             case 'wug':
                 $f1 = __('Station ID', 'live-weather-station');

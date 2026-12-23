@@ -1255,7 +1255,7 @@ trait Output {
                                         if ($adjust) {
                                             $val = round($val, 0);
                                         }
-                                        $origin = $this->convert_value($val, $this->output_unit($mes_typ, $module_type)['ref']);
+                                        $origin = $this->convert_value($val, $mes_typ);
                                         $breakdown[] = $origin;
                                         if ($i == 1) {
                                             $breakdownlegend[] = '< ' . $val . $unit;
@@ -1520,6 +1520,10 @@ trait Output {
                             $mes = '';
                             foreach ($args as $arg) {
                                 $mes .= $arg['measurement'] . ';';
+                                // Each series is counted on its own: the counters of the previous series must not carry over.
+                                for ($i = 0; $i < $sects; $i++) {
+                                    $sectors[$i]['cnt'] = 0;
+                                }
                                 $val = '`measure_value`';
                                 $set = '';
                                 if ($mode == 'yearly') {
@@ -1540,20 +1544,20 @@ trait Output {
                                 }
                                 $arg['line'] = array();
                                 foreach ($angles as $angle) {
-                                    $v = 0;
+                                    $av = 0;
                                     if (array_key_exists('measure_value', $angle)) {
-                                        $v = $angle['measure_value'];
+                                        $av = $angle['measure_value'];
                                     }
                                     elseif (array_key_exists('computed_value', $angle)) {
-                                        $v = $angle['computed_value'];
+                                        $av = $angle['computed_value'];
                                     }
                                     for ($i = 0; $i < $sects; $i++) {
-                                        $w = $v;
+                                        $w = $av;
                                         if ($sectors[$i]['min'] < 0) {
-                                            $w = $v - 360;
+                                            $w = $av - 360;
                                         }
                                         if ($sectors[$i]['max'] > 360) {
-                                            $w = $v + 360;
+                                            $w = $av + 360;
                                         }
                                         if ($w < $sectors[$i]['max'] && $w >= $sectors[$i]['min']) {
                                             $sectors[$i]['cnt'] += 1;
@@ -1568,14 +1572,14 @@ trait Output {
                                 $t = array();
                                 for ($i = 0; $i < $sects; $i++) {
                                     if ($total > 0) {
-                                        $v = round($sectors[$i]['cnt'] / $total, 2);
+                                        $share = round($sectors[$i]['cnt'] / $total, 2);
                                     }
                                     else {
-                                        $v = 0.00;
+                                        $share = 0.00;
                                     }
                                     $a = array();
                                     $a['axis'] = $this->get_angle_text($i * $angle_val);
-                                    $a['value'] = $v;
+                                    $a['value'] = $share;
                                     $t[] = $a;
                                 }
                                 $modulename = DeviceManager::get_module_name($arg['device_id'], $arg['module_id']);
@@ -6168,6 +6172,18 @@ trait Output {
     }
 
     /**
+     * Get a list of integers ready to use in a SQL IN () clause.
+     *
+     * @param array $values The integers.
+     * @return string The list, "0" (no match) when there is no value, as IN () is not valid SQL.
+     * @since 4.0.0
+     */
+    protected function sql_in_list($values) {
+        $values = array_map('intval', (array)$values);
+        return (count($values) > 0 ? implode(', ', $values) : '0');
+    }
+
+    /**
      * Get a long-term textual data.
      *
      * @param array $attributes The type of textual data queried by the shortcode.
@@ -6198,14 +6214,13 @@ trait Output {
             }
         }
         $fingerprint = md5(wp_json_encode($_fingerprint_attributes));
+        // What every early return gives back; a cache miss must not leave it empty.
+        $result = esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
         if ($_attributes['cache'] != 'no_cache') {
-            $result = Cache::get_graph($fingerprint, 'climat');
-            if ($result) {
-                return $result;
+            $cached = Cache::get_graph($fingerprint, 'climat');
+            if ($cached) {
+                return $cached;
             }
-        }
-        else {
-            $result =  esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
         }
         $device = $_attributes['device_id'];
         $module = $_attributes['module_id'];
@@ -6348,19 +6363,19 @@ trait Output {
         $aggregated_where = "";
         if (strpos($periodtype, 'month') !== false) {
             $val = (int)substr($periodvalue, 5, 2);
-            $aggregated_where = "MONTH(`timestamp`)=" . $val . " AND YEAR(`timestamp`) IN (" . implode(', ', $year_period) . ") AND";
+            $aggregated_where = "MONTH(`timestamp`)=" . $val . " AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year_period) . ") AND";
         }
         elseif (strpos($periodtype, 'mseason') !== false) {
             $val = (int)substr($periodvalue, 5, 2);
             switch ($val) {
-                case 3: case 4: case 5: $aggregated_where = "MONTH(`timestamp`) IN (3, 4, 5) AND YEAR(`timestamp`) IN (" . implode(', ', $year_period) . ") AND"; break;
-                case 6: case 7: case 8: $aggregated_where = "MONTH(`timestamp`) IN (6, 7, 8) AND YEAR(`timestamp`) IN (" . implode(', ', $year_period) . ") AND"; break;
-                case 9: case 10: case 11: $aggregated_where = "MONTH(`timestamp`) IN (9, 10, 11) AND YEAR(`timestamp`) IN (" . implode(', ', $year_period) . ") AND"; break;
-                case 1: case 2: case 12: $aggregated_where = "((MONTH(`timestamp`) IN (1, 2) AND YEAR(`timestamp`) IN (" . implode(', ', $year2_period) . ")) OR (MONTH(`timestamp`)=12 AND YEAR(`timestamp`) IN (" . implode(', ', $year1_period) . "))) AND"; break;
+                case 3: case 4: case 5: $aggregated_where = "MONTH(`timestamp`) IN (3, 4, 5) AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year_period) . ") AND"; break;
+                case 6: case 7: case 8: $aggregated_where = "MONTH(`timestamp`) IN (6, 7, 8) AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year_period) . ") AND"; break;
+                case 9: case 10: case 11: $aggregated_where = "MONTH(`timestamp`) IN (9, 10, 11) AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year_period) . ") AND"; break;
+                case 1: case 2: case 12: $aggregated_where = "((MONTH(`timestamp`) IN (1, 2) AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year2_period) . ")) OR (MONTH(`timestamp`)=12 AND YEAR(`timestamp`) IN (" . $this->sql_in_list($year1_period) . "))) AND"; break;
             }
         }
         elseif (strpos($periodtype, 'year') !== false) {
-            $aggregated_where = "YEAR(`timestamp`) IN (" . implode(', ', $year_period) . ") AND";
+            $aggregated_where = "YEAR(`timestamp`) IN (" . $this->sql_in_list($year_period) . ") AND";
         }
 
         global $wpdb;
@@ -6740,6 +6755,8 @@ trait Output {
                         $select = 'timestamp, (MAX(`measure_value`)-MIN(`measure_value`)) as amp, MIN(`measure_value`) + ((MAX(`measure_value`)-MIN(`measure_value`))/2) as mid';
                         $where = "(`measure_set`='min' OR `measure_set`='max')";
                         $group = "GROUP BY `timestamp`";
+                        // The condition is applied in PHP on the amplitude or the middle: nothing to add to the SQL.
+                        $where2 = '';
                         $order = '';
                     } else {
                         switch ($condition) {
@@ -6795,6 +6812,8 @@ trait Output {
                         $select = 'timestamp, (MAX(`measure_value`)-MIN(`measure_value`)) as amp, MIN(`measure_value`) + ((MAX(`measure_value`)-MIN(`measure_value`))/2) as mid';
                         $where = "(`measure_set`='min' OR `measure_set`='max')";
                         $group = "GROUP BY `timestamp`";
+                        // The condition is applied in PHP on the amplitude or the middle: nothing to add to the SQL.
+                        $where2 = '';
                         $order = 'ORDER BY timestamp ASC';
                     } else {
                         switch ($condition) {
@@ -11844,6 +11863,12 @@ trait Output {
      * @since    2.0.0
      */
     protected function get_country_names() {
+        // 676 region lookups and a sort: done once per language and per request (several forms ask for the list).
+        static $memo = array();
+        $locale = live_weather_station_get_display_locale();
+        if (isset($memo[$locale])) {
+            return $memo[$locale];
+        }
 
         $compareASCII = function ($a, $b) {
             $at = live_weather_station_iconv( $a);
@@ -11854,7 +11879,6 @@ trait Output {
         $result = [];
         $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $continue = array('BU', 'CS', 'DD', 'DY', 'EU', 'HV', 'FX', 'NH', 'QO', 'RH', 'SU', 'TP', 'UK', 'VD', 'YD', 'YU', 'ZR', 'ZZ');
-        $locale = live_weather_station_get_display_locale();
         for ($i=0; $i<26; $i++) {
             for ($j=0; $j<26; $j++) {
                 $s = $letters[$i].$letters[$j];
@@ -11876,6 +11900,7 @@ trait Output {
         finally {
             setlocale(LC_ALL, $save_locale);
         }
+        $memo[$locale] = $result;
         return $result;
     }
 

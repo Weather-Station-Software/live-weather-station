@@ -230,9 +230,9 @@ trait PublicClient {
                 $updates['measure_value'] = $weather['pressure_mb'];
                 $this->update_data_table($updates, $timezone);
             }
-            if (array_key_exists('user_registered_unix', $weather)) {
+            if (array_key_exists('user_registered_unix', $weather) && is_numeric($weather['user_registered_unix'])) {
                 $updates['measure_type'] = 'last_setup';
-                $updates['measure_value'] = gmdate('Y-m-d H:i:s', $weather['user_registered_unix']);
+                $updates['measure_value'] = gmdate('Y-m-d H:i:s', (int)$weather['user_registered_unix']);
                 $this->update_data_table($updates, $timezone);
             }
             if (array_key_exists('station_firmware', $weather)) {

@@ -5734,6 +5734,18 @@ msgid "Sharing with PWS Weather"
 msgstr "Partage avec PWS Weather"
 
 #: includes/classes/StationHelper.php:811
+msgid "Sharing with OpenWeatherMap"
+msgstr "Partage avec OpenWeatherMap"
+
+#: admin/partials/StationSharing.php:23
+msgid "The station is sent with the OpenWeatherMap API key of the site (Settings > Services), with no user and no password. It is registered in your OpenWeather account at the first upload."
+msgstr "La station est envoyée avec la clé d’API OpenWeatherMap du site (Réglages > Services), sans identifiant ni mot de passe. Elle est enregistrée dans votre compte OpenWeather au premier envoi."
+
+#: admin/partials/StationSharing.php:25
+msgid "Add an OpenWeatherMap API key in Settings > Services first."
+msgstr "Ajoutez d’abord une clé d’API OpenWeatherMap dans Réglages > Services."
+
+#: includes/classes/StationHelper.php:811
 msgid "Sharing with Weather Underground"
 msgstr "Partage avec Weather Underground"
 
@@ -13032,6 +13044,12 @@ msgstr "Les serveurs OpenWeatherMap ont renvoyé une réponse vide. Merci de ré
 #, php-format
 msgid "Field %1$d must be 0 or 1, but %2$s was found."
 msgstr "Le champ %1$d doit valoir 0 ou 1, mais %2$s a été trouvé."
+
+#. translators: 1: the field number, 2: the value found.
+#: includes/traits/RealtimePluginStationClient.php:425
+#, php-format
+msgid "Field %1$d must be a number, but %2$s was found."
+msgstr "Le champ %1$d doit être un nombre, mais %2$s a été trouvé."
 
 #. translators: 1: the number of fields expected, 2: the number of fields found.
 #: includes/traits/StickertagsPluginStationClient.php:291

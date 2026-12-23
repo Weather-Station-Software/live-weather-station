@@ -15,7 +15,9 @@ class CalculationsTest extends WP_UnitTestCase {
 	/**
 	 * Functions whose results changed on purpose since 3.8.13, with the reason.
 	 */
-	const INTENDED_CHANGES = array();
+	const INTENDED_CHANGES = array(
+		'compute_emc' => 'the equilibrium moisture content formula used K2^3 instead of K2*K^2 and a K2 coefficient 100 times too small; it now matches the Wood Handbook table (9.2 % at 70 F and 50 % humidity), see CalculationFixesTest',
+	);
 
 	public static function functions() {
 		return array_map( static fn( $fn ) => array( $fn ), array_keys( lws_calculations_grid() ) );

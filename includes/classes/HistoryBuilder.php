@@ -635,7 +635,7 @@ class Builder
      * @since 3.4.0
      */
     private function perform_frequency_aggregation($device_id, $module_id, $module_type, $measure_type, $tz, $operation, $name) {
-        $date = gmdate('Y-m-d', self::get_local_yesterday_midnight($tz));
+        $date = self::get_local_date($tz);
         $min = gmdate('Y-m-d H:i:s', self::get_local_yesterday_midnight($tz));
         $max = gmdate('Y-m-d H:i:s', self::get_local_yesterday_noon($tz));
         $select = '`measure_value` as v_val, COUNT(*) as v_fqc';
@@ -687,7 +687,7 @@ class Builder
      * @since 3.4.0
      */
     private function perform_max_per_hour($device_id, $module_id, $module_type, $measure_type, $tz, $operation, $factor, $name) {
-        $date = gmdate('Y-m-d', self::get_local_yesterday_midnight($tz));
+        $date = self::get_local_date($tz);
         $min = gmdate('Y-m-d H:i:s', self::get_local_yesterday_midnight($tz));
         $max = gmdate('Y-m-d H:i:s', self::get_local_yesterday_noon($tz));
         global $wpdb;
@@ -732,7 +732,7 @@ class Builder
      * @since 3.4.0
      */
     private function perform_median_computation($device_id, $module_id, $module_type, $measure_type, $tz, $name) {
-        $date = gmdate('Y-m-d', self::get_local_yesterday_midnight($tz));
+        $date = self::get_local_date($tz);
         $min = gmdate('Y-m-d H:i:s', self::get_local_yesterday_midnight($tz));
         $max = gmdate('Y-m-d H:i:s', self::get_local_yesterday_noon($tz));
         global $wpdb;

@@ -30,6 +30,31 @@ trait StationClient {
     protected $service = 'File Handler - Stickertags';
 
     /**
+     * Convert the time of a stickertags file (24 or 12 hour clock) to HH:MM on a 24 hour clock.
+     *
+     * 12 am is midnight (00:xx) and 12 pm is noon (12:xx).
+     *
+     * @param string $time The time, like "9:05 am", " 9:05pm", "12:30 AM" or "21:45".
+     * @return string The time as HH:MM.
+     * @since 4.0.0
+     */
+    protected function normalize_clock_time($time) {
+        $time = strtolower(trim((string)$time));
+        $pm = (strpos($time, 'p') !== false);
+        $am = (strpos($time, 'a') !== false);
+        $hm = explode(':', preg_replace('/[^0-9:]/', '', $time));
+        $hour = (int)$hm[0];
+        $minute = isset($hm[1]) ? (int)$hm[1] : 0;
+        if ($pm && $hour < 12) {
+            $hour += 12;
+        }
+        elseif ($am && $hour == 12) {
+            $hour = 0;
+        }
+        return sprintf('%02d:%02d', $hour % 24, $minute % 60);
+    }
+
+    /**
      * Format and store data.
      *
      * @param string $raw_data Weather raw data.
@@ -49,20 +74,7 @@ trait StationClient {
             throw new \Exception('Bad file format: ' . $error); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
         Logger::debug($this->facility, $this->service, null, null, null, null, null, Logger::dump($weather));
-        $ttime = strtolower($weather[0]);
-        foreach (array('am', 'a') as $ampm) {
-            if (strpos($ttime, $ampm) !== false) {
-                $ttime = str_replace($ampm, '', $ttime);
-            }
-        }
-        foreach (array('pm', 'p') as $ampm) {
-            if (strpos($ttime, $ampm) !== false) {
-                $ttime = str_replace($ampm, '', $ttime);
-                $hm = explode(':', $ttime);
-                $ttime = (string)((int)$hm[0] + 12) . ':' . (isset($hm[1]) ? $hm[1] : '00');
-            }
-        }
-        $weather[0] = str_replace(' ', '0', $ttime);
+        $weather[0] = $this->normalize_clock_time($weather[0]);
         $timezone = $station['loc_timezone'];
         $locat_ts = gmmktime($weather[0][0].$weather[0][1], $weather[0][3].$weather[0][4], '00', $weather[1][3].$weather[1][4], $weather[1][0].$weather[1][1], '20'.$weather[1][strlen($weather[1])-2].$weather[1][strlen($weather[1])-1]);
         $timestamp = gmdate('Y-m-d H:i:s', $this->get_date_from_tz($locat_ts, $timezone));

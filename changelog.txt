@@ -152,6 +152,14 @@
 * Bug fix: importing a configuration is all or nothing for the stations, maps and modules tables (a failed write keeps the former table instead of leaving it empty), the text of the imported rows is cleaned, and a failed column creation is reported as a failure.
 * Bug fix: when a duplicated Netatmo wind or rain module is merged, its history points are moved to the new module even when some of them exist on both (the whole merge used to fail on the first duplicate).
 * Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
+||||||| 493e71a
+* Bug fix: the equilibrium moisture content (wood) is computed with the right formula (it agrees with the Wood Handbook table), and a humidex of 50 or more now lowers the indoor health index instead of giving it the best value.
+* Bug fix: stickertags files on a 12-hour clock (12 am is midnight, 12 pm is noon) and realtime.txt files with a text in the wind fields (they stopped the whole station refresh on PHP 8) are read correctly.
+* Bug fix: long-term textual controls: the malformed shortcode message is shown when the cache is on, the days counted on the amplitude or the middle of the day work, and a meteorological season on a single year of data no longer builds an invalid query.
+* Bug fix: distribution radar charts count each series on its own, windrose classes are converted to the standard unit, the daily median, frequency and hourly maximum are stored under the local day of the station, and the list of the periods no longer loops when the oldest date is in the future.
+* Bug fix: the performance statistics date the criticality of each hour correctly, the strike count tooltip of the thunderstorm widget is right, and the Meade brand is spelled correctly in the hardware list.
+* Bug fix: Weather Underground uploads send only the parameters of the official upload protocol and never a value (like a pressure of 0) for a measurement which is missing. It needs a real test with a Weather Underground station.
+* Improvement: OpenWeatherMap uploads use the Weather Stations API 3.0 (the old address no longer works): the station is registered once in your OpenWeather account with the OpenWeatherMap key of the site (Settings > Services), with no user and no password, then its readings are sent; the wind gust no longer replaces the mean wind speed. It needs a real test with an OpenWeather account.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x
