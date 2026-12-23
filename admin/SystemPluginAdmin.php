@@ -3720,9 +3720,6 @@ class Admin {
         $ambient = new AmbientCollector();
         if ($ambient->authentication($apikey)) {
             Logger::notice('Authentication', 'Ambient', null, null, null, null, null, 'Correctly connected to service.');
-            if (get_option('live_weather_station_auto_manage_ambient')) {
-                $this->get_ambient(true);
-            }
         }
         else {
             Logger::error('Authentication', 'Ambient', null, null, null, null, null, 'Unable to connect to service.');
