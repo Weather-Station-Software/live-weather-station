@@ -78,6 +78,9 @@ class ThunderforestHandling extends BaseHandling {
      */
     protected function specific_resources(){
         $result = '';
+        if ((string)get_option('live_weather_station_thunderforest_apikey') === '') {
+            $result .= $this->key_fallback_notice('Thunderforest');
+        }
         return $result;
     }
 
@@ -114,11 +117,16 @@ class ThunderforestHandling extends BaseHandling {
      */
     protected function specific_script(){
         $result = '';
-        $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.tile.thunderforest.com/' . rawurlencode($this->map_params['specific']['options']['overlay']) . '/{z}/{x}/{y}.png?apikey=' . rawurlencode(get_option('live_weather_station_thunderforest_apikey'))) . ", {" . PHP_EOL;
-        $result .= '  attribution: "Maps &copy; <a href=\"https://www.thunderforest.com\">Thunderforest</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
-        $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
-        $result .= '  minZoom: ' . $this->minzoom . PHP_EOL;
-        $result .= '});' . PHP_EOL;
+        if ((string)get_option('live_weather_station_thunderforest_apikey') === '') {
+            $result .= $this->osm_fallback_layer_script();
+        }
+        else {
+            $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.tile.thunderforest.com/' . rawurlencode($this->map_params['specific']['options']['overlay']) . '/{z}/{x}/{y}.png?apikey=' . rawurlencode(get_option('live_weather_station_thunderforest_apikey'))) . ", {" . PHP_EOL;
+            $result .= '  attribution: "Maps &copy; <a href=\"https://www.thunderforest.com\">Thunderforest</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
+            $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
+            $result .= '  minZoom: ' . $this->minzoom . PHP_EOL;
+            $result .= '});' . PHP_EOL;
+        }
         $result .= "var map = new L.Map('thunderforest-" . $this->uniq . "', {" . PHP_EOL;
         $result .= "  center: new L.LatLng(" . (float)$this->map_params['common']['loc_latitude'] . ", " . (float)$this->map_params['common']['loc_longitude'] . ")," . PHP_EOL;
         if (!$this->map_params['specific']['controls']['zoom']) {

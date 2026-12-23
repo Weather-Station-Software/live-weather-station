@@ -207,6 +207,44 @@ abstract class BaseHandling {
     }
 
     /**
+     * The script of the OpenStreetMap layer, used when the key of a tile provider is missing.
+     *
+     * @return string The script defining the "layer" variable, ready to print.
+     * @since 4.0.0
+     */
+    protected function osm_fallback_layer_script() {
+        $result = "var layer = new L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {" . PHP_EOL;
+        $result .= '  attribution: "Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
+        $result .= '  maxZoom: 19' . PHP_EOL;
+        $result .= '});' . PHP_EOL;
+        return $result;
+    }
+
+    /**
+     * The notice shown to the administrators only, in the admin screens, when a map uses OpenStreetMap for lack of a key.
+     *
+     * @param string $provider The name of the tile provider.
+     * @return string The notice, ready to print.
+     * @since 4.0.0
+     */
+    protected function key_fallback_notice($provider) {
+        if (!is_admin() || !current_user_can(live_weather_station_manage_capability())) {
+            return '';
+        }
+        $link = '<a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Settings > Services', 'live-weather-station') . '</a>';
+        $notice = sprintf(
+            /* translators: 1: name of a map provider, 2: link to the Services settings */
+            esc_html__('This map uses OpenStreetMap because no %1$s API key is set. Enter your key in %2$s to use %1$s.', 'live-weather-station'),
+            esc_html($provider),
+            $link
+        );
+        if (function_exists('wp_get_admin_notice')) {
+            return wp_get_admin_notice($notice, array('type' => 'warning', 'additional_classes' => array('inline')));
+        }
+        return '<p class="notice notice-warning inline">' . $notice . '</p>';
+    }
+
+    /**
      * Output the specific resources.
      *
      * @return string The output of the specific resources, ready to print.

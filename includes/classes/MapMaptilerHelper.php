@@ -77,6 +77,9 @@ class MaptilerHandling extends BaseHandling {
      */
     protected function specific_resources(){
         $result = '';
+        if ((string)get_option('live_weather_station_maptiler_apikey') === '') {
+            $result .= $this->key_fallback_notice('MapTiler');
+        }
         return $result;
     }
 
@@ -112,31 +115,36 @@ class MaptilerHandling extends BaseHandling {
      * @since 3.8.0
      */
     protected function specific_script(){
-        $style = explode(':', $this->map_params['specific']['options']['overlay']);
-        $ext = 'png';
-        if (count($style) === 2) {
-            if ($style[1] == 'hybrid') {
-                $ext = 'jpg';
-            }
-            if ($style[0] == 'styles') {
-                $style[0] = 'maps';
-            }
-            if ($style[0] == 'data') {
-                $style[0] = 'tiles';
-            }
-            $result = '';
-            $result .= "var layer = new L.tileLayer(" . Guard::js('https://api.maptiler.com/' . rawurlencode($style[0]) . '/' . rawurlencode($style[1]) . '/{z}/{x}/{y}.' . $ext . '?key={accessToken}') . ", {" . PHP_EOL;
+        if ((string)get_option('live_weather_station_maptiler_apikey') === '') {
+            $result = $this->osm_fallback_layer_script();
         }
         else {
-            $result = '';
-            $result .= "var layer = new L.tileLayer('https://api.maptiler.com/styles/hybrid/{z}/{x}/{y}.jpg?key={accessToken}', {" . PHP_EOL;
-        }
+            $style = explode(':', $this->map_params['specific']['options']['overlay']);
+            $ext = 'png';
+            if (count($style) === 2) {
+                if ($style[1] == 'hybrid') {
+                    $ext = 'jpg';
+                }
+                if ($style[0] == 'styles') {
+                    $style[0] = 'maps';
+                }
+                if ($style[0] == 'data') {
+                    $style[0] = 'tiles';
+                }
+                $result = '';
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://api.maptiler.com/' . rawurlencode($style[0]) . '/' . rawurlencode($style[1]) . '/{z}/{x}/{y}.' . $ext . '?key={accessToken}') . ", {" . PHP_EOL;
+            }
+            else {
+                $result = '';
+                $result .= "var layer = new L.tileLayer('https://api.maptiler.com/styles/hybrid/{z}/{x}/{y}.jpg?key={accessToken}', {" . PHP_EOL;
+            }
 
-        $result .= '  attribution: "Maps &copy; <a href=\"https://www.maptiler.com/\">Maptiler</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
-        $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
-        $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
-        $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_maptiler_apikey')) . PHP_EOL;
-        $result .= '});' . PHP_EOL;
+            $result .= '  attribution: "Maps &copy; <a href=\"https://www.maptiler.com/\">Maptiler</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
+            $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
+            $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
+            $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_maptiler_apikey')) . PHP_EOL;
+            $result .= '});' . PHP_EOL;
+        }
         $result .= "var map = new L.Map('maptiler-" . $this->uniq . "', {" . PHP_EOL;
         $result .= "  center: new L.LatLng(" . (float)$this->map_params['common']['loc_latitude'] . ", " . (float)$this->map_params['common']['loc_longitude'] . ")," . PHP_EOL;
         if (!$this->map_params['specific']['controls']['zoom']) {
