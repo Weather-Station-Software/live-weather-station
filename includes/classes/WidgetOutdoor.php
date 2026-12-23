@@ -650,12 +650,16 @@ class Outdoor extends Base {
                             $dew_ref = $module['measurements']['dew_point']['raw_value'];
                             $measurements['heat'] = array();
                             $measurements['heat']['value'] = $module['measurements']['heat_index']['value'];
+                            $measurements['heat']['unit'] = isset($module['measurements']['heat_index']['unit']['unit']) ? $module['measurements']['heat_index']['unit']['unit'] : '';
                             $measurements['humidex'] = array();
                             $measurements['humidex']['value'] = $module['measurements']['humidex']['value'];
+                            $measurements['humidex']['unit'] = isset($module['measurements']['humidex']['unit']['unit']) ? $module['measurements']['humidex']['unit']['unit'] : '';
                             $measurements['summer_simmer'] = array();
                             $measurements['summer_simmer']['value'] = $module['measurements']['summer_simmer']['value'];
+                            $measurements['summer_simmer']['unit'] = isset($module['measurements']['summer_simmer']['unit']['unit']) ? $module['measurements']['summer_simmer']['unit']['unit'] : '';
                             $measurements['steadman'] = array();
                             $measurements['steadman']['value'] = $module['measurements']['steadman']['value'];
+                            $measurements['steadman']['unit'] = isset($module['measurements']['steadman']['unit']['unit']) ? $module['measurements']['steadman']['unit']['unit'] : '';
                             $measurements['heat']['icon'] = $this->output_iconic_value($module['measurements']['heat_index']['raw_value'], 'heat_index', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $measurements['humidex']['icon'] = $this->output_iconic_value($module['measurements']['humidex']['raw_value'], 'humidex', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $measurements['summer_simmer']['icon'] = $this->output_iconic_value($module['measurements']['summer_simmer']['raw_value'], 'summer_simmer', null, true, 'inherit', 'lws-widget-icon-' . $id);
@@ -677,6 +681,7 @@ class Outdoor extends Base {
                             $temp_ref = $module['measurements']['temperature_ref']['raw_value'];
                             $measurements['windchill'] = array();
                             $measurements['windchill']['value'] = $module['measurements']['wind_chill']['value'];
+                            $measurements['windchill']['unit'] = isset($module['measurements']['wind_chill']['unit']['unit']) ? $module['measurements']['wind_chill']['unit']['unit'] : '';
                             $measurements['windchill']['icon'] = $this->output_iconic_value($module['measurements']['wind_chill']['raw_value'], 'wind_chill', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $show_windchill = $show_windchill && $this->is_valid_wind_chill($temp_ref, $measurements['windchill']['value']);
                         } else {

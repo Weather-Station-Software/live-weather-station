@@ -396,6 +396,10 @@ class Thunderstorm extends Base {
             $show_strikedistance = false;
             $show_strikecount = false;
         }
+        // No detector or no count: no empty header.
+        if (!array_key_exists('strikecount', $measurements)) {
+            $show_current = false;
+        }
 
         if ($isnight = $this->is_it_night($sunrise_a, $sunset_a)) {
             $dawndusk = 0;

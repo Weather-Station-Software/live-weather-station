@@ -335,6 +335,7 @@ if (!defined('ABSPATH')) {
                 <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-med-value lws-widget-med-value-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['heat']['value']); ?></div>
+                        <?php if ($measurements['heat']['unit'] !== ''):?><div class="lws-widget-med-unit lws-widget-med-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['heat']['unit']); ?></div><?php endif;?>
                     </div>
                 </div>
             </div>
@@ -351,6 +352,7 @@ if (!defined('ABSPATH')) {
                 <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-med-value lws-widget-med-value-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['humidex']['value']); ?></div>
+                        <?php if ($measurements['humidex']['unit'] !== ''):?><div class="lws-widget-med-unit lws-widget-med-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['humidex']['unit']); ?></div><?php endif;?>
                     </div>
                 </div>
             </div>
@@ -368,6 +370,7 @@ if (!defined('ABSPATH')) {
                 <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-med-value lws-widget-med-value-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['summer_simmer']['value']); ?></div>
+                        <?php if ($measurements['summer_simmer']['unit'] !== ''):?><div class="lws-widget-med-unit lws-widget-med-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['summer_simmer']['unit']); ?></div><?php endif;?>
                     </div>
                 </div>
             </div>
@@ -385,6 +388,7 @@ if (!defined('ABSPATH')) {
                 <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-med-value lws-widget-med-value-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['steadman']['value']); ?></div>
+                        <?php if ($measurements['steadman']['unit'] !== ''):?><div class="lws-widget-med-unit lws-widget-med-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['steadman']['unit']); ?></div><?php endif;?>
                     </div>
                 </div>
             </div>
@@ -403,6 +407,7 @@ if (!defined('ABSPATH')) {
                 <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-med-value lws-widget-med-value-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['windchill']['value']); ?></div>
+                        <?php if ($measurements['windchill']['unit'] !== ''):?><div class="lws-widget-med-unit lws-widget-med-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['windchill']['unit']); ?></div><?php endif;?>
                     </div>
                 </div>
             </div>

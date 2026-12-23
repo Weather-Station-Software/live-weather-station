@@ -692,7 +692,7 @@ trait Conversion {
     protected function get_uv($value)
     {
         $result = $value;
-        return sprintf('%.2F', round($result, 2));
+        return sprintf('%.1F', round($result, 1));
     }
 
 

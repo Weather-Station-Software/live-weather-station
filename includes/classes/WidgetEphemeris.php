@@ -390,6 +390,11 @@ class Ephemeris extends Base {
                             $measurements['moon_phase']['value'] = $this->get_moon_phase_icon($module['measurements']['moon_phase']['raw_value']);
                             $measurements['moon_phase']['name'] = $this->output_value($module['measurements']['moon_phase']['raw_value'], 'moon_phase', true);
                             $measurements['moon_phase']['icon'] = $this->output_iconic_value($module['measurements']['moon_phase']['raw_value'], 'moon_phase', null, true, 'inherit', 'lws-widget-icon-' . $id);
+// On a light background (dark text), the filled icon would show the lit part in dark: the outlined variant keeps it light.
+$moon_txt = new Color(self::sanitize_color($instance['txt_color'], '#ffffff'));
+if ($moon_txt->isDark()) {
+    $measurements['moon_phase']['icon'] = str_replace('wi-moon-', 'wi-moon-alt-', $measurements['moon_phase']['icon']);
+}
                             $show_moonphase = true;
                         }
                         if (array_key_exists('moon_age', $module['measurements'])) {

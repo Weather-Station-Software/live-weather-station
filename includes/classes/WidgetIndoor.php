@@ -429,6 +429,23 @@ class Indoor extends Base {
             }
             $timestamp = self::get_date_from_utc($modules['timestamp'], $tz).', '.self::get_time_from_utc($modules['timestamp'], $tz);
         }
+        // A measurement missing from the data (module removed, no sensor) is not shown as an empty row.
+        if ($health_idx === 100 && !array_key_exists('temperature', $measurements) && !array_key_exists('humidity', $measurements)) {
+            // No data at all for the module: no health index to show either.
+            $show_current = false;
+        }
+        if (!array_key_exists('temperature', $measurements)) {
+            $show_temperature = false;
+        }
+        if (!array_key_exists('humidity', $measurements)) {
+            $show_humidity = false;
+        }
+        if (!array_key_exists('co2', $measurements)) {
+            $show_co2 = false;
+        }
+        if (!array_key_exists('noise', $measurements)) {
+            $show_noise = false;
+        }
         if ($health_idx < 34) {
             if ($bad_url != '') {
                 $bg_url = 'background-image: url("' . $bad_url . '");';
