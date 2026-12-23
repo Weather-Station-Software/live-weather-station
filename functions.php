@@ -898,7 +898,7 @@ function live_weather_station_public_rate_limit($action) {
         return;
     }
     // The limits are set in the system options (0 means no limit): the live controls and charts, and the /get-weather/ feeds.
-    $limit = ($action === 'feed') ? (int)get_option('live_weather_station_rate_limit_feed', 0) : (int)get_option('live_weather_station_rate_limit_public', 120);
+    $limit = ($action === 'feed') ? (int)get_option('live_weather_station_rate_limit_feed', 60) : (int)get_option('live_weather_station_rate_limit_public', 120);
     $limit = (int)apply_filters('live_weather_station_public_rate_limit', $limit, $action);
     if ($limit <= 0) {
         return;

@@ -2926,8 +2926,8 @@ msgid "Public requests limit"
 msgstr "Limite de requêtes publiques"
 
 #: admin/SystemPluginAdmin.php:415
-msgid "Maximum number of requests per minute and per visitor on the live controls and charts of your pages (the default is 120), and on the /get-weather/ feeds (no limit by default). 0 means no limit. A limit per visitor does not protect against an attack coming from many addresses: use the firewall or the CDN of your host for that. Behind a proxy or a CDN all the visitors share the same address: raise the limits or set them to 0."
-msgstr "Nombre maximal de requêtes par minute et par visiteur sur les contrôles en direct et les graphiques de vos pages (120 par défaut), et sur les flux /get-weather/ (aucune limite par défaut). 0 signifie aucune limite. Une limite par visiteur ne protège pas d’une attaque venant de nombreuses adresses : utilisez pour cela le pare-feu ou le CDN de votre hébergeur. Derrière un proxy ou un CDN, tous les visiteurs partagent la même adresse : augmentez les limites ou mettez-les à 0."
+msgid "Maximum number of requests per minute and per visitor on the live controls and charts of your pages (the default is 120), and on the /get-weather/ feeds (the default is 60). 0 means no limit. A limit per visitor does not protect against an attack coming from many addresses: use the firewall or the CDN of your host for that. Behind a proxy or a CDN all the visitors share the same address: raise the limits or set them to 0."
+msgstr "Nombre maximal de requêtes par minute et par visiteur sur les contrôles en direct et les graphiques de vos pages (120 par défaut), et sur les flux /get-weather/ (60 par défaut). 0 signifie aucune limite. Une limite par visiteur ne protège pas d’une attaque venant de nombreuses adresses : utilisez pour cela le pare-feu ou le CDN de votre hébergeur. Derrière un proxy ou un CDN, tous les visiteurs partagent la même adresse : augmentez les limites ou mettez-les à 0."
 
 #: admin/SystemPluginAdmin.php:417
 msgid "Cache entries limit"

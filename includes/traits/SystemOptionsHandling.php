@@ -61,7 +61,7 @@ trait Handling {
     private static $live_weather_station_ajax_widget = false;
     private static $live_weather_station_collection_http_timeout = 45;
     private static $live_weather_station_rate_limit_public = 120;
-    private static $live_weather_station_rate_limit_feed = 0;
+    private static $live_weather_station_rate_limit_feed = 60;
     private static $live_weather_station_late_collection_minutes = 60;
     private static $live_weather_station_cache_budget = 6000;
     private static $live_weather_station_cache_budget_text = 300;

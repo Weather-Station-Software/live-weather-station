@@ -518,7 +518,7 @@ class Admin {
 
         add_settings_field('lws_system_rate_limit', __('Public requests limit', 'live-weather-station'),
             array($this, 'lws_system_rate_limit_callback'), 'lws_system', 'lws_system_section',
-            array(__('Maximum number of requests per minute and per visitor on the live controls and charts of your pages (the default is 120), and on the /get-weather/ feeds (no limit by default). 0 means no limit. A limit per visitor does not protect against an attack coming from many addresses: use the firewall or the CDN of your host for that. Behind a proxy or a CDN all the visitors share the same address: raise the limits or set them to 0.', 'live-weather-station')));
+            array(__('Maximum number of requests per minute and per visitor on the live controls and charts of your pages (the default is 120), and on the /get-weather/ feeds (the default is 60). 0 means no limit. A limit per visitor does not protect against an attack coming from many addresses: use the firewall or the CDN of your host for that. Behind a proxy or a CDN all the visitors share the same address: raise the limits or set them to 0.', 'live-weather-station')));
         register_setting('lws_system', 'lws_system_rate_limit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_cache_budget', __('Cache entries limit', 'live-weather-station'),
             array($this, 'lws_system_cache_budget_callback'), 'lws_system', 'lws_system_section',
@@ -846,7 +846,7 @@ class Admin {
                         'step' => 1,
                         'unit' => __('requests per minute', 'live-weather-station'));
         $nmbrs[] = array('label' => __('Feeds', 'live-weather-station'),
-                        'value' => get_option('live_weather_station_rate_limit_feed', 0),
+                        'value' => get_option('live_weather_station_rate_limit_feed', 60),
                         'id' => 'lws_system_rate_limit_feed',
                         'min' => 0,
                         'max' => 100000,
