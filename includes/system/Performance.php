@@ -627,7 +627,7 @@ class Performance {
             $density = array();
         }
         $criticality = array();
-        $sql = "SELECT COUNT(*) as cpt, YEAR(timestamp) as year, MONTH(timestamp) as month, DAY(timestamp) as day, HOUR(timestamp) as hour, level FROM " . $wpdb->prefix . Cache::live_weather_station_log_table() . " GROUP BY year, month, day, hour, level";
+        $sql = "SELECT COUNT(*) as cpt, YEAR(timestamp) as year, MONTH(timestamp) as month, DAY(timestamp) as day, HOUR(timestamp) as hour, level FROM " . $wpdb->prefix . Cache::live_weather_station_log_table() . " GROUP BY year, month, day, hour, level ORDER BY year, month, day, hour";
         $criticality_max = 0;
         $criticality_datemin = time();
         $tmp_date = 0;
@@ -645,7 +645,8 @@ class Performance {
                 if ($ts != $tmp_date) {
                     $tmp_criticality = round($tmp_criticality, 0);
                     if ($tmp_criticality > 0) {
-                        $criticality[] = $ts.':'.$tmp_criticality;
+                        // The total belongs to the hour that has just ended, not to the one that starts.
+                        $criticality[] = $tmp_date.':'.$tmp_criticality;
                         if ($tmp_criticality > $criticality_max) {
                             $criticality_max = $tmp_criticality;
                         }
@@ -940,7 +941,7 @@ class Performance {
             $data_r = array();
             foreach ($verbs as $verb) {
                 $jsonable = array();
-                foreach ($values['call'][$service][$verb] as $t => $v) {
+                foreach (($values['call'][$service][$verb] ?? array()) as $t => $v) {
                     $s = json_encode(array($t, $v));
                     $s = str_replace('"', '', $s);
                     $jsonable[] = $s;
@@ -954,7 +955,7 @@ class Performance {
             $data_r = array();
             foreach ($verbs as $verb) {
                 $jsonable = array();
-                foreach ($values['rate'][$service][$verb] as $t => $v) {
+                foreach (($values['rate'][$service][$verb] ?? array()) as $t => $v) {
                     $s = json_encode(array($t, $v));
                     $s = str_replace('"', '', $s);
                     $jsonable[] = $s;
@@ -1022,7 +1023,7 @@ class Performance {
                 $hidden_values = true;
                 $hidden_quotas = true;
                 if (isset($values['rate'][$service][$verb]) && is_array($values['rate'][$service][$verb])) {
-                    foreach ($values['call'][$service][$verb] as $t => $v) {
+                    foreach (($values['call'][$service][$verb] ?? array()) as $t => $v) {
                         $s = json_encode(array($t, $values['call'][$service][$verb][$t]));
                         $s = str_replace('"', '', $s);
                         $jsonable['values'][] = $s;
@@ -1066,7 +1067,7 @@ class Performance {
                 $hidden_values = true;
                 $hidden_quotas = true;
                 if (isset($values['rate'][$service][$verb]) && is_array($values['rate'][$service][$verb])) {
-                    foreach ($values['rate'][$service][$verb] as $t => $v) {
+                    foreach (($values['rate'][$service][$verb] ?? array()) as $t => $v) {
                         $s = json_encode(array($t, $values['rate'][$service][$verb][$t]));
                         $s = str_replace('"', '', $s);
                         $jsonable['values'][] = $s;
