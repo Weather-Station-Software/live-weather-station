@@ -119,6 +119,7 @@ class Admin {
         live_weather_station_register_style('lws-nvd3', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/nv.d3.min.css', array(), false);
         live_weather_station_register_style('lws-cal-heatmap', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/cal-heatmap.min.css');
         live_weather_station_register_style('lws-leaflet', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/leaflet.min.css');
+        live_weather_station_register_style('lws-leaflet-140', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/leaflet-140.min.css');
     }
 
     /**
@@ -185,6 +186,8 @@ class Admin {
         live_weather_station_register_script('lws-fa-regular', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-regular.min.js', array('lws-fa-loader'));
         live_weather_station_register_script('lws-fa-solid', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-solid.min.js', array('lws-fa-loader'));
         live_weather_station_register_script('lws-leaflet', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-194.min.js');
+        // Leaflet 1.4 stays for the Windy maps only: the Windy map API accepts no other version.
+        live_weather_station_register_script('lws-leaflet-140', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-140.min.js');
         live_weather_station_register_script('lws-stamen-boot', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/stamen.min.js');
         wp_register_script('lws-windy-boot', 'https://api.windy.com/assets/map-forecast/libBoot.js'); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion, WordPress.WP.EnqueuedResourceParameters.NotInFooter -- third-party loader hosted by Windy: no plugin version applies (WordPress appends its own default query string), and the registration is kept exactly as before (header, no dependency).
     }

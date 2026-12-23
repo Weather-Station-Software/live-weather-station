@@ -253,6 +253,16 @@ abstract class BaseHandling {
     abstract protected function specific_resources();
 
     /**
+     * The registered Leaflet version a map needs.
+     *
+     * @return string The handle of the Leaflet script and style.
+     * @since 4.0.0
+     */
+    protected function leaflet_handle() {
+        return 'lws-leaflet';
+    }
+
+    /**
      * Output the resources.
      *
      * @return string The output of the resources, ready to print.
@@ -261,8 +271,8 @@ abstract class BaseHandling {
     protected function output_resources() {
         $result = '';
         wp_enqueue_script('jquery');
-        wp_enqueue_script('lws-leaflet');
-        wp_enqueue_style('lws-leaflet');
+        wp_enqueue_script($this->leaflet_handle());
+        wp_enqueue_style($this->leaflet_handle());
         if ($this->map_params['marker']['type'] != 'none') {
             wp_enqueue_style('lws-weather-icons');
             wp_enqueue_style('lws-weather-icons-wind');

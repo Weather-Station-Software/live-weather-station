@@ -99,6 +99,17 @@ class WindyHandling extends BaseHandling {
     }
 
     /**
+     * The Leaflet version the Windy map API accepts.
+     *
+     * @return string The handle of the Leaflet script and style.
+     * @since 4.0.0
+     */
+    protected function leaflet_handle() {
+        // The Windy map API refuses any Leaflet but 1.4.x (it checks L.version when it boots).
+        return 'lws-leaflet-140';
+    }
+
+    /**
      * Output the specific resources.
      *
      * @return string The output of the specific resources, ready to print.
