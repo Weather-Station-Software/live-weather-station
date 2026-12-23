@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T11:38:12+00:00\n"
+"POT-Creation-Date: 2026-12-23T12:02:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: live-weather-station\n"
@@ -2748,14 +2748,19 @@ msgstr ""
 msgid "Show tooltips"
 msgstr ""
 
-#: admin/partials/WidgetEphemerisSettings.php:108
-#: admin/partials/WidgetFireSettings.php:118
-#: admin/partials/WidgetIndoorSettings.php:110
-#: admin/partials/WidgetOutdoorSettings.php:157
-#: admin/partials/WidgetPsychrometrySettings.php:133
-#: admin/partials/WidgetSolarSettings.php:108
-#: admin/partials/WidgetThunderstormSettings.php:105
-msgid "Flat design"
+#: admin/partials/WidgetEphemerisSettings.php:107
+#: admin/partials/WidgetFireSettings.php:117
+#: admin/partials/WidgetIndoorSettings.php:109
+#: admin/partials/WidgetOutdoorSettings.php:156
+#: admin/partials/WidgetPsychrometrySettings.php:132
+#: admin/partials/WidgetSolarSettings.php:107
+#: admin/partials/WidgetThunderstormSettings.php:104
+#: includes/classes/MapBaseHelper.php:1136
+#: includes/classes/ModuleDailyDistributionRC.php:100
+#: includes/classes/ModuleDailyValueRC.php:106
+#: includes/classes/ModuleYearlyDistributionRC.php:101
+#: includes/classes/ModuleYearlyValueRC.php:99
+msgid "Style"
 msgstr ""
 
 #: admin/partials/WidgetFireSettings.php:26
@@ -4967,14 +4972,6 @@ msgstr ""
 msgid "Marker"
 msgstr ""
 
-#: includes/classes/MapBaseHelper.php:1136
-#: includes/classes/ModuleDailyDistributionRC.php:100
-#: includes/classes/ModuleDailyValueRC.php:106
-#: includes/classes/ModuleYearlyDistributionRC.php:101
-#: includes/classes/ModuleYearlyValueRC.php:99
-msgid "Style"
-msgstr ""
-
 #: includes/classes/MapBaseHelper.php:1137
 msgid "Contrast"
 msgstr ""
@@ -6311,6 +6308,26 @@ msgstr ""
 #: includes/classes/WidgetFire.php:40
 #, php-format
 msgid "Display fire weather of a station added to %s."
+msgstr ""
+
+#: includes/classes/WidgetHelper.php:53
+msgid "Gradient"
+msgstr ""
+
+#: includes/classes/WidgetHelper.php:54
+msgid "Flat"
+msgstr ""
+
+#: includes/classes/WidgetHelper.php:55
+msgid "Soft relief"
+msgstr ""
+
+#: includes/classes/WidgetHelper.php:56
+msgid "Classic gradient"
+msgstr ""
+
+#: includes/classes/WidgetHelper.php:57
+msgid "Classic flat"
 msgstr ""
 
 #: includes/classes/WidgetIndoor.php:39

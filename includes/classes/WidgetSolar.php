@@ -78,7 +78,7 @@ class Solar extends Base {
                 'night_url' => '',
                 'dawn_url' => '',
                 'dusk_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -87,7 +87,7 @@ class Solar extends Base {
         $result['show_sunshine'] = !empty($result['show_sunshine']) ? 1 : 0;
         $result['show_illuminance'] = !empty($result['show_illuminance']) ? 1 : 0;
         $result['show_uv'] = !empty($result['show_uv']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_light'] = !empty($result['follow_light']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -117,7 +117,7 @@ class Solar extends Base {
         $show_sunshine = (bool)$instance['show_sunshine'] ;
         $show_illuminance = (bool)$instance['show_illuminance'] ;
         $show_uv = (bool)$instance['show_uv'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_light = (bool)$instance['follow_light'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $day_url = $instance['day_url'];
@@ -267,7 +267,7 @@ class Solar extends Base {
         $instance['show_sunshine'] = !empty($new_instance['show_sunshine']) ? 1 : 0;
         $instance['show_illuminance'] = !empty($new_instance['show_illuminance']) ? 1 : 0;
         $instance['show_uv'] = !empty($new_instance['show_uv']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_light'] = !empty($new_instance['follow_light']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
         $instance['day_url'] = self::sanitize_url($new_instance['day_url']);

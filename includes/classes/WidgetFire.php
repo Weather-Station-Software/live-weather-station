@@ -84,7 +84,7 @@ class Fire extends Base {
                 'high_url' => '',
                 'very_high_url' => '',
                 'extreme_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -94,7 +94,7 @@ class Fire extends Base {
         $result['show_humidity'] = !empty($result['show_humidity']) ? 1 : 0;
         $result['show_rain'] = !empty($result['show_rain']) ? 1 : 0;
         $result['show_wind'] = !empty($result['show_wind']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_risk'] = !empty($result['follow_risk']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -125,7 +125,7 @@ class Fire extends Base {
         $show_humidity = (bool)$instance['show_humidity'] ;
         $show_rain = (bool)$instance['show_rain'] ;
         $show_wind = (bool)$instance['show_wind'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_risk = (bool)$instance['follow_risk'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $low_url = $instance['low_url'];
@@ -165,7 +165,7 @@ class Fire extends Base {
         $instance['show_humidity'] = !empty($new_instance['show_humidity']) ? 1 : 0;
         $instance['show_rain'] = !empty($new_instance['show_rain']) ? 1 : 0;
         $instance['show_wind'] = !empty($new_instance['show_wind']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_risk'] = !empty($new_instance['follow_risk']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
         $instance['low_url'] = self::sanitize_url($new_instance['low_url']);

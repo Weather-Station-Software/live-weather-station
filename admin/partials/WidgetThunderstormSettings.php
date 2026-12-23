@@ -101,8 +101,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id('show_tooltip') ); ?>"><?php esc_html_e( 'Show tooltips' , 'live-weather-station'); ?></label>
 </p>
 <p>
-    <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('flat_design') ); ?>" name="<?php echo esc_attr( $this->get_field_name('flat_design') ); ?>"<?php checked( $flat_design ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('flat_design') ); ?>"><?php esc_html_e( 'Flat design' , 'live-weather-station'); ?></label>
+    <label for="<?php echo esc_attr( $this->get_field_id('flat_design') ); ?>"><?php esc_html_e( 'Style' , 'live-weather-station'); ?></label>
+    <select class="widefat" id="<?php echo esc_attr( $this->get_field_id('flat_design') ); ?>" name="<?php echo esc_attr( $this->get_field_name('flat_design') ); ?>">
+        <?php foreach (\WeatherStation\UI\Widget\WidgetHelper::style_options() as $lws_style_value => $lws_style_label) { ?>
+        <option value="<?php echo esc_attr($lws_style_value); ?>"<?php selected( \WeatherStation\UI\Widget\WidgetHelper::sanitize_style($flat_design), $lws_style_value ); ?>><?php echo esc_html($lws_style_label); ?></option>
+        <?php } ?>
+    </select>
 </p>
 <script>
     ( function( $ ){

@@ -82,7 +82,7 @@ class Indoor extends Base {
                 'good_url' => '',
                 'medium_url' => '',
                 'bad_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_status'] = !empty($result['show_status']) ? 1 : 0;
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
@@ -92,7 +92,7 @@ class Indoor extends Base {
         $result['show_humidity'] = !empty($result['show_humidity']) ? 1 : 0;
         $result['show_co2'] = !empty($result['show_co2']) ? 1 : 0;
         $result['show_noise'] = !empty($result['show_noise']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_quality'] = !empty($result['follow_quality']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -123,7 +123,7 @@ class Indoor extends Base {
         $show_humidity = (bool)$instance['show_humidity'] ;
         $show_co2 = (bool)$instance['show_co2'] ;
         $show_noise = (bool)$instance['show_noise'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_quality = (bool)$instance['follow_quality'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $good_url = $instance['good_url'];
@@ -160,7 +160,7 @@ class Indoor extends Base {
         $instance['show_humidity'] = !empty($new_instance['show_humidity']) ? 1 : 0;
         $instance['show_co2'] = !empty($new_instance['show_co2']) ? 1 : 0;
         $instance['show_noise'] = !empty($new_instance['show_noise']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_quality'] = !empty($new_instance['follow_quality']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
         $instance['good_url'] = self::sanitize_url($new_instance['good_url']);
@@ -308,7 +308,7 @@ class Indoor extends Base {
         $show_humidity = (bool)$instance['show_humidity'] ;
         $show_co2 = (bool)$instance['show_co2'] ;
         $show_noise = (bool)$instance['show_noise'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $shadows = !$flat_design;
         $follow_quality = (bool)$instance['follow_quality'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;

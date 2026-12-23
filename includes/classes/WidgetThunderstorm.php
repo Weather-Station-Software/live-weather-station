@@ -82,7 +82,7 @@ class Thunderstorm extends Base {
                 'night_url' => '',
                 'dawn_url' => '',
                 'dusk_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -90,7 +90,7 @@ class Thunderstorm extends Base {
         $result['show_strikecount'] = !empty($result['show_strikecount']) ? 1 : 0;
         $result['show_strikedistance'] = !empty($result['show_strikedistance']) ? 1 : 0;
         $result['show_strikebearing'] = !empty($result['show_strikebearing']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_light'] = !empty($result['follow_light']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -119,7 +119,7 @@ class Thunderstorm extends Base {
         $show_strikecount = (bool)$instance['show_strikecount'] ;
         $show_strikedistance = (bool)$instance['show_strikedistance'] ;
         $show_strikebearing = (bool)$instance['show_strikebearing'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_light = (bool)$instance['follow_light'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $day_url = $instance['day_url'];
@@ -260,7 +260,7 @@ class Thunderstorm extends Base {
         $instance['show_strikecount'] = !empty($new_instance['show_strikecount']) ? 1 : 0;
         $instance['show_strikedistance'] = !empty($new_instance['show_strikedistance']) ? 1 : 0;
         $instance['show_strikebearing'] = !empty($new_instance['show_strikebearing']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_light'] = !empty($new_instance['follow_light']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
         $instance['day_url'] = self::sanitize_url($new_instance['day_url']);
