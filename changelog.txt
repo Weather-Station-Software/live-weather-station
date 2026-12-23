@@ -5,7 +5,7 @@
 * Bug fix: the wind chill, heat index and apparent temperature of the outdoor widget show their unit, and the UV index has one decimal.
 * Improvement: the style of the widgets is chosen in a list, Flat or Gradient; new widgets are flat, saved widgets keep their look.
 * Improvement: the texts of the widgets are at least 12 px high (subtitles and units were between 7 and 10 px).
-* Improvement: in a narrow sidebar (less than 240 px), widget lines keep their value, icon and unit side by side instead of wrapping, despite the larger texts.
+* Improvement: in a narrow sidebar (less than 240 px, and again under 200 px), widget lines keep their value, icon and unit side by side instead of wrapping, despite the larger texts.
 * Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in 4.1.0.
 * Bug fix: the Windy logo is no longer cut on the Windy maps.
 * Bug fix: a refused Ambient application key no longer erases the key which was working.
