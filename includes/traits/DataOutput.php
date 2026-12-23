@@ -7927,7 +7927,7 @@ trait Output {
             $scalable='true';
         }
         if (is_array($name)) {
-            return __('Weather Station', 'live-weather-station').' - '.$name['condition']['message'];
+            return esc_html(__('Weather Station', 'live-weather-station').' - '.$name['condition']['message']);
         }
         $name = mb_substr($name, 0, 20);
         wp_enqueue_style('lws-lcd');

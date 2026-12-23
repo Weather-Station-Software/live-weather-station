@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Weather Station 3.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-"
 "station\n"
-"POT-Creation-Date: 2026-12-23T18:01:59+00:00\n"
+"POT-Creation-Date: 2026-12-23T18:07:11+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -2006,7 +2006,7 @@ msgid "All Netatmo \"Healthy Home Coach\" devices have been already added!"
 msgstr ""
 "Toutes les appareils Netatmo « Healthy Home Coach » ont déjà été ajoutés !"
 
-#: admin/partials/FormDeleteMap.php:28 admin/SystemPluginAdmin.php:3517
+#: admin/partials/FormDeleteMap.php:28 admin/SystemPluginAdmin.php:3518
 #: includes/classes/MapHelper.php:312 includes/traits/DataOutput.php:141
 msgid "This map does not exist."
 msgstr "Cette carte n’existe pas."
@@ -2494,13 +2494,23 @@ msgstr ""
 #. translators: %s: name of the plugin
 #: admin/partials/SettingsMaintenance.php:15
 #, php-format
+msgid ""
+"All the data collected by %s for the stations will be deleted. Is it really "
+"what you want?"
+msgstr ""
+"Toutes les données collectées par %s pour les stations seront supprimées. "
+"Est-ce vraiment ce que vous voulez ?"
+
+#. translators: %s: name of the plugin
+#: admin/partials/SettingsMaintenance.php:18
+#, php-format
 msgid "The %s events log will be purged. Is it really what you want?"
 msgstr ""
 "Le journal des événements de %s sera purgé. Est-ce vraiment ce que vous "
 "voulez ?"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:20
+#: admin/partials/SettingsMaintenance.php:23
 #, php-format
 msgid ""
 "You can restore layouts and boxes positions to their defaults for the views "
@@ -2510,31 +2520,31 @@ msgstr ""
 "leurs valeurs par défaut pour les vues utilisées par %s."
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:20
-#: admin/partials/SettingsMaintenance.php:27
-#: admin/partials/SettingsMaintenance.php:32
+#: admin/partials/SettingsMaintenance.php:23
+#: admin/partials/SettingsMaintenance.php:30
+#: admin/partials/SettingsMaintenance.php:35
 msgid "To do it, just click on the corresponding button:"
 msgstr "Pour ce faire, cliquez sur le bouton correspondant :"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:21
+#: admin/partials/SettingsMaintenance.php:24
 msgid "Reset Dashboard View"
 msgstr "Réinitialiser la Vue du Tableau de Bord"
 
-#: admin/partials/SettingsMaintenance.php:22
+#: admin/partials/SettingsMaintenance.php:25
 msgid "Reset Services View"
 msgstr "Réinitialiser la Vue des Services"
 
-#: admin/partials/SettingsMaintenance.php:23
+#: admin/partials/SettingsMaintenance.php:26
 msgid "Reset Stations Views"
 msgstr "Réinitialiser la Vue des Stations"
 
-#: admin/partials/SettingsMaintenance.php:24
+#: admin/partials/SettingsMaintenance.php:27
 msgid "Reset Analytics Views"
 msgstr "Réinitialiser la Vue Analyse de Données"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:27
+#: admin/partials/SettingsMaintenance.php:30
 #, php-format
 msgid ""
 "You can delete all data collected for the stations added in %s and wait for "
@@ -2546,21 +2556,21 @@ msgstr ""
 "forcer cette synchronisation juste après la suppression."
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:28
+#: admin/partials/SettingsMaintenance.php:31
 msgid "Purge Only"
 msgstr "Purger Uniquement"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:28
+#: admin/partials/SettingsMaintenance.php:31
 msgid "Purge & Resynchronize"
 msgstr "Purger & Resynchroniser"
 
-#: admin/partials/SettingsMaintenance.php:29
+#: admin/partials/SettingsMaintenance.php:32
 msgid "Synchronization in progress, please wait"
 msgstr "Synchronisation en cours, merci de patienter"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:32
+#: admin/partials/SettingsMaintenance.php:35
 #, php-format
 msgid ""
 "At last, you can reset some subsystems of %s if something is going wrong."
@@ -2569,20 +2579,20 @@ msgstr ""
 "chose se passe mal."
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:33
+#: admin/partials/SettingsMaintenance.php:36
 msgid "Invalidate Cache"
 msgstr "Invalider le Cache"
 
-#: admin/partials/SettingsMaintenance.php:34
+#: admin/partials/SettingsMaintenance.php:37
 msgid "Purge Events Log"
 msgstr "Purger le journal des événements"
 
-#: admin/partials/SettingsMaintenance.php:38
+#: admin/partials/SettingsMaintenance.php:41
 msgid "Configuration"
 msgstr "Configuration"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:39
+#: admin/partials/SettingsMaintenance.php:42
 #, php-format
 msgid ""
 "If you want to backup your configuration or replicate this configuration on "
@@ -2593,7 +2603,7 @@ msgstr ""
 "configuration de %s."
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:39
+#: admin/partials/SettingsMaintenance.php:42
 msgid ""
 "To export all settings, stations configuration and maps definitions, just "
 "click on the following button:"
@@ -2602,11 +2612,11 @@ msgstr ""
 "définitions de cartes, il vous suffit de cliquer sur le bouton suivant :"
 
 #. translators: %s: name of the plugin
-#: admin/partials/SettingsMaintenance.php:40
+#: admin/partials/SettingsMaintenance.php:43
 msgid "Export Configuration"
 msgstr "Exporter la Configuration"
 
-#: admin/partials/SettingsMaintenance.php:41
+#: admin/partials/SettingsMaintenance.php:44
 msgid ""
 "API keys, tokens and passwords are not included in this export. If you "
 "really need them (for example to move the site to another server), you can "
@@ -2619,7 +2629,7 @@ msgstr ""
 "explicitement, mais gardez le fichier obtenu privé et supprimez-le dès qu’il "
 "est importé :"
 
-#: admin/partials/SettingsMaintenance.php:42
+#: admin/partials/SettingsMaintenance.php:45
 msgid "Export Configuration with Credentials"
 msgstr "Exporter la configuration avec les identifiants"
 
@@ -4483,13 +4493,13 @@ msgstr ""
 msgid "You do not have sufficient permissions to export configuration."
 msgstr "Vous n’avez pas les droits suffisants pour exporter la configuration."
 
-#: admin/SystemPluginAdmin.php:2825
+#: admin/SystemPluginAdmin.php:2827
 msgid "Unable to export configuration. Security token is missing or invalid."
 msgstr ""
 "Impossible d’exporter la configuration. Le jeton de sécurité est manquant ou "
 "invalide."
 
-#: admin/SystemPluginAdmin.php:2834
+#: admin/SystemPluginAdmin.php:2835
 msgid ""
 "Configuration export has been launched. You will be notified by email of the "
 "end of treatment."
@@ -4497,148 +4507,148 @@ msgstr ""
 "L’exportation de configuration a été lancé. Vous serez averti par e-mail de "
 "la fin du traitement."
 
-#: admin/SystemPluginAdmin.php:2849
+#: admin/SystemPluginAdmin.php:2850
 msgid "You do not have sufficient permissions to reschedule cron tasks."
 msgstr ""
 "Vous n’avez pas les droits suffisants pour reprogrammer les tâches "
 "planifiées."
 
-#: admin/SystemPluginAdmin.php:2863
+#: admin/SystemPluginAdmin.php:2864
 msgid "This action is not allowed. Security token is missing or invalid."
 msgstr ""
 "Cette action n’est pas autorisée. Le jeton de sécurité est manquant ou "
 "invalide."
 
 #. translators: %s: name of the scheduled task
-#: admin/SystemPluginAdmin.php:2890
+#: admin/SystemPluginAdmin.php:2891
 #, php-format
 msgid "The task %s has been rescheduled."
 msgstr "La tâche %s a été reportée."
 
 #. translators: %s: name of the scheduled task
-#: admin/SystemPluginAdmin.php:2893
+#: admin/SystemPluginAdmin.php:2894
 #, php-format
 msgid "The task %s has been executed."
 msgstr "La tâche %s a été exécutée."
 
-#: admin/SystemPluginAdmin.php:2898
+#: admin/SystemPluginAdmin.php:2899
 msgid "This action is not allowed."
 msgstr "Cette action n’est pas autorisée."
 
-#: admin/SystemPluginAdmin.php:2911
+#: admin/SystemPluginAdmin.php:2912
 msgid "You do not have sufficient permissions to relaunch watchdog."
 msgstr "Vous n’avez pas les droits suffisants pour relancer le chien de garde."
 
-#: admin/SystemPluginAdmin.php:2922
+#: admin/SystemPluginAdmin.php:2923
 msgid "Unable to relaunch watchdog. Security token is missing or invalid."
 msgstr ""
 "Impossible de relancer le chien de garde. Le jeton de sécurité est manquant "
 "ou invalide."
 
-#: admin/SystemPluginAdmin.php:2929
+#: admin/SystemPluginAdmin.php:2930
 msgid "The watchdog was successfully restarted."
 msgstr "Le watchdog a été relancé avec succès."
 
-#: admin/SystemPluginAdmin.php:2929
+#: admin/SystemPluginAdmin.php:2930
 msgid "Please wait a few minutes for all the tasks to be rescheduled."
 msgstr ""
 "Merci de patienter quelques minutes afin que toutes les tâches soient "
 "reprogrammées."
 
-#: admin/SystemPluginAdmin.php:2941
+#: admin/SystemPluginAdmin.php:2942
 msgid "You do not have sufficient permissions to reset palette."
 msgstr "Vous n’avez pas les droits suffisants pour réinitialiser la palette."
 
-#: admin/SystemPluginAdmin.php:2952
+#: admin/SystemPluginAdmin.php:2953
 msgid "Unable to reset palette. Security token is missing or invalid."
 msgstr ""
 "Impossible de réinitialiser la palette. Le jeton de sécurité est manquant ou "
 "invalide."
 
-#: admin/SystemPluginAdmin.php:2959
+#: admin/SystemPluginAdmin.php:2960
 msgid "Custom palette has been reset to defaults."
 msgstr "La palette personnalisée à été réinitialisée à ses valeurs par défaut."
 
-#: admin/SystemPluginAdmin.php:2971
+#: admin/SystemPluginAdmin.php:2972
 msgid "You do not have sufficient permissions to save palette."
 msgstr "Vous n’avez pas les droits suffisants pour enregistrer la palette."
 
-#: admin/SystemPluginAdmin.php:2999
+#: admin/SystemPluginAdmin.php:3000
 msgid "Custom palette has been correctly updated."
 msgstr "La palette personnalisée a été correctement mise à jour."
 
-#: admin/SystemPluginAdmin.php:3003
+#: admin/SystemPluginAdmin.php:3004
 msgid "Custom palette has not been updated. Please try again."
 msgstr "La palette personnalisée n’a pas été mise à jour. Veuillez réessayer."
 
-#: admin/SystemPluginAdmin.php:3017 admin/SystemPluginAdmin.php:3810
-#: admin/SystemPluginAdmin.php:3918
+#: admin/SystemPluginAdmin.php:3018 admin/SystemPluginAdmin.php:3811
+#: admin/SystemPluginAdmin.php:3919
 msgid "You do not have sufficient permissions to manage connections."
 msgstr "Vous n’avez pas les droits suffisants pour gérer les connexions."
 
-#: admin/SystemPluginAdmin.php:3056 admin/SystemPluginAdmin.php:3861
-#: admin/SystemPluginAdmin.php:3964
+#: admin/SystemPluginAdmin.php:3057 admin/SystemPluginAdmin.php:3862
+#: admin/SystemPluginAdmin.php:3965
 msgid "Unknown service."
 msgstr "Service inconnu."
 
-#: admin/SystemPluginAdmin.php:3059 admin/SystemPluginAdmin.php:3067
-#: admin/SystemPluginAdmin.php:3103 admin/SystemPluginAdmin.php:3111
-#: admin/SystemPluginAdmin.php:3119 admin/SystemPluginAdmin.php:3127
-#: admin/SystemPluginAdmin.php:3135 admin/SystemPluginAdmin.php:3143
+#: admin/SystemPluginAdmin.php:3060 admin/SystemPluginAdmin.php:3068
+#: admin/SystemPluginAdmin.php:3104 admin/SystemPluginAdmin.php:3112
+#: admin/SystemPluginAdmin.php:3120 admin/SystemPluginAdmin.php:3128
+#: admin/SystemPluginAdmin.php:3136 admin/SystemPluginAdmin.php:3144
 msgid "the API key can not be empty"
 msgstr "la clé d’API ne peut pas être vide"
 
-#: admin/SystemPluginAdmin.php:3080
+#: admin/SystemPluginAdmin.php:3081
 msgid "the application key can not be empty"
 msgstr "la clé d’application ne peut pas être vide"
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3150 admin/SystemPluginAdmin.php:3997
+#: admin/SystemPluginAdmin.php:3151 admin/SystemPluginAdmin.php:3998
 #, php-format
 msgid "%1$s is now connected to %2$s."
 msgstr "%1$s est maintenant connecté à %2$s."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3156 admin/SystemPluginAdmin.php:4002
+#: admin/SystemPluginAdmin.php:3157 admin/SystemPluginAdmin.php:4003
 #, php-format
 msgid "Unable to connect %1$s to %2$s. Please try again."
 msgstr "Impossible de connecter %1$s à %2$s. Veuillez réessayer."
 
 #. translators: %s: error message returned by the service
-#: admin/SystemPluginAdmin.php:3158 admin/SystemPluginAdmin.php:4004
+#: admin/SystemPluginAdmin.php:3159 admin/SystemPluginAdmin.php:4005
 #, php-format
 msgid "The error message is \"%s\"."
 msgstr "Le message d’erreur est « %s »."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3210 admin/SystemPluginAdmin.php:3268
+#: admin/SystemPluginAdmin.php:3211 admin/SystemPluginAdmin.php:3269
 #, php-format
 msgid "%1$s is now disconnected from %2$s."
 msgstr "%1$s est maintenant déconnecté de %2$s."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3216 admin/SystemPluginAdmin.php:3275
+#: admin/SystemPluginAdmin.php:3217 admin/SystemPluginAdmin.php:3276
 #, php-format
 msgid "Unable to disconnect %1$s from %2$s. Please try again."
 msgstr "Impossible de déconnecter %1$s de %2$s. Veuillez réessayer."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3269
+#: admin/SystemPluginAdmin.php:3270
 msgid "You can set your new credentials."
 msgstr "Vous pouvez saisir vos nouveaux identifiants."
 
 #. translators: %s: name of the service
-#: admin/SystemPluginAdmin.php:3283
+#: admin/SystemPluginAdmin.php:3284
 #, php-format
 msgid "Connection to %s has not been updated. Please try again."
 msgstr "La connexion à %s n’a pas été mise à jour. Veuillez réessayer."
 
-#: admin/SystemPluginAdmin.php:3300
+#: admin/SystemPluginAdmin.php:3301
 msgid "You do not have sufficient permissions to subscribe."
 msgstr "Vous n’avez pas les droits suffisants pour vous abonner."
 
 #. translators: 1: email address, 2: name of the plugin
-#: admin/SystemPluginAdmin.php:3308
+#: admin/SystemPluginAdmin.php:3309
 #, php-format
 msgid "An email has been sent to %1$s to confirm subscription to %2$s news."
 msgstr ""
@@ -4646,146 +4656,146 @@ msgstr ""
 "%2$s."
 
 #. translators: 1: email address, 2: name of the plugin
-#: admin/SystemPluginAdmin.php:3313 admin/SystemPluginAdmin.php:3319
+#: admin/SystemPluginAdmin.php:3314 admin/SystemPluginAdmin.php:3320
 #, php-format
 msgid "Unable to subscribe the email %1$s to %2$s news."
 msgstr "Impossible d’inscrire l’adresse %1$s aux actualités de %2$s."
 
-#: admin/SystemPluginAdmin.php:3335
+#: admin/SystemPluginAdmin.php:3336
 msgid "You do not have sufficient permissions to delete stations."
 msgstr "Vous n’avez pas les droits suffisants pour supprimer des stations."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:3353
+#: admin/SystemPluginAdmin.php:3354
 #, php-format
 msgid "The station %s has been correctly removed."
 msgstr "La station %s a été correctement retirée."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:3359 admin/SystemPluginAdmin.php:3366
+#: admin/SystemPluginAdmin.php:3360 admin/SystemPluginAdmin.php:3367
 #, php-format
 msgid "Unable to remove the station %s."
 msgstr "Impossible de retirer la station %s."
 
-#: admin/SystemPluginAdmin.php:3374
+#: admin/SystemPluginAdmin.php:3375
 msgid "No station to remove."
 msgstr "Aucune station à retirer."
 
-#: admin/SystemPluginAdmin.php:3388
+#: admin/SystemPluginAdmin.php:3389
 msgid "You do not have sufficient permissions to import configuration."
 msgstr "Vous n’avez pas les droits suffisants pour importer la configuration."
 
-#: admin/SystemPluginAdmin.php:3432
+#: admin/SystemPluginAdmin.php:3433
 msgid "The configuration has been correctly imported."
 msgstr "La configuration a été correctement importée."
 
-#: admin/SystemPluginAdmin.php:3437 admin/SystemPluginAdmin.php:3443
+#: admin/SystemPluginAdmin.php:3438 admin/SystemPluginAdmin.php:3444
 msgid "Unable to import the configuration."
 msgstr "Impossible d’importer la configuration."
 
-#: admin/SystemPluginAdmin.php:3450
+#: admin/SystemPluginAdmin.php:3451
 msgid "No configuration file to import."
 msgstr "Aucun fichier de configuration à importer."
 
-#: admin/SystemPluginAdmin.php:3463 includes/system/Storage.php:780
+#: admin/SystemPluginAdmin.php:3464 includes/system/Storage.php:780
 msgid "You do not have sufficient permissions to add files."
 msgstr "Vous n’avez pas les droits suffisants pour ajouter des fichiers."
 
-#: admin/SystemPluginAdmin.php:3475
+#: admin/SystemPluginAdmin.php:3476
 msgid "The file has been correctly added."
 msgstr "Le fichier a été correctement ajouté."
 
 #. translators: %s: reason why the file could not be added
-#: admin/SystemPluginAdmin.php:3480
+#: admin/SystemPluginAdmin.php:3481
 #, php-format
 msgid "Unable to add this file: %s"
 msgstr "Impossible d’ajouter ce fichier : %s"
 
-#: admin/SystemPluginAdmin.php:3486 admin/SystemPluginAdmin.php:3493
+#: admin/SystemPluginAdmin.php:3487 admin/SystemPluginAdmin.php:3494
 msgid "Unable to add this file."
 msgstr "Impossible d’ajouter ce fichier."
 
-#: admin/SystemPluginAdmin.php:3509
+#: admin/SystemPluginAdmin.php:3510
 msgid "You do not have sufficient permissions to delete maps."
 msgstr "Vous n’avez pas les droits suffisants pour supprimer des cartes."
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3525
+#: admin/SystemPluginAdmin.php:3526
 #, php-format
 msgid "The map %s has been correctly removed."
 msgstr "La carte %s a été correctement retirée."
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3531 admin/SystemPluginAdmin.php:3538
+#: admin/SystemPluginAdmin.php:3532 admin/SystemPluginAdmin.php:3539
 #, php-format
 msgid "Unable to remove the map %s."
 msgstr "Impossible de retirer la carte %s."
 
-#: admin/SystemPluginAdmin.php:3546
+#: admin/SystemPluginAdmin.php:3547
 msgid "No map to remove."
 msgstr "Aucune carte à retirer."
 
-#: admin/SystemPluginAdmin.php:3867
+#: admin/SystemPluginAdmin.php:3868
 msgid ""
 "The client id and the client secret of your Netatmo application are required."
 msgstr ""
 "L’identifiant client et le secret client de votre application Netatmo sont "
 "obligatoires."
 
-#: admin/SystemPluginAdmin.php:3938
+#: admin/SystemPluginAdmin.php:3939
 msgid "The authorization is not valid or has expired. Please, start again."
 msgstr "L’autorisation n’est pas valide ou a expiré. Veuillez recommencer."
 
-#: admin/SystemPluginAdmin.php:3943
+#: admin/SystemPluginAdmin.php:3944
 msgid "Netatmo did not grant the access."
 msgstr "Netatmo n’a pas accordé l’accès."
 
-#: admin/SystemPluginAdmin.php:4226 admin/SystemPluginAdmin.php:4296
-#: admin/SystemPluginAdmin.php:4354 admin/SystemPluginAdmin.php:4531
-#: admin/SystemPluginAdmin.php:4533 admin/SystemPluginAdmin.php:4692
-#: admin/SystemPluginAdmin.php:4832 admin/SystemPluginAdmin.php:4963
-#: admin/SystemPluginAdmin.php:5111 admin/SystemPluginAdmin.php:5259
-#: admin/SystemPluginAdmin.php:5399
+#: admin/SystemPluginAdmin.php:4227 admin/SystemPluginAdmin.php:4297
+#: admin/SystemPluginAdmin.php:4355 admin/SystemPluginAdmin.php:4532
+#: admin/SystemPluginAdmin.php:4534 admin/SystemPluginAdmin.php:4693
+#: admin/SystemPluginAdmin.php:4833 admin/SystemPluginAdmin.php:4964
+#: admin/SystemPluginAdmin.php:5112 admin/SystemPluginAdmin.php:5260
+#: admin/SystemPluginAdmin.php:5400
 msgid "You do not have sufficient permissions to add stations."
 msgstr "Vous n’avez pas les droits suffisants pour ajouter des stations."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4255 admin/SystemPluginAdmin.php:4318
-#: admin/SystemPluginAdmin.php:4428 admin/SystemPluginAdmin.php:4632
-#: admin/SystemPluginAdmin.php:4771 admin/SystemPluginAdmin.php:4902
-#: admin/SystemPluginAdmin.php:5050 admin/SystemPluginAdmin.php:5198
-#: admin/SystemPluginAdmin.php:5338 admin/SystemPluginAdmin.php:5497
+#: admin/SystemPluginAdmin.php:4256 admin/SystemPluginAdmin.php:4319
+#: admin/SystemPluginAdmin.php:4429 admin/SystemPluginAdmin.php:4633
+#: admin/SystemPluginAdmin.php:4772 admin/SystemPluginAdmin.php:4903
+#: admin/SystemPluginAdmin.php:5051 admin/SystemPluginAdmin.php:5199
+#: admin/SystemPluginAdmin.php:5339 admin/SystemPluginAdmin.php:5498
 #, php-format
 msgid "The station %s has been correctly added."
 msgstr "La station %s a été correctement ajoutée."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4267 admin/SystemPluginAdmin.php:4274
-#: admin/SystemPluginAdmin.php:4325 admin/SystemPluginAdmin.php:4332
-#: admin/SystemPluginAdmin.php:4444 admin/SystemPluginAdmin.php:4462
-#: admin/SystemPluginAdmin.php:4502 admin/SystemPluginAdmin.php:4650
-#: admin/SystemPluginAdmin.php:4667 admin/SystemPluginAdmin.php:4789
-#: admin/SystemPluginAdmin.php:4806 admin/SystemPluginAdmin.php:4920
-#: admin/SystemPluginAdmin.php:4937 admin/SystemPluginAdmin.php:5068
-#: admin/SystemPluginAdmin.php:5085 admin/SystemPluginAdmin.php:5216
-#: admin/SystemPluginAdmin.php:5233 admin/SystemPluginAdmin.php:5356
-#: admin/SystemPluginAdmin.php:5373 admin/SystemPluginAdmin.php:5515
-#: admin/SystemPluginAdmin.php:5532
+#: admin/SystemPluginAdmin.php:4268 admin/SystemPluginAdmin.php:4275
+#: admin/SystemPluginAdmin.php:4326 admin/SystemPluginAdmin.php:4333
+#: admin/SystemPluginAdmin.php:4445 admin/SystemPluginAdmin.php:4463
+#: admin/SystemPluginAdmin.php:4503 admin/SystemPluginAdmin.php:4651
+#: admin/SystemPluginAdmin.php:4668 admin/SystemPluginAdmin.php:4790
+#: admin/SystemPluginAdmin.php:4807 admin/SystemPluginAdmin.php:4921
+#: admin/SystemPluginAdmin.php:4938 admin/SystemPluginAdmin.php:5069
+#: admin/SystemPluginAdmin.php:5086 admin/SystemPluginAdmin.php:5217
+#: admin/SystemPluginAdmin.php:5234 admin/SystemPluginAdmin.php:5357
+#: admin/SystemPluginAdmin.php:5374 admin/SystemPluginAdmin.php:5516
+#: admin/SystemPluginAdmin.php:5533
 #, php-format
 msgid "Unable to add the station %s."
 msgstr "Impossible d’ajouter la station %s."
 
-#: admin/SystemPluginAdmin.php:4282 admin/SystemPluginAdmin.php:4340
-#: admin/SystemPluginAdmin.php:4473
+#: admin/SystemPluginAdmin.php:4283 admin/SystemPluginAdmin.php:4341
+#: admin/SystemPluginAdmin.php:4474
 msgid "No station to add."
 msgstr "Aucune station à ajouter."
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4424 admin/SystemPluginAdmin.php:4628
-#: admin/SystemPluginAdmin.php:4767 admin/SystemPluginAdmin.php:4898
-#: admin/SystemPluginAdmin.php:5046 admin/SystemPluginAdmin.php:5194
-#: admin/SystemPluginAdmin.php:5334 admin/SystemPluginAdmin.php:5493
+#: admin/SystemPluginAdmin.php:4425 admin/SystemPluginAdmin.php:4629
+#: admin/SystemPluginAdmin.php:4768 admin/SystemPluginAdmin.php:4899
+#: admin/SystemPluginAdmin.php:5047 admin/SystemPluginAdmin.php:5195
+#: admin/SystemPluginAdmin.php:5335 admin/SystemPluginAdmin.php:5494
 #: includes/classes/StationHelper.php:578
 #, php-format
 msgid "The station %s has been correctly updated."
@@ -4793,25 +4803,25 @@ msgstr "La station %s a été correctement mise à jour."
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4438 admin/SystemPluginAdmin.php:4457
-#: admin/SystemPluginAdmin.php:4507 admin/SystemPluginAdmin.php:4644
-#: admin/SystemPluginAdmin.php:4662 admin/SystemPluginAdmin.php:4783
-#: admin/SystemPluginAdmin.php:4801 admin/SystemPluginAdmin.php:4914
-#: admin/SystemPluginAdmin.php:4932 admin/SystemPluginAdmin.php:5062
-#: admin/SystemPluginAdmin.php:5080 admin/SystemPluginAdmin.php:5210
-#: admin/SystemPluginAdmin.php:5228 admin/SystemPluginAdmin.php:5350
-#: admin/SystemPluginAdmin.php:5368 admin/SystemPluginAdmin.php:5509
-#: admin/SystemPluginAdmin.php:5527 includes/classes/StationHelper.php:593
+#: admin/SystemPluginAdmin.php:4439 admin/SystemPluginAdmin.php:4458
+#: admin/SystemPluginAdmin.php:4508 admin/SystemPluginAdmin.php:4645
+#: admin/SystemPluginAdmin.php:4663 admin/SystemPluginAdmin.php:4784
+#: admin/SystemPluginAdmin.php:4802 admin/SystemPluginAdmin.php:4915
+#: admin/SystemPluginAdmin.php:4933 admin/SystemPluginAdmin.php:5063
+#: admin/SystemPluginAdmin.php:5081 admin/SystemPluginAdmin.php:5211
+#: admin/SystemPluginAdmin.php:5229 admin/SystemPluginAdmin.php:5351
+#: admin/SystemPluginAdmin.php:5369 admin/SystemPluginAdmin.php:5510
+#: admin/SystemPluginAdmin.php:5528 includes/classes/StationHelper.php:593
 #, php-format
 msgid "Unable to update the station %s."
 msgstr "Impossible de mettre à jour la station %s."
 
-#: admin/SystemPluginAdmin.php:5312 admin/SystemPluginAdmin.php:5454
+#: admin/SystemPluginAdmin.php:5313 admin/SystemPluginAdmin.php:5455
 msgid "no name"
 msgstr "sans nom"
 
 #. translators: %s: name of the PHP constant
-#: functions.php:1107
+#: functions.php:1140
 #, php-format
 msgid "Defined in wp-config.php (%s): change it in that file."
 msgstr "Défini dans wp-config.php (%s) : modifiez-le dans ce fichier."

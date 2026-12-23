@@ -2816,8 +2816,10 @@ class Admin {
             return;
         }
         
+        // The export with credentials has its own token: a link of the simple export can not be turned into it.
+        $include_credentials = (isset($_GET['include-credentials']) && is_string($_GET['include-credentials']) && wp_unslash($_GET['include-credentials']) === '1');
         $nonce_verified = false;
-        if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'export-configuration')) {
+        if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), $include_credentials ? 'export-configuration-credentials' : 'export-configuration')) {
             $nonce_verified = true;
         }
         
@@ -2828,8 +2830,7 @@ class Admin {
             return;
         }
         
-        // Credentials are excluded from the export unless explicitly requested (same nonce, no other way to get them).
-        $include_credentials = (isset($_GET['include-credentials']) && is_string($_GET['include-credentials']) && wp_unslash($_GET['include-credentials']) === '1');
+        // Credentials are excluded from the export unless explicitly requested, with the token of that export.
         ProcessManager::register('ConfigurationExporter', array('include_credentials' => $include_credentials));
         $message = __('Configuration export has been launched. You will be notified by email of the end of treatment.', 'live-weather-station');
         add_settings_error('lws_nonce_success', 200, $message, 'updated');
@@ -3871,7 +3872,7 @@ class Admin {
         // browser of the user and in the Netatmo redirection, and the transient is named by a hash of the state.
         set_transient('lws_netatmo_state_' . hash('sha256', $state), array('service' => $service, 'user' => get_current_user_id(), 'id' => $id, 'secret' => self::netatmo_seal($secret, $state)), 10 * MINUTE_IN_SECONDS);
         // The user is sent to the Netatmo site, on purpose.
-        wp_redirect(Netatmo_Collector::netatmo_authorize_url($id, $state, $collector->get_netatmo_scope())); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+        wp_redirect(Netatmo_Collector::netatmo_authorize_url($id, $state, $collector->get_netatmo_scope())); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed host (api.netatmo.com) built by netatmo_authorize_url(), wp_safe_redirect() would refuse an external host.
         exit;
     }
 
