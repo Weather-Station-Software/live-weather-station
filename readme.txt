@@ -2,7 +2,7 @@
 Contributors: jaz_on
 Tags: weather, openweathermap, netatmo, weatherflow, weatherstation
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 4.0.0-beta.1
 License: GPLv2 or later
@@ -70,6 +70,8 @@ Weather Station ships these front-end libraries, all free software, loaded only 
 - SteelSeries 0.14.16, Tween.js, Raphaël 2.1.4 and JustGage (gauges)
 - spin.js 2.3.2 (loading indicator)
 - Font Awesome 4.7.0 and Font Awesome Free 5.7.0 (icons, fonts in woff2 and woff formats), Weather Icons 2.99
+
+Weather Station also bundles, in PHP, a modified copy of the Netatmo PHP SDK (https://github.com/Netatmo/Netatmo-API-PHP, in includes/libraries/netatmo/). The SDK repository has no licence file. It is distributed under the licence that Netatmo's API terms (https://dev.netatmo.com/legal) grant "to use the Netatmo APIs (Netatmo Smart Home API and Netatmo Weather API) in order to develop and distribute applications that interoperate with Netatmo's products and services". See includes/libraries/netatmo/README.md for the origin, the changes and the full clause.
 
 = Support the Development =
 Weather Station is completely free and open source, but your support helps maintain and improve it!

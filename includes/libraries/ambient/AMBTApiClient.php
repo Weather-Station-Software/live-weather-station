@@ -6,7 +6,6 @@ use WeatherStation\SDK\Ambient\AbstractCache;
 use WeatherStation\SDK\Ambient\Exception as AMBTException;
 use WeatherStation\SDK\Ambient\Fetcher\WPFetcher;
 use WeatherStation\SDK\Ambient\Fetcher\FetcherInterface;
-use WeatherStation\SDK\Ambient\Fetcher\FileGetContentsFetcher;
 
 use WeatherStation\System\Logs\Logger;
 
@@ -56,8 +55,7 @@ class AMBTApiClient
      * Constructs the Ambient object.
      *
      * @param null|FetcherInterface $fetcher    The interface to fetch the data from Ambient. Defaults to
-     *                                          WPFetcher() . Otherwise defaults to
-     *                                          FileGetContentsFetcher() using 'file_get_contents()'.
+     *                                          WPFetcher() .
      * @param bool|string           $cacheClass If set to false, caching is disabled. Otherwise this must be a class
      *                                          extending AbstractCache. Defaults to false.
      * @param int                   $seconds    How long weather data shall be cached. Default 10 minutes.

@@ -6,7 +6,6 @@ use WeatherStation\SDK\Pioupiou\AbstractCache;
 use WeatherStation\SDK\Pioupiou\Exception as PIOUException;
 use WeatherStation\SDK\Pioupiou\Fetcher\WPFetcher;
 use WeatherStation\SDK\Pioupiou\Fetcher\FetcherInterface;
-use WeatherStation\SDK\Pioupiou\Fetcher\FileGetContentsFetcher;
 
 use WeatherStation\System\Logs\Logger;
 
@@ -14,7 +13,7 @@ use WeatherStation\System\Logs\Logger;
  * Pioupiou client implementation.
  *
  * @package Includes\Libraries
- * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
+ * @author Based on the OpenWeatherMap PHP API client (MIT) by Christian Flach <https://github.com/cmfcmf/OpenWeatherMap-PHP-API>.
  * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.5.0
  * @license MIT
@@ -52,8 +51,7 @@ class PIOUApiClient
      * Constructs the Pioupiou object.
      *
      * @param null|FetcherInterface $fetcher    The interface to fetch the data from Pioupiou. Defaults to
-     *                                          WPFetcher(). Otherwise defaults to
-     *                                          FileGetContentsFetcher() using 'file_get_contents()'.
+     *                                          WPFetcher().
      * @param bool|string           $cacheClass If set to false, caching is disabled. Otherwise this must be a class
      *                                          extending AbstractCache. Defaults to false.
      * @param int                   $seconds    How long weather data shall be cached. Default 10 minutes.

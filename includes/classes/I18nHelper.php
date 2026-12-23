@@ -228,11 +228,27 @@ class Handling {
     }
 
     /**
+     * Name of the transient which remembers a failed download of the translation file.
+     *
+     * @return string The transient name.
+     * @since 4.0.0
+     */
+    private function failure_transient_name() {
+        return 'lws_i18n_failed_' . preg_replace('/[^A-Za-z0-9_]/', '', (string)$this->locale);
+    }
+
+    /**
      * Verify if a new translation is ready to download and if so, do it.
      *
+     * @param boolean $force Optional. Try again even if the last download failed.
      * @since 3.0.0
      */
-    public function cron_run() {
+    public function cron_run($force = false) {
+        // A download which failed is not retried before a while, so a page load or a scheduled run never asks again and again.
+        // The administrator who clicks the button of the settings page (force) always gets a new try.
+        if (!$force && false !== get_transient($this->failure_transient_name())) {
+            return;
+        }
         $cron_id = Watchdog::init_chrono(Watchdog::$translation_update_name);
         if ($this->last_modified && (bool)get_option('live_weather_station_partial_translation')) {
             if ($this->last_modified != Cache::get_i18n('last_modified_' . $this->locale)) {
@@ -242,6 +258,10 @@ class Handling {
                 }
                 if ($this->download_mo_file(self::get_languages_dir(), $branch)) {
                     Cache::set_i18n('last_modified_' . $this->locale, $this->last_modified);
+                    delete_transient($this->failure_transient_name());
+                }
+                else {
+                    set_transient($this->failure_transient_name(), 1, 6 * HOUR_IN_SECONDS);
                 }
             }
         }

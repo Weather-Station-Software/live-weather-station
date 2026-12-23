@@ -11,6 +11,8 @@
 * Bug fix: graph cache invalidation for climate graphs and help texts are corrected.
 * Bug fix: history exports no longer drop the last row of each 21-day chunk, and Netatmo history import no longer fails on stations without importable modules.
 * Improvement: removed unused code from the bundled API clients and fixed a PHP 8.1 deprecation in the Netatmo client.
+* Improvement: the origin, the changes and the licence of the bundled Netatmo SDK are documented, its unused password grant is removed, and six unused copies of a file fetcher are removed from the bundled libraries.
+* Bug fix: a failed download of the translation file is remembered for a few hours, and the download no longer runs while a page is loading (the scheduled task does it).
 * Bug fix: gauge and windrose shortcodes with non-standard sizes, aggregated minimum and maximum values, density abbreviation and the settings of non-public stations are fixed.
 * Bug fix: signal level helpers no longer raise a fatal error, wind speed precision in mph and knots, and the area line mode label are fixed.
 * Bug fix: option resets during upgrade no longer overwrite settings, uninstall removes two leftover options, and station type filtering in station lists is fixed.

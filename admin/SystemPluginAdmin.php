@@ -2524,7 +2524,7 @@ class Admin {
         if( isset($_GET['lwssettingsswitchpartialtranslationnonce']) && wp_verify_nonce( sanitize_text_field(wp_unslash($_GET['lwssettingsswitchpartialtranslationnonce'])), 'lwssettingsswitchpartialtranslationnonce' ) ) {
             update_option('live_weather_station_partial_translation', 1);
             $i18n = new Intl();
-            $i18n->cron_run();
+            $i18n->cron_run(true);
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now uses a partial translation.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now uses a partial translation.');
         } else {
