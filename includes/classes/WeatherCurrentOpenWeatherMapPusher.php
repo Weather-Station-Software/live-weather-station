@@ -195,6 +195,30 @@ class Pusher extends Abstract_Pusher {
     }
 
     /**
+     * Finds a station already registered for this site in the OpenWeather account.
+     *
+     * @param string $external_id The identifier of this station for this site.
+     * @return string The OpenWeatherMap station id, or an empty string.
+     * @since 4.0.0
+     */
+    protected function find_registered_station($external_id) {
+        list($code, $list) = $this->api_request('GET', 'stations');
+        if ($code !== 200 || !is_array($list)) {
+            return '';
+        }
+        foreach ($list as $item) {
+            if (is_array($item) && isset($item['external_id']) && $item['external_id'] === $external_id) {
+                foreach (array('id', 'ID') as $field) {
+                    if (isset($item[$field]) && is_string($item[$field]) && preg_match('/^[A-Za-z0-9]{8,64}$/', $item[$field])) {
+                        return $item[$field];
+                    }
+                }
+            }
+        }
+        return '';
+    }
+
+    /**
      * Register a station in the OpenWeather account of the key, once.
      *
      * @param array $station Station details.
@@ -212,6 +236,11 @@ class Pusher extends Abstract_Pusher {
             'longitude' => (float)$station['loc_longitude'],
             'altitude' => (float)$station['loc_altitude'],
         );
+        // A station already registered for this site (an earlier test or upload) is reused, never created twice.
+        $id = $this->find_registered_station($external_id);
+        if ($id !== '') {
+            return $id;
+        }
         list($code, $decoded) = $this->api_request('POST', 'stations', $body);
         if ($code === 201 || $code === 200) {
             $id = '';
@@ -229,18 +258,10 @@ class Pusher extends Abstract_Pusher {
         if ($code === 401) {
             throw new \Exception('The OpenWeatherMap API key is invalid, or it is not allowed to register stations.', 401);
         }
-        // Already registered by a previous try whose answer was lost: find it again.
-        list($list_code, $list) = $this->api_request('GET', 'stations');
-        if ($list_code === 200) {
-            foreach ($list as $item) {
-                if (is_array($item) && isset($item['external_id']) && $item['external_id'] === $external_id) {
-                    foreach (array('id', 'ID') as $field) {
-                        if (isset($item[$field]) && is_string($item[$field]) && preg_match('/^[A-Za-z0-9]{8,64}$/', $item[$field])) {
-                            return $item[$field];
-                        }
-                    }
-                }
-            }
+        // Already registered by a try whose answer was lost: find it again.
+        $id = $this->find_registered_station($external_id);
+        if ($id !== '') {
+            return $id;
         }
         $message = $this->api_message($decoded);
         throw new \Exception('OpenWeatherMap refused to register the station' . ($message !== '' ? ': ' . $message : '.') . ' (HTTP ' . $code . ')', $code);

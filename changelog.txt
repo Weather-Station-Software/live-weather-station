@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Bug fix: sharing with OpenWeatherMap reuses the station already registered in the account instead of creating a second one.
 * Bug fix: a gauge without data no longer fills the browser console with drawing errors (its range was empty).
 * Bug fix: Windy maps keep Leaflet 1.4, the only version the Windy map API accepts; the other maps use Leaflet 1.9.4.
 * Improvement: Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.5).

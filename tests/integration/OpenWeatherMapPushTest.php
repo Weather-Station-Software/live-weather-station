@@ -26,6 +26,7 @@ class OpenWeatherMapPushTest extends WP_UnitTestCase {
 		update_option( 'live_weather_station_quota_mode', 0 );
 		update_option( 'live_weather_station_owm_apikey', self::KEY );
 		$this->answers = array(
+			'GET stations'      => array( 200, array() ),
 			'POST stations'     => array( 201, array( 'ID' => '5b6f1d2c3e4a5b6c7d8e9f01', 'external_id' => 'x' ) ),
 			'POST measurements' => array( 204, '' ),
 		);
@@ -71,6 +72,9 @@ class OpenWeatherMapPushTest extends WP_UnitTestCase {
 	public function test_the_station_is_registered_once_then_its_readings_are_sent() {
 		$pusher = new Pusher();
 		$pusher->push_data();
+		// The account is searched first, so that a station already registered is never created twice.
+		$this->assertSame( 'GET', $this->requests[0][0] );
+		array_shift( $this->requests );
 		$this->assertSame( 'POST', $this->requests[0][0] );
 		$this->assertStringStartsWith( 'https://api.openweathermap.org/data/3.0/stations?appid=' . self::KEY, $this->requests[0][1] );
 		$registration = json_decode( $this->requests[0][2]['body'], true );
