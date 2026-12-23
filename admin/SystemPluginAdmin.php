@@ -3072,13 +3072,20 @@ class Admin {
                         if (array_key_exists('application_key', $_POST) && is_string($_POST['application_key'])) {
                             $application_key = sanitize_text_field(wp_unslash($_POST['application_key']));
                         }
+                        // The client reads the key from the option: the new one is set for the test only, and the
+                        // previous one comes back if the connection is refused (a wrong key never erases a working one).
+                        $previous_key = get_option('live_weather_station_ambient_application_key', false);
                         if ($application_key !== '') {
                             update_option('live_weather_station_ambient_application_key', $application_key);
                         }
                         $s = $this->connect_ambient($apikey);
-                        if ($s != '') {
-                            // A refused connection forgets the credentials which were tried.
-                            delete_option('live_weather_station_ambient_application_key');
+                        if ($s != '' && $application_key !== '') {
+                            if ($previous_key === false || $previous_key === '') {
+                                delete_option('live_weather_station_ambient_application_key');
+                            }
+                            else {
+                                update_option('live_weather_station_ambient_application_key', $previous_key);
+                            }
                         }
                     }
                 }

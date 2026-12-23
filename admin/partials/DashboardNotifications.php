@@ -22,9 +22,9 @@ foreach (Notifier::get() as $notification) {
     $id = (int)$notification['id'];
     $level = Guard::token($notification['level'], 'info');
     $url = '';
-    $delete = '<button type="button" class="button-link" onclick="jQuery.post( ajaxurl, {action: \'delete_notification\',nonce: \'' . esc_js(wp_create_nonce('lws-delete-notification')) . '\',id: ' . $id . '});jQuery(\'#notification-' . $id . '\').animate({opacity: 0}, 500, function() {jQuery(\'#notification-' . $id . '\').hide();var i = parseInt(jQuery(\'.lws-notification .plugin-count\').html(),10)-1;if (i>0){jQuery(\'.lws-notification .plugin-count\').html(i.toString())}else{jQuery(\'.lws-notification\').hide()}});">' . $t . esc_html__('delete', 'live-weather-station') . '</button>';
-    $expand = '<span id="ex-' . $id . '"><button type="button" class="button-link" onclick="jQuery(\'#dx-' . $id . '\').show();jQuery(\'#ex-' . $id . '\').hide();jQuery(\'#co-' . $id . '\').show();">' . $d . esc_html__('expand', 'live-weather-station') . '</button></span>';
-    $collapse = '<span id="co-' . $id . '" style="display:none;"><button type="button" class="button-link" onclick="jQuery(\'#dx-' . $id . '\').hide();jQuery(\'#ex-' . $id . '\').show();jQuery(\'#co-' . $id . '\').hide();">' . $c . esc_html__('collapse', 'live-weather-station') . '</button></span>';
+    $delete = '<button type="button" class="button-link lws-notification-delete" data-id="' . $id . '">' . $t . esc_html__('delete', 'live-weather-station') . '</button>';
+    $expand = '<span id="ex-' . $id . '"><button type="button" class="button-link lws-notification-expand" data-id="' . $id . '">' . $d . esc_html__('expand', 'live-weather-station') . '</button></span>';
+    $collapse = '<span id="co-' . $id . '" style="display:none;"><button type="button" class="button-link lws-notification-collapse" data-id="' . $id . '">' . $c . esc_html__('collapse', 'live-weather-station') . '</button></span>';
     $ago = '<span style="float:left;">' . esc_html(sprintf( /* translators: %s: elapsed time, for example 3 hours */ __('%s ago', 'live-weather-station'), human_time_diff(strtotime($notification['timestamp'])))) . '</span>';
     $links = '<span style="text-align:right;float:right">' . $collapse . $expand . '&nbsp; &nbsp; &nbsp; &nbsp;' . $delete . '</span>';
     if ($notification['url'] !== '') {
@@ -43,8 +43,28 @@ foreach (Notifier::get() as $notification) {
 ?>
 
 <div class="activity-block" style="padding-bottom: 0px;">
-    <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $boxes is assembled above from escaped parts only: (int) ids, Guard::token() + esc_attr() levels, esc_html() names, esc_url() urls, wp_kses_post() descriptions, esc_js() nonce and esc_html__() labels; it contains inline onclick handlers that wp_kses_post() would strip ?>
+    <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $boxes is assembled above from escaped parts only: (int) ids, Guard::token() + esc_attr() levels, esc_html() names, esc_url() urls, wp_kses_post() descriptions and esc_html__() labels ?>
     <?php echo $boxes; ?>
 </div>
+<script>
+jQuery(function($) {
+    var nonce = <?php echo wp_json_encode(wp_create_nonce('lws-delete-notification')); ?>;
+    $(document).on('click', '.lws-notification-expand, .lws-notification-collapse', function() {
+        var id = parseInt($(this).data('id'), 10), open = $(this).hasClass('lws-notification-expand');
+        $('#dx-' + id).toggle(open);
+        $('#ex-' + id).toggle(!open);
+        $('#co-' + id).toggle(open);
+    });
+    $(document).on('click', '.lws-notification-delete', function() {
+        var id = parseInt($(this).data('id'), 10);
+        $.post(ajaxurl, {action: 'delete_notification', nonce: nonce, id: id});
+        $('#notification-' + id).animate({opacity: 0}, 500, function() {
+            $(this).hide();
+            var i = parseInt($('.lws-notification .plugin-count').html(), 10) - 1;
+            if (i > 0) { $('.lws-notification .plugin-count').html(i.toString()); } else { $('.lws-notification').hide(); }
+        });
+    });
+});
+</script>
 
 
