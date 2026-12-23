@@ -140,6 +140,18 @@
 * Bug fix: a Mapbox, MapTiler or Thunderforest map without API key now uses OpenStreetMap tiles instead of failing, and tells the administrator why.
 * Bug fix: an Ambient key which could not be tested is refused, a failed data sharing is reported once, and Netatmo failures are logged once.
 * Improvement: removed dead code, plus small admin fixes (page title, link fields, buttons instead of empty links, hidden decorative icons, https help link).
+||||||| 493e71a
+* Improvement: updates are supported from version 3.8.0 (older sites go through a 3.8.x release first), the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success.
+* Bug fix: the options of the beta versions are cleaned at update, the options are verified only when the version changes instead of at every page load, and the auto-update preference of one site no longer applies to a whole multisite network.
+* Improvement: uninstalling the plugin also deletes its folder in uploads, unless "keep tables" is checked.
+* Improvement: the watchdog no longer writes two rows in the options table for every task at each run (every three minutes) when the task is already scheduled, and the generic lock retries once when it cannot be taken back.
+* Bug fix: the query cache is really flushed when the data change (it was never emptied), without emptying the whole object cache of the site.
+* Improvement: with an external object cache the hourly write budget of the public caches no longer writes in the database, without it the counter is written once every 20 items, and the purge of the cache leaves no orphan timeout row.
+* Bug fix: a background process which fails with a PHP error is no longer left in the "running" state.
+* Improvement: the count of modules of a station is written only when it changed, instead of once per station at every collection.
+* Bug fix: importing a configuration is all or nothing for the stations, maps and modules tables (a failed write keeps the former table instead of leaving it empty), the text of the imported rows is cleaned, and a failed column creation is reported as a failure.
+* Bug fix: when a duplicated Netatmo wind or rain module is merged, its history points are moved to the new module even when some of them exist on both (the whole merge used to fail on the first duplicate).
+* Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

@@ -776,6 +776,13 @@ function live_weather_station_acquire_lock($lock, $ttl) {
     }
     wp_cache_delete($lock, 'options');
     wp_cache_delete('notoptions', 'options');
+    // The row is gone: add it again. A concurrent request may add it first, in which case the lock is theirs; a failure
+    // which is not that (database busy, stale cache) is retried once.
+    if (add_option($lock, time() + $ttl, '', 'no')) {
+        return true;
+    }
+    wp_cache_delete($lock, 'options');
+    wp_cache_delete('alloptions', 'options');
     return (bool)add_option($lock, time() + $ttl, '', 'no');
 }
 

@@ -437,10 +437,20 @@ class Manager
     private function rename_duplicate_data($device_id, $new, $old, $table) {
         global $wpdb;
         $table_name = $wpdb->prefix . $table;
+        // IGNORE: a point of the old module which has the same timestamp and measure as one of the new module would break the unique
+        // key of the table and make the whole rename fail. Every other point moves to the new module, and only these
+        // duplicates (a point of the new module already exists) are removed afterwards.
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- every value goes through the %s placeholders of $wpdb->prepare(); the table name is $wpdb->prefix plus a plugin table helper (self::live_weather_station_*_table()), not a request value
-        $sql = $wpdb->prepare("UPDATE " . $table_name . " SET `module_id`=%s WHERE `device_id`=%s AND `module_id`=%s;", $new, $device_id, $old);
+        $sql = $wpdb->prepare("UPDATE IGNORE " . $table_name . " SET `module_id`=%s WHERE `device_id`=%s AND `module_id`=%s;", $new, $device_id, $old);
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, name from a plugin table helper; $sql was built by $wpdb->prepare() on the line above (values bound by %s placeholders); data is read or modified live (measurements, modules, history export), caching would return stale rows
-        return $wpdb->query($sql);
+        $result = $wpdb->query($sql);
+        if ($result === false) {
+            return false;
+        }
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- every value goes through the %s placeholders of $wpdb->prepare(); the table name is $wpdb->prefix plus a plugin table helper (self::live_weather_station_*_table()), not a request value
+        $sql = $wpdb->prepare("DELETE FROM " . $table_name . " WHERE `device_id`=%s AND `module_id`=%s;", $device_id, $old);
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, name from a plugin table helper; $sql was built by $wpdb->prepare() on the line above (values bound by %s placeholders); data is read or modified live (measurements, modules, history export), caching would return stale rows
+        return ($wpdb->query($sql) !== false);
     }
 
 }

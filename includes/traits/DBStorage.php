@@ -196,8 +196,8 @@ trait Storage {
         if ($do_action) {
             try {
                 // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema migration helper, the table name is built by the callers from $wpdb->prefix and the live_weather_station_*_table() methods and the ALTER text is a constant, no value involved, must read the live table
-                $wpdb->query($alter);
-                $result = true;
+                // wpdb does not throw: a failed ALTER returns false, and only a real change is reported.
+                $result = ($wpdb->query($alter) !== false);
             }
             catch (\Exception $ex) {
                 $result = false;
@@ -672,137 +672,8 @@ trait Storage {
         global $wpdb;
         $id = $oldversion[0];
 
-        if ($id == 3) {
-            // DROP ALL OLD TABLES FROM 1.X & 2.X versions
-            $table_name = $wpdb->prefix . self::live_weather_station_owm_stations_table();
-            $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-            $wpdb->query($sql);
-            $table_name = $wpdb->prefix . self::live_weather_station_infos_table();
-            $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-            $wpdb->query($sql);
-        }
-
-        // UPDATES BEFORE 4.0
+        // Sites older than 3.8.0 have to go through a 3.8.x release first (see SystemPluginCore::check_and_perform_update).
         if ($id < 4) {
-
-            // VERSION 3.3.2
-            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            if (self::is_empty_table($table_name)) {
-                $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                $wpdb->query($sql);
-                self::create_live_weather_station_stations_table();
-            } else {
-                self::safe_add_column($table_name, 'last_refresh', "ALTER TABLE " . $table_name . " ADD last_refresh datetime DEFAULT '0000-00-00 00:00:00' NOT NULL;");
-                self::safe_add_column($table_name, 'last_seen', "ALTER TABLE " . $table_name . " ADD last_seen datetime DEFAULT '0000-00-00 00:00:00' NOT NULL;");
-            }
-
-            // VERSION 3.3.3
-            if (version_compare($oldversion, '3.3.3', '<')) {
-                update_option('live_weather_station_tempext_min_boundary', -70);
-                update_option('live_weather_station_frost_point_min_boundary', -70);
-                update_option('live_weather_station_wind_chill_min_boundary', -120);
-                update_option('live_weather_station_cbi_min_boundary', -30);
-                update_option('live_weather_station_cbi_max_boundary', 160);
-            }
-
-
-            // VERSION 3.4.0
-            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            if (self::is_empty_table($table_name)) {
-                $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                $wpdb->query($sql);
-                self::create_live_weather_station_stations_table();
-            } else {
-                self::safe_add_column($table_name, 'oldest_data', "ALTER TABLE " . $table_name . " ADD oldest_data date NOT NULL DEFAULT '0000-00-00';");
-            }
-
-            $table_name = $wpdb->prefix . self::live_weather_station_log_table();
-            if (self::is_empty_table($table_name)) {
-                $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                $wpdb->query($sql);
-                self::create_live_weather_station_log_table();
-            } else {
-                $sql = "ALTER TABLE " . $table_name . " MODIFY COLUMN version varchar(20) NOT NULL DEFAULT 'N/A';";
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                $wpdb->query($sql);
-            }
-
-
-            $table_name = $wpdb->prefix . self::live_weather_station_performance_cache_table();
-            if (self::is_empty_table($table_name)) {
-                $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                $wpdb->query($sql);
-                self::create_live_weather_station_performance_cache_table();
-            } else {
-                self::safe_add_column($table_name, 'dgraph_hit_count', "ALTER TABLE " . $table_name . " ADD dgraph_hit_count int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'dgraph_hit_time', "ALTER TABLE " . $table_name . " ADD dgraph_hit_time int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'dgraph_miss_count', "ALTER TABLE " . $table_name . " ADD dgraph_miss_count int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'dgraph_miss_time', "ALTER TABLE " . $table_name . " ADD dgraph_miss_time int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'ygraph_hit_count', "ALTER TABLE " . $table_name . " ADD ygraph_hit_count int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'ygraph_hit_time', "ALTER TABLE " . $table_name . " ADD ygraph_hit_time int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'ygraph_miss_count', "ALTER TABLE " . $table_name . " ADD ygraph_miss_count int(11) NOT NULL DEFAULT '0';");
-                self::safe_add_column($table_name, 'ygraph_miss_time', "ALTER TABLE " . $table_name . " ADD ygraph_miss_time int(11) NOT NULL DEFAULT '0';");
-            }
-
-
-            // VERSION 3.5.0
-            self::create_live_weather_station_module_detail_table();
-            self::create_live_weather_station_data_year_table();
-
-
-            // VERSION 3.6.0
-            self::create_live_weather_station_media_table();
-            self::create_live_weather_station_background_process_table();
-            self::create_live_weather_station_notifications_table();
-            if (version_compare($oldversion, '3.6.0', '<')) {
-                ProcessManager::register('WindExpander');
-            }
-
-
-            // VERSION 3.6.3
-            if (version_compare($oldversion, '3.6.3', '<')) {
-                //ProcessManager::register('IdentifierLowercaser');
-                ProcessManager::register('PressureExpander');
-            }
-
-            // VERSION 3.7.0
-            self::create_live_weather_station_maps_table();
-
-            // VERSION 3.7.8
-            if (version_compare($oldversion, '3.7.8', '<')) {
-                update_option('live_weather_station_absolute_humidity_min_boundary', 0.00001);
-            }
-
-            // VERSION 3.8.0
-            if (version_compare($oldversion, '3.8.0', '<')) {
-                ProcessManager::register('SunshineAggregator');
-                ProcessManager::register('IdentifierLowercaser');
-                ProcessManager::register('WeatherFlowWindFixer');
-
-                $table_name = $wpdb->prefix . self::live_weather_station_performance_cache_table();
-                if (self::is_empty_table($table_name)) {
-                    $sql = 'DROP TABLE IF EXISTS ' . $table_name;
-                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
-                    $wpdb->query($sql);
-                    self::create_live_weather_station_performance_cache_table();
-                } else {
-                    self::safe_add_column($table_name, 'cgraph_hit_count', "ALTER TABLE " . $table_name . " ADD cgraph_hit_count int(11) NOT NULL DEFAULT '0';");
-                    self::safe_add_column($table_name, 'cgraph_hit_time', "ALTER TABLE " . $table_name . " ADD cgraph_hit_time int(11) NOT NULL DEFAULT '0';");
-                    self::safe_add_column($table_name, 'cgraph_miss_count', "ALTER TABLE " . $table_name . " ADD cgraph_miss_count int(11) NOT NULL DEFAULT '0';");
-                    self::safe_add_column($table_name, 'cgraph_miss_time', "ALTER TABLE " . $table_name . " ADD cgraph_miss_time int(11) NOT NULL DEFAULT '0';");
-                }
-
-                $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-                self::safe_add_column($table_name, 'link_1', "ALTER TABLE " . $table_name . " ADD link_1 varchar(2000) DEFAULT '';");
-                self::safe_add_column($table_name, 'link_2', "ALTER TABLE " . $table_name . " ADD link_2 varchar(2000) DEFAULT '';");
-                self::safe_add_column($table_name, 'link_3', "ALTER TABLE " . $table_name . " ADD link_3 varchar(2000) DEFAULT '';");
-            }
 
             // VERSION 3.8.6
             if (version_compare($oldversion, '3.8.6', '<')) {
@@ -1091,6 +962,7 @@ trait Storage {
      *
      * @param string $table_name The table name.
      * @param array $value The values to update or insert in the table
+     * @return boolean True if the line has been written, false otherwise (unknown column, nothing to write, database error).
      * @since 3.5.0
      */
     protected static function insert_update_table($table_name, $value) {
@@ -1103,7 +975,7 @@ trait Storage {
         foreach ($value as $k => $v) {
             $field = self::resolve_column($k, $columns);
             if ($field === null) {
-                return;
+                return false;
             }
             $field_insert[] = '`' . $field . '`';
             $value_insert[] = '%s';
@@ -1118,8 +990,9 @@ trait Storage {
             $sql .= "VALUES (" . implode(',', $value_insert) . ") ";
             $sql .= "ON DUPLICATE KEY UPDATE " . implode(',', $value_update) . ";";
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the column names come from resolve_column() (Guard::ident() and SHOW COLUMNS allowlist), every value is bound with %s in prepare(), the table name is internal, a write is not cacheable
-            $wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update)));
+            return ($wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update))) !== false);
         }
+        return false;
     }
 
     /**
@@ -1184,7 +1057,7 @@ trait Storage {
         foreach ($value as $k => $v) {
             $field = self::resolve_column($k, $columns);
             if ($field === null) {
-                return;
+                return false;
             }
             $field_insert[] = '`' . $field . '`';
             $value_insert[] = '%s';

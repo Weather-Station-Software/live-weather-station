@@ -1304,6 +1304,17 @@ trait Query {
             foreach ($modules as $key => $module) {
                 $station = $this->get_station_information_by_station_id($key);
                 if (count($station) > 0) {
+                    // Written only when a count changed: this runs at every collection, for every station.
+                    $changed = false;
+                    foreach (array('comp_bas', 'comp_ext', 'comp_int', 'comp_xtd', 'comp_vrt') as $field) {
+                        if (!isset($station[$field]) || (int)$station[$field] !== (int)$module[$field]) {
+                            $changed = true;
+                            break;
+                        }
+                    }
+                    if (!$changed) {
+                        continue;
+                    }
                     $station['comp_bas'] = $module['comp_bas'];
                     $station['comp_ext'] = $module['comp_ext'];
                     $station['comp_int'] = $module['comp_int'];
@@ -2755,25 +2766,91 @@ trait Query {
     }
 
     /**
+     * Sanitize the text of a row imported in a table of the plugin. Credentials, the service identifier and the serialized
+     * parameters of the maps are left as they are (they are validated elsewhere), links are cleaned as URLs.
+     *
+     * @param array $row The row.
+     * @return array The sanitized row.
+     * @since 4.0.0
+     */
+    private static function sanitize_import_row($row) {
+        $untouched = array_merge(self::stations_credential_columns(), array('service_id', 'params'));
+        foreach ($row as $column => $value) {
+            if (!is_string($value) || $value === '' || in_array($column, $untouched, true)) {
+                continue;
+            }
+            if (in_array($value, array('<unnamed>', '<unknown>'), true)) {
+                continue;
+            }
+            if (strpos($column, 'link_') === 0) {
+                $row[$column] = esc_url_raw($value);
+            }
+            else {
+                $row[$column] = sanitize_text_field($value);
+            }
+        }
+        return $row;
+    }
+
+    /**
+     * Replace the whole content of a table of the plugin, without ever leaving it half written: the rows are written in a
+     * transaction, each write is checked and, whatever happens, the former content is back when one write fails.
+     *
+     * @param string $table The table name - without prefix.
+     * @param array $rows The rows to write (already validated and prepared).
+     * @return boolean True if the table now holds exactly the rows, false if the former content has been kept.
+     * @since 4.0.0
+     */
+    private static function replace_table_content($table, $rows) {
+        global $wpdb;
+        $full_name = $wpdb->prefix . $table;
+        $backup = self::get_table($table);
+        if (!is_array($backup)) {
+            return false;
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transaction control, no value involved
+        $wpdb->query('START TRANSACTION');
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table (name from the internal ..._table() method, quoted with backticks), static DELETE without external value, write operation so no caching
+        $ok = ($wpdb->query('DELETE FROM `' . $full_name . '`') !== false);
+        if ($ok) {
+            foreach ($rows as $row) {
+                if (!self::insert_update_table($table, $row)) {
+                    $ok = false;
+                    break;
+                }
+            }
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transaction control, no value involved
+        $wpdb->query($ok ? 'COMMIT' : 'ROLLBACK');
+        if (!$ok && self::get_count($table) !== count($backup)) {
+            // The engine of the table does not support transactions: put the former rows back by hand.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table (name from the internal ..._table() method, quoted with backticks), static DELETE without external value, write operation so no caching
+            $wpdb->query('DELETE FROM `' . $full_name . '`');
+            foreach ($backup as $row) {
+                self::insert_update_table($table, $row);
+            }
+            Logger::error('Core', null, null, null, null, null, 601, 'Import failed on a table without transactions: its former content has been restored by hand.');
+        }
+        return $ok;
+    }
+
+    /**
      * Set maps table of the plugin - for restore purpose.
-     * The whole structure is validated before the current table is replaced.
+     * The whole structure is validated before the current table is replaced, which is all or nothing.
      *
      * @param array $rows An array containing all rows of the maps table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
     public static function set_maps_table($rows) {
-        global $wpdb;
         if (!self::validate_table_rows(self::live_weather_station_maps_table(), $rows)) {
             Logger::error('Core', null, null, null, null, null, 601, 'Maps table not imported: invalid data.');
             return false;
         }
-        $table_name = $wpdb->prefix . self::live_weather_station_maps_table();
-        $sql = 'TRUNCATE TABLE `' . $table_name . '`';
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table maps (name from the internal ..._table() method, quoted with backticks), static TRUNCATE without external value, write operation so no caching
-        $wpdb->query($sql);
-        foreach ($rows as $row) {
-            self::insert_update_table(self::live_weather_station_maps_table(), $row);
+        $rows = array_map(array(__CLASS__, 'sanitize_import_row'), array_values($rows));
+        if (!self::replace_table_content(self::live_weather_station_maps_table(), $rows)) {
+            Logger::error('Core', null, null, null, null, null, 601, 'Maps table not imported: a write failed, the former table has been kept.');
+            return false;
         }
         Logger::notice('Core', null, null, null, null, null, 601, 'Maps table successfully imported.');
         return true;
@@ -2781,24 +2858,21 @@ trait Query {
 
     /**
      * Set modules table of the plugin - for restore purpose.
-     * The whole structure is validated before the current table is replaced.
+     * The whole structure is validated before the current table is replaced, which is all or nothing.
      *
      * @param array $rows An array containing all rows of the modules table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
     public static function set_modules_table($rows) {
-        global $wpdb;
         if (!self::validate_table_rows(self::live_weather_station_module_detail_table(), $rows)) {
             Logger::error('Core', null, null, null, null, null, 601, 'Modules table not imported: invalid data.');
             return false;
         }
-        $table_name = $wpdb->prefix . self::live_weather_station_module_detail_table();
-        $sql = 'TRUNCATE TABLE `' . $table_name . '`';
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table module_detail (name from the internal ..._table() method, quoted with backticks), static TRUNCATE without external value, write operation so no caching
-        $wpdb->query($sql);
-        foreach ($rows as $row) {
-            self::insert_update_table(self::live_weather_station_module_detail_table(), $row);
+        $rows = array_map(array(__CLASS__, 'sanitize_import_row'), array_values($rows));
+        if (!self::replace_table_content(self::live_weather_station_module_detail_table(), $rows)) {
+            Logger::error('Core', null, null, null, null, null, 601, 'Modules table not imported: a write failed, the former table has been kept.');
+            return false;
         }
         Logger::notice('Core', null, null, null, null, null, 601, 'Modules table successfully imported.');
         return true;
@@ -2806,15 +2880,14 @@ trait Query {
 
     /**
      * Set stations table of the plugin - for restore purpose.
-     * The whole structure is validated before the current table is replaced. Credentials which are missing
-     * (or empty) in the imported rows are kept from the current stations having the same station_id.
+     * The whole structure is validated before the current table is replaced, which is all or nothing. Credentials which
+     * are missing (or empty) in the imported rows are kept from the current stations having the same station_id.
      *
      * @param array $rows An array containing all rows of the stations table.
      * @return boolean True if the table has been replaced, false otherwise.
      * @since 3.8.0
      */
     public static function set_stations_table($rows) {
-        global $wpdb;
         if (!self::validate_table_rows(self::live_weather_station_stations_table(), $rows)) {
             Logger::error('Core', null, null, null, null, null, 601, 'Stations table not imported: invalid data.');
             return false;
@@ -2827,10 +2900,7 @@ trait Query {
                 $service_ids[$current['station_id']] = isset($current['service_id']) ? (string)$current['service_id'] : '';
             }
         }
-        $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        $sql = 'TRUNCATE TABLE `' . $table_name . '`';
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal ..._table() method, quoted with backticks), static TRUNCATE without external value, write operation so no caching
-        $wpdb->query($sql);
+        $prepared = array();
         foreach ($rows as $row) {
             unset($row['last_refresh']);
             unset($row['last_seen']);
@@ -2852,7 +2922,11 @@ trait Query {
                     Logger::warning('Core', null, isset($row['station_id']) ? $row['station_id'] : null, isset($row['station_name']) ? $row['station_name'] : null, null, null, 601, 'Station imported without its credentials: it must be reconnected.');
                 }
             }
-            self::insert_update_table(self::live_weather_station_stations_table(), $row);
+            $prepared[] = self::sanitize_import_row($row);
+        }
+        if (!self::replace_table_content(self::live_weather_station_stations_table(), $prepared)) {
+            Logger::error('Core', null, null, null, null, null, 601, 'Stations table not imported: a write failed, the former table has been kept.');
+            return false;
         }
         Logger::notice('Core', null, null, null, null, null, 601, 'Stations table successfully imported.');
         return true;

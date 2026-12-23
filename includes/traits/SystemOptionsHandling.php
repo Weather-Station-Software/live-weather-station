@@ -157,7 +157,7 @@ trait Handling {
         'live_weather_station_ygraph_cache' => 'bool', 'live_weather_station_cgraph_cache' => 'bool', 'live_weather_station_purge_cache' => 'bool',
         'live_weather_station_redirect_internal_links' => 'bool', 'live_weather_station_redirect_external_links' => 'bool',
         'live_weather_station_time_shift_threshold' => 'int', 'live_weather_station_auto_manage_netatmo' => 'bool', 'live_weather_station_auto_manage_bloomsky' => 'bool',
-        'live_weather_station_auto_manage_ambient' => 'bool', 'live_weather_station_overload_hc' => 'bool', 'live_weather_station_show_technical' => 'bool',
+        'live_weather_station_overload_hc' => 'bool', 'live_weather_station_show_technical' => 'bool',
         'live_weather_station_show_analytics' => 'bool', 'live_weather_station_show_tasks' => 'bool', 
         'live_weather_station_cron_speed' => 'int', 'live_weather_station_show_update' => 'bool',
         'live_weather_station_keep_tables' => 'bool', 'live_weather_station_ajax_widget' => 'bool', 'live_weather_station_collection_http_timeout' => 'int', 'live_weather_station_rate_limit_public' => 'int', 'live_weather_station_rate_limit_feed' => 'int', 'live_weather_station_cache_budget' => 'int', 'live_weather_station_cache_budget_text' => 'int', 'live_weather_station_late_collection_minutes' => 'int',
@@ -230,6 +230,37 @@ trait Handling {
             return false;
         }
         return true;
+    }
+
+    /**
+     * The values accepted for the imported options which have a fixed list of choices.
+     *
+     * @return array The list of the values, by option name (the shadows are the same for the text and the box).
+     * @since 4.0.0
+     */
+    private static function imported_choices() {
+        $choices = array('live_weather_station_map_layer' => array('X'));
+        foreach (array('text', 'box') as $kind) {
+            $choices['live_weather_station_w_' . $kind . '_shadow_position'] = array('none', 'top-left', 'top-center', 'top-right', 'middle-left', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right');
+            $choices['live_weather_station_w_' . $kind . '_shadow_length'] = array('close', 'medium', 'distant', 'faraway');
+            $choices['live_weather_station_w_' . $kind . '_shadow_diffusion'] = array('precise', 'medium', 'soft');
+            $choices['live_weather_station_w_' . $kind . '_shadow_obscurity'] = array('light', 'medium', 'strong');
+        }
+        $choices['live_weather_station_w_box_radius'] = array('none', 'short', 'medium', 'large');
+        return $choices;
+    }
+
+    /**
+     * Check that an imported value is one of the choices of its option, when the option has a fixed list of choices.
+     *
+     * @param string $name The name of the option.
+     * @param mixed $value The imported (already validated) value.
+     * @return boolean True if the value can be written.
+     * @since 4.0.0
+     */
+    private static function is_imported_value_allowed($name, $value) {
+        $choices = self::imported_choices();
+        return !array_key_exists($name, $choices) || in_array($value, $choices[$name], true);
     }
 
     /**
@@ -1415,16 +1446,6 @@ trait Handling {
     }
 
     /**
-     * Reset all options of the plugin.
-     *
-     * @since 1.0.0
-     */
-    protected static function reset_options() {
-        self::delete_options();
-        self::init_options();
-    }
-
-    /**
      * Get all options of the plugin - for backup purpose.
      * Only the options known by the plugin are exported. Credentials (API keys, tokens) and connection states are excluded by default.
      *
@@ -1477,8 +1498,14 @@ trait Handling {
                 $rejected++;
                 continue;
             }
+            if ($type === 'flag') {
+                // The connection states (*_connected) are not imported: they say that an account is linked on this very site.
+                // A flag copied from another site would show a service as connected without any token, and it is set again
+                // by the service itself when the account is really connected.
+                continue;
+            }
             $value = self::sanitize_imported_option($type, $option);
-            if ($value === null || ($type === 'int' && !self::is_imported_int_in_bounds($key, $value))) {
+            if ($value === null || ($type === 'int' && !self::is_imported_int_in_bounds($key, $value)) || !self::is_imported_value_allowed($key, $value)) {
                 $rejected++;
                 continue;
             }

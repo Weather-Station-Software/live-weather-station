@@ -76,4 +76,51 @@ class ConfigurationRoundTripTest extends WP_UnitTestCase {
 		$rows[0]['not_a_column'] = 'x';
 		$this->assertFalse( LwsTestDb::validate_table_rows( LwsTestDb::live_weather_station_stations_table(), $rows ) );
 	}
+
+	public function test_import_cleans_the_text_of_the_rows() {
+		$rows = LwsTestDb::get_stations_table( true );
+		$rows[0]['station_name'] = '<script>alert(1)</script>Home  station';
+		$this->assertTrue( LwsTestDb::set_stations_table( $rows ) );
+		$after = LwsTestDb::get_stations_table( true );
+		$this->assertSame( 'Home station', $after[0]['station_name'] );
+		$this->assertSame( 'owm-secret', $after[0]['owm_password'] );
+	}
+
+	public function test_failed_import_keeps_the_former_stations() {
+		$rows                    = LwsTestDb::get_stations_table( true );
+		$rows[1]                 = $rows[0];
+		$rows[1]['station_id']   = 'xx:xx:xx:xx:xx:99';
+		$rows[1]['station_name'] = 'Refused by the database';
+		$before                  = LwsTestDb::get_stations_table( true );
+		// The database refuses the write of the second row.
+		$fail = function ( $sql ) {
+			return false !== strpos( $sql, 'Refused by the database' ) ? 'SELECT * FROM lws_table_which_does_not_exist' : $sql;
+		};
+		add_filter( 'query', $fail );
+		global $wpdb;
+		$wpdb->suppress_errors( true );
+		$result = LwsTestDb::set_stations_table( $rows );
+		$wpdb->suppress_errors( false );
+		remove_filter( 'query', $fail );
+		$this->assertFalse( $result );
+		$this->assertEquals( $before, LwsTestDb::get_stations_table( true ) );
+	}
+
+	public function test_import_ignores_the_connection_flags() {
+		delete_option( 'live_weather_station_netatmo_connected' );
+		LwsTestOptions::set_all_options( array( 'live_weather_station_netatmo_connected' => '1' ) );
+		$this->assertEmpty( get_option( 'live_weather_station_netatmo_connected' ) );
+	}
+
+	public function test_import_refuses_values_out_of_the_choices() {
+		update_option( 'live_weather_station_w_text_shadow_position', 'top-left' );
+		LwsTestOptions::set_all_options(
+			array(
+				'live_weather_station_w_text_shadow_position' => 'url(javascript:x)',
+				'live_weather_station_w_box_shadow_length'    => 'faraway',
+			)
+		);
+		$this->assertSame( 'top-left', get_option( 'live_weather_station_w_text_shadow_position' ) );
+		$this->assertSame( 'faraway', get_option( 'live_weather_station_w_box_shadow_length' ) );
+	}
 }

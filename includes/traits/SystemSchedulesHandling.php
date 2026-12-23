@@ -167,6 +167,11 @@ trait Handling {
                 $scheduled = 0;
             }
             if (method_exists(get_called_class(), $launcher)) {
+                // The watchdog runs every three minutes for every task: when the task is already scheduled there is nothing to
+                // do, so it must not take the lock (two writes in the options table) for nothing.
+                if ($system == 'Watchdog' && !$beforeforce && wp_next_scheduled($cron_id)) {
+                    return true;
+                }
                 // Clearing then re-adding the hook is not atomic: concurrent requests (WP-Cron can be triggered by anybody)
                 // must not do it at the same time, or the task would be scheduled twice.
                 // A held lock means another request is rescheduling this very task right now: the reschedule is
