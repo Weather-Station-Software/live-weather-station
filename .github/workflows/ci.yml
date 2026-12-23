@@ -87,6 +87,25 @@ jobs:
       - name: The "See what's new" link is the article of the current version (a warning, the release workflow makes it an error)
         run: .github/scripts/check-whatsnew.sh warn
 
+  minified-js:
+    name: Minified JavaScript matches its source
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Every .min.js is rebuilt from its source and compared with the committed one
+        run: |
+          .github/scripts/minify-js.sh
+          if ! git diff --exit-code --stat -- '*.min.js'; then
+            echo 'A .min.js does not match its source: run .github/scripts/minify-js.sh and commit the result.'
+            exit 1
+          fi
+
   compat:
     name: PHPCompatibility ${{ matrix.range }}
     runs-on: ubuntu-latest

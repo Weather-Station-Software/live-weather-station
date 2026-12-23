@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.
 * Improvement: the purge of the collected data asks for a confirmation, and the export with credentials has its own security token.
 * Changed: a site updated from 3.x gets the default request limit of the feeds (60 requests per minute, can be set to 0 in the system settings).
 * Improvement: a widget that can not be loaded is hidden instead of staying empty.
