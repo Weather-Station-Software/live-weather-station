@@ -21,7 +21,7 @@ else {
     $errmsg = __('Unable to use this source for a station:', 'live-weather-station' ) . ' ' . lcfirst($error_message);
 }
 if (!isset($station['station_model'])) {
-    $station['station_model'] = __('N/A', 'live-weather-station');
+    $station['station_model'] = 'N/A'; // Data value compared with 'N/A' in StationStation.php: it must not be translated.
 }
 
 ?>
