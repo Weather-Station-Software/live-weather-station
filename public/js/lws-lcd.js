@@ -1236,6 +1236,10 @@ var lws_lcd = (function() {
 
     function getDatas() {
       if (qDevice!='') {
+        // The periodic refresh is armed once, before the first request, so a failed first request does not stop it for good
+        if (autoRefresh && !refreshInterval) {
+          refreshInterval = setInterval(getDatas, refreshSpeed);
+        }
         if (currentRequest !== null) {
           currentRequest.abort();
         }
@@ -1259,12 +1263,6 @@ var lws_lcd = (function() {
             if ( typeof odatas != 'undefined' && odatas instanceof Array ) {
               maxCycleCounter = odatas.length-1;
               refreshDatas();
-              if (autoRefresh) {
-                if ( refreshInterval != null ) {
-                  clearInterval(refreshInterval);
-                }
-                refreshInterval = setInterval(getDatas, refreshSpeed);
-              }
             }
             else {
               maxCycleCounter = -1;
