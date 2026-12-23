@@ -145,8 +145,6 @@ class NAApiClient
     * @param $config
     *   An associative array as below:
     *   - code: (optional) The authorization code.
-    *   - username: (optional) The username.
-    *   - password: (optional) The password.
     *   - client_id: (optional) The application ID.
     *   - client_secret: (optional) The application secret.
     *   - refresh_token: (optional) A stored refresh_token to use
@@ -199,7 +197,7 @@ class NAApiClient
             $this->setVariable($name, $value);
         }
 
-        // The authorization code is never read from $_GET here: the plugin only uses the password / refresh token
+        // The authorization code is never read from $_GET here: the plugin only uses the refresh token
         // grants, and taking an unverified code from any request would allow the grant type to be forced.
         // A caller implementing the authorization code flow must pass 'code' in $config, after having checked
         // the 'state' with verifyState().
@@ -298,7 +296,7 @@ class NAApiClient
     }
 
     /**
-    * Retrieve an access token following the best grant to recover it (order id : code, refresh_token, password)
+    * Retrieve an access token following the best grant to recover it (order id : code, refresh_token)
     *
     * @return
     * A valid array containing at least an access_token as an index
@@ -316,10 +314,6 @@ class NAApiClient
         else if($this->refresh_token)// grant_type == refresh_token
         {
             return $this->getAccessTokenFromRefreshToken();
-        }
-        else if($this->getVariable('username') && $this->getVariable('password'))  //grant_type == password
-        {
-            return $this->getAccessTokenFromPassword($this->getVariable('username'), $this->getVariable('password'));
         }
         else throw new NAInternalErrorType("No access token stored");
     }
@@ -407,58 +401,8 @@ class NAApiClient
             throw new NAInternalErrorType("missing args for getting authorization code grant");
     }
 
-  /**
-   * Get access token from OAuth2.0 token endpoint with basic user
-   * credentials.
-   *
-   * This function will only be activated if both username and password
-   * are setup correctly.
-   *
-   * @param $username
-   *   Username to be check with.
-   * @param $password
-   *   Password to be check with.
-   *
-   * @return
-   *   A valid OAuth2.0 JSON decoded access token in associative array
-   * @thrown
-   *  A NAClientException if unable to retrieve an access_token
-   */
-    private function getAccessTokenFromPassword($username, $password)
-    {
-        $scope = $this->getVariable('scope');
-        if ($this->getVariable('access_token_uri') && ($client_id = $this->getVariable('client_id')) != NULL && ($client_secret = $this->getVariable('client_secret')) != NULL)
-        {
-            $ret = $this->makeRequest(
-                $this->getVariable('access_token_uri'),
-                'POST',
-                array(
-                'grant_type' => 'password',
-                'client_id' => $client_id,
-                'client_secret' => $client_secret,
-                'username' => $username,
-                'password' => $password,
-                'scope' => $scope,
-                )
-            );
-            $this->setTokens($ret);
-            return $ret;
-        }
-        else
-            throw new NAInternalErrorType("missing args for getting password grant");
-    }
-
     /**
-    * Get access token from OAuth2.0 token endpoint with basic user
-    * credentials.
-    *
-    * This function will only be activated if both username and password
-    * are setup correctly.
-    *
-    * @param $username
-    *   Username to be check with.
-    * @param $password
-    *   Password to be check with.
+    * Get access token from OAuth2.0 token endpoint with the stored refresh token.
     *
     * @return
     *   A valid OAuth2.0 JSON decoded access token in associative array
