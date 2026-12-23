@@ -13409,3 +13409,9 @@ msgid "%s station."
 msgid_plural "%s stations."
 msgstr[0] "%s station."
 msgstr[1] "%s stations."
+
+msgid "Weather stations"
+msgstr "Stations météo"
+
+msgid "Weather data"
+msgstr "Données météo"
