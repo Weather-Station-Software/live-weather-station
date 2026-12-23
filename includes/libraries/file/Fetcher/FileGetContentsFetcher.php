@@ -21,7 +21,7 @@ class FileGetContentsFetcher implements FetcherInterface
      *
      * Only three kinds of locators are accepted: plain local paths (no scheme), ftp:// / ftps:// urls and
      * http:// / https:// urls. Every other stream wrapper (php://, phar://, data:, file://, glob://, expect://...)
-     * is rejected, as well as NUL bytes and '..' path segments (except in a local path resolving inside the WordPress tree).
+     * is rejected, as well as NUL bytes and '..' path segments in a url. A local path must be inside an allowed folder.
      *
      * @param string $url The locator to check.
      * @return string 'local', 'ftp' or 'http'.
@@ -59,32 +59,104 @@ class FileGetContentsFetcher implements FetcherInterface
                     throw new \Exception('Unsupported resource type', 12);
             }
         }
-        if ($has_dots) {
-            // A local path with '..' segments is accepted only if it resolves inside the WordPress tree.
-            $real = @realpath($url);
-            $ok = false;
-            if ($real !== false) {
-                foreach (array(ABSPATH, WP_CONTENT_DIR) as $base) {
-                    $base = @realpath($base);
-                    if ($base !== false && strpos($real . DIRECTORY_SEPARATOR, rtrim($base, '\\/') . DIRECTORY_SEPARATOR) === 0) {
-                        $ok = true;
-                    }
-                }
-            }
-            if (!$ok) {
-                throw new \Exception('Invalid resource', 12);
-            }
+        if ($has_dots && @realpath($url) === false) {
+            throw new \Exception('Invalid resource', 12);
         }
+        self::check_local_path($url);
         return 'local';
     }
 
     /**
-     * Refuses a url whose host is a link-local address (169.254.0.0/16, fe80::/10), where cloud metadata services live.
+     * The folders a local file may be read from.
+     *
+     * @return array The real paths of the folders.
+     */
+    public static function allowed_folders(){
+        $folders = array(ABSPATH, WP_CONTENT_DIR);
+        if (function_exists('wp_upload_dir')) {
+            $upload = wp_upload_dir(null, false);
+            if (is_array($upload) && !empty($upload['basedir'])) {
+                $folders[] = $upload['basedir'];
+            }
+        }
+        /**
+         * Filters the folders where the plugin may read the file of a station.
+         *
+         * @since 4.0.0
+         * @param array $folders Absolute paths of the folders.
+         */
+        $folders = (array)apply_filters('live_weather_station_file_allowed_folders', $folders);
+        $result = array();
+        foreach ($folders as $folder) {
+            $real = is_string($folder) ? @realpath($folder) : false;
+            if ($real !== false) {
+                $result[] = rtrim($real, '\\/') . DIRECTORY_SEPARATOR;
+            }
+        }
+        return array_unique($result);
+    }
+
+    /**
+     * Refuses a local path outside the allowed folders, and a local path set by a user who is not a network admin.
+     *
+     * A path that does not exist yet is checked through its folder, so that the test of a station still says the file is missing.
+     *
+     * @param string $path The local path.
+     * @throws \Exception If the path is not allowed.
+     */
+    private static function check_local_path($path){
+        if (function_exists('is_multisite') && is_multisite() && function_exists('is_user_logged_in') && is_user_logged_in() && !is_super_admin()) {
+            throw new \Exception('Unable to access file (a local file can only be set by the network administrator)', 12);
+        }
+        $real = @realpath($path);
+        if ($real === false) {
+            $dir = @realpath(dirname($path));
+            $real = ($dir === false) ? false : rtrim($dir, '\\/') . DIRECTORY_SEPARATOR . basename($path);
+        }
+        if ($real !== false) {
+            foreach (self::allowed_folders() as $base) {
+                if (strpos($real, $base) === 0) {
+                    return;
+                }
+            }
+        }
+        throw new \Exception('Unable to access file (the file must be in the WordPress folder, for example in wp-content/uploads)', 12);
+    }
+
+    /**
+     * Tells if an IP address is one of the cloud metadata services or link-local (169.254.0.0/16, fe80::/10).
      *
      * Private and loopback addresses are deliberately accepted: stations are often on a LAN or on the same server.
      *
+     * @param string $ip The address.
+     * @return bool True if the address must be refused.
+     */
+    public static function is_forbidden_ip($ip){
+        $packed = @inet_pton(trim((string)$ip, '[]'));
+        if ($packed === false) {
+            return true;
+        }
+        // An IPv6 address that maps or embeds an IPv4 address (::ffff:a.b.c.d, ::a.b.c.d) is checked as IPv4.
+        if (strlen($packed) === 16 && (substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff" || substr($packed, 0, 12) === str_repeat("\0", 12))) {
+            $packed = substr($packed, 12);
+        }
+        if (strlen($packed) === 4) {
+            $ip4 = inet_ntop($packed);
+            return (strpos($ip4, '169.254.') === 0 || $ip4 === '100.100.100.200' || $ip4 === '0.0.0.0');
+        }
+        $first = ord($packed[0]);
+        $second = ord($packed[1]);
+        if ($first === 0xfe && ($second & 0xc0) === 0x80) {
+            return true;
+        }
+        return (inet_ntop($packed) === 'fd00:ec2::254');
+    }
+
+    /**
+     * Refuses a url whose host is, or resolves to, a forbidden address (see is_forbidden_ip()).
+     *
      * @param string $url The url to check.
-     * @throws \Exception If the host is link-local.
+     * @throws \Exception If the host is forbidden.
      */
     private static function reject_link_local($url){
         $host = wp_parse_url(preg_replace('#^(\w+://)[^/\s@]*@#', '$1', $url), PHP_URL_HOST);
@@ -96,17 +168,69 @@ class FileGetContentsFetcher implements FetcherInterface
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $ips[] = $host;
         }
-        elseif (function_exists('gethostbynamel')) {
-            $list = @gethostbynamel($host);
-            if (is_array($list)) {
-                $ips = $list;
+        else {
+            if (function_exists('gethostbynamel')) {
+                $list = @gethostbynamel($host);
+                if (is_array($list)) {
+                    $ips = $list;
+                }
+            }
+            if (function_exists('dns_get_record')) {
+                $records = @dns_get_record($host, DNS_AAAA);
+                if (is_array($records)) {
+                    foreach ($records as $record) {
+                        if (isset($record['ipv6'])) {
+                            $ips[] = $record['ipv6'];
+                        }
+                    }
+                }
             }
         }
         foreach ($ips as $ip) {
-            if (strpos($ip, '169.254.') === 0 || preg_match('/^fe[89ab][0-9a-f]:/i', $ip)) {
+            if (self::is_forbidden_ip($ip)) {
                 throw new \Exception('Invalid resource', 12);
             }
         }
+    }
+
+    /**
+     * Get an http(s) url, following at most 3 redirections, each one validated again.
+     *
+     * @param string $url The url, already validated.
+     * @param array $args The arguments of wp_remote_get().
+     * @return array|\WP_Error The response.
+     */
+    public static function http_get($url, $args){
+        $args['redirection'] = 0;
+        for ($hop = 0; $hop <= 3; $hop++) {
+            $response = wp_remote_get($url, $args);
+            if (is_wp_error($response)) {
+                return $response;
+            }
+            $code = (int)wp_remote_retrieve_response_code($response);
+            $location = wp_remote_retrieve_header($response, 'location');
+            if ($code < 300 || $code > 399 || !is_string($location) || $location === '') {
+                return $response;
+            }
+            if ($hop === 3) {
+                break;
+            }
+            $next = \WP_Http::make_absolute_url($location, $url);
+            try {
+                if (self::validate($next) !== 'http') {
+                    throw new \Exception('Invalid resource', 12);
+                }
+            }
+            catch (\Exception $e) {
+                return new \WP_Error('http_request_failed', 'redirection to a forbidden address');
+            }
+            // The credentials are not sent to another host.
+            if (wp_parse_url($next, PHP_URL_HOST) !== wp_parse_url($url, PHP_URL_HOST)) {
+                unset($args['headers']['Authorization']);
+            }
+            $url = $next;
+        }
+        return new \WP_Error('http_request_failed', 'too many redirections');
     }
 
     /**
@@ -135,11 +259,10 @@ class FileGetContentsFetcher implements FetcherInterface
             $timeout = (int)get_option('live_weather_station_collection_http_timeout');
             $prepared = self::prepare_http($url);
             $url = $prepared[0];
-            $response = wp_remote_get($url, array(
+            $response = self::http_get($url, array(
                 'headers' => $prepared[1],
                 'user-agent' => defined('LIVE_WEATHER_STATION_PLUGIN_AGENT') ? LIVE_WEATHER_STATION_PLUGIN_AGENT : 'WeatherStation',
                 'timeout' => ($timeout > 0 ? max(5, min(120, $timeout)) : 10),
-                'redirection' => 3,
                 'limit_response_size' => self::MAX_SIZE,
             ));
             if (is_wp_error($response)) {

@@ -20,5 +20,14 @@ tests_add_filter(
 		require dirname( __DIR__ ) . '/live-weather-station.php';
 	}
 );
+// The fixtures are read as local station files: their folder is outside the WordPress tree of the tests.
+tests_add_filter(
+	'live_weather_station_file_allowed_folders',
+	static function ( $folders ) {
+		$folders[] = __DIR__ . '/fixtures';
+		$folders[] = sys_get_temp_dir(); // Files written by the tests.
+		return $folders;
+	}
+);
 require $lws_tests_dir . '/includes/bootstrap.php';
 require __DIR__ . '/HttpFixtures.php';

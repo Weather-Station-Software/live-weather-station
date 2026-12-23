@@ -18,7 +18,6 @@ class WPFetcher implements FetcherInterface
             'user-agent' => LIVE_WEATHER_STATION_PLUGIN_AGENT,
             'timeout' => ((int)get_option('live_weather_station_collection_http_timeout') > 0 ? max(5, min(120, (int)get_option('live_weather_station_collection_http_timeout'))) : 10),
             'blocking'    => true,
-            'redirection' => 3,
             'limit_response_size' => 2097152,
         );
         // Not wp_safe_remote_get(): stations may live on a LAN.
@@ -28,7 +27,8 @@ class WPFetcher implements FetcherInterface
         if (!empty($prepared[1])) {
             $args['headers'] = $prepared[1];
         }
-        $response = wp_remote_get($url, $args);
+        // Every redirection is validated again, like the url itself.
+        $response = FileGetContentsFetcher::http_get($url, $args);
         if (is_wp_error($response)) {
             $code = wp_remote_retrieve_response_code($response);
             $message = $response->get_error_message();

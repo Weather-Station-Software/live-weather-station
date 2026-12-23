@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T13:46:15+00:00\n"
+"POT-Creation-Date: 2026-12-23T18:01:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: live-weather-station\n"
@@ -4074,13 +4074,13 @@ msgstr ""
 
 #: admin/SystemPluginAdmin.php:3017
 #: admin/SystemPluginAdmin.php:3810
-#: admin/SystemPluginAdmin.php:3884
+#: admin/SystemPluginAdmin.php:3918
 msgid "You do not have sufficient permissions to manage connections."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3056
 #: admin/SystemPluginAdmin.php:3861
-#: admin/SystemPluginAdmin.php:3924
+#: admin/SystemPluginAdmin.php:3964
 msgid "Unknown service."
 msgstr ""
 
@@ -4101,21 +4101,21 @@ msgstr ""
 
 #. translators: 1: name of the plugin, 2: name of the service
 #: admin/SystemPluginAdmin.php:3150
-#: admin/SystemPluginAdmin.php:3957
+#: admin/SystemPluginAdmin.php:3997
 #, php-format
 msgid "%1$s is now connected to %2$s."
 msgstr ""
 
 #. translators: 1: name of the plugin, 2: name of the service
 #: admin/SystemPluginAdmin.php:3156
-#: admin/SystemPluginAdmin.php:3962
+#: admin/SystemPluginAdmin.php:4002
 #, php-format
 msgid "Unable to connect %1$s to %2$s. Please try again."
 msgstr ""
 
 #. translators: %s: error message returned by the service
 #: admin/SystemPluginAdmin.php:3158
-#: admin/SystemPluginAdmin.php:3964
+#: admin/SystemPluginAdmin.php:4004
 #, php-format
 msgid "The error message is \"%s\"."
 msgstr ""
@@ -4245,85 +4245,85 @@ msgstr ""
 msgid "The client id and the client secret of your Netatmo application are required."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3898
+#: admin/SystemPluginAdmin.php:3938
 msgid "The authorization is not valid or has expired. Please, start again."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3903
+#: admin/SystemPluginAdmin.php:3943
 msgid "Netatmo did not grant the access."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:4186
-#: admin/SystemPluginAdmin.php:4256
-#: admin/SystemPluginAdmin.php:4314
-#: admin/SystemPluginAdmin.php:4491
-#: admin/SystemPluginAdmin.php:4493
-#: admin/SystemPluginAdmin.php:4652
-#: admin/SystemPluginAdmin.php:4792
-#: admin/SystemPluginAdmin.php:4923
-#: admin/SystemPluginAdmin.php:5071
-#: admin/SystemPluginAdmin.php:5219
-#: admin/SystemPluginAdmin.php:5359
+#: admin/SystemPluginAdmin.php:4226
+#: admin/SystemPluginAdmin.php:4296
+#: admin/SystemPluginAdmin.php:4354
+#: admin/SystemPluginAdmin.php:4531
+#: admin/SystemPluginAdmin.php:4533
+#: admin/SystemPluginAdmin.php:4692
+#: admin/SystemPluginAdmin.php:4832
+#: admin/SystemPluginAdmin.php:4963
+#: admin/SystemPluginAdmin.php:5111
+#: admin/SystemPluginAdmin.php:5259
+#: admin/SystemPluginAdmin.php:5399
 msgid "You do not have sufficient permissions to add stations."
 msgstr ""
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4215
-#: admin/SystemPluginAdmin.php:4278
-#: admin/SystemPluginAdmin.php:4388
-#: admin/SystemPluginAdmin.php:4592
-#: admin/SystemPluginAdmin.php:4731
-#: admin/SystemPluginAdmin.php:4862
-#: admin/SystemPluginAdmin.php:5010
-#: admin/SystemPluginAdmin.php:5158
-#: admin/SystemPluginAdmin.php:5298
-#: admin/SystemPluginAdmin.php:5456
+#: admin/SystemPluginAdmin.php:4255
+#: admin/SystemPluginAdmin.php:4318
+#: admin/SystemPluginAdmin.php:4428
+#: admin/SystemPluginAdmin.php:4632
+#: admin/SystemPluginAdmin.php:4771
+#: admin/SystemPluginAdmin.php:4902
+#: admin/SystemPluginAdmin.php:5050
+#: admin/SystemPluginAdmin.php:5198
+#: admin/SystemPluginAdmin.php:5338
+#: admin/SystemPluginAdmin.php:5497
 #, php-format
 msgid "The station %s has been correctly added."
 msgstr ""
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4227
-#: admin/SystemPluginAdmin.php:4234
-#: admin/SystemPluginAdmin.php:4285
-#: admin/SystemPluginAdmin.php:4292
-#: admin/SystemPluginAdmin.php:4404
-#: admin/SystemPluginAdmin.php:4422
+#: admin/SystemPluginAdmin.php:4267
+#: admin/SystemPluginAdmin.php:4274
+#: admin/SystemPluginAdmin.php:4325
+#: admin/SystemPluginAdmin.php:4332
+#: admin/SystemPluginAdmin.php:4444
 #: admin/SystemPluginAdmin.php:4462
-#: admin/SystemPluginAdmin.php:4610
-#: admin/SystemPluginAdmin.php:4627
-#: admin/SystemPluginAdmin.php:4749
-#: admin/SystemPluginAdmin.php:4766
-#: admin/SystemPluginAdmin.php:4880
-#: admin/SystemPluginAdmin.php:4897
-#: admin/SystemPluginAdmin.php:5028
-#: admin/SystemPluginAdmin.php:5045
-#: admin/SystemPluginAdmin.php:5176
-#: admin/SystemPluginAdmin.php:5193
-#: admin/SystemPluginAdmin.php:5316
-#: admin/SystemPluginAdmin.php:5333
-#: admin/SystemPluginAdmin.php:5474
-#: admin/SystemPluginAdmin.php:5491
+#: admin/SystemPluginAdmin.php:4502
+#: admin/SystemPluginAdmin.php:4650
+#: admin/SystemPluginAdmin.php:4667
+#: admin/SystemPluginAdmin.php:4789
+#: admin/SystemPluginAdmin.php:4806
+#: admin/SystemPluginAdmin.php:4920
+#: admin/SystemPluginAdmin.php:4937
+#: admin/SystemPluginAdmin.php:5068
+#: admin/SystemPluginAdmin.php:5085
+#: admin/SystemPluginAdmin.php:5216
+#: admin/SystemPluginAdmin.php:5233
+#: admin/SystemPluginAdmin.php:5356
+#: admin/SystemPluginAdmin.php:5373
+#: admin/SystemPluginAdmin.php:5515
+#: admin/SystemPluginAdmin.php:5532
 #, php-format
 msgid "Unable to add the station %s."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:4242
-#: admin/SystemPluginAdmin.php:4300
-#: admin/SystemPluginAdmin.php:4433
+#: admin/SystemPluginAdmin.php:4282
+#: admin/SystemPluginAdmin.php:4340
+#: admin/SystemPluginAdmin.php:4473
 msgid "No station to add."
 msgstr ""
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4384
-#: admin/SystemPluginAdmin.php:4588
-#: admin/SystemPluginAdmin.php:4727
-#: admin/SystemPluginAdmin.php:4858
-#: admin/SystemPluginAdmin.php:5006
-#: admin/SystemPluginAdmin.php:5154
-#: admin/SystemPluginAdmin.php:5294
-#: admin/SystemPluginAdmin.php:5452
+#: admin/SystemPluginAdmin.php:4424
+#: admin/SystemPluginAdmin.php:4628
+#: admin/SystemPluginAdmin.php:4767
+#: admin/SystemPluginAdmin.php:4898
+#: admin/SystemPluginAdmin.php:5046
+#: admin/SystemPluginAdmin.php:5194
+#: admin/SystemPluginAdmin.php:5334
+#: admin/SystemPluginAdmin.php:5493
 #: includes/classes/StationHelper.php:578
 #, php-format
 msgid "The station %s has been correctly updated."
@@ -4331,35 +4331,35 @@ msgstr ""
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4398
-#: admin/SystemPluginAdmin.php:4417
-#: admin/SystemPluginAdmin.php:4467
-#: admin/SystemPluginAdmin.php:4604
-#: admin/SystemPluginAdmin.php:4622
-#: admin/SystemPluginAdmin.php:4743
-#: admin/SystemPluginAdmin.php:4761
-#: admin/SystemPluginAdmin.php:4874
-#: admin/SystemPluginAdmin.php:4892
-#: admin/SystemPluginAdmin.php:5022
-#: admin/SystemPluginAdmin.php:5040
-#: admin/SystemPluginAdmin.php:5170
-#: admin/SystemPluginAdmin.php:5188
-#: admin/SystemPluginAdmin.php:5310
-#: admin/SystemPluginAdmin.php:5328
-#: admin/SystemPluginAdmin.php:5468
-#: admin/SystemPluginAdmin.php:5486
+#: admin/SystemPluginAdmin.php:4438
+#: admin/SystemPluginAdmin.php:4457
+#: admin/SystemPluginAdmin.php:4507
+#: admin/SystemPluginAdmin.php:4644
+#: admin/SystemPluginAdmin.php:4662
+#: admin/SystemPluginAdmin.php:4783
+#: admin/SystemPluginAdmin.php:4801
+#: admin/SystemPluginAdmin.php:4914
+#: admin/SystemPluginAdmin.php:4932
+#: admin/SystemPluginAdmin.php:5062
+#: admin/SystemPluginAdmin.php:5080
+#: admin/SystemPluginAdmin.php:5210
+#: admin/SystemPluginAdmin.php:5228
+#: admin/SystemPluginAdmin.php:5350
+#: admin/SystemPluginAdmin.php:5368
+#: admin/SystemPluginAdmin.php:5509
+#: admin/SystemPluginAdmin.php:5527
 #: includes/classes/StationHelper.php:593
 #, php-format
 msgid "Unable to update the station %s."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:5272
-#: admin/SystemPluginAdmin.php:5413
+#: admin/SystemPluginAdmin.php:5312
+#: admin/SystemPluginAdmin.php:5454
 msgid "no name"
 msgstr ""
 
 #. translators: %s: name of the PHP constant
-#: functions.php:1060
+#: functions.php:1107
 #, php-format
 msgid "Defined in wp-config.php (%s): change it in that file."
 msgstr ""
@@ -6455,6 +6455,14 @@ msgstr ""
 #: includes/libraries/file/FileClient.php:183
 #, php-format
 msgid "Wrong separator: the fields are separated by a %1$s, but a %2$s is expected."
+msgstr ""
+
+#: includes/libraries/file/FileClient.php:199
+msgid "an empty value"
+msgstr ""
+
+#: includes/libraries/file/FileClient.php:199
+msgid "a text value"
 msgstr ""
 
 #: includes/libraries/misc/SeasonCalculator.php:83

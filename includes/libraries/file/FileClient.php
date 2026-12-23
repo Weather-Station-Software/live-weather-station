@@ -191,10 +191,11 @@ class FileClient
      * @since 4.0.0
      */
     public static function quote_value($value) {
-        $value = sanitize_text_field((string)$value);
-        if (strlen($value) > 20) {
-            $value = substr($value, 0, 20) . '…';
+        $value = trim((string)$value);
+        // Only a short value made of digits and signs is quoted: the content of a file is never copied into a message.
+        if (preg_match('/^[0-9.,:+\-\/ ]{1,12}$/', $value)) {
+            return '"' . $value . '"';
         }
-        return '"' . $value . '"';
+        return ($value === '') ? __('an empty value', 'live-weather-station') : __('a text value', 'live-weather-station');
     }
 }
