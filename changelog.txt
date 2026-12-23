@@ -1,6 +1,7 @@
 #4.0.0 / not released yet
 * Improvement: widgets have a style setting: Modern (default for new widgets) is a refreshed flat look (thin separators, system font, rounder corners), while Classic gradient and Classic flat keep the former look, kept by every widget saved before.
 * Improvement: the texts of the widgets are at least 12 px high (subtitles and units were between 7 and 10 px).
+* Improvement: in a narrow sidebar (less than 240 px), widget lines keep their value, icon and unit side by side instead of wrapping, despite the larger texts.
 * Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in 4.1.0.
 * Bug fix: the Windy logo is no longer cut on the Windy maps.
 * Bug fix: a refused Ambient application key no longer erases the key which was working.
