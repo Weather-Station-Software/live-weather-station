@@ -132,6 +132,7 @@
 * Improvement: updates are supported from version 3.8.0 (older sites go through a 3.8.x release first), the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success.
 * Bug fix: the options of the beta versions are cleaned at update, the options are verified only when the version changes instead of at every page load, and the auto-update preference of one site no longer applies to a whole multisite network.
 * Improvement: uninstalling the plugin also deletes its folder in uploads, unless "keep tables" is checked.
+* Improvement: the watchdog no longer writes two rows in the options table for every task at each run (every three minutes) when the task is already scheduled, and the generic lock retries once when it cannot be taken back.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

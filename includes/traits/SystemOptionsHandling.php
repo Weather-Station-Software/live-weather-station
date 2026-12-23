@@ -157,7 +157,7 @@ trait Handling {
         'live_weather_station_ygraph_cache' => 'bool', 'live_weather_station_cgraph_cache' => 'bool', 'live_weather_station_purge_cache' => 'bool',
         'live_weather_station_redirect_internal_links' => 'bool', 'live_weather_station_redirect_external_links' => 'bool',
         'live_weather_station_time_shift_threshold' => 'int', 'live_weather_station_auto_manage_netatmo' => 'bool', 'live_weather_station_auto_manage_bloomsky' => 'bool',
-        'live_weather_station_auto_manage_ambient' => 'bool', 'live_weather_station_overload_hc' => 'bool', 'live_weather_station_show_technical' => 'bool',
+        'live_weather_station_overload_hc' => 'bool', 'live_weather_station_show_technical' => 'bool',
         'live_weather_station_show_analytics' => 'bool', 'live_weather_station_show_tasks' => 'bool', 
         'live_weather_station_cron_speed' => 'int', 'live_weather_station_show_update' => 'bool',
         'live_weather_station_keep_tables' => 'bool', 'live_weather_station_ajax_widget' => 'bool', 'live_weather_station_collection_http_timeout' => 'int', 'live_weather_station_rate_limit_public' => 'int', 'live_weather_station_rate_limit_feed' => 'int', 'live_weather_station_cache_budget' => 'int', 'live_weather_station_cache_budget_text' => 'int', 'live_weather_station_late_collection_minutes' => 'int',
