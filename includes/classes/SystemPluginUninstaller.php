@@ -43,10 +43,39 @@ class Uninstaller {
         // Stop the scheduler first, then drop tables BEFORE deleting options: drop_tables() reads the
         // 'keep_tables' option to know if the historical tables must be kept.
         Watchdog::stop();
+        $keep = (bool)get_option('live_weather_station_keep_tables', true);
         self::drop_tables();
+        if (!$keep) {
+            self::delete_uploads_dir();
+        }
         self::delete_options();
         self::clean_all_usermeta();
         self::delete_widgets_and_transients();
+    }
+
+    /**
+     * Delete the folder of the plugin in the uploads folder (exports, imports and translation files) of the current site.
+     *
+     * @return boolean True if the folder is gone (or never existed), false otherwise.
+     * @since 4.0.0
+     */
+    protected static function delete_uploads_dir() {
+        $upload = wp_upload_dir(null, false);
+        if (!empty($upload['error']) || empty($upload['basedir'])) {
+            return false;
+        }
+        $dir = trailingslashit($upload['basedir']) . LIVE_WEATHER_STATION_PLUGIN_SLUG;
+        if (!is_dir($dir)) {
+            return true;
+        }
+        // Never follow a link out of the uploads folder.
+        if (is_link($dir)) {
+            return false;
+        }
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php';
+        $fs = new \WP_Filesystem_Direct(null);
+        return (bool)$fs->delete($dir, true);
     }
 
     /**

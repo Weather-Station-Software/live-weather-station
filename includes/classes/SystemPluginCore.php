@@ -289,25 +289,26 @@ class Core {
 	 */
 	private function check_and_perform_update() {
         $old_version = '-';
-        $option_overwrite = false;
 		if (get_option('live_weather_station_version')) {
             $old_version = get_option('live_weather_station_version');
-            $option_overwrite = ($old_version[0] == '1' || $old_version[0] == '2');
         }
-        if ($option_overwrite) {
-            self::reset_options();
+        if ($old_version == LIVE_WEATHER_STATION_VERSION) {
+            // Nothing to migrate and no option to complete: the options are only verified when the stored version changes.
+            return;
         }
-        else {
-            self::verify_options();
-        }
-        if ($old_version != LIVE_WEATHER_STATION_VERSION && $old_version != '-') {
+        self::verify_options();
+        if ($old_version != '-') {
             // Lock so that two concurrent requests do not run the migration twice (an expired lock is taken over).
             if (live_weather_station_acquire_lock('live_weather_station_update_lock', 600)) {
                 try {
-                    Updater::update(get_option('live_weather_station_version'), $option_overwrite);
+                    // A migration already running elsewhere does nothing: the version is kept so that it is retried.
+                    $done = Updater::update($old_version);
                 }
                 finally {
                     delete_option('live_weather_station_update_lock');
+                }
+                if (!$done) {
+                    return;
                 }
             }
             else {

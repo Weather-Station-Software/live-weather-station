@@ -1415,16 +1415,6 @@ trait Handling {
     }
 
     /**
-     * Reset all options of the plugin.
-     *
-     * @since 1.0.0
-     */
-    protected static function reset_options() {
-        self::delete_options();
-        self::init_options();
-    }
-
-    /**
      * Get all options of the plugin - for backup purpose.
      * Only the options known by the plugin are exported. Credentials (API keys, tokens) and connection states are excluded by default.
      *

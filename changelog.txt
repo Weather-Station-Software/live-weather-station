@@ -129,6 +129,9 @@
 * Bug fix: the Site Health report showed 0 as the retention of the history whatever the setting.
 * Improvement: each site can enter the application key of its own Ambient application next to its API key (kept secret, never exported); the connection screens of Netatmo and Ambient now say that the keys shipped with the plugin are a shared demo, limited and without promise, and invite to create your own.
 * Bug fix: the BloomSky connection box (a service stopped in 2022) is no longer shown in the services settings, except to disconnect an account which is still stored; BloomSky is no longer listed as a supported device in the readme.
+* Improvement: updates are supported from version 3.8.0 (older sites go through a 3.8.x release first), the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success.
+* Bug fix: the options of the beta versions are cleaned at update, the options are verified only when the version changes instead of at every page load, and the auto-update preference of one site no longer applies to a whole multisite network.
+* Improvement: uninstalling the plugin also deletes its folder in uploads, unless "keep tables" is checked.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x
