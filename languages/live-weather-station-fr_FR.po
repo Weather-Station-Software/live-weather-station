@@ -13415,3 +13415,33 @@ msgstr "Stations météo"
 
 msgid "Weather data"
 msgstr "Données météo"
+
+msgid "The news of the project are read from its public feed, on weather.station.software. Nothing is requested until you agree."
+msgstr "Les actualités du projet sont lues dans son flux public, sur weather.station.software. Rien n’est demandé tant que vous n’avez pas donné votre accord."
+
+msgid "Show the project news (reads the feed of weather.station.software)"
+msgstr "Afficher les actualités du projet (lit le flux de weather.station.software)"
+
+msgid "An administrator of the site can allow it."
+msgstr "Un administrateur du site peut l’autoriser."
+
+msgid "Stop reading the news feed"
+msgstr "Ne plus lire le flux d’actualités"
+
+msgid "When you click Subscribe, the address is sent to Mailchimp."
+msgstr "Quand vous cliquez sur « S’abonner », l’adresse est envoyée à Mailchimp."
+
+msgid "Mailchimp privacy policy"
+msgstr "Politique de confidentialité de Mailchimp"
+
+msgid "This map uses OpenStreetMap because no %1$s API key is set. Enter your key in %2$s to use %1$s."
+msgstr "Cette carte utilise OpenStreetMap car aucune clé d’API %1$s n’est enregistrée. Saisissez votre clé dans %2$s pour utiliser %1$s."
+
+msgid "Settings > Services"
+msgstr "Réglages > Services"
+
+msgid "Unable to activate data sharing for the station %s."
+msgstr "Impossible d’activer le partage des données de la station %s."
+
+msgid "the key could not be tested because the Ambient servers did not answer, please try again later"
+msgstr "la clé n’a pas pu être testée car les serveurs d’Ambient n’ont pas répondu, veuillez réessayer plus tard"
