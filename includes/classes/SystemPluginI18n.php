@@ -14,6 +14,7 @@ namespace WeatherStation\System\Plugin;
  */
 
 use WeatherStation\System\I18N\Handling as Intl;
+use WeatherStation\System\Schedules\Watchdog;
 
 class I18n {
 
@@ -63,8 +64,13 @@ class I18n {
             remove_filter('override_load_textdomain', array($this, 'load_local_textdomain_mofile'));
             $file = Intl::get_current_mo_file();
             if (!file_exists($file)) {
-                $i18n = new Intl();
-                $i18n->cron_run();
+                // The file is downloaded by the scheduled task, never while a page is loading: until it is there,
+                // the translation which would have been loaded anyway is used.
+                add_filter('override_load_textdomain', array($this, 'load_local_textdomain_mofile'), 10, 2);
+                if (!wp_next_scheduled(Watchdog::$translation_update_name)) {
+                    wp_schedule_single_event(time() + 30, Watchdog::$translation_update_name);
+                }
+                return $override;
             }
             //error_log('USE PARTIAL TRANSLATION');
             return load_textdomain($domain, $file);
