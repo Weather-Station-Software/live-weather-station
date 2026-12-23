@@ -134,6 +134,12 @@
 * Improvement: the windrose no longer loads the d3 v3 library, it only needs d3 v4.
 * Bug fix: the LCD control keeps refreshing when its first request fails, and the Solar widget sunshine padding moves to the stylesheet.
 * Improvement: the readme lists the front-end libraries shipped with the plugin and their versions.
+||||||| 493e71a
+* Improvement: the news box of the dashboard reads the feed of the project only after an administrator agrees, and can be switched off again.
+* Improvement: the newsletter box says that the address is sent to Mailchimp, with a link to its privacy policy.
+* Bug fix: a Mapbox, MapTiler or Thunderforest map without API key now uses OpenStreetMap tiles instead of failing, and tells the administrator why.
+* Bug fix: an Ambient key which could not be tested is refused, a failed data sharing is reported once, and Netatmo failures are logged once.
+* Improvement: removed dead code, plus small admin fixes (page title, link fields, buttons instead of empty links, hidden decorative icons, https help link).
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

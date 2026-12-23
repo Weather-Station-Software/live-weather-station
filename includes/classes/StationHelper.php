@@ -547,7 +547,11 @@ class Handling {
                                         Logger::error($this->service, $service_name, $station['station_id'], $station['station_name'], null, null, null, 'Unable to share data with this service: ' . $result);
                                     }
                                 } catch (\Exception $ex) {
-                                    //error_log(LIVE_WEATHER_STATION_PLUGIN_NAME . ' / ' . LIVE_WEATHER_STATION_VERSION . ' / ' . get_class() . ' / ' . get_class($this) . ' / Error code: ' . $ex->getCode() . ' / Error message: ' . $ex->getMessage());
+                                    $save = false;
+                                    /* translators: %s: station name */
+                                    $message = __('Unable to activate data sharing for the station %s.', 'live-weather-station');
+                                    add_settings_error('lws_nonce_error', 403, sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>'), 'error');
+                                    Logger::error($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Unable to share data: ' . $ex->getMessage());
                                 }
                             }
                             if ($update) {
@@ -559,13 +563,8 @@ class Handling {
                                         add_settings_error('lws_nonce_success', 200, $message, 'updated');
                                         Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Station updated.');
                                         Framework::apply_configuration();
-                                    } else {
-                                        /* translators: %s: station name */
-                                        $message = __('Unable to update the station %s.', 'live-weather-station');
-                                        $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
-                                        add_settings_error('lws_nonce_error', 403, $message, 'error');
-                                        Logger::error($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Unable to update the station.');
                                     }
+                                    // When neither $save nor $reset is true, the sharing was refused and the error has already been reported above: no second notice.
                                 } else {
                                     /* translators: %s: station name */
                                     $message = __('Unable to update the station %s.', 'live-weather-station');

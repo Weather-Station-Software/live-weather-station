@@ -28,7 +28,9 @@ $email = get_option('admin_email');
         <input required id="lws-subscribe-email" name="email" type="email" value="<?php echo esc_attr($email);?>" style="width:70%">&nbsp;&nbsp;&nbsp;&nbsp;
         <input type="submit" name="subscribe-submit" id="subscribe-submit" class="button" value="<?php esc_attr_e('Subscribe', 'live-weather-station');?>">
     </p>
-    <p>
-        <i><?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Your email address is sacred. It will not be sold or ceded. It will only be used, via MailChimp services, to send you news from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) );?></i>
+    <p class="description">
+        <?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Your email address is sacred. It will not be sold or ceded. It will only be used, via MailChimp services, to send you news from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) );?>
+        <?php esc_html_e('When you click Subscribe, the address is sent to Mailchimp.', 'live-weather-station'); ?>
+        <a href="https://www.intuit.com/privacy/statement/" rel="noopener noreferrer"><?php esc_html_e('Mailchimp privacy policy', 'live-weather-station'); ?></a>
     </p>
 </form>

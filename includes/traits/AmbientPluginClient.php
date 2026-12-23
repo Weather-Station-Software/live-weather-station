@@ -44,6 +44,13 @@ trait Client {
             $this->last_ambient_error = __('the request quota of the service is reached, please try again later', 'live-weather-station');
             return false;
         }
+        if ($apikey !== '' && $this->last_ambient_error == '' && $this->last_ambient_warning !== null) {
+            // The servers did not answer (timeout, server error): the key has not been tested, so it is not accepted.
+            $this->last_ambient_error = __('the key could not be tested because the Ambient servers did not answer, please try again later', 'live-weather-station');
+            update_option('live_weather_station_ambient_key', '');
+            update_option('live_weather_station_ambient_connected', 0);
+            return false;
+        }
         // An empty key is never a valid connection.
         if ($apikey !== '' && $this->last_ambient_error == '') {
             update_option('live_weather_station_ambient_key', $apikey);
@@ -69,6 +76,7 @@ trait Client {
     public function get_measurements($store=true, $apikey=false) {
         $currentkey = get_option('live_weather_station_ambient_key');
         $this->last_ambient_error = '';
+        $this->last_ambient_warning = null;
         $this->ambient_refused = false;
         $this->ambient_measurements = array();
         if ($currentkey != '' || $apikey) {

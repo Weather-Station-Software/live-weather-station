@@ -15,16 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
 $boxes = '';
-$d = '<i style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-chevron-circle-down fa-fw"></i>&nbsp;';
-$c = '<i style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-chevron-circle-up fa-fw"></i>&nbsp;';
-$t = '<i style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-trash fa-fw"></i>&nbsp;';
+$d = '<i aria-hidden="true" style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-chevron-circle-down fa-fw"></i>&nbsp;';
+$c = '<i aria-hidden="true" style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-chevron-circle-up fa-fw"></i>&nbsp;';
+$t = '<i aria-hidden="true" style="font-size:80%" class="' . LIVE_WEATHER_STATION_FAS . ' fa-trash fa-fw"></i>&nbsp;';
 foreach (Notifier::get() as $notification) {
     $id = (int)$notification['id'];
     $level = Guard::token($notification['level'], 'info');
     $url = '';
-    $delete = '<a onclick="jQuery.post( ajaxurl, {action: \'delete_notification\',nonce: \'' . esc_js(wp_create_nonce('lws-delete-notification')) . '\',id: ' . $id . '});jQuery(\'#notification-' . $id . '\').animate({opacity: 0}, 500, function() {jQuery(\'#notification-' . $id . '\').hide();var i = parseInt(jQuery(\'.lws-notification .plugin-count\').html(),10)-1;if (i>0){jQuery(\'.lws-notification .plugin-count\').html(i.toString())}else{jQuery(\'.lws-notification\').hide()}});return false;" href="">' . $t . esc_html__('delete', 'live-weather-station') . '</a>';
-    $expand = '<span id="ex-' . $id . '"><a onclick="jQuery(\'#dx-' . $id . '\').show();jQuery(\'#ex-' . $id . '\').hide();jQuery(\'#co-' . $id . '\').show();return false;" style="cursor:pointer">' . $d . esc_html__('expand', 'live-weather-station') . '</a></span>';
-    $collapse = '<span id="co-' . $id . '" style="display:none;"><a onclick="jQuery(\'#dx-' . $id . '\').hide();jQuery(\'#ex-' . $id . '\').show();jQuery(\'#co-' . $id . '\').hide();return false;" style="cursor:pointer">' . $c . esc_html__('collapse', 'live-weather-station') . '</a></span>';
+    $delete = '<button type="button" class="button-link" onclick="jQuery.post( ajaxurl, {action: \'delete_notification\',nonce: \'' . esc_js(wp_create_nonce('lws-delete-notification')) . '\',id: ' . $id . '});jQuery(\'#notification-' . $id . '\').animate({opacity: 0}, 500, function() {jQuery(\'#notification-' . $id . '\').hide();var i = parseInt(jQuery(\'.lws-notification .plugin-count\').html(),10)-1;if (i>0){jQuery(\'.lws-notification .plugin-count\').html(i.toString())}else{jQuery(\'.lws-notification\').hide()}});">' . $t . esc_html__('delete', 'live-weather-station') . '</button>';
+    $expand = '<span id="ex-' . $id . '"><button type="button" class="button-link" onclick="jQuery(\'#dx-' . $id . '\').show();jQuery(\'#ex-' . $id . '\').hide();jQuery(\'#co-' . $id . '\').show();">' . $d . esc_html__('expand', 'live-weather-station') . '</button></span>';
+    $collapse = '<span id="co-' . $id . '" style="display:none;"><button type="button" class="button-link" onclick="jQuery(\'#dx-' . $id . '\').hide();jQuery(\'#ex-' . $id . '\').show();jQuery(\'#co-' . $id . '\').hide();">' . $c . esc_html__('collapse', 'live-weather-station') . '</button></span>';
     $ago = '<span style="float:left;">' . esc_html(sprintf( /* translators: %s: elapsed time, for example 3 hours */ __('%s ago', 'live-weather-station'), human_time_diff(strtotime($notification['timestamp'])))) . '</span>';
     $links = '<span style="text-align:right;float:right">' . $collapse . $expand . '&nbsp; &nbsp; &nbsp; &nbsp;' . $delete . '</span>';
     if ($notification['url'] !== '') {

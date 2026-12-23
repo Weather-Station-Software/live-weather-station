@@ -26,7 +26,7 @@ class ColorSchemes extends Base {
     protected function column_colors($item){
         $s = '';
         foreach ($item['colors'] as $color) {
-            $s .= '<i class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-circle" style="color:#' . preg_replace('/[^0-9A-Fa-f]/', '', $color) . '"></i>';
+            $s .= '<i aria-hidden="true" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-circle" style="color:#' . preg_replace('/[^0-9A-Fa-f]/', '', $color) . '"></i>';
         }
         return $s;
     }
@@ -34,7 +34,7 @@ class ColorSchemes extends Base {
     protected function column_name($item){
         $actions['edit'] = sprintf('<a href="%s">'.esc_html__('Modify', 'live-weather-station').'</a>', esc_url(add_query_arg(array('page' => 'lws-settings', 'action' => 'form', 'tab' => 'edit', 'service' => 'palette', 'id' => $item['id']), admin_url('admin.php'))));
         $actions['reset'] = sprintf('<a href="%s">'.esc_html__('Reset', 'live-weather-station').'</a>', esc_url(wp_nonce_url(add_query_arg(array('page' => 'lws-settings', 'action' => 'reset-cschemes', 'tab' => 'styles', 'id' => $item['id']), admin_url('admin.php')), 'reset-cschemes')));
-        return '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-palette"></i>&nbsp;' . esc_html($item['name']) . $this->row_actions($actions);
+        return '<i aria-hidden="true" style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-palette"></i>&nbsp;' . esc_html($item['name']) . $this->row_actions($actions);
     }
 
     public function get_columns(){

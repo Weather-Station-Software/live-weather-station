@@ -248,7 +248,7 @@ class InlineHelp {
             $result = sprintf($message, '<a href="https://wordpress.org/support/topic/howto-translate-this-plugin-in-your-own-language/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -26) {
-            $result = '<a href="http://developers.pioupiou.fr/data-licensing/"' . $target . '>Open Data</a>'. Intl::get_language_markup(array('en'));
+            $result = '<a href="https://developers.pioupiou.fr/data-licensing/"' . $target . '>Open Data</a>'. Intl::get_language_markup(array('en'));
         }
         if ($number == -27) {
             $result = sprintf($message, '<a href="https://ambientweather.net/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));

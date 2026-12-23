@@ -120,6 +120,9 @@ class MapboxHandling extends BaseHandling {
      */
     protected function specific_resources(){
         $result = '';
+        if ((string)get_option('live_weather_station_mapbox_apikey') === '') {
+            $result .= $this->key_fallback_notice('Mapbox');
+        }
         return $result;
     }
 
@@ -156,16 +159,21 @@ class MapboxHandling extends BaseHandling {
      */
     protected function specific_script(){
         $result = '';
-        // Static Tiles API: 512 px tiles (the cheapest size), hence the zoom offset for Leaflet.
-        $result .= "var layer = new L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/{id}/tiles/512/{z}/{x}/{y}?access_token={accessToken}', {" . PHP_EOL;
-        $result .= '  tileSize: 512,' . PHP_EOL;
-        $result .= '  zoomOffset: -1,' . PHP_EOL;
-        $result .= '  attribution: "Maps &copy; <a href=\"https://www.mapbox.com/\">Mapbox</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
-        $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
-        $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
-        $result .= '  id: ' . Guard::js(self::mapbox_style($this->map_params['specific']['options']['overlay'])) . ',' . PHP_EOL;
-        $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_mapbox_apikey')) . PHP_EOL;
-        $result .= '});' . PHP_EOL;
+        if ((string)get_option('live_weather_station_mapbox_apikey') === '') {
+            $result .= $this->osm_fallback_layer_script();
+        }
+        else {
+            // Static Tiles API: 512 px tiles (the cheapest size), hence the zoom offset for Leaflet.
+            $result .= "var layer = new L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/{id}/tiles/512/{z}/{x}/{y}?access_token={accessToken}', {" . PHP_EOL;
+            $result .= '  tileSize: 512,' . PHP_EOL;
+            $result .= '  zoomOffset: -1,' . PHP_EOL;
+            $result .= '  attribution: "Maps &copy; <a href=\"https://www.mapbox.com/\">Mapbox</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
+            $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
+            $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
+            $result .= '  id: ' . Guard::js(self::mapbox_style($this->map_params['specific']['options']['overlay'])) . ',' . PHP_EOL;
+            $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_mapbox_apikey')) . PHP_EOL;
+            $result .= '});' . PHP_EOL;
+        }
         $result .= "var map = new L.Map('mapbox-" . $this->uniq . "', {" . PHP_EOL;
         $result .= "  center: new L.LatLng(" . (float)$this->map_params['common']['loc_latitude'] . ", " . (float)$this->map_params['common']['loc_longitude'] . ")," . PHP_EOL;
         if (!$this->map_params['specific']['controls']['zoom']) {

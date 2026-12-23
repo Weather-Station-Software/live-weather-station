@@ -103,27 +103,28 @@ trait Client {
                     $this->netatmo_backoff_start($ex);
                     return false;
                 }
+                // One log entry per failure: the explanation of the case and the technical message of the exception.
+                $detail = substr(sanitize_text_field($ex->getMessage()), 0, 500);
                 switch ($ex->getCode()) {
                     case 2:
                     case 23:
                     case 32:
                         $this->last_netatmo_error = __('Wrong credentials. Please, verify your login and password.', 'live-weather-station');
-                        Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.');
+                        Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.' . ' ' . $detail);
                         break;
                     case 5:
                     case 22:
                         $this->last_netatmo_error = __('Application deactivated. Please contact support.', 'live-weather-station');
-                        Logger::alert($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Application deactivated. Please contact support.');
+                        Logger::alert($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Application deactivated. Please contact support.' . ' ' . $detail);
                         break;
                     case 20:
                         $this->last_netatmo_error = __('Too many users with this IP.', 'live-weather-station');
-                        Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.');
+                        Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.' . ' ' . $detail);
                         break;
                     default:
                         $this->last_netatmo_warning = __('Temporary unable to contact Netatmo servers. Retry will be done shortly.', 'live-weather-station');
-                        Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.');
+                        Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.' . ' ' . $detail);
                 }
-                Logger::critical($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), substr(sanitize_text_field($ex->getMessage()), 0, 500));
                 return false;
             }
         }
@@ -204,27 +205,28 @@ trait Client {
                     $this->netatmo_backoff_start($ex);
                     return array();
                 }
+                // One log entry per failure: the explanation of the case and the technical message of the exception.
+                $detail = substr(sanitize_text_field($ex->getMessage()), 0, 500);
                 switch ($ex->getCode()) {
                     case 2:
                     case 23:
                     case 32:
                         $this->last_netatmo_error = __('Wrong credentials. Please, verify your login and password.', 'live-weather-station');
-                        Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.');
+                        Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.' . ' ' . $detail);
                         break;
                     case 5:
                     case 22:
                         $this->last_netatmo_error = __('Application deactivated. Please contact support.', 'live-weather-station');
-                        Logger::alert($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Application deactivated. Please contact support.');
+                        Logger::alert($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Application deactivated. Please contact support.' . ' ' . $detail);
                         break;
                     case 20:
                         $this->last_netatmo_error = __('Too many users with this IP.', 'live-weather-station');
-                        Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.');
+                        Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.' . ' ' . $detail);
                         break;
                     default:
                         $this->last_netatmo_warning = __('Temporary unable to contact Netatmo servers. Retry will be done shortly.', 'live-weather-station');
-                        Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.');
+                        Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.' . ' ' . $detail);
                 }
-                Logger::critical($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), substr(sanitize_text_field($ex->getMessage()), 0, 500));
                 return array();
             }
         }
