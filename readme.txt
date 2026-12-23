@@ -65,7 +65,7 @@ This plugin is free and provided without warranty of any kind. Use it at your ow
 
 = Bundled libraries =
 Weather Station ships these front-end libraries, all free software, loaded only on the pages that need them:
-- Leaflet 1.9.4 (maps), and Leaflet 1.4.0 only for Windy maps, because the Windy API requires this version
+- Leaflet 1.9.4 (maps), and Leaflet 1.4.0 only on the pages which show a Windy map, because the Windy API requires this version (on such a page, the other maps use Leaflet 1.4.0 too). Map popups only show text escaped by Weather Station.
 - d3 3.5.17 and d3 4.13.0, NVD3 1.8.5, Cal-Heatmap 3.6.2, colorbrewer (charts)
 - SteelSeries 0.14.16, Tween.js, Raphaël 2.1.4 and JustGage (gauges)
 - spin.js 2.3.2 (loading indicator)

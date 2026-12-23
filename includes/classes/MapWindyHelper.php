@@ -105,7 +105,9 @@ class WindyHandling extends BaseHandling {
      * @since 4.0.0
      */
     protected function leaflet_handle() {
-        // The Windy map API refuses any Leaflet but 1.4.x (it checks L.version when it boots).
+        // The Windy map API refuses any Leaflet but 1.4.x (it checks L.version when it boots, https://api.windy.com/map-forecast/docs).
+        // Do not fake the version: Windy may change without notice. Other maps keep Leaflet 1.9.4; on a page which also shows
+        // a Windy map, the last Leaflet loaded (1.4.0) is the one every map of the page uses.
         return 'lws-leaflet-140';
     }
 
