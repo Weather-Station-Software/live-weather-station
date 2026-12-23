@@ -16,14 +16,14 @@ class WidgetHelper {
 
     /**
      * Styles of the widgets, stored in the 'flat_design' setting of each widget so that the widgets saved before 4.0.0
-     * keep their exact look: 0 and 1 are the former gradient and "flat design", 2 the modern style added in 4.0.0.
+     * keep their exact look: 0 is the gradient, 1 the former "flat design" checkbox. 2 was a style of the 4.0.0
+     * development versions, shown now as flat.
      *
      * @since 4.0.0
      */
     const STYLE_CLASSIC_GRADIENT = 0;
     const STYLE_CLASSIC_FLAT = 1;
-    const STYLE_MODERN = 2;
-    const STYLE_DEFAULT = 2;
+    const STYLE_DEFAULT = 1;
 
     /**
      * A valid style, whatever was stored or posted (a former checkbox gives 0 or 1).
@@ -37,7 +37,10 @@ class WidgetHelper {
             return self::STYLE_CLASSIC_FLAT;
         }
         $value = is_numeric($value) ? (int)$value : 0;
-        return ($value >= self::STYLE_CLASSIC_GRADIENT && $value <= self::STYLE_MODERN) ? $value : self::STYLE_CLASSIC_GRADIENT;
+        if ($value === 2) {
+            return self::STYLE_CLASSIC_FLAT;
+        }
+        return ($value === self::STYLE_CLASSIC_FLAT) ? self::STYLE_CLASSIC_FLAT : self::STYLE_CLASSIC_GRADIENT;
     }
 
     /**
@@ -48,9 +51,8 @@ class WidgetHelper {
      */
     public static function style_options() {
         return array(
-            self::STYLE_MODERN => _x('Modern', 'widget style', 'live-weather-station'),
-            self::STYLE_CLASSIC_GRADIENT => __('Classic gradient', 'live-weather-station'),
-            self::STYLE_CLASSIC_FLAT => __('Classic flat', 'live-weather-station'),
+            self::STYLE_CLASSIC_FLAT => __('Flat', 'live-weather-station'),
+            self::STYLE_CLASSIC_GRADIENT => __('Gradient', 'live-weather-station'),
         );
     }
 
@@ -104,8 +106,8 @@ class WidgetHelper {
     }
 
     /**
-     * The CSS added to every style: the modern look, and the fixes that apply to all styles (readable text on the
-     * light end of a gradient, visible edge of a light widget).
+     * The CSS fixes added to both styles: readable text on the light end of the gradient, visible edge of a light
+     * widget shown without border.
      *
      * @param integer $style The style.
      * @param string $id The unique id of the widget.
@@ -130,14 +132,12 @@ class WidgetHelper {
         if (!preg_match('/^(#[0-9A-Fa-f]{3,8}|rgba?\([0-9.,]+\))$/', $dark)) {
             $dark = '';
         }
-        $c = '.lws-widget-container-' . $id;
         $box = '.lws-widget-' . $wtype . '-' . $id;
-        $outer = '.lws-widget-outer-' . $wtype . '-' . $id;
         $css = '';
         $txt = self::rgba_components($txt_color);
         $bg = self::rgba_components($base);
         // A light widget without border fades into a light page: a thin edge keeps its shape.
-        if ($bg && $bg[3] > 0.5 && self::luminance($bg) > 0.8 && (!$borders || $style === self::STYLE_MODERN)) {
+        if ($bg && $bg[3] > 0.5 && self::luminance($bg) > 0.8 && !$borders) {
             $css .= $box . '{box-shadow:0 0 0 1px rgba(0,0,0,.14);}';
         }
         // The light end of the classic gradient is darkened until a light text reaches a 4.5:1 contrast.
@@ -152,45 +152,6 @@ class WidgetHelper {
                 $light = 'rgba(' . $adjusted[0] . ',' . $adjusted[1] . ',' . $adjusted[2] . ',' . round($adjusted[3], 2) . ')';
                 $css .= $box . '{background:linear-gradient(to bottom,' . $dark . ' 10px,' . $light . ' 200px);}';
             }
-        }
-        if ($style !== self::STYLE_MODERN) {
-            return $css;
-        }
-        switch (get_option('live_weather_station_w_box_radius')) {
-            case 'short':
-                $radius = 4;
-                break;
-            case 'large':
-                $radius = 12;
-                break;
-            case 'none':
-                $radius = 0;
-                break;
-            default:
-                $radius = 8;
-        }
-        $css .= $c . '{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:400;letter-spacing:.2px;text-shadow:none;}';
-        // Explicit classes, no attribute selector: the template only lets letters, digits, spaces and #,.:;(){}%_!- through.
-        $values = array();
-        $units = array();
-        foreach (array('big', 'med', 'small') as $size) {
-            foreach (($size === 'small' ? array('-up', '-down') : array('')) as $place) {
-                $values[] = $c . ' .lws-widget-' . $size . '-value' . $place . '-' . $id;
-                $units[] = $c . ' .lws-widget-' . $size . '-unit' . $place . '-' . $id;
-            }
-        }
-        $css .= implode(',', $values) . '{font-family:inherit;font-variant-numeric:tabular-nums;font-weight:500;}';
-        $css .= implode(',', $units) . '{font-family:inherit;opacity:.8;}';
-        $css .= $c . ' .lws-widget-title{font-weight:600;}';
-        $css .= $c . ' .lws-widget-subtitle{opacity:.85;}';
-        $css .= $c . ' .lws-widget-wiheader{height:128px;}';
-        // Only the color of the separators: whether they are shown stays with the setting of the widget.
-        $css .= $c . ' .lws-widget-bevel{box-shadow:none;border-bottom-color:rgba(127,127,127,.3);border-bottom-color:color-mix(in srgb,' . $txt_color . ' 16%,transparent);}';
-        $css .= $box . ',' . $outer . '{border-radius:' . $radius . 'px;}';
-        $css .= $box . '{border:none;}';
-        if ($base !== '') {
-            // Standard syntax: the former rules rely on the -webkit- prefixed gradient.
-            $css .= $box . '{background:' . $base . ';}';
         }
         return $css;
     }

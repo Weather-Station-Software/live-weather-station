@@ -1,10 +1,9 @@
 #4.0.0 / not released yet
 * Bug fix: in the widgets, the light end of the classic gradient is darkened when needed so that the text stays readable (4.5:1 contrast).
 * Bug fix: a light widget shown without border keeps a thin edge, and its full moon is drawn lit instead of dark.
-* Bug fix: the Modern style of the widgets follows the setting of the separators.
 * Bug fix: a widget no longer shows empty lines or an empty header when a measurement or a sensor is missing.
 * Bug fix: the wind chill, heat index and apparent temperature of the outdoor widget show their unit, and the UV index has one decimal.
-* Improvement: widgets have a style setting: Modern (default for new widgets) is a refreshed flat look (thin separators, system font, rounder corners), while Classic gradient and Classic flat keep the former look, kept by every widget saved before.
+* Improvement: the style of the widgets is chosen in a list, Flat or Gradient; new widgets are flat, saved widgets keep their look.
 * Improvement: the texts of the widgets are at least 12 px high (subtitles and units were between 7 and 10 px).
 * Improvement: in a narrow sidebar (less than 240 px), widget lines keep their value, icon and unit side by side instead of wrapping, despite the larger texts.
 * Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in 4.1.0.

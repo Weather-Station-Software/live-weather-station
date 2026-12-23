@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Weather Station 3.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-"
 "station\n"
-"POT-Creation-Date: 2026-12-23T13:26:47+00:00\n"
+"POT-Creation-Date: 2026-12-23T13:46:15+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -6966,18 +6966,13 @@ msgstr "Météo incendies"
 msgid "Display fire weather of a station added to %s."
 msgstr "Affiche la météo incendies d’une station ajoutée à %s."
 
-#: includes/classes/WidgetHelper.php:51
-msgctxt "widget style"
-msgid "Modern"
-msgstr "Moderne"
+#: includes/classes/WidgetHelper.php:54
+msgid "Flat"
+msgstr "Aplat"
 
-#: includes/classes/WidgetHelper.php:52
-msgid "Classic gradient"
-msgstr "Dégradé classique"
-
-#: includes/classes/WidgetHelper.php:53
-msgid "Classic flat"
-msgstr "Aplat classique"
+#: includes/classes/WidgetHelper.php:55
+msgid "Gradient"
+msgstr "Dégradé"
 
 #: includes/classes/WidgetIndoor.php:39
 msgid "Indoor comfort"
@@ -6991,7 +6986,7 @@ msgstr ""
 "Affiche le confort intérieur pour le module intérieur d’une station ajoutée "
 "à %s."
 
-#: includes/classes/WidgetIndoor.php:448
+#: includes/classes/WidgetIndoor.php:465
 msgid "Comfort: "
 msgstr "Confort : "
 
@@ -13053,12 +13048,12 @@ msgid "Heat index"
 msgstr "Indice de chaleur"
 
 #: includes/traits/DataTypeDescription.php:411
-#: public/partials/WidgetOutdoorDisplay.php:347
+#: public/partials/WidgetOutdoorDisplay.php:348
 msgid "Humidex"
 msgstr "Humidex"
 
 #: includes/traits/DataTypeDescription.php:415
-#: public/partials/WidgetOutdoorDisplay.php:399
+#: public/partials/WidgetOutdoorDisplay.php:403
 msgid "Wind chill"
 msgstr "Refroidissement éolien"
 
@@ -13067,7 +13062,7 @@ msgid "Steadman"
 msgstr "Steadman"
 
 #: includes/traits/DataTypeDescription.php:419
-#: public/partials/WidgetOutdoorDisplay.php:381
+#: public/partials/WidgetOutdoorDisplay.php:384
 msgid "Steadman index"
 msgstr "Indice Steadman"
 
@@ -13080,7 +13075,7 @@ msgid "Summer Simmer"
 msgstr "Summer Simmer"
 
 #: includes/traits/DataTypeDescription.php:427
-#: public/partials/WidgetOutdoorDisplay.php:364
+#: public/partials/WidgetOutdoorDisplay.php:366
 msgid "Summer Simmer index"
 msgstr "Indice Summer Simmer"
 
