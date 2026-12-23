@@ -346,7 +346,7 @@ abstract class Process {
                 Logger::warning($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}.');
             }
         }
-        catch (\Exception $ex) {
+        catch (\Throwable $ex) {
             Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
         }
     }
@@ -470,9 +470,15 @@ abstract class Process {
             $this->save();
             Logger::notice($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Background process {' . $this->meta_uuid() . '} properly executed.');
         }
-        catch (\Exception $ex) {
+        catch (\Throwable $ex) {
+            // An Error (TypeError, DivisionByZeroError...) must not leave the process "running" forever.
             $this->change_state($this->execution_mode());
-            $this->save();
+            try {
+                $this->save();
+            }
+            catch (\Throwable $ex2) {
+                // The state could not be saved: it is rewritten at the next run, the original error is logged below.
+            }
             Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to run background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
         }
     }
