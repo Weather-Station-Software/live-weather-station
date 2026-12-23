@@ -62,8 +62,65 @@ class SiteHealth {
                 'label' => __('Weather Station data are up to date', 'live-weather-station'),
                 'test' => array(__CLASS__, 'test_collection'),
             );
+            $tests['direct']['lws_shared_keys'] = array(
+                'label' => __('Weather Station uses the keys of its own applications', 'live-weather-station'),
+                'test' => array(__CLASS__, 'test_shared_keys'),
+            );
         }
         return $tests;
+    }
+
+    /**
+     * The connected services which still use the keys shared by every site (shipped with the plugin).
+     *
+     * @return array The names of the services.
+     * @since 4.0.0
+     */
+    public static function services_with_shared_keys() {
+        $services = array();
+        if ((bool)get_option('live_weather_station_netatmo_connected') && !(bool)get_option('live_weather_station_netatmo_own_keys')) {
+            $services[] = 'Netatmo';
+        }
+        if ((bool)get_option('live_weather_station_netatmohc_connected') && !(bool)get_option('live_weather_station_netatmohc_own_keys')) {
+            $services[] = 'Netatmo Healthy Home Coach';
+        }
+        if ((bool)get_option('live_weather_station_ambient_connected') && !self::is_set('live_weather_station_ambient_application_key') && !defined('LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY')) {
+            $services[] = 'Ambient Weather';
+        }
+        return $services;
+    }
+
+    /**
+     * Test of Site Health: does a connection still use the keys shared by every site?
+     *
+     * These keys are public (they are in the code of the plugin): anyone can use them and exhaust the quota of the shared
+     * application, and they will be removed in version 4.1.0.
+     *
+     * @return array The result of the test.
+     * @since 4.0.0
+     */
+    public static function test_shared_keys() {
+        $result = array(
+            'label' => __('Weather Station uses the keys of its own applications', 'live-weather-station'),
+            'status' => 'good',
+            'badge' => array('label' => LIVE_WEATHER_STATION_PLUGIN_NAME, 'color' => 'blue'),
+            'description' => '<p>' . esc_html__('No connection uses the keys shared by every site.', 'live-weather-station') . '</p>',
+            'actions' => '',
+            'test' => 'lws_shared_keys',
+        );
+        $services = self::services_with_shared_keys();
+        if (count($services) === 0) {
+            return $result;
+        }
+        $result['status'] = 'recommended';
+        $result['label'] = __('Weather Station uses keys shared by every site', 'live-weather-station');
+        $result['badge']['color'] = 'orange';
+        $result['description'] = '<p>' . esc_html(sprintf(
+            /* translators: %s: names of the services */
+            __('These connections use the keys shipped with the plugin, which every site shares: %s. Anyone can read these keys and use up the quota of the shared application, and they will be removed in version 4.1.0. Connect again with the keys of your own application.', 'live-weather-station'),
+            implode(', ', $services))) . '</p>';
+        $result['actions'] = '<p><a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Open the services of Weather Station', 'live-weather-station') . '</a></p>';
+        return $result;
     }
 
     /**
@@ -183,6 +240,7 @@ class SiteHealth {
         $lines[] = 'Netatmo Healthy Home Coach: ' . ((bool)get_option('live_weather_station_netatmohc_connected') ? $yes : $no) . ', ' . ((bool)get_option('live_weather_station_netatmohc_own_keys') ? $own : $shared);
         $lines[] = 'Ambient Weather: ' . ((bool)get_option('live_weather_station_ambient_connected') ? $yes : $no) . ', ' . (self::is_set('live_weather_station_ambient_application_key') ? $own : $shared);
         $lines[] = 'OpenWeatherMap: ' . (self::is_set('live_weather_station_owm_apikey') ? $key_set : $key_unset);
+        $lines[] = 'OpenWeatherMap (maps): ' . (self::is_set('live_weather_station_owm_tiles_apikey') ? $key_set : $key_unset);
         $lines[] = 'Mapbox: ' . (self::is_set('live_weather_station_mapbox_apikey') ? $key_set : $key_unset);
         $lines[] = 'MapTiler: ' . (self::is_set('live_weather_station_maptiler_apikey') ? $key_set : $key_unset);
         $lines[] = 'Stadia Maps: ' . (self::is_set('live_weather_station_stadia_apikey') ? $key_set : $key_unset);

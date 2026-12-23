@@ -1053,7 +1053,7 @@ function live_weather_station_config_credentials() {
         'live_weather_station_netatmo_client_id', 'live_weather_station_netatmo_client_secret',
         'live_weather_station_netatmohc_client_id', 'live_weather_station_netatmohc_client_secret',
         'live_weather_station_ambient_key', 'live_weather_station_ambient_application_key',
-        'live_weather_station_owm_apikey', 'live_weather_station_windy_apikey', 'live_weather_station_thunderforest_apikey',
+        'live_weather_station_owm_apikey', 'live_weather_station_owm_tiles_apikey', 'live_weather_station_windy_apikey', 'live_weather_station_thunderforest_apikey',
         'live_weather_station_mapbox_apikey', 'live_weather_station_maptiler_apikey', 'live_weather_station_stadia_apikey',
     );
 }

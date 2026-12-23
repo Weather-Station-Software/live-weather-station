@@ -3046,6 +3046,10 @@ class Admin {
         if (array_key_exists('plan', $_POST)) {
             $plan = sanitize_text_field(wp_unslash($_POST['plan']));
         }
+        $tiles_key = '';
+        if (array_key_exists('tiles_key', $_POST)) {
+            $tiles_key = sanitize_text_field(wp_unslash($_POST['tiles_key']));
+        }
         $result = false;
         $sec = false;
         // The nonce must be the one of the requested service, not the one of any service.
@@ -3105,6 +3109,10 @@ class Admin {
                     }
                     else {
                         $s = $this->connect_owm($key, $plan);
+                        // The key of the maps is sent to the visitors: it is set apart from the key of the collection.
+                        if ($s === '' && live_weather_station_credential_from_config('live_weather_station_owm_tiles_apikey') === null) {
+                            update_option('live_weather_station_owm_tiles_apikey', $tiles_key, false);
+                        }
                     }
                 }
                 if ($service == 'Windy') {

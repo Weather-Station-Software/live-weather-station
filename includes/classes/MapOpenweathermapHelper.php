@@ -152,25 +152,30 @@ class OpenweathermapHandling extends BaseHandling {
             $this->map_params['common']['loc_zoom'] = 6;
             $this->minzoom = 6;
         }
+        // The key is sent to every visitor of the map: the key dedicated to the maps when there is one.
+        $tiles_key = (string)get_option('live_weather_station_owm_tiles_apikey', '');
+        if ($tiles_key === '') {
+            $tiles_key = (string)get_option('live_weather_station_owm_apikey');
+        }
         if ($layer[0] === 'owm') {
-            $result .= "var layer = new L.tileLayer(" . Guard::js('https://tile.openweathermap.org/map/' . rawurlencode($layer[1]) . '/{z}/{x}/{y}.png?appid=' . rawurlencode(get_option('live_weather_station_owm_apikey'))) . ", {" . PHP_EOL;
+            $result .= "var layer = new L.tileLayer(" . Guard::js('https://tile.openweathermap.org/map/' . rawurlencode($layer[1]) . '/{z}/{x}/{y}.png?appid=' . rawurlencode($tiles_key)) . ", {" . PHP_EOL;
             $result .= '});' . PHP_EOL;
         }
         else {
             if ($layer[1] === 'rgb') {
-                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?from=s2&overzoom=true&appid=' . rawurlencode(get_option('live_weather_station_owm_apikey'))) . ", {" . PHP_EOL;
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?from=s2&overzoom=true&appid=' . rawurlencode($tiles_key)) . ", {" . PHP_EOL;
                 $result .= '});' . PHP_EOL;
             }
             if ($layer[1] === 'nir') {
-                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?select=b8,b3,b2&from=s2&overzoom=true&appid=' . rawurlencode(get_option('live_weather_station_owm_apikey'))) . ", {" . PHP_EOL;
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?select=b8,b3,b2&from=s2&overzoom=true&appid=' . rawurlencode($tiles_key)) . ", {" . PHP_EOL;
                 $result .= '});' . PHP_EOL;
             }
             if ($layer[1] === 'ndvi') {
-                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?from=s2&op=ndvi&overzoom=true&appid=' . rawurlencode(get_option('live_weather_station_owm_apikey'))) . ", {" . PHP_EOL;
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?from=s2&op=ndvi&overzoom=true&appid=' . rawurlencode($tiles_key)) . ", {" . PHP_EOL;
                 $result .= '});' . PHP_EOL;
             }
             if ($layer[1] === 'ndwi') {
-                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?select=b8,b12&from=s2&overzoom=true&op=ndi&appid=' . rawurlencode(get_option('live_weather_station_owm_apikey'))) . ", {" . PHP_EOL;
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://{s}.sat.owm.io/sql/{z}/{x}/{y}?select=b8,b12&from=s2&overzoom=true&op=ndi&appid=' . rawurlencode($tiles_key)) . ", {" . PHP_EOL;
                 $result .= '});' . PHP_EOL;
             }
         }

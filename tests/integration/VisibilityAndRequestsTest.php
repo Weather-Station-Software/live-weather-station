@@ -148,4 +148,15 @@ class VisibilityAndRequestsTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( 20, $allowed );
 	}
+
+	public function test_site_health_names_the_services_with_shared_keys() {
+		update_option( 'live_weather_station_netatmo_connected', 1 );
+		update_option( 'live_weather_station_netatmo_own_keys', 0 );
+		update_option( 'live_weather_station_ambient_connected', 1 );
+		update_option( 'live_weather_station_ambient_application_key', 'own' );
+		$this->assertSame( array( 'Netatmo' ), WeatherStation\System\Plugin\SiteHealth::services_with_shared_keys() );
+		$this->assertSame( 'recommended', WeatherStation\System\Plugin\SiteHealth::test_shared_keys()['status'] );
+		update_option( 'live_weather_station_netatmo_own_keys', 1 );
+		$this->assertSame( 'good', WeatherStation\System\Plugin\SiteHealth::test_shared_keys()['status'] );
+	}
 }

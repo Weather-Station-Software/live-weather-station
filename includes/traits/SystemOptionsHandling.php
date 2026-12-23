@@ -91,6 +91,7 @@ trait Handling {
     private static $live_weather_station_ambient_key = '';
     private static $live_weather_station_ambient_connected = false;
     private static $live_weather_station_owm_apikey = '';
+    private static $live_weather_station_owm_tiles_apikey = '';
     private static $live_weather_station_owm_plan = 0;
     private static $live_weather_station_wug_apikey = '';
     private static $live_weather_station_wug_plan = 0;
@@ -169,7 +170,7 @@ trait Handling {
         'live_weather_station_netatmohc_refresh_token' => 'secret', 'live_weather_station_netatmohc_access_token' => 'secret', 'live_weather_station_netatmohc_connected' => 'flag', 'live_weather_station_netatmohc_client_id' => 'secret', 'live_weather_station_netatmohc_client_secret' => 'secret', 'live_weather_station_netatmohc_own_keys' => 'flag',
         'live_weather_station_bloomsky_key' => 'secret', 'live_weather_station_bloomsky_connected' => 'flag',
         'live_weather_station_ambient_key' => 'secret', 'live_weather_station_ambient_connected' => 'flag',
-        'live_weather_station_owm_apikey' => 'secret', 'live_weather_station_owm_plan' => 'int',
+        'live_weather_station_owm_apikey' => 'secret', 'live_weather_station_owm_tiles_apikey' => 'secret', 'live_weather_station_owm_plan' => 'int',
         'live_weather_station_wug_apikey' => 'secret', 'live_weather_station_wug_plan' => 'int',
         'live_weather_station_windy_apikey' => 'secret', 'live_weather_station_windy_plan' => 'int',
         'live_weather_station_thunderforest_apikey' => 'secret', 'live_weather_station_thunderforest_plan' => 'int',
@@ -890,6 +891,7 @@ trait Handling {
         delete_option('live_weather_station_ambient_connected');
         delete_option('live_weather_station_ambient_key');
         delete_option('live_weather_station_owm_apikey');
+        delete_option('live_weather_station_owm_tiles_apikey');
         delete_option('live_weather_station_owm_plan');
         delete_option('live_weather_station_wug_apikey');
         delete_option('live_weather_station_wug_plan');
@@ -1036,6 +1038,7 @@ trait Handling {
      */
     protected static function init_owm_options() {
         update_option('live_weather_station_owm_apikey', self::$live_weather_station_owm_apikey);
+        update_option('live_weather_station_owm_tiles_apikey', self::$live_weather_station_owm_tiles_apikey);
         update_option('live_weather_station_owm_plan', self::$live_weather_station_owm_plan);
     }
 
@@ -1431,6 +1434,7 @@ trait Handling {
         self::verify_option_string('live_weather_station_netatmohc_client_secret', self::$live_weather_station_netatmohc_client_secret);
         self::verify_option_boolean('live_weather_station_netatmohc_own_keys', self::$live_weather_station_netatmohc_own_keys);
         self::verify_option_string('live_weather_station_owm_apikey', self::$live_weather_station_owm_apikey);
+        self::verify_option_string('live_weather_station_owm_tiles_apikey', self::$live_weather_station_owm_tiles_apikey);
         self::verify_option_integer('live_weather_station_owm_plan', self::$live_weather_station_owm_plan);
         self::verify_option_string('live_weather_station_wug_apikey', self::$live_weather_station_wug_apikey);
         self::verify_option_integer('live_weather_station_wug_plan', self::$live_weather_station_wug_plan);

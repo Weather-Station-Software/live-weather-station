@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Weather Station 3.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-"
 "station\n"
-"POT-Creation-Date: 2026-12-23T22:25:17+00:00\n"
+"POT-Creation-Date: 2026-12-23T22:31:29+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -554,7 +554,7 @@ msgstr ""
 #: admin/partials/ConnectAmbient.php:58 admin/partials/ConnectBloomsky.php:38
 #: admin/partials/ConnectMapbox.php:65 admin/partials/ConnectMaptiler.php:63
 #: admin/partials/ConnectNetatmo.php:79 admin/partials/ConnectNetatmoHC.php:79
-#: admin/partials/ConnectOpenWeatherMap.php:63
+#: admin/partials/ConnectOpenWeatherMap.php:77
 #: admin/partials/ConnectStadia.php:41
 #: admin/partials/ConnectThunderforest.php:63
 #: admin/partials/ConnectWindy.php:65 admin/partials/StationModule.php:108
@@ -564,7 +564,7 @@ msgstr "État"
 #: admin/partials/ConnectAmbient.php:61 admin/partials/ConnectBloomsky.php:41
 #: admin/partials/ConnectMapbox.php:68 admin/partials/ConnectMaptiler.php:66
 #: admin/partials/ConnectNetatmo.php:82 admin/partials/ConnectNetatmoHC.php:83
-#: admin/partials/ConnectOpenWeatherMap.php:66
+#: admin/partials/ConnectOpenWeatherMap.php:80
 #: admin/partials/ConnectStadia.php:44
 #: admin/partials/ConnectThunderforest.php:66
 #: admin/partials/ConnectWindy.php:68
@@ -574,7 +574,7 @@ msgstr "Opérationnel"
 #: admin/partials/ConnectAmbient.php:61 admin/partials/ConnectBloomsky.php:41
 #: admin/partials/ConnectMapbox.php:68 admin/partials/ConnectMaptiler.php:66
 #: admin/partials/ConnectNetatmo.php:82 admin/partials/ConnectNetatmoHC.php:83
-#: admin/partials/ConnectOpenWeatherMap.php:66
+#: admin/partials/ConnectOpenWeatherMap.php:80
 #: admin/partials/ConnectStadia.php:44
 #: admin/partials/ConnectThunderforest.php:66
 #: admin/partials/ConnectWindy.php:68
@@ -595,7 +595,7 @@ msgstr ""
 
 #: admin/partials/ConnectAmbient.php:84 admin/partials/ConnectBloomsky.php:51
 #: admin/partials/ConnectMapbox.php:86 admin/partials/ConnectMaptiler.php:84
-#: admin/partials/ConnectOpenWeatherMap.php:84
+#: admin/partials/ConnectOpenWeatherMap.php:113
 #: admin/partials/ConnectStadia.php:56
 #: admin/partials/ConnectThunderforest.php:84
 #: admin/partials/ConnectWindy.php:92 admin/partials/StationSharing.php:60
@@ -606,7 +606,7 @@ msgstr "Connecter"
 #: admin/partials/ConnectMapbox.php:92 admin/partials/ConnectMaptiler.php:90
 #: admin/partials/ConnectNetatmo.php:101
 #: admin/partials/ConnectNetatmoHC.php:102
-#: admin/partials/ConnectOpenWeatherMap.php:90
+#: admin/partials/ConnectOpenWeatherMap.php:119
 #: admin/partials/ConnectStadia.php:62
 #: admin/partials/ConnectThunderforest.php:90
 #: admin/partials/ConnectWindy.php:98
@@ -617,7 +617,7 @@ msgstr "Modifier"
 #: admin/partials/ConnectMapbox.php:93 admin/partials/ConnectMaptiler.php:91
 #: admin/partials/ConnectNetatmo.php:102
 #: admin/partials/ConnectNetatmoHC.php:104
-#: admin/partials/ConnectOpenWeatherMap.php:91
+#: admin/partials/ConnectOpenWeatherMap.php:120
 #: admin/partials/ConnectStadia.php:63
 #: admin/partials/ConnectThunderforest.php:91
 #: admin/partials/ConnectWindy.php:99 admin/partials/StationSharing.php:70
@@ -634,7 +634,7 @@ msgstr "Toutes les cartes associées à ce service ne seront plus affichées."
 #: admin/partials/ConnectMapbox.php:51 admin/partials/ConnectMapbox.php:72
 #: admin/partials/ConnectMaptiler.php:49 admin/partials/ConnectMaptiler.php:70
 #: admin/partials/ConnectOpenWeatherMap.php:49
-#: admin/partials/ConnectOpenWeatherMap.php:70
+#: admin/partials/ConnectOpenWeatherMap.php:84
 #: admin/partials/ConnectThunderforest.php:49
 #: admin/partials/ConnectThunderforest.php:70
 #: admin/partials/ConnectWindy.php:51 admin/partials/ConnectWindy.php:72
@@ -642,7 +642,7 @@ msgid "API plan"
 msgstr "Forfait API"
 
 #: admin/partials/ConnectMapbox.php:75 admin/partials/ConnectMaptiler.php:73
-#: admin/partials/ConnectOpenWeatherMap.php:73
+#: admin/partials/ConnectOpenWeatherMap.php:87
 #: admin/partials/ConnectThunderforest.php:73
 #: admin/partials/ConnectWindy.php:75
 msgid "get details"
@@ -725,6 +725,40 @@ msgid ""
 "All Healthy Home Coaches associated to this service will be removed from %s."
 msgstr ""
 "Toutes les Healthy Home Coaches associées à ce service seront retirées de %s."
+
+#: admin/partials/ConnectOpenWeatherMap.php:63
+#: admin/partials/ConnectOpenWeatherMap.php:91
+msgid "Key for the maps"
+msgstr "Clé pour les cartes"
+
+#: admin/partials/ConnectOpenWeatherMap.php:71
+msgid ""
+"Optional. The maps send their key to every visitor. Create a second key in "
+"your OpenWeatherMap account for the maps, so that the key of the collection "
+"stays private. Without it, the maps use the API key."
+msgstr ""
+"Facultatif. Les cartes envoient leur clé à chaque visiteur. Créez une "
+"deuxième clé dans votre compte OpenWeatherMap pour les cartes, afin que la "
+"clé de la collecte reste privée. Sans elle, les cartes utilisent la clé de "
+"l’API."
+
+#: admin/partials/ConnectOpenWeatherMap.php:94
+msgid "dedicated key"
+msgstr "clé dédiée"
+
+#: admin/partials/ConnectOpenWeatherMap.php:94
+msgid "the API key"
+msgstr "la clé de l’API"
+
+#: admin/partials/ConnectOpenWeatherMap.php:100
+msgid ""
+"The maps send the API key to every visitor, who can then use it. To keep it "
+"private, change the connection and add a key for the maps, created in your "
+"OpenWeatherMap account."
+msgstr ""
+"Les cartes envoient la clé de l’API à chaque visiteur, qui peut alors "
+"l’utiliser. Pour la garder privée, modifiez la connexion et ajoutez une clé "
+"pour les cartes, créée dans votre compte OpenWeatherMap."
 
 #: admin/partials/ConnectStadia.php:51
 msgid ""
@@ -2006,7 +2040,7 @@ msgid "All Netatmo \"Healthy Home Coach\" devices have been already added!"
 msgstr ""
 "Toutes les appareils Netatmo « Healthy Home Coach » ont déjà été ajoutés !"
 
-#: admin/partials/FormDeleteMap.php:28 admin/SystemPluginAdmin.php:3549
+#: admin/partials/FormDeleteMap.php:28 admin/SystemPluginAdmin.php:3557
 #: includes/classes/MapHelper.php:312 includes/traits/DataOutput.php:141
 msgid "This map does not exist."
 msgstr "Cette carte n’existe pas."
@@ -2142,7 +2176,7 @@ msgstr ""
 #: admin/partials/FormImportConfiguration.php:44
 #: admin/partials/ListTableStations.php:20 admin/SystemPluginAdmin.php:1703
 #: includes/classes/ListTableMaps.php:165 includes/classes/MapHelper.php:377
-#: includes/classes/SystemSiteHealth.php:292
+#: includes/classes/SystemSiteHealth.php:350
 msgid "Stations"
 msgstr "Stations"
 
@@ -4581,74 +4615,74 @@ msgstr "La palette personnalisée a été correctement mise à jour."
 msgid "Custom palette has not been updated. Please try again."
 msgstr "La palette personnalisée n’a pas été mise à jour. Veuillez réessayer."
 
-#: admin/SystemPluginAdmin.php:3018 admin/SystemPluginAdmin.php:3842
-#: admin/SystemPluginAdmin.php:3950
+#: admin/SystemPluginAdmin.php:3018 admin/SystemPluginAdmin.php:3850
+#: admin/SystemPluginAdmin.php:3958
 msgid "You do not have sufficient permissions to manage connections."
 msgstr "Vous n’avez pas les droits suffisants pour gérer les connexions."
 
-#: admin/SystemPluginAdmin.php:3057 admin/SystemPluginAdmin.php:3893
-#: admin/SystemPluginAdmin.php:3996
+#: admin/SystemPluginAdmin.php:3061 admin/SystemPluginAdmin.php:3901
+#: admin/SystemPluginAdmin.php:4004
 msgid "Unknown service."
 msgstr "Service inconnu."
 
-#: admin/SystemPluginAdmin.php:3060 admin/SystemPluginAdmin.php:3068
-#: admin/SystemPluginAdmin.php:3104 admin/SystemPluginAdmin.php:3112
-#: admin/SystemPluginAdmin.php:3120 admin/SystemPluginAdmin.php:3128
-#: admin/SystemPluginAdmin.php:3136 admin/SystemPluginAdmin.php:3144
+#: admin/SystemPluginAdmin.php:3064 admin/SystemPluginAdmin.php:3072
+#: admin/SystemPluginAdmin.php:3108 admin/SystemPluginAdmin.php:3120
+#: admin/SystemPluginAdmin.php:3128 admin/SystemPluginAdmin.php:3136
+#: admin/SystemPluginAdmin.php:3144 admin/SystemPluginAdmin.php:3152
 msgid "the API key can not be empty"
 msgstr "la clé d’API ne peut pas être vide"
 
-#: admin/SystemPluginAdmin.php:3081
+#: admin/SystemPluginAdmin.php:3085
 msgid "the application key can not be empty"
 msgstr "la clé d’application ne peut pas être vide"
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3151 admin/SystemPluginAdmin.php:4029
+#: admin/SystemPluginAdmin.php:3159 admin/SystemPluginAdmin.php:4037
 #, php-format
 msgid "%1$s is now connected to %2$s."
 msgstr "%1$s est maintenant connecté à %2$s."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3157 admin/SystemPluginAdmin.php:4034
+#: admin/SystemPluginAdmin.php:3165 admin/SystemPluginAdmin.php:4042
 #, php-format
 msgid "Unable to connect %1$s to %2$s. Please try again."
 msgstr "Impossible de connecter %1$s à %2$s. Veuillez réessayer."
 
 #. translators: %s: error message returned by the service
-#: admin/SystemPluginAdmin.php:3159 admin/SystemPluginAdmin.php:4036
+#: admin/SystemPluginAdmin.php:3167 admin/SystemPluginAdmin.php:4044
 #, php-format
 msgid "The error message is \"%s\"."
 msgstr "Le message d’erreur est « %s »."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3211 admin/SystemPluginAdmin.php:3269
+#: admin/SystemPluginAdmin.php:3219 admin/SystemPluginAdmin.php:3277
 #, php-format
 msgid "%1$s is now disconnected from %2$s."
 msgstr "%1$s est maintenant déconnecté de %2$s."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3217 admin/SystemPluginAdmin.php:3276
+#: admin/SystemPluginAdmin.php:3225 admin/SystemPluginAdmin.php:3284
 #, php-format
 msgid "Unable to disconnect %1$s from %2$s. Please try again."
 msgstr "Impossible de déconnecter %1$s de %2$s. Veuillez réessayer."
 
 #. translators: 1: name of the plugin, 2: name of the service
-#: admin/SystemPluginAdmin.php:3270
+#: admin/SystemPluginAdmin.php:3278
 msgid "You can set your new credentials."
 msgstr "Vous pouvez saisir vos nouveaux identifiants."
 
 #. translators: %s: name of the service
-#: admin/SystemPluginAdmin.php:3284
+#: admin/SystemPluginAdmin.php:3292
 #, php-format
 msgid "Connection to %s has not been updated. Please try again."
 msgstr "La connexion à %s n’a pas été mise à jour. Veuillez réessayer."
 
-#: admin/SystemPluginAdmin.php:3301
+#: admin/SystemPluginAdmin.php:3309
 msgid "You do not have sufficient permissions to subscribe."
 msgstr "Vous n’avez pas les droits suffisants pour vous abonner."
 
 #. translators: 1: email address, 2: name of the plugin
-#: admin/SystemPluginAdmin.php:3309
+#: admin/SystemPluginAdmin.php:3317
 #, php-format
 msgid "An email has been sent to %1$s to confirm subscription to %2$s news."
 msgstr ""
@@ -4656,36 +4690,36 @@ msgstr ""
 "%2$s."
 
 #. translators: 1: email address, 2: name of the plugin
-#: admin/SystemPluginAdmin.php:3314 admin/SystemPluginAdmin.php:3320
+#: admin/SystemPluginAdmin.php:3322 admin/SystemPluginAdmin.php:3328
 #, php-format
 msgid "Unable to subscribe the email %1$s to %2$s news."
 msgstr "Impossible d’inscrire l’adresse %1$s aux actualités de %2$s."
 
-#: admin/SystemPluginAdmin.php:3336
+#: admin/SystemPluginAdmin.php:3344
 msgid "You do not have sufficient permissions to delete stations."
 msgstr "Vous n’avez pas les droits suffisants pour supprimer des stations."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:3354
+#: admin/SystemPluginAdmin.php:3362
 #, php-format
 msgid "The station %s has been correctly removed."
 msgstr "La station %s a été correctement retirée."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:3360 admin/SystemPluginAdmin.php:3367
+#: admin/SystemPluginAdmin.php:3368 admin/SystemPluginAdmin.php:3375
 #, php-format
 msgid "Unable to remove the station %s."
 msgstr "Impossible de retirer la station %s."
 
-#: admin/SystemPluginAdmin.php:3375
+#: admin/SystemPluginAdmin.php:3383
 msgid "No station to remove."
 msgstr "Aucune station à retirer."
 
-#: admin/SystemPluginAdmin.php:3414
+#: admin/SystemPluginAdmin.php:3422
 msgid "You do not have sufficient permissions to import configuration."
 msgstr "Vous n’avez pas les droits suffisants pour importer la configuration."
 
-#: admin/SystemPluginAdmin.php:3447
+#: admin/SystemPluginAdmin.php:3455
 msgid ""
 "A station of this configuration reads a local file: only the network "
 "administrator can import it."
@@ -4693,117 +4727,117 @@ msgstr ""
 "Une station de cette configuration lit un fichier local : seul "
 "l’administrateur du réseau peut l’importer."
 
-#: admin/SystemPluginAdmin.php:3464
+#: admin/SystemPluginAdmin.php:3472
 msgid "The configuration has been correctly imported."
 msgstr "La configuration a été correctement importée."
 
-#: admin/SystemPluginAdmin.php:3469 admin/SystemPluginAdmin.php:3475
+#: admin/SystemPluginAdmin.php:3477 admin/SystemPluginAdmin.php:3483
 msgid "Unable to import the configuration."
 msgstr "Impossible d’importer la configuration."
 
-#: admin/SystemPluginAdmin.php:3482
+#: admin/SystemPluginAdmin.php:3490
 msgid "No configuration file to import."
 msgstr "Aucun fichier de configuration à importer."
 
-#: admin/SystemPluginAdmin.php:3495 includes/system/Storage.php:780
+#: admin/SystemPluginAdmin.php:3503 includes/system/Storage.php:780
 msgid "You do not have sufficient permissions to add files."
 msgstr "Vous n’avez pas les droits suffisants pour ajouter des fichiers."
 
-#: admin/SystemPluginAdmin.php:3507
+#: admin/SystemPluginAdmin.php:3515
 msgid "The file has been correctly added."
 msgstr "Le fichier a été correctement ajouté."
 
 #. translators: %s: reason why the file could not be added
-#: admin/SystemPluginAdmin.php:3512
+#: admin/SystemPluginAdmin.php:3520
 #, php-format
 msgid "Unable to add this file: %s"
 msgstr "Impossible d’ajouter ce fichier : %s"
 
-#: admin/SystemPluginAdmin.php:3518 admin/SystemPluginAdmin.php:3525
+#: admin/SystemPluginAdmin.php:3526 admin/SystemPluginAdmin.php:3533
 msgid "Unable to add this file."
 msgstr "Impossible d’ajouter ce fichier."
 
-#: admin/SystemPluginAdmin.php:3541
+#: admin/SystemPluginAdmin.php:3549
 msgid "You do not have sufficient permissions to delete maps."
 msgstr "Vous n’avez pas les droits suffisants pour supprimer des cartes."
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3557
+#: admin/SystemPluginAdmin.php:3565
 #, php-format
 msgid "The map %s has been correctly removed."
 msgstr "La carte %s a été correctement retirée."
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3563 admin/SystemPluginAdmin.php:3570
+#: admin/SystemPluginAdmin.php:3571 admin/SystemPluginAdmin.php:3578
 #, php-format
 msgid "Unable to remove the map %s."
 msgstr "Impossible de retirer la carte %s."
 
-#: admin/SystemPluginAdmin.php:3578
+#: admin/SystemPluginAdmin.php:3586
 msgid "No map to remove."
 msgstr "Aucune carte à retirer."
 
-#: admin/SystemPluginAdmin.php:3899
+#: admin/SystemPluginAdmin.php:3907
 msgid ""
 "The client id and the client secret of your Netatmo application are required."
 msgstr ""
 "L’identifiant client et le secret client de votre application Netatmo sont "
 "obligatoires."
 
-#: admin/SystemPluginAdmin.php:3970
+#: admin/SystemPluginAdmin.php:3978
 msgid "The authorization is not valid or has expired. Please, start again."
 msgstr "L’autorisation n’est pas valide ou a expiré. Veuillez recommencer."
 
-#: admin/SystemPluginAdmin.php:3975
+#: admin/SystemPluginAdmin.php:3983
 msgid "Netatmo did not grant the access."
 msgstr "Netatmo n’a pas accordé l’accès."
 
-#: admin/SystemPluginAdmin.php:4258 admin/SystemPluginAdmin.php:4328
-#: admin/SystemPluginAdmin.php:4386 admin/SystemPluginAdmin.php:4563
-#: admin/SystemPluginAdmin.php:4565 admin/SystemPluginAdmin.php:4724
-#: admin/SystemPluginAdmin.php:4864 admin/SystemPluginAdmin.php:4995
-#: admin/SystemPluginAdmin.php:5143 admin/SystemPluginAdmin.php:5291
-#: admin/SystemPluginAdmin.php:5431
+#: admin/SystemPluginAdmin.php:4266 admin/SystemPluginAdmin.php:4336
+#: admin/SystemPluginAdmin.php:4394 admin/SystemPluginAdmin.php:4571
+#: admin/SystemPluginAdmin.php:4573 admin/SystemPluginAdmin.php:4732
+#: admin/SystemPluginAdmin.php:4872 admin/SystemPluginAdmin.php:5003
+#: admin/SystemPluginAdmin.php:5151 admin/SystemPluginAdmin.php:5299
+#: admin/SystemPluginAdmin.php:5439
 msgid "You do not have sufficient permissions to add stations."
 msgstr "Vous n’avez pas les droits suffisants pour ajouter des stations."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4287 admin/SystemPluginAdmin.php:4350
-#: admin/SystemPluginAdmin.php:4460 admin/SystemPluginAdmin.php:4664
-#: admin/SystemPluginAdmin.php:4803 admin/SystemPluginAdmin.php:4934
-#: admin/SystemPluginAdmin.php:5082 admin/SystemPluginAdmin.php:5230
-#: admin/SystemPluginAdmin.php:5370 admin/SystemPluginAdmin.php:5529
+#: admin/SystemPluginAdmin.php:4295 admin/SystemPluginAdmin.php:4358
+#: admin/SystemPluginAdmin.php:4468 admin/SystemPluginAdmin.php:4672
+#: admin/SystemPluginAdmin.php:4811 admin/SystemPluginAdmin.php:4942
+#: admin/SystemPluginAdmin.php:5090 admin/SystemPluginAdmin.php:5238
+#: admin/SystemPluginAdmin.php:5378 admin/SystemPluginAdmin.php:5537
 #, php-format
 msgid "The station %s has been correctly added."
 msgstr "La station %s a été correctement ajoutée."
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4299 admin/SystemPluginAdmin.php:4306
-#: admin/SystemPluginAdmin.php:4357 admin/SystemPluginAdmin.php:4364
-#: admin/SystemPluginAdmin.php:4476 admin/SystemPluginAdmin.php:4494
-#: admin/SystemPluginAdmin.php:4534 admin/SystemPluginAdmin.php:4682
-#: admin/SystemPluginAdmin.php:4699 admin/SystemPluginAdmin.php:4821
-#: admin/SystemPluginAdmin.php:4838 admin/SystemPluginAdmin.php:4952
-#: admin/SystemPluginAdmin.php:4969 admin/SystemPluginAdmin.php:5100
-#: admin/SystemPluginAdmin.php:5117 admin/SystemPluginAdmin.php:5248
-#: admin/SystemPluginAdmin.php:5265 admin/SystemPluginAdmin.php:5388
-#: admin/SystemPluginAdmin.php:5405 admin/SystemPluginAdmin.php:5547
-#: admin/SystemPluginAdmin.php:5564
+#: admin/SystemPluginAdmin.php:4307 admin/SystemPluginAdmin.php:4314
+#: admin/SystemPluginAdmin.php:4365 admin/SystemPluginAdmin.php:4372
+#: admin/SystemPluginAdmin.php:4484 admin/SystemPluginAdmin.php:4502
+#: admin/SystemPluginAdmin.php:4542 admin/SystemPluginAdmin.php:4690
+#: admin/SystemPluginAdmin.php:4707 admin/SystemPluginAdmin.php:4829
+#: admin/SystemPluginAdmin.php:4846 admin/SystemPluginAdmin.php:4960
+#: admin/SystemPluginAdmin.php:4977 admin/SystemPluginAdmin.php:5108
+#: admin/SystemPluginAdmin.php:5125 admin/SystemPluginAdmin.php:5256
+#: admin/SystemPluginAdmin.php:5273 admin/SystemPluginAdmin.php:5396
+#: admin/SystemPluginAdmin.php:5413 admin/SystemPluginAdmin.php:5555
+#: admin/SystemPluginAdmin.php:5572
 #, php-format
 msgid "Unable to add the station %s."
 msgstr "Impossible d’ajouter la station %s."
 
-#: admin/SystemPluginAdmin.php:4314 admin/SystemPluginAdmin.php:4372
-#: admin/SystemPluginAdmin.php:4505
+#: admin/SystemPluginAdmin.php:4322 admin/SystemPluginAdmin.php:4380
+#: admin/SystemPluginAdmin.php:4513
 msgid "No station to add."
 msgstr "Aucune station à ajouter."
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4456 admin/SystemPluginAdmin.php:4660
-#: admin/SystemPluginAdmin.php:4799 admin/SystemPluginAdmin.php:4930
-#: admin/SystemPluginAdmin.php:5078 admin/SystemPluginAdmin.php:5226
-#: admin/SystemPluginAdmin.php:5366 admin/SystemPluginAdmin.php:5525
+#: admin/SystemPluginAdmin.php:4464 admin/SystemPluginAdmin.php:4668
+#: admin/SystemPluginAdmin.php:4807 admin/SystemPluginAdmin.php:4938
+#: admin/SystemPluginAdmin.php:5086 admin/SystemPluginAdmin.php:5234
+#: admin/SystemPluginAdmin.php:5374 admin/SystemPluginAdmin.php:5533
 #: includes/classes/StationHelper.php:582
 #, php-format
 msgid "The station %s has been correctly updated."
@@ -4811,20 +4845,20 @@ msgstr "La station %s a été correctement mise à jour."
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4470 admin/SystemPluginAdmin.php:4489
-#: admin/SystemPluginAdmin.php:4539 admin/SystemPluginAdmin.php:4676
-#: admin/SystemPluginAdmin.php:4694 admin/SystemPluginAdmin.php:4815
-#: admin/SystemPluginAdmin.php:4833 admin/SystemPluginAdmin.php:4946
-#: admin/SystemPluginAdmin.php:4964 admin/SystemPluginAdmin.php:5094
-#: admin/SystemPluginAdmin.php:5112 admin/SystemPluginAdmin.php:5242
-#: admin/SystemPluginAdmin.php:5260 admin/SystemPluginAdmin.php:5382
-#: admin/SystemPluginAdmin.php:5400 admin/SystemPluginAdmin.php:5541
-#: admin/SystemPluginAdmin.php:5559 includes/classes/StationHelper.php:597
+#: admin/SystemPluginAdmin.php:4478 admin/SystemPluginAdmin.php:4497
+#: admin/SystemPluginAdmin.php:4547 admin/SystemPluginAdmin.php:4684
+#: admin/SystemPluginAdmin.php:4702 admin/SystemPluginAdmin.php:4823
+#: admin/SystemPluginAdmin.php:4841 admin/SystemPluginAdmin.php:4954
+#: admin/SystemPluginAdmin.php:4972 admin/SystemPluginAdmin.php:5102
+#: admin/SystemPluginAdmin.php:5120 admin/SystemPluginAdmin.php:5250
+#: admin/SystemPluginAdmin.php:5268 admin/SystemPluginAdmin.php:5390
+#: admin/SystemPluginAdmin.php:5408 admin/SystemPluginAdmin.php:5549
+#: admin/SystemPluginAdmin.php:5567 includes/classes/StationHelper.php:597
 #, php-format
 msgid "Unable to update the station %s."
 msgstr "Impossible de mettre à jour la station %s."
 
-#: admin/SystemPluginAdmin.php:5344 admin/SystemPluginAdmin.php:5486
+#: admin/SystemPluginAdmin.php:5352 admin/SystemPluginAdmin.php:5494
 msgid "no name"
 msgstr "sans nom"
 
@@ -5154,7 +5188,7 @@ msgstr "Centre"
 #: includes/classes/MapBaseHelper.php:1119
 #: includes/classes/MapMapboxHelper.php:246
 #: includes/classes/MapMaptilerHelper.php:217
-#: includes/classes/MapOpenweathermapHelper.php:252
+#: includes/classes/MapOpenweathermapHelper.php:257
 #: includes/classes/MapStamenHelper.php:239
 #: includes/classes/MapThunderforestHelper.php:199
 #: includes/classes/MapWindyHelper.php:274
@@ -5479,14 +5513,14 @@ msgstr "Enregistrer et actualiser l’aperçu"
 
 #: includes/classes/MapMapboxHelper.php:223
 #: includes/classes/MapMaptilerHelper.php:194
-#: includes/classes/MapOpenweathermapHelper.php:229
+#: includes/classes/MapOpenweathermapHelper.php:234
 #: includes/classes/MapStamenHelper.php:216
 #: includes/classes/MapThunderforestHelper.php:176
 #: includes/classes/MapWindyHelper.php:248
 msgid "Overlay"
 msgstr "Calque"
 
-#: includes/classes/MapOpenweathermapHelper.php:228
+#: includes/classes/MapOpenweathermapHelper.php:233
 msgid "Base map"
 msgstr "Carte de base"
 
@@ -6800,27 +6834,58 @@ msgstr ""
 "identifiant de connexion."
 
 #: includes/classes/SystemSiteHealth.php:62
-#: includes/classes/SystemSiteHealth.php:82
+#: includes/classes/SystemSiteHealth.php:139
 msgid "Weather Station data are up to date"
 msgstr "Les données de Weather Station sont à jour"
 
-#: includes/classes/SystemSiteHealth.php:85
+#: includes/classes/SystemSiteHealth.php:66
+#: includes/classes/SystemSiteHealth.php:104
+msgid "Weather Station uses the keys of its own applications"
+msgstr "Weather Station utilise les clés de ses propres applications"
+
+#: includes/classes/SystemSiteHealth.php:107
+msgid "No connection uses the keys shared by every site."
+msgstr "Aucune connexion n’utilise les clés partagées par tous les sites."
+
+#: includes/classes/SystemSiteHealth.php:116
+msgid "Weather Station uses keys shared by every site"
+msgstr "Weather Station utilise des clés partagées par tous les sites"
+
+#. translators: %s: names of the services
+#: includes/classes/SystemSiteHealth.php:120
+#, php-format
+msgid ""
+"These connections use the keys shipped with the plugin, which every site "
+"shares: %s. Anyone can read these keys and use up the quota of the shared "
+"application, and they will be removed in version 4.1.0. Connect again with "
+"the keys of your own application."
+msgstr ""
+"Ces connexions utilisent les clés fournies avec l’extension, que tous les "
+"sites partagent : %s. N’importe qui peut lire ces clés et épuiser le quota "
+"de l’application partagée, et elles seront supprimées dans la version 4.1.0. "
+"Connectez-vous de nouveau avec les clés de votre propre application."
+
+#: includes/classes/SystemSiteHealth.php:122
+msgid "Open the services of Weather Station"
+msgstr "Ouvrir les services de Weather Station"
+
+#: includes/classes/SystemSiteHealth.php:142
 msgid "Every station has been refreshed recently."
 msgstr "Toutes les stations ont été actualisées récemment."
 
-#: includes/classes/SystemSiteHealth.php:90
+#: includes/classes/SystemSiteHealth.php:147
 msgid ""
 "The warning about late data is turned off in the settings of the plugin."
 msgstr ""
 "L’avertissement de données en retard est désactivé dans les réglages de "
 "l’extension."
 
-#: includes/classes/SystemSiteHealth.php:116
+#: includes/classes/SystemSiteHealth.php:173
 msgid "Weather Station data are late"
 msgstr "Les données de Weather Station sont en retard"
 
 #. translators: 1: number of stations, 2: number of minutes, 3: names of the stations
-#: includes/classes/SystemSiteHealth.php:120
+#: includes/classes/SystemSiteHealth.php:177
 #, php-format
 msgid "%1$d station has not been refreshed for more than %2$d minutes: %3$s."
 msgid_plural ""
@@ -6830,7 +6895,7 @@ msgstr[0] ""
 msgstr[1] ""
 "%1$d stations n’ont pas été actualisées depuis plus de %2$d minutes : %3$s."
 
-#: includes/classes/SystemSiteHealth.php:123
+#: includes/classes/SystemSiteHealth.php:180
 msgid ""
 "WP-Cron is disabled by the configuration of this site: a task of your server "
 "must call wp-cron.php regularly, otherwise the plugin cannot collect data."
@@ -6839,124 +6904,124 @@ msgstr ""
 "serveur doit appeler wp-cron.php régulièrement, sinon l’extension ne peut "
 "pas collecter de données."
 
-#: includes/classes/SystemSiteHealth.php:126
+#: includes/classes/SystemSiteHealth.php:183
 msgid "Open the scheduled tasks of Weather Station"
 msgstr "Ouvrir les tâches planifiées de Weather Station"
 
-#: includes/classes/SystemSiteHealth.php:153
+#: includes/classes/SystemSiteHealth.php:210
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/classes/SystemSiteHealth.php:153
+#: includes/classes/SystemSiteHealth.php:210
 msgid "No"
 msgstr "Non"
 
-#: includes/classes/SystemSiteHealth.php:175
+#: includes/classes/SystemSiteHealth.php:232
 msgid "connected"
 msgstr "connecté"
 
-#: includes/classes/SystemSiteHealth.php:176
+#: includes/classes/SystemSiteHealth.php:233
 msgid "not connected"
 msgstr "non connecté"
 
-#: includes/classes/SystemSiteHealth.php:177
+#: includes/classes/SystemSiteHealth.php:234
 msgid "own keys"
 msgstr "clés propres"
 
-#: includes/classes/SystemSiteHealth.php:178
+#: includes/classes/SystemSiteHealth.php:235
 msgid "shared key of the plugin"
 msgstr "clé partagée de l’extension"
 
-#: includes/classes/SystemSiteHealth.php:179
+#: includes/classes/SystemSiteHealth.php:236
 msgid "key set"
 msgstr "clé renseignée"
 
-#: includes/classes/SystemSiteHealth.php:180
+#: includes/classes/SystemSiteHealth.php:237
 msgid "no key"
 msgstr "aucune clé"
 
-#: includes/classes/SystemSiteHealth.php:261
+#: includes/classes/SystemSiteHealth.php:319
 msgid "Version"
 msgstr "Version"
 
-#: includes/classes/SystemSiteHealth.php:262
+#: includes/classes/SystemSiteHealth.php:320
 msgid "Advanced mode"
 msgstr "Mode avancé"
 
-#: includes/classes/SystemSiteHealth.php:263
+#: includes/classes/SystemSiteHealth.php:321
 msgid "Multisite"
 msgstr "Multisite"
 
-#: includes/classes/SystemSiteHealth.php:278
+#: includes/classes/SystemSiteHealth.php:336
 msgid "Unknown type"
 msgstr "Type inconnu"
 
-#: includes/classes/SystemSiteHealth.php:297
+#: includes/classes/SystemSiteHealth.php:355
 msgid "Stations by type"
 msgstr "Stations par type"
 
-#: includes/classes/SystemSiteHealth.php:298
+#: includes/classes/SystemSiteHealth.php:356
 msgid "Public stations"
 msgstr "Stations publiques"
 
-#: includes/classes/SystemSiteHealth.php:299
+#: includes/classes/SystemSiteHealth.php:357
 msgid "Stations which share their data (feeds, services)"
 msgstr "Stations qui partagent leurs données (flux, services)"
 
-#: includes/classes/SystemSiteHealth.php:300
+#: includes/classes/SystemSiteHealth.php:358
 msgid "Most recent refresh of a station (UTC)"
 msgstr "Actualisation la plus récente d’une station (UTC)"
 
-#: includes/classes/SystemSiteHealth.php:301
+#: includes/classes/SystemSiteHealth.php:359
 msgid "Oldest last refresh of a station (UTC)"
 msgstr "Dernière actualisation la plus ancienne d’une station (UTC)"
 
-#: includes/classes/SystemSiteHealth.php:304
+#: includes/classes/SystemSiteHealth.php:362
 msgid "Services: connection and keys"
 msgstr "Services : connexion et clés"
 
-#: includes/classes/SystemSiteHealth.php:308
+#: includes/classes/SystemSiteHealth.php:366
 msgid "WP-Cron disabled by the configuration"
 msgstr "WP-Cron désactivé par la configuration"
 
-#: includes/classes/SystemSiteHealth.php:324
+#: includes/classes/SystemSiteHealth.php:382
 msgid "Scheduled jobs of the plugin"
 msgstr "Tâches planifiées de l’extension"
 
-#: includes/classes/SystemSiteHealth.php:325
+#: includes/classes/SystemSiteHealth.php:383
 msgid "Jobs more than 15 minutes late"
 msgstr "Tâches en retard de plus de 15 minutes"
 
-#: includes/classes/SystemSiteHealth.php:335
+#: includes/classes/SystemSiteHealth.php:393
 msgid "Last 200 entries of the events log, by level"
 msgstr "200 dernières entrées du journal des évènements, par niveau"
 
-#: includes/classes/SystemSiteHealth.php:336
+#: includes/classes/SystemSiteHealth.php:394
 msgid "Level of the events log"
 msgstr "Niveau du journal des évènements"
 
-#: includes/classes/SystemSiteHealth.php:337
+#: includes/classes/SystemSiteHealth.php:395
 msgid "Last errors of the events log (masked)"
 msgstr "Dernières erreurs du journal des évènements (masquées)"
 
-#: includes/classes/SystemSiteHealth.php:340
+#: includes/classes/SystemSiteHealth.php:398
 msgid "Retention of the history (weeks, 0 = unlimited)"
 msgstr "Conservation de l’historique (semaines, 0 = illimitée)"
 
-#: includes/classes/SystemSiteHealth.php:341
+#: includes/classes/SystemSiteHealth.php:399
 msgid "Caches: frontend, backend"
 msgstr "Caches : public, administration"
 
-#: includes/classes/SystemSiteHealth.php:342
+#: includes/classes/SystemSiteHealth.php:400
 msgid "Limits (requests per minute: controls, feeds; cache entries per hour)"
 msgstr ""
 "Limites (requêtes par minute : contrôles, flux ; entrées de cache par heure)"
 
-#: includes/classes/SystemSiteHealth.php:343
+#: includes/classes/SystemSiteHealth.php:401
 msgid "Partial translation"
 msgstr "Traduction partielle"
 
-#: includes/classes/SystemSiteHealth.php:344
+#: includes/classes/SystemSiteHealth.php:402
 msgid "Personal data masked in the events log"
 msgstr "Données personnelles masquées dans le journal des évènements"
 
@@ -14676,12 +14741,12 @@ msgstr ""
 "Mauvais nombre de champs : exactement %1$d champs séparés par une virgule "
 "sont attendus, %2$d trouvés."
 
-#: includes/traits/SystemOptionsHandling.php:474
 #: includes/traits/SystemOptionsHandling.php:475
 #: includes/traits/SystemOptionsHandling.php:476
 #: includes/traits/SystemOptionsHandling.php:477
 #: includes/traits/SystemOptionsHandling.php:478
 #: includes/traits/SystemOptionsHandling.php:479
+#: includes/traits/SystemOptionsHandling.php:480
 msgid "Customized palette"
 msgstr "Palette personnalisée"
 

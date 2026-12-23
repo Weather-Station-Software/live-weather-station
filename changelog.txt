@@ -1,4 +1,6 @@
 #4.0.0 / not released yet
+* Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
+* Improvement: Site Health warns when a connection still uses the keys shared by every site.
 * Bug fix: the hidden modules of a public station stay hidden in every control, and hiding a module empties the caches.
 * Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
 * Improvement: the imported settings are kept within the ranges of the settings screens.
