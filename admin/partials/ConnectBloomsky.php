@@ -30,7 +30,7 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span class="login"><input id="apikey" name="apikey" type="text" size="20" value="" class="regular-text"></span>
+                        <span class="login"><input id="apikey" name="apikey" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
                     </td>
                 </tr>
             <?php } else {?>

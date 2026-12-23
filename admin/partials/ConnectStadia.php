@@ -33,7 +33,7 @@ $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' 
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span class="login"><input id="key" name="key" type="text" size="20" value="" class="regular-text"></span>
+                        <span class="login"><input id="key" name="key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
                     </td>
                 </tr>
             <?php } else {?>

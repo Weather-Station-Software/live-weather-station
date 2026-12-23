@@ -3867,10 +3867,44 @@ class Admin {
             $this->netatmo_connection_done($service, __('The client id and the client secret of your Netatmo application are required.', 'live-weather-station'));
         }
         $state = bin2hex(random_bytes(16));
-        set_transient('lws_netatmo_state_' . $state, array('service' => $service, 'user' => get_current_user_id(), 'id' => $id, 'secret' => $secret), 10 * MINUTE_IN_SECONDS);
+        // The secret is not stored in clear: it is sealed with a key derived from the state, which only travels in the
+        // browser of the user and in the Netatmo redirection, and the transient is named by a hash of the state.
+        set_transient('lws_netatmo_state_' . hash('sha256', $state), array('service' => $service, 'user' => get_current_user_id(), 'id' => $id, 'secret' => self::netatmo_seal($secret, $state)), 10 * MINUTE_IN_SECONDS);
         // The user is sent to the Netatmo site, on purpose.
         wp_redirect(Netatmo_Collector::netatmo_authorize_url($id, $state, $collector->get_netatmo_scope())); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
         exit;
+    }
+
+    /**
+     * Seal a secret with a key derived from the OAuth state and the salts of the site.
+     *
+     * @param string $secret The secret.
+     * @param string $state The random state of the authorization.
+     * @return string The sealed secret, base64 encoded.
+     * @since 4.0.0
+     */
+    private static function netatmo_seal($secret, $state) {
+        $key = hash('sha256', $state . wp_salt('auth'), true);
+        $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        return base64_encode($nonce . sodium_crypto_secretbox((string)$secret, $nonce, $key));
+    }
+
+    /**
+     * Open a secret sealed by netatmo_seal().
+     *
+     * @param string $sealed The sealed secret.
+     * @param string $state The random state of the authorization.
+     * @return string The secret, empty if it can not be opened.
+     * @since 4.0.0
+     */
+    private static function netatmo_unseal($sealed, $state) {
+        $raw = base64_decode((string)$sealed, true);
+        if ($raw === false || strlen($raw) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES) {
+            return '';
+        }
+        $key = hash('sha256', $state . wp_salt('auth'), true);
+        $secret = sodium_crypto_secretbox_open(substr($raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES), substr($raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES), $key);
+        return ($secret === false) ? '' : $secret;
     }
 
     /**
@@ -3889,9 +3923,15 @@ class Admin {
         $code = (isset($_GET['code']) && is_string($_GET['code'])) ? preg_replace('/[^\x21-\x7E]/', '', wp_unslash($_GET['code'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only printable ASCII is kept, then sent to Netatmo as a value of a request body.
         $refused = isset($_GET['error']);
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
-        $data = ($state !== '') ? get_transient('lws_netatmo_state_' . $state) : false;
+        $data = ($state !== '') ? get_transient('lws_netatmo_state_' . hash('sha256', $state)) : false;
         if ($state !== '') {
-            delete_transient('lws_netatmo_state_' . $state);
+            delete_transient('lws_netatmo_state_' . hash('sha256', $state));
+        }
+        if (is_array($data) && isset($data['secret'])) {
+            $data['secret'] = self::netatmo_unseal($data['secret'], $state);
+            if ($data['secret'] === '') {
+                unset($data['secret']);
+            }
         }
         if (!is_array($data) || !isset($data['service'], $data['user'], $data['id'], $data['secret']) || (int)$data['user'] !== get_current_user_id()) {
             Logger::warning('Authentication', 'Netatmo', null, null, null, null, 0, 'Netatmo callback with an unknown or expired state.');
@@ -5380,7 +5420,8 @@ class Admin {
             $station['station_id'] = sanitize_text_field(wp_unslash($_POST['station_id']));
             $station['loc_country_code'] = sanitize_text_field(wp_unslash($_POST['loc_country_code']));
             $wl_token = sanitize_text_field(wp_unslash($_POST['service_apitoken']));
-            $wl_pass = sanitize_text_field(wp_unslash($_POST['service_ownerpass']));
+            // A password is kept as typed (sanitize_text_field() would strip or change some characters): only control characters are removed, the separator and the length are checked by join_credentials().
+            $wl_pass = is_string($_POST['service_ownerpass']) ? preg_replace('/[\x00-\x1F\x7F]/', '', wp_unslash($_POST['service_ownerpass'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- credential of an external service, nonce verified above, checked by join_credentials().
             if (($wl_token === '' || $wl_pass === '') && $station['guid'] != 0) {
                 // Secrets are never re-displayed: an empty field means "keep the stored value".
                 $stored = $this->get_station_information_by_guid($station['guid']);

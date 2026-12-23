@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: the keys and passwords of the services are typed in masked fields, are no longer loaded on every page, and passwords containing special characters are kept as typed.
 * Bug fix: in the widgets, the light end of the classic gradient is darkened when needed so that the text stays readable (4.5:1 contrast).
 * Bug fix: a light widget shown without border keeps a thin edge, and its full moon is drawn lit instead of dark.
 * Bug fix: a widget no longer shows empty lines or an empty header when a measurement or a sensor is missing.

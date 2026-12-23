@@ -1029,6 +1029,37 @@ function live_weather_station_register_config_credentials() {
         }
     }
     add_action('admin_init', 'live_weather_station_purge_config_credentials');
+    // The credentials are not loaded on every page of the site: they are only read by the plugin when it needs them.
+    add_action('added_option', function($option) {
+        if (in_array($option, live_weather_station_config_credentials(), true)) {
+            live_weather_station_credentials_no_autoload(array($option));
+        }
+    });
+    add_action('admin_init', function() {
+        if (get_option('live_weather_station_credentials_autoload', '') !== 'off') {
+            live_weather_station_credentials_no_autoload(live_weather_station_config_credentials());
+            update_option('live_weather_station_credentials_autoload', 'off', false);
+        }
+    });
+}
+
+/**
+ * Stop the autoload of some options.
+ *
+ * @param array $options The names of the options.
+ * @since 4.0.0
+ */
+function live_weather_station_credentials_no_autoload($options) {
+    if (function_exists('wp_set_options_autoload')) {
+        wp_set_options_autoload($options, false);
+        return;
+    }
+    global $wpdb;
+    foreach ($options as $option) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WordPress before 6.4 has no function to change the autoload of an option; the cache is emptied just below.
+        $wpdb->update($wpdb->options, array('autoload' => 'no'), array('option_name' => $option));
+    }
+    wp_cache_delete('alloptions', 'options');
 }
 
 /**
@@ -1037,12 +1068,28 @@ function live_weather_station_register_config_credentials() {
  * @since 4.0.0
  */
 function live_weather_station_purge_config_credentials() {
-    $all = wp_load_alloptions();
+    global $wpdb;
+    $defined = array();
     foreach (live_weather_station_config_credentials() as $option) {
-        if (isset($all[$option]) && (string)$all[$option] !== '' && live_weather_station_credential_from_config($option) !== null) {
+        if (live_weather_station_credential_from_config($option) !== null) {
+            $defined[] = $option;
+        }
+    }
+    // Done once for each set of constants, not on every admin page.
+    $signature = md5(implode(',', $defined));
+    if (get_option('live_weather_station_config_purged', '') === $signature) {
+        return;
+    }
+    if (count($defined) > 0) {
+        // Read in the table itself: get_option() returns the constant, and a copy may not be autoloaded.
+        $placeholders = implode(',', array_fill(0, count($defined), '%s'));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- one %s per option name, all bound in prepare(); a direct read is needed because pre_option_ filters hide the stored copy.
+        $stored = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name IN ($placeholders) AND option_value <> ''", $defined));
+        foreach ((array)$stored as $option) {
             delete_option($option);
         }
     }
+    update_option('live_weather_station_config_purged', $signature, false);
 }
 
 /**
