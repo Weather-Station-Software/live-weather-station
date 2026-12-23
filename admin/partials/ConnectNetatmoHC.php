@@ -88,7 +88,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
                     <td colspan="3">
                         <p class="description"><?php
                         /* translators: %s: link to the page of the Netatmo applications */
-                        $demo = __('This connection uses the keys shipped with the plugin, a shared demo: it is limited by rate limits shared with every site using it and nothing promises that it keeps working. To rely on it, change the connection and use your own application, created on %s.', 'live-weather-station');
+                        $demo = __('This connection uses the shared keys shipped with the plugin, which will be removed in version 4.1.0. Before then, change the connection and use your own application, created on %s.', 'live-weather-station');
                         echo wp_kses(sprintf($demo, '<a href="' . esc_url('https://dev.netatmo.com/apps') . '" target="_blank" rel="noopener noreferrer">dev.netatmo.com/apps</a>'), array('a' => array('href' => array(), 'target' => array(), 'rel' => array())));
                         ?></p>
                     </td>

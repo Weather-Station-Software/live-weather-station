@@ -130,7 +130,7 @@ WeatherFlow Tempest (swd.weatherflow.com): reads your station. Your server sends
 
 WeatherLink by Davis Instruments (api.weatherlink.com): reads your station. Your server sends the identifier of the device, the owner password and the API token (version 1 of the API only accepts them in the address) at each collection. [Service agreement](https://www.davisinstruments.com/pages/service-agreement), [privacy policy](https://www.davisinstruments.com/policies/privacy-policy).
 
-Ambient Weather (api.ambientweather.net): reads your station. Your server sends the application key of the plugin and your API key at each collection. [Terms](https://ambientweather.com/terms), [privacy policy](https://privacy.nkhome.com/privacy-policy).
+Ambient Weather (api.ambientweather.net): reads your station. Your server sends your application key and your API key at each collection (sites connected before 4.0.0 keep the shared key of the plugin until 4.1.0). [Terms](https://ambientweather.com/terms), [privacy policy](https://privacy.nkhome.com/privacy-policy).
 
 Pioupiou / OpenWindMap (api.pioupiou.fr): reads the public data of a station. Your server sends the id of the station at each collection (no account, no key). The service publishes no terms or privacy page.
 

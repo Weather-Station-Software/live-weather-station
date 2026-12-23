@@ -3067,24 +3067,33 @@ class Admin {
                         $s = __('the API key can not be empty', 'live-weather-station');
                     }
                     else {
-                        // The application key of the site (optional): without it the shared key shipped with the plugin is used.
+                        // The application key of the site: a new connection needs one (the shared key shipped with the plugin
+                        // only keeps serving the sites connected with it before 4.0.0, until 4.1.0).
                         $application_key = '';
                         if (array_key_exists('application_key', $_POST) && is_string($_POST['application_key'])) {
                             $application_key = sanitize_text_field(wp_unslash($_POST['application_key']));
                         }
-                        // The client reads the key from the option: the new one is set for the test only, and the
-                        // previous one comes back if the connection is refused (a wrong key never erases a working one).
-                        $previous_key = get_option('live_weather_station_ambient_application_key', false);
-                        if ($application_key !== '') {
-                            update_option('live_weather_station_ambient_application_key', $application_key);
+                        $has_key = ($application_key !== '')
+                            || ((string)get_option('live_weather_station_ambient_application_key', '') !== '')
+                            || (live_weather_station_credential_from_config('live_weather_station_ambient_application_key') !== null);
+                        if (!$has_key) {
+                            $s = __('the application key can not be empty', 'live-weather-station');
                         }
-                        $s = $this->connect_ambient($apikey);
-                        if ($s != '' && $application_key !== '') {
-                            if ($previous_key === false || $previous_key === '') {
-                                delete_option('live_weather_station_ambient_application_key');
+                        else {
+                            // The client reads the key from the option: the new one is set for the test only, and the
+                            // previous one comes back if the connection is refused (a wrong key never erases a working one).
+                            $previous_key = get_option('live_weather_station_ambient_application_key', false);
+                            if ($application_key !== '') {
+                                update_option('live_weather_station_ambient_application_key', $application_key);
                             }
-                            else {
-                                update_option('live_weather_station_ambient_application_key', $previous_key);
+                            $s = $this->connect_ambient($apikey);
+                            if ($s != '' && $application_key !== '') {
+                                if ($previous_key === false || $previous_key === '') {
+                                    delete_option('live_weather_station_ambient_application_key');
+                                }
+                                else {
+                                    update_option('live_weather_station_ambient_application_key', $previous_key);
+                                }
                             }
                         }
                     }
