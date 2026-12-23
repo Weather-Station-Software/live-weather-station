@@ -394,6 +394,45 @@ class Cache {
     }
 
     /**
+     * Asks the page caches of the site to empty themselves, so that a page cached while a station was public
+     * no longer shows it. Only the caches present on the site are called; others can hook the action.
+     *
+     * @return array The names of the page caches which were asked.
+     * @since 4.0.0
+     */
+    public static function purge_page_caches() {
+        $asked = array();
+        if (function_exists('wp_cache_clear_cache')) {
+            wp_cache_clear_cache();
+            $asked[] = 'WP Super Cache';
+        }
+        if (function_exists('rocket_clean_domain')) {
+            rocket_clean_domain();
+            $asked[] = 'WP Rocket';
+        }
+        if (function_exists('w3tc_flush_all')) {
+            w3tc_flush_all();
+            $asked[] = 'W3 Total Cache';
+        }
+        if (function_exists('wpfc_clear_all_cache')) {
+            wpfc_clear_all_cache(true);
+            $asked[] = 'WP Fastest Cache';
+        }
+        if (function_exists('sg_cachepress_purge_cache')) {
+            sg_cachepress_purge_cache();
+            $asked[] = 'SiteGround Optimizer';
+        }
+        // Caches which listen to an action: calling it does nothing when they are absent.
+        do_action('litespeed_purge_all');
+        do_action('cache_enabler_clear_complete_cache');
+        do_action('breeze_clear_all_cache');
+        do_action('wphb_clear_page_cache');
+        do_action('rt_nginx_helper_purge_all');
+        do_action('live_weather_station_purge_page_cache');
+        return $asked;
+    }
+
+    /**
      * Get the value of a cached element.
      *
      * If the element does not exist, does not have a value, or has expired,

@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: when a station becomes public or private, the caches of Weather Station and the usual page cache plugins are emptied.
 * Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.
 * Improvement: the Weather Underground sharing box names the field "Station key", as Weather Underground does.
 * Improvement: the links of a station accept a relative address (like /my-page/), as WordPress menu links do.

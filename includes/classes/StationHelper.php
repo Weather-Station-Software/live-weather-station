@@ -5,6 +5,7 @@ namespace WeatherStation\UI\Station;
 use WeatherStation\Data\Output;
 use WeatherStation\Engine\Page\Standalone\Framework;
 use WeatherStation\System\Logs\Logger;
+use WeatherStation\System\Cache\Cache;
 use WeatherStation\Data\Arrays\Generator;
 use WeatherStation\Data\ID\Handling as IDHandling;
 use WeatherStation\System\Help\InlineHelp;
@@ -292,6 +293,7 @@ class Handling {
                         $wow = false;
                         if (($guid != 0) && ($guid == $this->station_guid)) {
                             $station = $this->get_station_information_by_guid($guid);
+                            $was_public = !empty($station['public_access']);
                             $update = true;
                             if (array_key_exists('submit-visibility', $_POST)) {
                                 $station['public_access'] = array_key_exists('public_access', $_POST) ? 1 : 0;
@@ -578,6 +580,12 @@ class Handling {
                                         add_settings_error('lws_nonce_success', 200, $message, 'updated');
                                         Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Station updated.');
                                         Framework::apply_configuration();
+                                        // A page cached while the station was public would keep showing it: the caches are emptied.
+                                        if ($was_public !== !empty($station['public_access'])) {
+                                            Cache::flush_frontend(false);
+                                            Cache::purge_page_caches();
+                                            Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Visibility changed: caches emptied.');
+                                        }
                                     }
                                     // When neither $save nor $reset is true, the sharing was refused and the error has already been reported above: no second notice.
                                 } else {
