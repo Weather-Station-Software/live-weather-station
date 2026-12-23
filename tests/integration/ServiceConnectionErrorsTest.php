@@ -117,4 +117,45 @@ class ServiceConnectionErrorsTest extends WP_UnitTestCase {
 		$this->assertFalse( $ambient->authentication( '' ) );
 		$this->assertEquals( 0, get_option( 'live_weather_station_ambient_connected' ) );
 	}
+
+	#[PHPUnit\Framework\Attributes\DataProvider( 'netatmo_failures' )]
+	public function test_netatmo_failure_message_reaches_the_screen( $code, $body, $expected ) {
+		if ( null === $code ) {
+			$this->answer = new WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out' );
+		} else {
+			$this->reply( $code, $body );
+		}
+		$error = $this->netatmo();
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		set_transient( 'lws_netatmo_result_' . get_current_user_id(), array( 'service' => 'Netatmo', 'error' => $error ), 300 );
+		$_GET['page'] = 'lws-settings';
+		ob_start();
+		( new WeatherStation\System\Plugin\Admin( 'live-weather-station', '4.0.0' ) )->netatmo_result_notice();
+		$html = ob_get_clean();
+		unset( $_GET['page'] );
+		$this->assertStringContainsString( 'notice-error', $html );
+		$this->assertStringContainsString( esc_html( $expected ), $html );
+	}
+
+	#[PHPUnit\Framework\Attributes\DataProvider( 'ambient_failures' )]
+	public function test_ambient_failure_message_reaches_the_screen( $code, $expected ) {
+		if ( null === $code ) {
+			$this->answer = new WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out' );
+		} else {
+			$this->reply( $code, array( 'error' => 'x' ) );
+		}
+		$admin  = new WeatherStation\System\Plugin\Admin( 'live-weather-station', '4.0.0' );
+		$method = new ReflectionMethod( $admin, 'connect_ambient' );
+		$this->assertStringContainsString( $expected, $method->invoke( $admin, 'ambient-api-key-0123456789' ) );
+		$this->assertEquals( 0, get_option( 'live_weather_station_ambient_connected' ) );
+	}
+
+	public static function ambient_failures() {
+		return array(
+			'wrong key'   => array( 401, 'Wrong credentials' ),
+			'server down' => array( 500, 'Ambient servers did not answer' ),
+			'unreachable' => array( null, 'Ambient servers did not answer' ),
+		);
+	}
 }
+
