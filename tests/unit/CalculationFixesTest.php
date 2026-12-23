@@ -53,4 +53,34 @@ class CalculationFixesTest extends WP_UnitTestCase {
 		$this->assertCount( 15, $months( $past ) );
 		$this->assertCount( 1, $months( $future ) );
 	}
+
+	public function test_stickertags_twelve_hour_clock() {
+		$c = new class() {
+			use \WeatherStation\SDK\Stickertags\Plugin\StationClient;
+			public function hhmm( $t ) {
+				return $this->normalize_clock_time( $t );
+			}
+		};
+		$this->assertSame( '00:15', $c->hhmm( '12:15 am' ) );
+		$this->assertSame( '12:15', $c->hhmm( '12:15 pm' ) );
+		$this->assertSame( '09:05', $c->hhmm( ' 9:05 am' ) );
+		$this->assertSame( '21:45', $c->hhmm( '9:45pm' ) );
+		$this->assertSame( '21:45', $c->hhmm( '21:45' ) );
+		$this->assertSame( '00:00', $c->hhmm( '12:00 AM' ) );
+	}
+
+	public function test_realtime_refuses_a_text_wind_field() {
+		$c = new class() {
+			use \WeatherStation\SDK\Realtime\Plugin\StationClient;
+		};
+		$line = trim( file_get_contents( dirname( __DIR__ ) . '/fixtures/realtime.txt' ) );
+		$error = '';
+		$this->assertIsArray( $c->explode_data( $line, $error ) );
+		foreach ( array( 5, 7, 40 ) as $field ) {
+			$fields           = explode( ' ', $line );
+			$fields[ $field ] = 'NNW';
+			$this->assertFalse( $c->explode_data( implode( ' ', $fields ), $error ), "field $field" );
+			$this->assertStringContainsString( 'Field ' . ( $field + 1 ), $error );
+		}
+	}
 }

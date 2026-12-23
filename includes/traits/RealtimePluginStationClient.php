@@ -416,6 +416,14 @@ trait StationClient {
                     $error = sprintf(__('Field %1$d must be 0 or 1, but %2$s was found.', 'live-weather-station'), 58, FileClient::quote_value($weather[57]));
                     return false;
                 }
+                // The wind fields (average speed, bearing, gust) go through arithmetic: text there aborted the whole refresh on PHP 8.
+                foreach (array(5, 7, 40) as $field) {
+                    if (!is_numeric($weather[$field])) {
+                        /* translators: 1: the field number, 2: the value found. */
+                        $error = sprintf(__('Field %1$d must be a number, but %2$s was found.', 'live-weather-station'), $field + 1, FileClient::quote_value($weather[$field]));
+                        return false;
+                    }
+                }
             }
         }
         catch (\Throwable $ex)

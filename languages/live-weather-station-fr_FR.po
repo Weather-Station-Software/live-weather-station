@@ -13033,6 +13033,12 @@ msgstr "Les serveurs OpenWeatherMap ont renvoyé une réponse vide. Merci de ré
 msgid "Field %1$d must be 0 or 1, but %2$s was found."
 msgstr "Le champ %1$d doit valoir 0 ou 1, mais %2$s a été trouvé."
 
+#. translators: 1: the field number, 2: the value found.
+#: includes/traits/RealtimePluginStationClient.php:425
+#, php-format
+msgid "Field %1$d must be a number, but %2$s was found."
+msgstr "Le champ %1$d doit être un nombre, mais %2$s a été trouvé."
+
 #. translators: 1: the number of fields expected, 2: the number of fields found.
 #: includes/traits/StickertagsPluginStationClient.php:291
 #, php-format
