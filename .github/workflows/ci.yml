@@ -67,11 +67,12 @@ jobs:
         run: |
           # The global constants and functions were renamed from lws_/LWS_ to live_weather_station_/LIVE_WEATHER_STATION_ in 4.0.0.
           # The vendored libraries are PHP files too: a leftover old name is a fatal error at run time, which `php -l` cannot see.
-          if grep -rnE --include='*.php' '\bLWS_[A-Z0-9_]+\b' . --exclude-dir=.git --exclude-dir=.claude | grep -v '{/LWS_SEP/}'; then
+          # The tests are not shipped, and their LWS_ names are environment variables (LWS_RECORD, LWS_OWM_KEY...).
+          if grep -rnE --include='*.php' '\bLWS_[A-Z0-9_]+\b' . --exclude-dir=.git --exclude-dir=.claude --exclude-dir=tests --exclude-dir=vendor | grep -v '{/LWS_SEP/}'; then
             echo 'An old LWS_ constant name is still referenced.'
             exit 1
           fi
-          if grep -rnE --include='*.php' '(^|[^>:$A-Za-z0-9_\\])lws_[a-z0-9_]+\(' . --exclude-dir=.git --exclude-dir=.claude | grep -v 'function lws_' | grep -vE ':[0-9]+:[[:space:]]*(//|\*|#|/\*)' | grep -v 'phpcs:ignore'; then
+          if grep -rnE --include='*.php' '(^|[^>:$A-Za-z0-9_\\])lws_[a-z0-9_]+\(' . --exclude-dir=.git --exclude-dir=.claude --exclude-dir=tests --exclude-dir=vendor | grep -v 'function lws_' | grep -vE ':[0-9]+:[[:space:]]*(//|\*|#|/\*)' | grep -v 'phpcs:ignore'; then
             echo 'A call to an old lws_ function name remains.'
             exit 1
           fi

@@ -96,7 +96,6 @@ spl_autoload_register(
         case 'WeatherStation\SDK\Generic\Plugin\Ephemeris\Client': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/EphemerisClient.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Common\Utilities': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/CommonUtilities.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Ephemeris\Computer': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/EphemerisComputer.php'; break;
-        case 'WeatherStation\SDK\Generic\Plugin\Health\Computer': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/HealthComputer.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Season\Calculator': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'libraries/misc/SeasonCalculator.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Weather\Current\Pusher': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentAbstractPusher.php'; break;
         case 'WeatherStation\SDK\Generic\Plugin\Weather\Index\Client': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/WeatherIndexClient.php'; break;
