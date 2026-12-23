@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: the texts of the widgets are at least 12 px high (subtitles and units were between 7 and 10 px).
 * Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in 4.1.0.
 * Bug fix: the Windy logo is no longer cut on the Windy maps.
 * Bug fix: a refused Ambient application key no longer erases the key which was working.
