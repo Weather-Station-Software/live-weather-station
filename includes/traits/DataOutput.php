@@ -8195,6 +8195,10 @@ trait Output {
                 $result['unit'] = $this->output_unit($measure_type, $module_type)['unit'];
             }
         }
+        // A gauge needs a range: with no data (or a flat one) min equals max, and the gauge drawing divides by zero.
+        if ($max <= $min) {
+            $max = $min + 1;
+        }
         $result['value'] = round($value, $precision);
         $result['decimals'] = $precision;
         $result['min'] = $min;
