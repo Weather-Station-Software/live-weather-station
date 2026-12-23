@@ -105,4 +105,22 @@ class ConfigurationRoundTripTest extends WP_UnitTestCase {
 		$this->assertFalse( $result );
 		$this->assertEquals( $before, LwsTestDb::get_stations_table( true ) );
 	}
+
+	public function test_import_ignores_the_connection_flags() {
+		delete_option( 'live_weather_station_netatmo_connected' );
+		LwsTestOptions::set_all_options( array( 'live_weather_station_netatmo_connected' => '1' ) );
+		$this->assertEmpty( get_option( 'live_weather_station_netatmo_connected' ) );
+	}
+
+	public function test_import_refuses_values_out_of_the_choices() {
+		update_option( 'live_weather_station_w_text_shadow_position', 'top-left' );
+		LwsTestOptions::set_all_options(
+			array(
+				'live_weather_station_w_text_shadow_position' => 'url(javascript:x)',
+				'live_weather_station_w_box_shadow_length'    => 'faraway',
+			)
+		);
+		$this->assertSame( 'top-left', get_option( 'live_weather_station_w_text_shadow_position' ) );
+		$this->assertSame( 'faraway', get_option( 'live_weather_station_w_box_shadow_length' ) );
+	}
 }
