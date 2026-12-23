@@ -129,6 +129,11 @@
 * Bug fix: the Site Health report showed 0 as the retention of the history whatever the setting.
 * Improvement: each site can enter the application key of its own Ambient application next to its API key (kept secret, never exported); the connection screens of Netatmo and Ambient now say that the keys shipped with the plugin are a shared demo, limited and without promise, and invite to create your own.
 * Bug fix: the BloomSky connection box (a service stopped in 2022) is no longer shown in the services settings, except to disconnect an account which is still stored; BloomSky is no longer listed as a supported device in the readme.
+* Improvement: the Leaflet map library is updated from 1.4.0 to 1.9.4, with its marker and layer images.
+* Improvement: fonts are shipped as woff2 and woff only (the eot, svg, ttf and otf copies are gone), which makes the plugin about 3.6 MB lighter.
+* Improvement: the windrose no longer loads the d3 v3 library, it only needs d3 v4.
+* Bug fix: the LCD control keeps refreshing when its first request fails, and the Solar widget sunshine padding moves to the stylesheet.
+* Improvement: the readme lists the front-end libraries shipped with the plugin and their versions.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

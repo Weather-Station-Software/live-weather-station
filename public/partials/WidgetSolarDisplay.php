@@ -100,7 +100,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-value lws-widget-big-value-<?php echo esc_attr($id) ?>"></div>
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"></div>
                     </div>
-                    <div style="padding-right: 6px;" class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
+                    <div class="lws-widget-column lws-widget-column-sunshine lws-widget-column-<?php echo esc_attr($id) ?>">
                         <?php echo $measurements['sunshine']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() (DataOutput trait) returns only span and i markup built from fixed icon class maps, a colour checked by a regex, an extra class stripped to [A-Za-z0-9_ -] and value parts reduced to [A-Za-z0-9_-] ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">

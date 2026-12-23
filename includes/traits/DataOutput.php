@@ -5084,7 +5084,7 @@ trait Output {
                 }
                 $body .= '            size: ' . $size . '}' . PHP_EOL;
                 $body .= '        chart' . $uniq . ' = Windrose();' . PHP_EOL;
-                $body .= '        d3.select("#' . $svg . '").call(chart' . $uniq . ');' . PHP_EOL;
+                $body .= '        d4.select("#' . $svg . '").call(chart' . $uniq . ');' . PHP_EOL;
                 $body .= '        chart' . $uniq . '.options(chartOption' . $uniq . ').data(data' . $uniq . ').update();' . PHP_EOL;
             }
             /// END MAIN BODY

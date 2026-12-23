@@ -1,9 +1,7 @@
 @font-face {
   font-family: 'Charts-Icons';
-  src:
-    url('../font/Charts-Icons.ttf?u9fys7') format('truetype'),
-    url('../font/Charts-Icons.woff?u9fys7') format('woff'),
-    url('../font/Charts-Icons.svg?u9fys7#Charts-Icons') format('svg');
+  src: url('../font/Charts-Icons.woff2?u9fys7') format('woff2'),
+      url('../font/Charts-Icons.woff?u9fys7') format('woff');
   font-weight: normal;
   font-style: normal;
 }
