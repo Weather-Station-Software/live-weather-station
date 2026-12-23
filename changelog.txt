@@ -1,4 +1,6 @@
 #4.0.0 / not released yet
+* Changed: a site updated from 3.x gets the default request limit of the feeds (60 requests per minute, can be set to 0 in the system settings).
+* Improvement: a widget that can not be loaded is hidden instead of staying empty.
 * Changed: the local file of a station must be in the WordPress folder (for example in wp-content/uploads); the live_weather_station_file_allowed_folders filter adds other folders.
 * Improvement: the file connector checks every redirection of a web address.
 * Improvement: the keys and passwords of the services are typed in masked fields, are no longer loaded on every page, and passwords containing special characters are kept as typed.

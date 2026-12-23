@@ -7,17 +7,11 @@
 class PublicEntryPointsTest extends WP_UnitTestCase {
 
 	const ALLOWED = array(
-		'lws_query_graph_code',
 		'lws_query_graph_measurements',
-		'lws_query_justgage_config',
 		'lws_query_justgage_measurements',
 		'lws_query_lcd_measurements',
-		'lws_query_ltgraph_code',
 		'lws_query_ltgraph_measurements',
-		'lws_query_lttextual_code',
-		'lws_query_radial_code',
 		'lws_query_radial_measurements',
-		'lws_query_steelmeter_config',
 		'lws_query_steelmeter_measurements',
 		'lws_shortcode',
 	);

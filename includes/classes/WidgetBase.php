@@ -86,7 +86,7 @@ abstract class Base extends \WP_Widget {
                 $jsInitId = wp_unique_id('lws');
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
                 $result .= '  lwsReady(function($) {'.PHP_EOL;
-                $result .= '    $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: ' . Guard::js('lws_w_' . $widget) . ', wnum: ' . $number . '}).done(function(data) {$("#' . $uniq . '").html(data);})';
+                $result .= '    $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: ' . Guard::js('lws_w_' . $widget) . ', wnum: ' . $number . '}).done(function(data) {$("#' . $uniq . '").html(data);}).fail(function() {$("#' . $uniq . '").hide();});' . PHP_EOL;
                 $result .= '  });' . PHP_EOL;
                 $result .= live_weather_station_print_end_script($jsInitId);
                 $result .= $after;

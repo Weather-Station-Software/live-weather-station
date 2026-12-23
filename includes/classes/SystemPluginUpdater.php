@@ -106,5 +106,10 @@ class Updater {
             }
         }
         delete_option('live_weather_station_auto_update');
+        // The feeds had no request limit by default before 4.0.0 (0): a site coming from 3.x gets the new default.
+        // A 4.0.0 pre-release is not concerned, its value was chosen with the new default in place.
+        if (version_compare((string)$oldversion, '4.0.0-dev', '<') && (int)get_option('live_weather_station_rate_limit_feed', 0) === 0) {
+            update_option('live_weather_station_rate_limit_feed', 60);
+        }
     }
 }

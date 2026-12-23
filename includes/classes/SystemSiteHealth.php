@@ -339,7 +339,7 @@ class SiteHealth {
         // Settings which change the behaviour.
         $fields['history'] = self::field(__('Retention of the history (weeks, 0 = unlimited)', 'live-weather-station'), (int)get_option('live_weather_station_retention_history'));
         $fields['caches'] = self::field(__('Caches: frontend, backend', 'live-weather-station'), self::yes_no((bool)get_option('live_weather_station_frontend_cache')) . ', ' . self::yes_no((bool)get_option('live_weather_station_backend_cache')));
-        $fields['limits'] = self::field(__('Limits (requests per minute: controls, feeds; cache entries per hour)', 'live-weather-station'), (int)get_option('live_weather_station_rate_limit_public', 120) . ', ' . (int)get_option('live_weather_station_rate_limit_feed', 0) . '; ' . (int)get_option('live_weather_station_cache_budget', 6000));
+        $fields['limits'] = self::field(__('Limits (requests per minute: controls, feeds; cache entries per hour)', 'live-weather-station'), (int)get_option('live_weather_station_rate_limit_public', 120) . ', ' . (int)get_option('live_weather_station_rate_limit_feed', 60) . '; ' . (int)get_option('live_weather_station_cache_budget', 6000));
         $fields['partial_translation'] = self::field(__('Partial translation', 'live-weather-station'), (bool)get_option('live_weather_station_partial_translation'));
         $fields['mask'] = self::field(__('Personal data masked in the events log', 'live-weather-station'), (bool)get_option('live_weather_station_logger_mask_sensitive'));
         return $fields;

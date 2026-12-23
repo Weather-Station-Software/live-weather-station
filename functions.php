@@ -849,9 +849,42 @@ function live_weather_station_visitor_may_see($attributes) {
     if (!is_array($attributes)) {
         return true;
     }
-    if ((function_exists('wp_doing_cron') && wp_doing_cron()) || (defined('WP_CLI') && WP_CLI) || current_user_can(live_weather_station_manage_capability())) {
+    if ((function_exists('wp_doing_cron') && wp_doing_cron()) || (defined('WP_CLI') && WP_CLI)) {
         return true;
     }
+    if (current_user_can(live_weather_station_manage_capability())) {
+        // The administrator sees a station or a module that the visitors may not see: the page must not be cached and
+        // then served to them by a page cache.
+        if (!live_weather_station_attributes_are_public($attributes)) {
+            live_weather_station_do_not_cache();
+        }
+        return true;
+    }
+    return live_weather_station_attributes_are_public($attributes);
+}
+
+/**
+ * Asks the page caches not to keep the page being built.
+ *
+ * @since 4.0.0
+ */
+function live_weather_station_do_not_cache() {
+    if (!defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+    if (!headers_sent()) {
+        nocache_headers();
+    }
+}
+
+/**
+ * Are all the stations and modules a request refers to visible to the visitors?
+ *
+ * @param array $attributes The attributes of the request (see live_weather_station_visitor_may_see()).
+ * @return bool True if everything it refers to is public.
+ * @since 4.0.0
+ */
+function live_weather_station_attributes_are_public($attributes) {
     $devices = array();
     $modules = array();
     foreach ($attributes as $key => $value) {

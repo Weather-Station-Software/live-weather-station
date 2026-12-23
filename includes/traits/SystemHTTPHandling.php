@@ -123,6 +123,10 @@ trait Handling {
             if (array_key_exists($req, $_SERVER) && is_scalar($_SERVER[$req])) {
                 // sanitize_text_field() strips the line breaks and the tags; the length is bounded (the URI is visitor-controlled).
                 $value = substr(sanitize_text_field(wp_unslash((string)$_SERVER[$req])), 0, 300);
+                if ($req === 'REQUEST_URI' && strpos($value, '?') !== false) {
+                    // The query string may carry values typed by the visitor: only the path is kept.
+                    $value = substr($value, 0, strpos($value, '?')) . '?[hidden]';
+                }
                 if ($req === 'REMOTE_ADDR') {
                     // Personal data: only the anonymized address is kept (last IPv4 octet / last 80 IPv6 bits cleared).
                     $value = function_exists('wp_privacy_anonymize_ip') ? wp_privacy_anonymize_ip($value) : '';

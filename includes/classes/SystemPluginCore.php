@@ -198,28 +198,22 @@ class Core {
 		$this->loader->add_action( 'wp_ajax_lws_query_lcd_measurements', $plugin_public, 'lws_query_lcd_measurements_callback');
 		$this->loader->add_action( 'wp_ajax_nopriv_lws_query_lcd_measurements', $plugin_public, 'lws_query_lcd_measurements_callback');
 		$this->loader->add_action( 'wp_ajax_lws_query_justgage_config', $plugin_public, 'lws_query_justgage_config_callback');
-		$this->loader->add_action( 'wp_ajax_nopriv_lws_query_justgage_config', $plugin_public, 'lws_query_justgage_config_callback');
 		$this->loader->add_action( 'wp_ajax_lws_query_justgage_measurements', $plugin_public, 'lws_query_justgage_measurements_callback' );
 		$this->loader->add_action( 'wp_ajax_nopriv_lws_query_justgage_measurements', $plugin_public, 'lws_query_justgage_measurements_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_steelmeter_config', $plugin_public, 'lws_query_steelmeter_config_callback');
-        $this->loader->add_action( 'wp_ajax_nopriv_lws_query_steelmeter_config', $plugin_public, 'lws_query_steelmeter_config_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_steelmeter_measurements', $plugin_public, 'lws_query_steelmeter_measurements_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_query_steelmeter_measurements', $plugin_public, 'lws_query_steelmeter_measurements_callback');
         $this->loader->add_action( 'wp_ajax_lws_clientraw_test', $plugin_public, 'lws_clientraw_test_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_graph_measurements', $plugin_public, 'lws_graph_data_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_query_graph_measurements', $plugin_public, 'lws_graph_data_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_graph_code', $plugin_public, 'lws_graph_code_callback');
-        $this->loader->add_action( 'wp_ajax_nopriv_lws_query_graph_code', $plugin_public, 'lws_graph_code_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_radial_measurements', $plugin_public, 'lws_radial_data_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_query_radial_measurements', $plugin_public, 'lws_radial_data_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_radial_code', $plugin_public, 'lws_radial_code_callback');
-        $this->loader->add_action( 'wp_ajax_nopriv_lws_query_radial_code', $plugin_public, 'lws_radial_code_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_ltgraph_measurements', $plugin_public, 'lws_ltgraph_data_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_query_ltgraph_measurements', $plugin_public, 'lws_ltgraph_data_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_ltgraph_code', $plugin_public, 'lws_ltgraph_code_callback');
-        $this->loader->add_action( 'wp_ajax_nopriv_lws_query_ltgraph_code', $plugin_public, 'lws_ltgraph_code_callback');
         $this->loader->add_action( 'wp_ajax_lws_query_lttextual_code', $plugin_public, 'lws_lttextual_code_callback');
-        $this->loader->add_action( 'wp_ajax_nopriv_lws_query_lttextual_code', $plugin_public, 'lws_lttextual_code_callback');
         $this->loader->add_action( 'wp_ajax_lws_shortcode', $plugin_public, 'lws_shortcode_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_shortcode', $plugin_public, 'lws_shortcode_callback');
         foreach (array('ephemeris', 'fire', 'indoor', 'outdoor', 'psychrometry', 'solar', 'thunderstorm') as $widget) {
