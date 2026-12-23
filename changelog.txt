@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Bug fix: the Windy logo is no longer cut on the Windy maps.
 * Bug fix: a refused Ambient application key no longer erases the key which was working.
 * Improvement: when a station becomes public or private, the caches of Weather Station and the usual page cache plugins are emptied.
 * Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.
