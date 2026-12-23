@@ -1,4 +1,7 @@
 #4.0.0 / not released yet
+* Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.
+* Improvement: the Weather Underground sharing box names the field "Station key", as Weather Underground does.
+* Improvement: the links of a station accept a relative address (like /my-page/), as WordPress menu links do.
 * Bug fix: sharing with OpenWeatherMap reuses the station already registered in the account instead of creating a second one.
 * Bug fix: a gauge without data no longer fills the browser console with drawing errors (its range was empty).
 * Bug fix: Windy maps keep Leaflet 1.4, the only version the Windy map API accepts; the other maps use Leaflet 1.9.4.

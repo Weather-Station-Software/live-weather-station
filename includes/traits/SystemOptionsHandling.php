@@ -117,6 +117,7 @@ trait Handling {
     private static $live_weather_station_wind_semantics = 0;
     private static $live_weather_station_angle_semantics = 0;
     private static $live_weather_station_moon_icons = 0;
+    private static $live_weather_station_lcd_font = 0;
 
     private static $live_weather_station_collect_history = false;
     private static $live_weather_station_build_history = false;
@@ -179,7 +180,7 @@ trait Handling {
         'live_weather_station_unit_altitude' => 'int', 'live_weather_station_unit_distance' => 'int', 'live_weather_station_unit_psychrometry' => 'int',
         'live_weather_station_unit_rain_snow' => 'int', 'live_weather_station_unit_gas' => 'int',
         'live_weather_station_measure_only' => 'int', 'live_weather_station_obsolescence' => 'int', 'live_weather_station_min_max_mode' => 'int',
-        'live_weather_station_wind_semantics' => 'int', 'live_weather_station_angle_semantics' => 'int', 'live_weather_station_moon_icons' => 'int',
+        'live_weather_station_wind_semantics' => 'int', 'live_weather_station_angle_semantics' => 'int', 'live_weather_station_moon_icons' => 'int', 'live_weather_station_lcd_font' => 'int',
         'live_weather_station_collect_history' => 'bool', 'live_weather_station_build_history' => 'bool', 'live_weather_station_full_history' => 'bool',
         'live_weather_station_retention_history' => 'int',
         'live_weather_station_w_text_shadow_position' => 'token', 'live_weather_station_w_text_shadow_length' => 'token', 'live_weather_station_w_text_shadow_diffusion' => 'token',
@@ -887,6 +888,7 @@ trait Handling {
         delete_option('live_weather_station_wind_semantics');
         delete_option('live_weather_station_angle_semantics');
         delete_option('live_weather_station_moon_icons');
+        delete_option('live_weather_station_lcd_font');
         delete_option('live_weather_station_logger_installed');
         delete_option('live_weather_station_advanced_mode');
         delete_option('live_weather_station_txt_cache_bypass');
@@ -1156,6 +1158,7 @@ trait Handling {
         update_option('live_weather_station_wind_semantics', self::$live_weather_station_wind_semantics);
         update_option('live_weather_station_angle_semantics', self::$live_weather_station_angle_semantics);
         update_option('live_weather_station_moon_icons', self::$live_weather_station_moon_icons);
+        update_option('live_weather_station_lcd_font', self::$live_weather_station_lcd_font);
         update_option('live_weather_station_unit_gas', self::$live_weather_station_unit_gas);
     }
 
@@ -1425,6 +1428,7 @@ trait Handling {
         self::verify_option_integer('live_weather_station_wind_semantics', self::$live_weather_station_wind_semantics);
         self::verify_option_integer('live_weather_station_angle_semantics', self::$live_weather_station_angle_semantics);
         self::verify_option_integer('live_weather_station_moon_icons', self::$live_weather_station_moon_icons);
+        self::verify_option_integer('live_weather_station_lcd_font', self::$live_weather_station_lcd_font);
         self::verify_option_integer('live_weather_station_logger_rotate', self::$live_weather_station_logger_rotate);
         self::verify_option_boolean('live_weather_station_collect_history', self::$live_weather_station_collect_history);
         self::verify_option_boolean('live_weather_station_build_history', self::$live_weather_station_build_history);

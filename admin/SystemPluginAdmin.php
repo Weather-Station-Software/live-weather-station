@@ -109,8 +109,10 @@ class Admin {
     public function register_styles() {
         live_weather_station_register_style('lws-admin', LIVE_WEATHER_STATION_ADMIN_URL, 'css/live-weather-station-admin.min.css');
         live_weather_station_register_style('lws-public', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/live-weather-station-public.min.css');
+        wp_add_inline_style('lws-public', live_weather_station_lcd_font_face());
         live_weather_station_register_style('lws-font-chart-icons', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/font-chart-icons.min.css');
         live_weather_station_register_style('lws-lcd', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/lws-lcd.min.css');
+        wp_add_inline_style('lws-lcd', live_weather_station_lcd_font_face());
         live_weather_station_register_style('lws-table', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/live-weather-station-table.min.css');
         live_weather_station_register_style('lws-font-awesome-4', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/fontawesome-4.min.css');
         live_weather_station_register_style('lws-font-awesome-5', LIVE_WEATHER_STATION_PUBLIC_URL, 'css/fontawesome-5.min.css');
@@ -669,6 +671,10 @@ class Admin {
             array($this, 'lws_display_moonicons_callback'), 'lws_display', 'lws_display_section',
             array(__('Type of icons to illustrate moon age and phase in widgets.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_moonicons', array('sanitize_callback' => 'sanitize_text_field'));
+        add_settings_field('lws_display_lcd_font', __('LCD font', 'live-weather-station'),
+            array($this, 'lws_display_lcd_font_callback'), 'lws_display', 'lws_display_section',
+            array(__('Digits of the LCD panels and of the LCD displays inside gauges.', 'live-weather-station')));
+        register_setting('lws_display', 'lws_display_lcd_font', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_frontend_style', __('Interface style', 'live-weather-station'),
             array($this, 'lws_system_frontend_style_callback'), 'lws_display', 'lws_display_section',
             array());
@@ -1293,6 +1299,10 @@ class Admin {
      * @param array $args An array of arguments which first element is the description to be displayed next to the control.
      * @since 3.0.0
      */
+    public function lws_display_lcd_font_callback($args) {
+        echo $this->field_radio($this->get_lcd_fonts_array(), get_option('live_weather_station_lcd_font', 0), 'lws_display_lcd_font', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+    }
+
     public function lws_display_moonicons_callback($args) {
         echo $this->field_radio($this->get_moonicons_array(), get_option('live_weather_station_moon_icons'), 'lws_display_moonicons', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
     }
@@ -1372,6 +1382,7 @@ class Admin {
                 update_option('live_weather_station_measure_only', (!array_key_exists('lws_display_viewing_options', $_POST) ? 1 : 0));
                 update_option('live_weather_station_wind_semantics', $this->posted_int('lws_display_windsemantics'));
                 update_option('live_weather_station_moon_icons', $this->posted_int('lws_display_moonicons'));
+                update_option('live_weather_station_lcd_font', $this->posted_int('lws_display_lcd_font', 0, 3));
                 update_option('live_weather_station_min_max_mode', (array_key_exists('lws_display_minmax', $_POST) ? 1 : 0));
                 update_option('live_weather_station_obsolescence', $this->posted_int('lws_display_obsolescence'));
                 update_option('live_weather_station_force_frontend_styling', (array_key_exists('lws_display_force_frontend_styling', $_POST) ? 1 : 0));

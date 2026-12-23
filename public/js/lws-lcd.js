@@ -70,14 +70,15 @@ var lws_lcd = (function() {
     var foregroundColor = 'rgb(53, 42, 52)';
     var backgroundColor = 'rgba(53, 42, 52, 0.1)';
 
-    var LCD_FONT_NAME = 'digital-7mono';
-    var lcdFontHeight = Math.floor(0.5833333333 * height);
+    // The face is declared by the plugin (font chosen in Settings > Display).
+    var LCD_FONT_NAME = 'lws-lcd';
+    var lcdFontHeight = Math.floor(0.46 * height);
     var lcdFont       = lcdFontHeight + 'px ' + LCD_FONT_NAME;
 
     var STD_FONT_NAME = 'Arial, sans-serif';
     var lcdUnitFont   = (0.26 * height) + 'px ' + LCD_FONT_NAME;
     var lcdTitleFont  = (0.16 * height) + 'px ' + STD_FONT_NAME;
-    var lcdSmallFont  = (0.1666666667 * height) + 'px ' + LCD_FONT_NAME;
+    var lcdSmallFont  = (0.13 * height) + 'px ' + LCD_FONT_NAME;
 
     var aspectRatio   = height / width;
 
@@ -590,12 +591,12 @@ var lws_lcd = (function() {
 
       ctx.clearRect(0, 0, width, height);
 
-      lcdFontHeight = Math.floor(0.5833333333 * height);
+      lcdFontHeight = Math.floor(0.46 * height);
       lcdFont       = lcdFontHeight + 'px ' + LCD_FONT_NAME;
 
       lcdUnitFont  = Math.floor(0.26 * height) + 'px ' + LCD_FONT_NAME;
       lcdTitleFont = Math.floor(0.16 * height) + 'px ' + STD_FONT_NAME;
-      lcdSmallFont = Math.floor(0.1666666667 * height) + 'px ' + LCD_FONT_NAME;
+      lcdSmallFont = Math.floor(0.13 * height) + 'px ' + LCD_FONT_NAME;
 
       ctx.font = lcdUnitFont;
       var unitWidth = ctx.measureText('0000').width;
@@ -644,7 +645,7 @@ var lws_lcd = (function() {
       ctx.fillText('8888', width - unitWidth - 0.027 * width, 0.52 * height);
 
       ctx.font         = lcdSmallFont;
-      ctx.fillText(lowerCenterTextBackground, (lowerCenterTextBackgroundWidth - width) * 0.395, 0.92 * height);
+      ctx.fillText(lowerCenterTextBackground, 0.07 * width, 0.92 * height);
       ctx.fillText(backgroundValueText, 0.03 * width, 0.23 * height);
       ctx.fillText(backgroundValueText, width - 0.03 * width - 0.27 * backgroundValueWidth, 0.23 * height);
       ctx.fillText(lowerRightTextBackground, width - 0.03 * width - 0.275 * lowerRightTextBackgroundWidth, 0.67 * height);
@@ -673,12 +674,13 @@ var lws_lcd = (function() {
       if (lowerCenterTextVisible) {
         var text = String(lowerCenterText).substring(0,lowerCenterTextBackground.length);
         var sl = lowerCenterTextBackground.length - ((lowerCenterTextBackground.length-text.length)/2)-(((lowerCenterTextBackground.length-text.length)%2));
+        // '!' is the blank glyph of DSEG, as wide as a digit (a space is narrower).
         while (text.length < sl) {
-          text = ' '+text;
+          text = '!'+text;
         }
         ctx.font         = lcdSmallFont;
         ctx.textBaseline = 'bottom';
-        ctx.fillText(text, (lowerCenterTextBackgroundWidth - width) * 0.395, 0.92 * height);
+        ctx.fillText(text, 0.07 * width, 0.92 * height);
       }
 
       //upperLeftText
@@ -687,7 +689,7 @@ var lws_lcd = (function() {
         ctx.textBaseline = 'bottom';
         upperLeftText = Number(minValue).toFixed(decimals);
         while (upperLeftText.length < backgroundValueText.length) {
-          upperLeftText = ' '+upperLeftText;
+          upperLeftText = '!'+upperLeftText;
         }
         ctx.fillText(upperLeftText, 0.03 * width, 0.23 * height);
       }
@@ -698,7 +700,7 @@ var lws_lcd = (function() {
         ctx.textBaseline = 'bottom';
         upperRightText = Number(maxValue).toFixed(decimals);
         while (upperRightText.length < backgroundValueText.length) {
-          upperRightText = ' '+upperRightText;
+          upperRightText = '!'+upperRightText;
         }
         ctx.fillText(upperRightText, width - 0.03 * width - 0.27 * backgroundValueWidth, 0.23 * height);
       }
@@ -1074,6 +1076,11 @@ var lws_lcd = (function() {
       ctx.quadraticCurveTo(x, y, x + radius, y);
       ctx.closePath();
       ctx.stroke();
+    }
+
+    // A canvas does not wait for web fonts: draw again once the LCD font is there.
+    if (doc.fonts && doc.fonts.load) {
+      doc.fonts.load('10px ' + LCD_FONT_NAME).then(function() { if (canvas.width) { onResize(); } }, function() {});
     }
 
     function onResize() {

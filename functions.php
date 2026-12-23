@@ -209,6 +209,19 @@ function live_weather_station_register_style($handle, $source, $file, $deps = ar
 }
 
 /**
+ * The @font-face of the LCD displays, for the font chosen in Settings > Display (DSEG, SIL Open Font License 1.1).
+ *
+ * @since 4.0.0
+ */
+function live_weather_station_lcd_font_face() {
+    $fonts = array('DSEG7Classic-Regular', 'DSEG7Classic-Bold', 'DSEG7ClassicMini-Regular', 'DSEG7Modern-Regular');
+    $index = (int)get_option('live_weather_station_lcd_font', 0);
+    $file = (isset($fonts[$index]) ? $fonts[$index] : $fonts[0]);
+    $base = LIVE_WEATHER_STATION_PUBLIC_URL . 'font/' . $file;
+    return "@font-face{font-family:'lws-lcd';font-weight:normal;font-style:normal;font-display:swap;src:url('" . esc_url($base . '.woff2') . "') format('woff2'),url('" . esc_url($base . '.woff') . "') format('woff')}";
+}
+
+/**
  * Registers (but don't enqueues) a script asset of the plugin, always served from the plugin directory.
  *
  * @since 3.5.0

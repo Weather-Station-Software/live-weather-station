@@ -980,7 +980,8 @@ class Handling {
                 break;
             case 'wug':
                 $f1 = __('Station ID', 'live-weather-station');
-                $f2 = __('Password', 'live-weather-station');
+                // Weather Underground calls it the station key, shown in My Profile > My Devices.
+                $f2 = __('Station key', 'live-weather-station');
                 $url = 'https://www.wunderground.com/dashboard/pws/' . rawurlencode($station['wug_user']);
                 break;
         }

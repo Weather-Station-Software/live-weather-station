@@ -1311,6 +1311,21 @@ trait Description {
     }
 
     /**
+     * Get the fonts available for LCD displays (DSEG, SIL Open Font License 1.1).
+     *
+     * @return array An array containing the available LCD fonts.
+     * @since 4.0.0
+     */
+    protected function get_lcd_fonts_array() {
+        $result = array();
+        $result[] = array(0, 'DSEG7 Classic');
+        $result[] = array(1, 'DSEG7 Classic Bold');
+        $result[] = array(2, 'DSEG7 Classic Mini');
+        $result[] = array(3, 'DSEG7 Modern');
+        return $result;
+    }
+
+    /**
      * Get moon icon set values.
      *
      * @return array An array containing the available moon icon set values.
