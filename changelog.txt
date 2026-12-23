@@ -133,6 +133,8 @@
 * Bug fix: the options of the beta versions are cleaned at update, the options are verified only when the version changes instead of at every page load, and the auto-update preference of one site no longer applies to a whole multisite network.
 * Improvement: uninstalling the plugin also deletes its folder in uploads, unless "keep tables" is checked.
 * Improvement: the watchdog no longer writes two rows in the options table for every task at each run (every three minutes) when the task is already scheduled, and the generic lock retries once when it cannot be taken back.
+* Bug fix: the query cache is really flushed when the data change (it was never emptied), without emptying the whole object cache of the site.
+* Improvement: with an external object cache the hourly write budget of the public caches no longer writes in the database, without it the counter is written once every 20 items, and the purge of the cache leaves no orphan timeout row.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x
