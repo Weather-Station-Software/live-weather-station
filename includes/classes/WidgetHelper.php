@@ -16,15 +16,13 @@ class WidgetHelper {
 
     /**
      * Styles of the widgets, stored in the 'flat_design' setting of each widget so that the widgets saved before 4.0.0
-     * keep their exact look: 0 and 1 are the former gradient and "flat design", 2 to 4 the styles added in 4.0.0.
+     * keep their exact look: 0 and 1 are the former gradient and "flat design", 2 the modern style added in 4.0.0.
      *
      * @since 4.0.0
      */
     const STYLE_CLASSIC_GRADIENT = 0;
     const STYLE_CLASSIC_FLAT = 1;
-    const STYLE_GRADIENT = 2;
-    const STYLE_FLAT = 3;
-    const STYLE_RELIEF = 4;
+    const STYLE_MODERN = 2;
     const STYLE_DEFAULT = 2;
 
     /**
@@ -39,7 +37,7 @@ class WidgetHelper {
             return self::STYLE_CLASSIC_FLAT;
         }
         $value = is_numeric($value) ? (int)$value : 0;
-        return ($value >= self::STYLE_CLASSIC_GRADIENT && $value <= self::STYLE_RELIEF) ? $value : self::STYLE_CLASSIC_GRADIENT;
+        return ($value >= self::STYLE_CLASSIC_GRADIENT && $value <= self::STYLE_MODERN) ? $value : self::STYLE_CLASSIC_GRADIENT;
     }
 
     /**
@@ -50,16 +48,14 @@ class WidgetHelper {
      */
     public static function style_options() {
         return array(
-            self::STYLE_GRADIENT => __('Gradient', 'live-weather-station'),
-            self::STYLE_FLAT => __('Flat', 'live-weather-station'),
-            self::STYLE_RELIEF => __('Soft relief', 'live-weather-station'),
+            self::STYLE_MODERN => _x('Modern', 'widget style', 'live-weather-station'),
             self::STYLE_CLASSIC_GRADIENT => __('Classic gradient', 'live-weather-station'),
             self::STYLE_CLASSIC_FLAT => __('Classic flat', 'live-weather-station'),
         );
     }
 
     /**
-     * The CSS added by the styles of 4.0.0 (nothing for the classic ones, which keep the former look).
+     * The CSS added by the modern style of 4.0.0 (nothing for the classic ones, which keep the former look).
      *
      * @param integer $style The style.
      * @param string $id The unique id of the widget.
@@ -71,7 +67,7 @@ class WidgetHelper {
      */
     public static function style_css($style, $id, $wtype, $txt_color, $base = '') {
         $style = self::sanitize_style($style);
-        if ($style < self::STYLE_GRADIENT) {
+        if ($style !== self::STYLE_MODERN) {
             return '';
         }
         $id = preg_replace('/[^A-Za-z0-9_-]/', '', (string)$id);
@@ -118,14 +114,6 @@ class WidgetHelper {
         if ($base !== '') {
             // Standard syntax: the former rules rely on the -webkit- prefixed gradient.
             $css .= $box . '{background:' . $base . ';}';
-        }
-        if ($style === self::STYLE_GRADIENT && $base !== '') {
-            $css .= $box . '{background:linear-gradient(to bottom,rgba(255,255,255,.07),rgba(0,0,0,.07)),' . $base . ';}';
-            $css .= $c . '{text-shadow:0 1px 1px rgba(0,0,0,.16);}';
-        }
-        if ($style === self::STYLE_RELIEF) {
-            $css .= $box . '{box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}';
-            $css .= $outer . '{box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px -10px rgba(0,0,0,.45);}';
         }
         return $css;
     }

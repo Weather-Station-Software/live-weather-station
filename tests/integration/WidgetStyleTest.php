@@ -12,7 +12,8 @@ class WidgetStyleTest extends WP_UnitTestCase {
 		$this->assertSame( WidgetHelper::STYLE_CLASSIC_FLAT, WidgetHelper::sanitize_style( true ) );
 		$this->assertSame( WidgetHelper::STYLE_CLASSIC_GRADIENT, WidgetHelper::sanitize_style( 'junk' ) );
 		$this->assertSame( WidgetHelper::STYLE_CLASSIC_GRADIENT, WidgetHelper::sanitize_style( 9 ) );
-		$this->assertSame( WidgetHelper::STYLE_RELIEF, WidgetHelper::sanitize_style( '4' ) );
+		$this->assertSame( WidgetHelper::STYLE_MODERN, WidgetHelper::sanitize_style( '2' ) );
+		$this->assertSame( WidgetHelper::STYLE_CLASSIC_GRADIENT, WidgetHelper::sanitize_style( 3 ) );
 	}
 
 	public function test_classic_styles_add_nothing() {
@@ -20,12 +21,10 @@ class WidgetStyleTest extends WP_UnitTestCase {
 		$this->assertSame( '', WidgetHelper::style_css( 1, 'abc', 'outdoor', '#ffffff', 'rgba(68,68,68,1)' ) );
 	}
 
-	public function test_new_styles_pass_the_css_whitelist() {
-		foreach ( array( 2, 3, 4 ) as $style ) {
-			$css = WidgetHelper::style_css( $style, 'abc', 'outdoor', '#ffffff', 'rgba(31,111,178,1)' );
-			$this->assertNotSame( '', $css );
-			$this->assertSame( $css, preg_replace( '/[^A-Za-z0-9\s#,.:;(){}%_!-]/', '', $css ) );
-		}
+	public function test_modern_style_passes_the_css_whitelist() {
+		$css = WidgetHelper::style_css( 2, 'abc', 'outdoor', '#ffffff', 'rgba(31,111,178,1)' );
+		$this->assertNotSame( '', $css );
+		$this->assertSame( $css, preg_replace( '/[^A-Za-z0-9\s#,.:;(){}%_!-]/', '', $css ) );
 		$this->assertStringNotContainsString( 'url', WidgetHelper::style_css( 2, 'abc', 'outdoor', '#fff', 'url(x)' ) );
 	}
 }
