@@ -562,8 +562,11 @@ trait Conversion {
     /**
      * Get rain expressed in standard unit.
      *
+     * The unit ids are the ones of the rain and snow option: 0 for millimeters, 1 for inches. They are
+     * not the ids of get_rain() and output_unit() (0 and 1 for mm and mm/h, 2 and 3 for in and in/h).
+     *
      * @param mixed $value The value of rain.
-     * @param integer $id The unit id.
+     * @param integer $id The unit id (0 millimeters, 1 inches).
      * @return string The rain expressed in standard unit.
      * @since 3.0.0
      */

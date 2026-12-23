@@ -1255,7 +1255,7 @@ trait Output {
                                         if ($adjust) {
                                             $val = round($val, 0);
                                         }
-                                        $origin = $this->convert_value($val, $this->output_unit($mes_typ, $module_type)['ref']);
+                                        $origin = $this->convert_value($val, $mes_typ);
                                         $breakdown[] = $origin;
                                         if ($i == 1) {
                                             $breakdownlegend[] = '< ' . $val . $unit;
@@ -11863,6 +11863,12 @@ trait Output {
      * @since    2.0.0
      */
     protected function get_country_names() {
+        // 676 region lookups and a sort: done once per language and per request (several forms ask for the list).
+        static $memo = array();
+        $locale = live_weather_station_get_display_locale();
+        if (isset($memo[$locale])) {
+            return $memo[$locale];
+        }
 
         $compareASCII = function ($a, $b) {
             $at = live_weather_station_iconv( $a);
@@ -11873,7 +11879,6 @@ trait Output {
         $result = [];
         $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $continue = array('BU', 'CS', 'DD', 'DY', 'EU', 'HV', 'FX', 'NH', 'QO', 'RH', 'SU', 'TP', 'UK', 'VD', 'YD', 'YU', 'ZR', 'ZZ');
-        $locale = live_weather_station_get_display_locale();
         for ($i=0; $i<26; $i++) {
             for ($j=0; $j<26; $j++) {
                 $s = $letters[$i].$letters[$j];
@@ -11895,6 +11900,7 @@ trait Output {
         finally {
             setlocale(LC_ALL, $save_locale);
         }
+        $memo[$locale] = $result;
         return $result;
     }
 
