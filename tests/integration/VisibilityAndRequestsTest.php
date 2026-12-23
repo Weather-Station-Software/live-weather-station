@@ -159,4 +159,56 @@ class VisibilityAndRequestsTest extends WP_UnitTestCase {
 		update_option( 'live_weather_station_netatmo_own_keys', 1 );
 		$this->assertSame( 'good', WeatherStation\System\Plugin\SiteHealth::test_shared_keys()['status'] );
 	}
+
+	public function test_indoor_widget_is_checked_through_its_module() {
+		global $wpdb;
+		$wpdb->insert( $wpdb->prefix . 'live_weather_station_stations', array( 'station_id' => 'zz:00:00:00:00:03', 'station_name' => 'Private', 'public_access' => 0 ) );
+		$wpdb->insert( $wpdb->prefix . 'live_weather_station_module_detail', array( 'device_id' => 'zz:00:00:00:00:03', 'module_id' => 'zz:00:00:00:00:31', 'module_type' => 'NAModule4', 'module_name' => 'Indoor', 'hidden' => 0 ) );
+		$attributes = new ReflectionMethod( 'WeatherStation\\UI\\Widget\\Base', 'visibility_attributes' );
+		$this->assertFalse( live_weather_station_visitor_may_see( $attributes->invoke( null, array( 'module' => 'zz:00:00:00:00:31' ) ) ) );
+		$this->assertFalse( live_weather_station_visitor_may_see( $attributes->invoke( null, array() ) ) );
+	}
+
+	public function test_module_not_yet_listed_follows_its_station() {
+		global $wpdb;
+		$wpdb->insert( $wpdb->prefix . 'live_weather_station_stations', array( 'station_id' => 'zz:00:00:00:00:04', 'station_name' => 'Private', 'public_access' => 0 ) );
+		$wpdb->insert( $wpdb->prefix . 'live_weather_station_measurements', array( 'device_id' => 'zz:00:00:00:00:04', 'module_id' => 'zz:00:00:00:00:41', 'module_type' => 'NAModule1', 'measure_type' => 'temperature', 'measure_value' => '5' ) );
+		$this->assertFalse( live_weather_station_visitor_may_see( array( 'module_id' => 'zz:00:00:00:00:41' ) ) );
+	}
+
+	public function test_imported_keys_get_the_names_of_the_columns() {
+		$rows = LwsVisibilityTestDb::canonical_table_rows( LwsVisibilityTestDb::live_weather_station_stations_table(), array( array( 'STATION_TYPE' => 4, 'Connection_Type' => 1 ) ) );
+		$this->assertSame( array( array( 'station_type' => 4, 'connection_type' => 1 ) ), $rows );
+		$this->assertFalse( LwsVisibilityTestDb::canonical_table_rows( LwsVisibilityTestDb::live_weather_station_stations_table(), array( array( 'station_type' => 4, 'STATION_TYPE' => 1 ) ) ) );
+	}
+
+	public function test_a_background_job_does_not_bring_back_a_deleted_station() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'live_weather_station_stations';
+		$wpdb->insert( $table, array( 'station_id' => 'zz:00:00:00:00:05', 'station_name' => 'Kept', 'public_access' => 0 ) );
+		$writer = new class() {
+			use \WeatherStation\DB\Storage;
+			public function write( $id, $fields ) {
+				return $this->update_station_fields( $id, $fields );
+			}
+		};
+		$this->assertTrue( $writer->write( 'zz:00:00:00:00:05', array( 'oldest_data' => '2026-01-01' ) ) );
+		$this->assertSame( '0', $wpdb->get_var( "SELECT public_access FROM $table WHERE station_id='zz:00:00:00:00:05'" ) );
+		$this->assertFalse( $writer->write( 'zz:00:00:00:00:06', array( 'oldest_data' => '2026-01-01' ) ) );
+		$this->assertNull( $wpdb->get_var( "SELECT station_id FROM $table WHERE station_id='zz:00:00:00:00:06'" ) );
+	}
+
+	public function test_new_counters_of_the_request_limiter_are_capped() {
+		delete_transient( 'lws_rl_counters' );
+		$cap = function () {
+			return 3;
+		};
+		add_filter( 'live_weather_station_public_rate_counters', $cap );
+		$allowed = 0;
+		for ( $i = 0; $i < 5; $i++ ) {
+			$allowed += live_weather_station_rate_limit_new_counter_allowed() ? 1 : 0;
+		}
+		remove_filter( 'live_weather_station_public_rate_counters', $cap );
+		$this->assertSame( 3, $allowed );
+	}
 }

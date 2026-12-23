@@ -954,6 +954,15 @@ function live_weather_station_attributes_are_public($attributes) {
             $table = $wpdb->prefix . 'live_weather_station_module_detail';
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
             $module_rows[$module] = $wpdb->get_row($wpdb->prepare("SELECT device_id, hidden FROM " . $table . " WHERE module_id=%s LIMIT 1", $module), ARRAY_A);
+            // A module not yet listed in the details (they are synchronized once a day) still belongs to a station.
+            if (!is_array($module_rows[$module])) {
+                $measurements = $wpdb->prefix . 'live_weather_station_measurements';
+                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself.
+                $device = $wpdb->get_var($wpdb->prepare("SELECT device_id FROM " . $measurements . " WHERE module_id=%s LIMIT 1", $module));
+                if (is_string($device) && $device !== '') {
+                    $module_rows[$module] = array('device_id' => $device, 'hidden' => 0);
+                }
+            }
         }
         $row = $module_rows[$module];
         if (is_array($row) && ((int)$row['hidden'] === 1 || !live_weather_station_station_is_public((string)$row['device_id']))) {
@@ -1023,6 +1032,11 @@ function live_weather_station_public_rate_limit($action) {
         // average every $step hits, so the options table is not written on every request. Precision ~ +/- $step.
         $step = max(1, (int)floor($limit / 10));
         $count = (int)get_transient($key);
+        // Each new client creates rows in the options table: their number is capped per hour, so that a pool of addresses
+        // cannot make the table grow. Past the cap, a new client is not counted until the next hour.
+        if ($count === 0 && !live_weather_station_rate_limit_new_counter_allowed()) {
+            return;
+        }
         if ($count === 0 || wp_rand(1, $step) === 1) {
             set_transient($key, $count + ($count === 0 ? 1 : $step), $window * 2);
         }
@@ -1037,6 +1051,33 @@ function live_weather_station_public_rate_limit($action) {
         header('Content-Type: application/json; charset=' . get_option('blog_charset'));
         exit (wp_json_encode(array('error' => 'too_many_requests')));
     }
+}
+
+/**
+ * May the request limiter create the counter of a new client (without a persistent object cache)?
+ *
+ * At most 3000 counters an hour, all endpoints together (filter 'live_weather_station_public_rate_counters'): far above the
+ * visitors of a site, and the expired rows are removed every day by WordPress.
+ *
+ * @return bool True if a new counter may be created.
+ * @since 4.0.0
+ */
+function live_weather_station_rate_limit_new_counter_allowed() {
+    $max = (int)apply_filters('live_weather_station_public_rate_counters', 3000);
+    if ($max <= 0) {
+        return true;
+    }
+    $now = time();
+    $state = get_transient('lws_rl_counters');
+    if (!is_array($state) || !isset($state['s'], $state['c']) || ($now - (int)$state['s']) >= HOUR_IN_SECONDS) {
+        $state = array('s' => $now, 'c' => 0);
+    }
+    if ((int)$state['c'] >= $max) {
+        return false;
+    }
+    $state['c'] = (int)$state['c'] + 1;
+    set_transient('lws_rl_counters', $state, 2 * HOUR_IN_SECONDS);
+    return true;
 }
 
 /**

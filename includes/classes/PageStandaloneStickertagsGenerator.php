@@ -40,10 +40,10 @@ class Stickertags extends TXTGenerator {
                  throw new LoggableException('error', 'Stickertags Renderer', null, $params['station'], null, null, null , 400, 'Not a valid station ID.'); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- constant message, the exception is only logged (Logger::exception) and the client gets the HTTP status text from PageStandaloneFramework::error()
              }
              if (array_key_exists('txt_sync', $station) && $station['txt_sync'] == 1 && !empty($station['public_access'])) {
-                 $data = $this->format_stickertags_data($this->get_outdoor_measurements($params['station'], false, true));
+                 $data = $this->format_stickertags_data(array_values(live_weather_station_filter_hidden_modules($this->get_outdoor_measurements($params['station'], false, true))));
                  $result = $data['values'];
                  $this->timestamp = $data['timestamp'];
-                 Logger::info('Stickertags Renderer', null, $station['station_id'], $station['station_name'], null, null , 0, 'Success while rendering data.');
+                 // The success is logged by the framework, within the cap of the feeds.
              }
              else {
                  // A feed which is not enabled, or of a station which is not public, answers like an unknown station: the status does not reveal which stations exist.

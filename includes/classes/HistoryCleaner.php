@@ -159,8 +159,7 @@ class Cleaner
      */
     private function update_oldest_data($station) {
         if ($date = $this->get_oldest_data($station)) {
-            $station['oldest_data'] = $date;
-            $this->update_stations_table($station);
+            $this->update_station_fields($station['station_id'], array('oldest_data' => $date));
             Logger::debug($this->facility, null, $station['station_id'], $station['station_name'], null, null, null, '"oldest_data" field updated.');
         }
     }

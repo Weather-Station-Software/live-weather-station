@@ -48,6 +48,7 @@ use WeatherStation\System\Notifications\Notifier;
 use WeatherStation\System\Storage\Manager as FS;
 use WeatherStation\UI\Map\Handling as Map;
 use WeatherStation\System\Background\ProcessManager;
+use WeatherStation\SDK\Generic\Fetcher\FileGetContentsFetcher;
 
 
 
@@ -3357,6 +3358,9 @@ class Admin {
                 if ($res = $this->delete_stations_table(array($guid))) {
                     $this->delete_operational_stations_table(array($station['station_id']));
                     Cache::flush_query();
+                    // A page cached while the station existed would keep showing it.
+                    Cache::flush_frontend(false);
+                    Cache::purge_page_caches();
                 }
                 if ($res) {
                     $message = /* translators: %s: name of the station */ __('The station %s has been correctly removed.', 'live-weather-station');
@@ -3387,7 +3391,7 @@ class Admin {
 
     /**
      * May the current user import these stations? In a network, only the network administrator may set a station which reads a
-     * local file, as in the station test (FileGetContentsFetcher::check_local_path()).
+     * local file or a local or private address, as in the station test (FileGetContentsFetcher::validate()).
      *
      * @param array $stations The rows of the stations table to import.
      * @return bool True if the import is allowed.
@@ -3398,12 +3402,21 @@ class Admin {
             return true;
         }
         $file_types = array(LIVE_WEATHER_STATION_RAW_SID, LIVE_WEATHER_STATION_REAL_SID, LIVE_WEATHER_STATION_TXT_SID);
+        $schemes = array(2 => 'http://', 3 => 'https://', 4 => 'ftp://', 5 => 'ftps://');
         foreach ($stations as $station) {
-            if (!is_array($station) || !array_key_exists('station_type', $station)) {
+            if (!is_array($station) || !array_key_exists('station_type', $station) || !in_array((int)$station['station_type'], $file_types, true)) {
                 continue;
             }
             $connection = array_key_exists('connection_type', $station) ? (int)$station['connection_type'] : 0;
-            if (in_array((int)$station['station_type'], $file_types, true) && !in_array($connection, array(2, 3, 4, 5), true)) {
+            if (!array_key_exists($connection, $schemes)) {
+                return false;
+            }
+            // The address gets the checks of the station test, made for the current user: public addresses only.
+            class_exists('WeatherStation\\SDK\\Generic\\FileClient');
+            try {
+                FileGetContentsFetcher::validate($schemes[$connection] . (array_key_exists('service_id', $station) ? (string)$station['service_id'] : ''));
+            }
+            catch (\Exception $e) {
                 return false;
             }
         }
@@ -3437,6 +3450,12 @@ class Admin {
                         $do_settings = array_key_exists('configuration-settings', $_POST);
                         $do_maps = array_key_exists('configuration-maps', $_POST);
                         $do_stations = array_key_exists('configuration-stations', $_POST);
+                        // The keys of the rows get the exact names of the columns: a key in another case must not escape a check.
+                        foreach (array('maps' => self::live_weather_station_maps_table(), 'stations' => self::live_weather_station_stations_table(), 'modules' => self::live_weather_station_module_detail_table()) as $part => $table) {
+                            if (array_key_exists($part, $configuration)) {
+                                $configuration[$part] = self::canonical_table_rows($table, $configuration[$part]);
+                            }
+                        }
                         if ($do_settings && !(array_key_exists('settings', $configuration) && is_array($configuration['settings']))) {
                             $error = true;
                         }
@@ -3452,7 +3471,7 @@ class Admin {
                         // for an imported station: the same rule is applied here.
                         if ($do_stations && !$error && !self::imported_local_files_allowed($configuration['stations'])) {
                             $error = true;
-                            add_settings_error('lws_nonce_error', 403, __('A station of this configuration reads a local file: only the network administrator can import it.', 'live-weather-station'), 'error');
+                            add_settings_error('lws_nonce_error', 403, __('A station of this configuration reads a local file or a private address: only the network administrator can import it.', 'live-weather-station'), 'error');
                         }
                         if (!$error) {
                             if ($do_settings) {
@@ -3469,6 +3488,11 @@ class Admin {
                     }
                 }
                 if (!$error) {
+                    // The visibility of the stations and of the modules may have changed: the cached pages are emptied.
+                    if (array_key_exists('do-import-configuration', $_POST)) {
+                        Cache::flush_frontend(false);
+                        Cache::purge_page_caches();
+                    }
                     $message = __('The configuration has been correctly imported.', 'live-weather-station');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, null, null, null, null, null, null, 'The configuration has been correctly imported.');

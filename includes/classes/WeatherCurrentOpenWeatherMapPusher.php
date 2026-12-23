@@ -300,15 +300,14 @@ class Pusher extends Abstract_Pusher {
                     $station['owm_id'] = $this->register_station($station);
                     $station['owm_user'] = '';
                     $station['owm_password'] = '';
-                    $this->update_stations_table($station);
+                    $this->update_station_fields($sid, array('owm_id' => $station['owm_id'], 'owm_user' => '', 'owm_password' => ''));
                 }
                 $measures = $this->process_data($this->get_all_measurements_for_push($sid));
                 if (count($measures) > 0) {
                     list($code, $decoded) = $this->api_request('POST', 'measurements', array($this->complete_pushed_data($measures, $station)));
                     if ($code === 404) {
                         // The station was deleted in the OpenWeather account: it is registered again at the next upload.
-                        $station['owm_id'] = '';
-                        $this->update_stations_table($station);
+                        $this->update_station_fields($sid, array('owm_id' => ''));
                         throw new \Exception('The station no longer exists in the OpenWeather account, it will be registered again at the next upload.', 404);
                     }
                     if ($code === 401) {

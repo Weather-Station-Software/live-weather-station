@@ -2742,6 +2742,40 @@ trait Query {
     }
 
     /**
+     * Gives the keys of imported rows the exact names of the columns of the table, so that every check reads them.
+     *
+     * @param string $table The table name, without prefix.
+     * @param mixed $rows The rows.
+     * @return array|false The rows with the names of the columns, false if a key is unknown or two keys name the same column.
+     * @since 4.0.0
+     */
+    public static function canonical_table_rows($table, $rows) {
+        if (!is_array($rows)) {
+            return false;
+        }
+        $columns = self::get_table_columns($table);
+        if (!is_array($columns)) {
+            return false;
+        }
+        $result = array();
+        foreach ($rows as $row) {
+            if (!is_array($row)) {
+                return false;
+            }
+            $canonical = array();
+            foreach ($row as $key => $value) {
+                $column = self::resolve_column((string)$key, $columns);
+                if ($column === null || array_key_exists($column, $canonical)) {
+                    return false;
+                }
+                $canonical[$column] = $value;
+            }
+            $result[] = $canonical;
+        }
+        return $result;
+    }
+
+    /**
      * Validate the whole structure of rows imported in a table of the plugin. Nothing is written.
      *
      * @param string $table The table name - without prefix.

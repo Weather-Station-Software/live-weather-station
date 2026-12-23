@@ -7194,6 +7194,8 @@ trait Output {
         if (!current_user_can(live_weather_station_manage_capability())) {
             return '';
         }
+        // A page cache must not keep these statistics and serve them to the visitors.
+        live_weather_station_do_not_cache();
         $_attributes = shortcode_atts( array('item' => '', 'metric' => '', 'height' => ''), $attributes );
         $_attributes['item'] = Guard::token($_attributes['item'], '');
         $_attributes['metric'] = Guard::token($_attributes['metric'], '');
@@ -12657,7 +12659,9 @@ trait Output {
      * @since 3.1.0
      */
     protected function get_widget_data($id, $type='outdoor', $obsolescence_filtering=false) {
-        $fingerprint = md5($id.$type.($obsolescence_filtering?'filtered':'unfiltered'));
+        // An administrator also sees the hidden modules: the data of the two audiences are not cached together.
+        $sees_everything = live_weather_station_sees_everything();
+        $fingerprint = md5($id.$type.($obsolescence_filtering?'filtered':'unfiltered').($sees_everything ? '|all' : '|public'));
         $result = Cache::get_widget($fingerprint);
         if ($result) {
             return $result;
@@ -12679,6 +12683,8 @@ trait Output {
             default:
                 $measurements = $this->get_outdoor_measurements($id, $obsolescence_filtering);
         }
+        // A station-wide widget names no module: the rows of the hidden modules are removed here.
+        $measurements = array_values(live_weather_station_filter_hidden_modules($measurements));
         $err = 0 ;
         $ts = 0;
         $msg = __('Successful operation', 'live-weather-station');

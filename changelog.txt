@@ -2,6 +2,11 @@
 * Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
 * Improvement: Site Health warns when a connection still uses the keys shared by every site.
 * Bug fix: the hidden modules of a public station stay hidden in every control, and hiding a module empties the caches.
+* Bug fix: the widgets, the map markers and the Stickertags and YoWindow feeds no longer show the hidden modules, and the indoor widget follows the visibility of its station.
+* Bug fix: deleting a station or importing a configuration empties the caches of the pages.
+* Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
+* Bug fix: in a network, a site administrator can no longer set or import a station which reads a private address.
+* Bug fix: the errors of the public feeds are logged within their hourly limit.
 * Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
 * Improvement: the imported settings are kept within the ranges of the settings screens.
 * Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.

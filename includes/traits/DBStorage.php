@@ -1732,6 +1732,29 @@ trait Storage {
     }
 
     /**
+     * Update some columns of a station, and only them.
+     *
+     * A background job holds a copy of the station read some time ago: writing the whole copy back would undo a change made
+     * meanwhile (sharing stopped, station made private) or bring back a deleted station. Only the named columns are written,
+     * and nothing is written if the station no longer exists.
+     *
+     * @param string $station_id The id of the station.
+     * @param array $fields The columns to write, by name.
+     * @return boolean True if a station was updated.
+     * @since 4.0.0
+     */
+    protected function update_station_fields($station_id, $fields) {
+        global $wpdb;
+        if (!is_string($station_id) || $station_id === '' || !is_array($fields) || count($fields) === 0) {
+            return false;
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table: $wpdb->update() escapes the values, the table name comes from the plugin, a write is not cacheable
+        $result = $wpdb->update($wpdb->prefix . self::live_weather_station_stations_table(), $fields, array('station_id' => $station_id));
+        Cache::flush_query();
+        return (bool)$result;
+    }
+
+    /**
      * Insert a new station in stations table.
      *
      * @param string $station_id The device id of the station to insert in the table

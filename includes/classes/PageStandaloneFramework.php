@@ -225,7 +225,14 @@ class Framework {
         }
         $message = HTTP::get_http_status($code);
         echo esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME . ' / ' . $message);
-        if (self::may_log(true)) {
+        // A request error of a visitor (4xx) shares the hourly cap of the request errors: an anonymous visitor must not be
+        // able to fill the log. A failure of the plugin (5xx) stays critical.
+        if ($code >= 400 && $code <= 499) {
+            if (self::may_log_request_error()) {
+                Logger::warning('Page Generator', null, null, null, null, null , $code, 'Unable to generate the requested page. Header "'. $message .'" sent to client.'  . HTTP::get_request_detail_as_text());
+            }
+        }
+        elseif (self::may_log(true)) {
             Logger::critical('Page Generator', null, null, null, null, null , $code, 'Unable to generate the requested page. Header "'. $message .'" sent to client.'  . HTTP::get_request_detail_as_text());
         }
         exit();

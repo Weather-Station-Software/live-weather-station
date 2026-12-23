@@ -97,6 +97,15 @@ class FileGetContentsFetcher implements FetcherInterface
     }
 
     /**
+     * Is the current user a site administrator of a network, who may not reach the files and the network of the server?
+     *
+     * @return bool True for a logged-in user who is not a network administrator, in a network.
+     */
+    private static function restricted_user(){
+        return function_exists('is_multisite') && is_multisite() && function_exists('is_user_logged_in') && is_user_logged_in() && !is_super_admin();
+    }
+
+    /**
      * Refuses a local path outside the allowed folders, and a local path set by a user who is not a network admin.
      *
      * A path that does not exist yet is checked through its folder, so that the test of a station still says the file is missing.
@@ -105,7 +114,7 @@ class FileGetContentsFetcher implements FetcherInterface
      * @throws \Exception If the path is not allowed.
      */
     private static function check_local_path($path){
-        if (function_exists('is_multisite') && is_multisite() && function_exists('is_user_logged_in') && is_user_logged_in() && !is_super_admin()) {
+        if (self::restricted_user()) {
             throw new \Exception('Unable to access file (a local file can only be set by the network administrator)', 12);
         }
         $real = @realpath($path);
@@ -183,9 +192,14 @@ class FileGetContentsFetcher implements FetcherInterface
                 }
             }
         }
+        $restricted = self::restricted_user();
         foreach ($ips as $ip) {
             if (self::is_forbidden_ip($ip)) {
                 throw new \Exception('Invalid resource', 12);
+            }
+            // The network of the server belongs to the network administrator: a site administrator reaches public addresses only.
+            if ($restricted && !filter_var(trim($ip, '[]'), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                throw new \Exception('Unable to access file (a local or private address can only be set by the network administrator)', 12);
             }
         }
         return $ips;

@@ -42,10 +42,10 @@ class Yowindow extends TXTGenerator {
                 throw new LoggableException('error', 'YoWindow XML Renderer', null, $params['station'], null, null, null , 400, 'Not a valid station ID.');
             }
             if (array_key_exists('yow_sync', $station) && $station['yow_sync'] == 1 && !empty($station['public_access'])) {
-                $data = $this->format_yowindow_data($this->get_outdoor_measurements($params['station'], false, true));
+                $data = $this->format_yowindow_data(array_values(live_weather_station_filter_hidden_modules($this->get_outdoor_measurements($params['station'], false, true))));
                 $result = $data['values'];
                 $this->timestamp = $data['timestamp'];
-                Logger::info('YoWindow XML Renderer', null, $station['station_id'], $station['station_name'], null, null , 0, 'Success while rendering data.');
+                // The success is logged by the framework, within the cap of the feeds.
             }
             else {
                 // A feed which is not enabled, or of a station which is not public, answers like an unknown station: the status does not reveal which stations exist.
