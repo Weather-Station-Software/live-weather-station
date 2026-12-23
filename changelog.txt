@@ -137,6 +137,7 @@
 * Improvement: with an external object cache the hourly write budget of the public caches no longer writes in the database, without it the counter is written once every 20 items, and the purge of the cache leaves no orphan timeout row.
 * Bug fix: a background process which fails with a PHP error is no longer left in the "running" state.
 * Improvement: the count of modules of a station is written only when it changed, instead of once per station at every collection.
+* Bug fix: importing a configuration is all or nothing for the stations, maps and modules tables (a failed write keeps the former table instead of leaving it empty), the text of the imported rows is cleaned, and a failed column creation is reported as a failure.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

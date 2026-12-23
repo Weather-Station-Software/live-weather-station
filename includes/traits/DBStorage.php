@@ -962,6 +962,7 @@ trait Storage {
      *
      * @param string $table_name The table name.
      * @param array $value The values to update or insert in the table
+     * @return boolean True if the line has been written, false otherwise (unknown column, nothing to write, database error).
      * @since 3.5.0
      */
     protected static function insert_update_table($table_name, $value) {
@@ -974,7 +975,7 @@ trait Storage {
         foreach ($value as $k => $v) {
             $field = self::resolve_column($k, $columns);
             if ($field === null) {
-                return;
+                return false;
             }
             $field_insert[] = '`' . $field . '`';
             $value_insert[] = '%s';
@@ -989,8 +990,9 @@ trait Storage {
             $sql .= "VALUES (" . implode(',', $value_insert) . ") ";
             $sql .= "ON DUPLICATE KEY UPDATE " . implode(',', $value_update) . ";";
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: the column names come from resolve_column() (Guard::ident() and SHOW COLUMNS allowlist), every value is bound with %s in prepare(), the table name is internal, a write is not cacheable
-            $wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update)));
+            return ($wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update))) !== false);
         }
+        return false;
     }
 
     /**
@@ -1055,7 +1057,7 @@ trait Storage {
         foreach ($value as $k => $v) {
             $field = self::resolve_column($k, $columns);
             if ($field === null) {
-                return;
+                return false;
             }
             $field_insert[] = '`' . $field . '`';
             $value_insert[] = '%s';
