@@ -395,7 +395,18 @@ class Handling {
      * @since 3.0.0
      */
     public function news_widget() {
-        $url = RSS::get(-4);
+        $can_manage = current_user_can(live_weather_station_manage_capability());
+        // The consent is stored for the whole site (an option, not a user meta): it is the server of the site which reads the feed, and the answer is cached for every administrator.
+        if ($can_manage && isset($_POST['lws-news-consent'], $_POST['_wpnonce']) && is_string($_POST['lws-news-consent']) && wp_verify_nonce(sanitize_text_field(wp_unslash((string)$_POST['_wpnonce'])), 'lws-news-consent')) {
+            if (sanitize_key(wp_unslash($_POST['lws-news-consent'])) === 'allow') {
+                update_option('live_weather_station_news_consent', 1, false);
+            }
+            else {
+                delete_option('live_weather_station_news_consent');
+            }
+        }
+        $consent = (bool)get_option('live_weather_station_news_consent', 0);
+        $url = $consent ? RSS::get(-4) : '';
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNews.php');
     }
 

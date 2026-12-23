@@ -13,10 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
 $rss = null;
-try {
-    $rss = fetch_feed($url);
-} catch (\Exception $ex) {
-    $rss = null;
+// Nothing is requested before the administrator agrees (the feed is read from weather.station.software).
+if (!empty($consent) && $url !== '') {
+    try {
+        $rss = fetch_feed($url);
+    } catch (\Exception $ex) {
+        $rss = null;
+    }
 }
 $maxitems = 0;
 if (isset($rss) && !is_wp_error($rss)) {
@@ -38,6 +41,21 @@ if (isset($rss) && !is_wp_error($rss)) {
     }
 }
 
+$form_url = live_weather_station_get_admin_page_url();
+if (empty($consent)) { ?>
+<form method="post" action="<?php echo esc_url($form_url); ?>">
+    <?php wp_nonce_field('lws-news-consent', '_wpnonce', false); ?>
+    <input type="hidden" name="lws-news-consent" value="allow" />
+    <p><?php esc_html_e('The news of the project are read from its public feed, on weather.station.software. Nothing is requested until you agree.', 'live-weather-station'); ?></p>
+    <?php if (!empty($can_manage)) { ?>
+    <p><button type="submit" class="button"><?php esc_html_e('Show the project news (reads the feed of weather.station.software)', 'live-weather-station'); ?></button></p>
+    <?php } else { ?>
+    <p><?php esc_html_e('An administrator of the site can allow it.', 'live-weather-station'); ?></p>
+    <?php } ?>
+</form>
+<?php
+    return;
+}
 ?>
 <div class="rss-widget">
     <ul>
@@ -72,3 +90,10 @@ if (isset($rss) && !is_wp_error($rss)) {
         <?php } ?>
     </ul>
 </div>
+<?php if (!empty($can_manage)) { ?>
+<form method="post" action="<?php echo esc_url($form_url); ?>">
+    <?php wp_nonce_field('lws-news-consent', '_wpnonce', false); ?>
+    <input type="hidden" name="lws-news-consent" value="withdraw" />
+    <p><button type="submit" class="button-link"><?php esc_html_e('Stop reading the news feed', 'live-weather-station'); ?></button></p>
+</form>
+<?php } ?>

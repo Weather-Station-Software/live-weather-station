@@ -59,6 +59,7 @@ class Uninstaller {
         global $wpdb;
         $patterns = array(
             'widget\_live\_weather\_station\_widget\_%',
+            'live\_weather\_station\_news\_consent',
             '\_transient\_lws\_rl\_%',
             '\_transient\_timeout\_lws\_rl\_%',
             '\_site\_transient\_lws\_rl\_%',
