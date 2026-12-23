@@ -156,14 +156,11 @@ class FileGetContentsFetcher implements FetcherInterface
      * Refuses a url whose host is, or resolves to, a forbidden address (see is_forbidden_ip()).
      *
      * @param string $url The url to check.
+     * @return array The addresses of the host, all of them allowed.
      * @throws \Exception If the host is forbidden.
      */
     private static function reject_link_local($url){
-        $host = wp_parse_url(preg_replace('#^(\w+://)[^/\s@]*@#', '$1', $url), PHP_URL_HOST);
-        if (!is_string($host) || $host === '') {
-            throw new \Exception('Invalid resource', 12);
-        }
-        $host = trim($host, '[]');
+        $host = self::host_of($url);
         $ips = array();
         if (filter_var($host, FILTER_VALIDATE_IP)) {
             $ips[] = $host;
@@ -191,6 +188,38 @@ class FileGetContentsFetcher implements FetcherInterface
                 throw new \Exception('Invalid resource', 12);
             }
         }
+        return $ips;
+    }
+
+    /**
+     * The host of a url, read the way the transports read it.
+     *
+     * The authority ends at the first '/'. A '?', '#' or '\' before it is refused: the transports do not agree on where such
+     * an authority ends, so the host checked could differ from the host connected to. The user part ends at the last '@'.
+     *
+     * @param string $url The url, with a scheme.
+     * @return string The host, without the brackets of an IPv6 address.
+     * @throws \Exception If the url has no host or an ambiguous authority.
+     */
+    public static function host_of($url){
+        if (!preg_match('#^[a-z][a-z0-9+.\-]*://([^/]*)#i', (string)$url, $m)) {
+            throw new \Exception('Invalid resource', 12);
+        }
+        $authority = $m[1];
+        if (strpbrk($authority, "?#\\ \t") !== false) {
+            throw new \Exception('Invalid resource', 12);
+        }
+        $at = strrpos($authority, '@');
+        if ($at !== false) {
+            $authority = substr($authority, $at + 1);
+        }
+        if (preg_match('#^\[([0-9a-f:.]+)\](:\d{1,5})?$#i', $authority, $m)) {
+            return $m[1];
+        }
+        if (!preg_match('#^([^:\[\]]+)(:\d{1,5})?$#', $authority, $m) || $m[1] === '') {
+            throw new \Exception('Invalid resource', 12);
+        }
+        return strtolower($m[1]);
     }
 
     /**
@@ -203,7 +232,14 @@ class FileGetContentsFetcher implements FetcherInterface
     public static function http_get($url, $args){
         $args['redirection'] = 0;
         for ($hop = 0; $hop <= 3; $hop++) {
+            try {
+                $pin = self::pin($url);
+            }
+            catch (\Exception $e) {
+                return new \WP_Error('http_request_failed', 'forbidden or unknown address');
+            }
             $response = wp_remote_get($url, $args);
+            self::unpin($pin);
             if (is_wp_error($response)) {
                 return $response;
             }
@@ -224,13 +260,84 @@ class FileGetContentsFetcher implements FetcherInterface
             catch (\Exception $e) {
                 return new \WP_Error('http_request_failed', 'redirection to a forbidden address');
             }
-            // The credentials are not sent to another host.
-            if (wp_parse_url($next, PHP_URL_HOST) !== wp_parse_url($url, PHP_URL_HOST)) {
+            // The credentials are sent again only to the same scheme, host and port: never to another host, nor in clear text.
+            if (self::origin_of($next) !== self::origin_of($url)) {
                 unset($args['headers']['Authorization']);
             }
             $url = $next;
         }
         return new \WP_Error('http_request_failed', 'too many redirections');
+    }
+
+    /**
+     * The scheme, host and port of an http(s) url.
+     *
+     * @param string $url The url.
+     * @return string The origin, empty if the url has none.
+     */
+    private static function origin_of($url){
+        try {
+            $host = self::host_of($url);
+        }
+        catch (\Exception $e) {
+            return '';
+        }
+        $scheme = strtolower((string)wp_parse_url($url, PHP_URL_SCHEME));
+        $port = (int)wp_parse_url($url, PHP_URL_PORT);
+        if ($port === 0) {
+            $port = ($scheme === 'https') ? 443 : 80;
+        }
+        return $scheme . '://' . $host . ':' . $port;
+    }
+
+    /**
+     * Makes the HTTP transport connect to the address that was checked, not to a new answer of the DNS (DNS rebinding).
+     *
+     * The host is resolved once, every address is checked, and the transport is told to use the first one: curl through
+     * CURLOPT_RESOLVE, the socket transport through its remote socket (plain http only: with https it would lose the name of
+     * the certificate). An address literal needs no pin.
+     *
+     * @param string $url The url about to be fetched.
+     * @return array The hooks to remove after the request.
+     * @throws \Exception If the host is forbidden or cannot be resolved.
+     */
+    private static function pin($url){
+        $host = self::host_of($url);
+        $ips = self::reject_link_local($url);
+        if (filter_var($host, FILTER_VALIDATE_IP)) {
+            return array();
+        }
+        if (count($ips) === 0) {
+            throw new \Exception('Unable to resolve host', 12);
+        }
+        $ip = (string)reset($ips);
+        $origin = self::origin_of($url);
+        $port = (int)substr($origin, strrpos($origin, ':') + 1);
+        $literal = (strpos($ip, ':') !== false) ? '[' . $ip . ']' : $ip;
+        $curl = function ($handle) use ($host, $port, $literal) {
+            if (defined('CURLOPT_RESOLVE')) {
+                curl_setopt($handle, CURLOPT_RESOLVE, array($host . ':' . $port . ':' . $literal));
+            }
+        };
+        $socket = function (&$remote_socket) use ($host, $port, $literal) {
+            if ($remote_socket === 'tcp://' . $host . ':' . $port) {
+                $remote_socket = 'tcp://' . $literal . ':' . $port;
+            }
+        };
+        add_action('http_api_curl', $curl, 10, 1);
+        add_action('requests-fsockopen.remote_socket', $socket, 10, 1);
+        return array('http_api_curl' => $curl, 'requests-fsockopen.remote_socket' => $socket);
+    }
+
+    /**
+     * Removes the hooks set by pin().
+     *
+     * @param array $pin The hooks.
+     */
+    private static function unpin($pin){
+        foreach ($pin as $hook => $callback) {
+            remove_action($hook, $callback, 10);
+        }
     }
 
     /**

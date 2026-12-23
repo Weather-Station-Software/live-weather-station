@@ -13,6 +13,8 @@ class JustgageRangeTest extends WP_UnitTestCase {
 	}
 
 	public function test_unknown_measurement_gets_a_range() {
+		// An unknown station is not public: the range is checked with the preview of an administrator.
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$frontend = new Frontend( 'live-weather-station', LIVE_WEATHER_STATION_VERSION );
 		$result   = $frontend->justgage_value(
 			array( 'device_id' => '70:ee:50:99:99:99', 'module_id' => '02:00:00:99:99:99', 'measure_type' => 'temperature' )

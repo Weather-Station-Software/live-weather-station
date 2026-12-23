@@ -3378,6 +3378,31 @@ class Admin {
     }
 
     /**
+     * May the current user import these stations? In a network, only the network administrator may set a station which reads a
+     * local file, as in the station test (FileGetContentsFetcher::check_local_path()).
+     *
+     * @param array $stations The rows of the stations table to import.
+     * @return bool True if the import is allowed.
+     * @since 4.0.0
+     */
+    protected static function imported_local_files_allowed($stations) {
+        if (!is_multisite() || is_super_admin() || !is_array($stations)) {
+            return true;
+        }
+        $file_types = array(LIVE_WEATHER_STATION_RAW_SID, LIVE_WEATHER_STATION_REAL_SID, LIVE_WEATHER_STATION_TXT_SID);
+        foreach ($stations as $station) {
+            if (!is_array($station) || !array_key_exists('station_type', $station)) {
+                continue;
+            }
+            $connection = array_key_exists('connection_type', $station) ? (int)$station['connection_type'] : 0;
+            if (in_array((int)$station['station_type'], $file_types, true) && !in_array($connection, array(2, 3, 4, 5), true)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Import a configuration file.
      *
      * @param integer $uuid The uuid of the configuration file.
@@ -3414,6 +3439,12 @@ class Admin {
                             self::validate_table_rows(self::live_weather_station_stations_table(), $configuration['stations']) &&
                             self::validate_table_rows(self::live_weather_station_module_detail_table(), $configuration['modules']))) {
                             $error = true;
+                        }
+                        // The test of a station, which refuses a local file to a site administrator of a network, does not run
+                        // for an imported station: the same rule is applied here.
+                        if ($do_stations && !$error && !self::imported_local_files_allowed($configuration['stations'])) {
+                            $error = true;
+                            add_settings_error('lws_nonce_error', 403, __('A station of this configuration reads a local file: only the network administrator can import it.', 'live-weather-station'), 'error');
                         }
                         if (!$error) {
                             if ($do_settings) {

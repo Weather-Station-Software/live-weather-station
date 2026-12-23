@@ -22,8 +22,8 @@ class WPFetcher implements FetcherInterface
             'redirection' => 3,
             'limit_response_size' => 2097152,
         );
-        // Not wp_safe_remote_get(): stations may live on a LAN.
-        $response = wp_remote_get($url, $args);
+        // The API host is fixed and public: wp_safe_remote_get() refuses a redirection to a private or local address.
+        $response = wp_safe_remote_get($url, $args);
         if (is_wp_error($response)) {
             return '';
         }

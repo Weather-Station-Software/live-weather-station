@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T18:07:11+00:00\n"
+"POT-Creation-Date: 2026-12-23T22:25:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: live-weather-station\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: live-weather-station.php
 #: includes/classes/SystemPluginI18n.php:50
-#: includes/traits/DataOutput.php:7930
+#: includes/traits/DataOutput.php:7931
 #: includes/traits/DBQuery.php:217
 #: includes/traits/DBQuery.php:253
 #: includes/traits/DBQuery.php:278
@@ -82,7 +82,7 @@ msgstr ""
 #: includes/classes/AnalyticsHelper.php:129
 #: includes/classes/DashboardHelper.php:271
 #: includes/system/InlineHelp.php:626
-#: includes/traits/DataOutput.php:7424
+#: includes/traits/DataOutput.php:7425
 msgid "Events"
 msgstr ""
 
@@ -433,7 +433,7 @@ msgstr ""
 
 #: admin/partials/ChooseStationType.php:111
 #: includes/classes/ListTableStations.php:279
-#: includes/classes/StationHelper.php:825
+#: includes/classes/StationHelper.php:829
 #: includes/traits/DataArraysGenerator.php:2209
 #: includes/traits/DataArraysGenerator.php:2226
 #: includes/traits/DataArraysGenerator.php:2243
@@ -1163,7 +1163,7 @@ msgid "Click to toggle"
 msgstr ""
 
 #: admin/partials/DetailedDB.php:40
-#: includes/traits/DataOutput.php:11450
+#: includes/traits/DataOutput.php:11457
 msgid "total"
 msgstr ""
 
@@ -1206,7 +1206,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:487
 #: admin/SystemPluginAdmin.php:492
 #: admin/SystemPluginAdmin.php:497
-#: includes/classes/StationHelper.php:997
+#: includes/classes/StationHelper.php:1001
 msgid "this page"
 msgstr ""
 
@@ -1311,7 +1311,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:2369
 #: includes/classes/ListTableLog.php:100
 #: includes/classes/ListTableStations.php:278
-#: includes/classes/StationHelper.php:823
+#: includes/classes/StationHelper.php:827
 #: includes/traits/DataArraysGenerator.php:2208
 #: includes/traits/DataArraysGenerator.php:2225
 #: includes/traits/DataArraysGenerator.php:2242
@@ -1747,9 +1747,9 @@ msgstr ""
 
 #: admin/partials/FormAddEditPioupiou.php:110
 #: admin/partials/FormAddEditWeatherflow.php:61
-#: includes/classes/StationHelper.php:974
-#: includes/classes/StationHelper.php:979
-#: includes/classes/StationHelper.php:990
+#: includes/classes/StationHelper.php:978
+#: includes/classes/StationHelper.php:983
+#: includes/classes/StationHelper.php:994
 #: includes/system/InlineHelp.php:946
 #: includes/system/InlineHelp.php:1000
 #: includes/traits/DataArraysGenerator.php:409
@@ -1818,7 +1818,7 @@ msgid "Unchanged"
 msgstr ""
 
 #: admin/partials/FormAddEditWeatherlink.php:80
-#: includes/classes/StationHelper.php:980
+#: includes/classes/StationHelper.php:984
 #: includes/libraries/wlink/WLINKApiClient.php:65
 #: includes/system/InlineHelp.php:965
 msgid "Password"
@@ -1853,7 +1853,7 @@ msgid "All Netatmo \"Healthy Home Coach\" devices have been already added!"
 msgstr ""
 
 #: admin/partials/FormDeleteMap.php:28
-#: admin/SystemPluginAdmin.php:3518
+#: admin/SystemPluginAdmin.php:3549
 #: includes/classes/MapHelper.php:312
 #: includes/traits/DataOutput.php:141
 msgid "This map does not exist."
@@ -1928,7 +1928,7 @@ msgid "Color %s"
 msgstr ""
 
 #: admin/partials/FormExportData.php:27
-#: includes/classes/StationHelper.php:911
+#: includes/classes/StationHelper.php:915
 msgid "Export historical data"
 msgstr ""
 
@@ -2028,7 +2028,7 @@ msgid "Import Elements"
 msgstr ""
 
 #: admin/partials/FormImportData.php:27
-#: includes/classes/StationHelper.php:909
+#: includes/classes/StationHelper.php:913
 msgid "Import historical data"
 msgstr ""
 
@@ -2042,7 +2042,7 @@ msgstr ""
 
 #: admin/partials/FormManageModules.php:23
 #: includes/classes/ListTableStations.php:228
-#: includes/classes/StationHelper.php:907
+#: includes/classes/StationHelper.php:911
 #: includes/system/InlineHelp.php:1178
 msgid "Manage modules"
 msgstr ""
@@ -2452,12 +2452,12 @@ msgid "Displayed name"
 msgstr ""
 
 #: admin/partials/StationModule.php:113
-#: includes/traits/DataOutput.php:13933
+#: includes/traits/DataOutput.php:13940
 msgid "visible"
 msgstr ""
 
 #: admin/partials/StationModule.php:114
-#: includes/traits/DataOutput.php:13933
+#: includes/traits/DataOutput.php:13940
 msgid "hidden"
 msgstr ""
 
@@ -2580,7 +2580,7 @@ msgstr ""
 #: includes/traits/DataArraysGenerator.php:2857
 #: includes/traits/DataArraysGenerator.php:3137
 #: includes/traits/DataArraysGenerator.php:3329
-#: includes/traits/DataOutput.php:14328
+#: includes/traits/DataOutput.php:14335
 msgid "Standard"
 msgstr ""
 
@@ -3043,8 +3043,8 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:391
 #: includes/classes/ListTableStations.php:101
 #: includes/classes/ListTableStations.php:111
-#: includes/classes/StationHelper.php:739
-#: includes/classes/StationHelper.php:748
+#: includes/classes/StationHelper.php:743
+#: includes/classes/StationHelper.php:752
 msgid "Service no longer available"
 msgstr ""
 
@@ -3838,7 +3838,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:1983
 #: admin/SystemPluginAdmin.php:1998
 #: admin/SystemPluginAdmin.php:2014
-#: includes/classes/StationHelper.php:863
+#: includes/classes/StationHelper.php:867
 msgid "Oldest data from"
 msgstr ""
 
@@ -4079,14 +4079,14 @@ msgid "Custom palette has not been updated. Please try again."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3018
-#: admin/SystemPluginAdmin.php:3811
-#: admin/SystemPluginAdmin.php:3919
+#: admin/SystemPluginAdmin.php:3842
+#: admin/SystemPluginAdmin.php:3950
 msgid "You do not have sufficient permissions to manage connections."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3057
-#: admin/SystemPluginAdmin.php:3862
-#: admin/SystemPluginAdmin.php:3965
+#: admin/SystemPluginAdmin.php:3893
+#: admin/SystemPluginAdmin.php:3996
 msgid "Unknown service."
 msgstr ""
 
@@ -4107,21 +4107,21 @@ msgstr ""
 
 #. translators: 1: name of the plugin, 2: name of the service
 #: admin/SystemPluginAdmin.php:3151
-#: admin/SystemPluginAdmin.php:3998
+#: admin/SystemPluginAdmin.php:4029
 #, php-format
 msgid "%1$s is now connected to %2$s."
 msgstr ""
 
 #. translators: 1: name of the plugin, 2: name of the service
 #: admin/SystemPluginAdmin.php:3157
-#: admin/SystemPluginAdmin.php:4003
+#: admin/SystemPluginAdmin.php:4034
 #, php-format
 msgid "Unable to connect %1$s to %2$s. Please try again."
 msgstr ""
 
 #. translators: %s: error message returned by the service
 #: admin/SystemPluginAdmin.php:3159
-#: admin/SystemPluginAdmin.php:4005
+#: admin/SystemPluginAdmin.php:4036
 #, php-format
 msgid "The error message is \"%s\"."
 msgstr ""
@@ -4189,183 +4189,187 @@ msgstr ""
 msgid "No station to remove."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3389
+#: admin/SystemPluginAdmin.php:3414
 msgid "You do not have sufficient permissions to import configuration."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3433
-msgid "The configuration has been correctly imported."
-msgstr ""
-
-#: admin/SystemPluginAdmin.php:3438
-#: admin/SystemPluginAdmin.php:3444
-msgid "Unable to import the configuration."
-msgstr ""
-
-#: admin/SystemPluginAdmin.php:3451
-msgid "No configuration file to import."
+#: admin/SystemPluginAdmin.php:3447
+msgid "A station of this configuration reads a local file: only the network administrator can import it."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3464
+msgid "The configuration has been correctly imported."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:3469
+#: admin/SystemPluginAdmin.php:3475
+msgid "Unable to import the configuration."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:3482
+msgid "No configuration file to import."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php:3495
 #: includes/system/Storage.php:780
 msgid "You do not have sufficient permissions to add files."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3476
+#: admin/SystemPluginAdmin.php:3507
 msgid "The file has been correctly added."
 msgstr ""
 
 #. translators: %s: reason why the file could not be added
-#: admin/SystemPluginAdmin.php:3481
+#: admin/SystemPluginAdmin.php:3512
 #, php-format
 msgid "Unable to add this file: %s"
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3487
-#: admin/SystemPluginAdmin.php:3494
+#: admin/SystemPluginAdmin.php:3518
+#: admin/SystemPluginAdmin.php:3525
 msgid "Unable to add this file."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3510
+#: admin/SystemPluginAdmin.php:3541
 msgid "You do not have sufficient permissions to delete maps."
 msgstr ""
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3526
+#: admin/SystemPluginAdmin.php:3557
 #, php-format
 msgid "The map %s has been correctly removed."
 msgstr ""
 
 #. translators: %s: name of the map
-#: admin/SystemPluginAdmin.php:3532
-#: admin/SystemPluginAdmin.php:3539
+#: admin/SystemPluginAdmin.php:3563
+#: admin/SystemPluginAdmin.php:3570
 #, php-format
 msgid "Unable to remove the map %s."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3547
+#: admin/SystemPluginAdmin.php:3578
 msgid "No map to remove."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3868
+#: admin/SystemPluginAdmin.php:3899
 msgid "The client id and the client secret of your Netatmo application are required."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3939
+#: admin/SystemPluginAdmin.php:3970
 msgid "The authorization is not valid or has expired. Please, start again."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:3944
+#: admin/SystemPluginAdmin.php:3975
 msgid "Netatmo did not grant the access."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:4227
-#: admin/SystemPluginAdmin.php:4297
-#: admin/SystemPluginAdmin.php:4355
-#: admin/SystemPluginAdmin.php:4532
-#: admin/SystemPluginAdmin.php:4534
-#: admin/SystemPluginAdmin.php:4693
-#: admin/SystemPluginAdmin.php:4833
-#: admin/SystemPluginAdmin.php:4964
-#: admin/SystemPluginAdmin.php:5112
-#: admin/SystemPluginAdmin.php:5260
-#: admin/SystemPluginAdmin.php:5400
+#: admin/SystemPluginAdmin.php:4258
+#: admin/SystemPluginAdmin.php:4328
+#: admin/SystemPluginAdmin.php:4386
+#: admin/SystemPluginAdmin.php:4563
+#: admin/SystemPluginAdmin.php:4565
+#: admin/SystemPluginAdmin.php:4724
+#: admin/SystemPluginAdmin.php:4864
+#: admin/SystemPluginAdmin.php:4995
+#: admin/SystemPluginAdmin.php:5143
+#: admin/SystemPluginAdmin.php:5291
+#: admin/SystemPluginAdmin.php:5431
 msgid "You do not have sufficient permissions to add stations."
 msgstr ""
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4256
-#: admin/SystemPluginAdmin.php:4319
-#: admin/SystemPluginAdmin.php:4429
-#: admin/SystemPluginAdmin.php:4633
-#: admin/SystemPluginAdmin.php:4772
-#: admin/SystemPluginAdmin.php:4903
-#: admin/SystemPluginAdmin.php:5051
-#: admin/SystemPluginAdmin.php:5199
-#: admin/SystemPluginAdmin.php:5339
-#: admin/SystemPluginAdmin.php:5498
+#: admin/SystemPluginAdmin.php:4287
+#: admin/SystemPluginAdmin.php:4350
+#: admin/SystemPluginAdmin.php:4460
+#: admin/SystemPluginAdmin.php:4664
+#: admin/SystemPluginAdmin.php:4803
+#: admin/SystemPluginAdmin.php:4934
+#: admin/SystemPluginAdmin.php:5082
+#: admin/SystemPluginAdmin.php:5230
+#: admin/SystemPluginAdmin.php:5370
+#: admin/SystemPluginAdmin.php:5529
 #, php-format
 msgid "The station %s has been correctly added."
 msgstr ""
 
 #. translators: %s: name of the station
-#: admin/SystemPluginAdmin.php:4268
-#: admin/SystemPluginAdmin.php:4275
-#: admin/SystemPluginAdmin.php:4326
-#: admin/SystemPluginAdmin.php:4333
-#: admin/SystemPluginAdmin.php:4445
-#: admin/SystemPluginAdmin.php:4463
-#: admin/SystemPluginAdmin.php:4503
-#: admin/SystemPluginAdmin.php:4651
-#: admin/SystemPluginAdmin.php:4668
-#: admin/SystemPluginAdmin.php:4790
-#: admin/SystemPluginAdmin.php:4807
-#: admin/SystemPluginAdmin.php:4921
-#: admin/SystemPluginAdmin.php:4938
-#: admin/SystemPluginAdmin.php:5069
-#: admin/SystemPluginAdmin.php:5086
-#: admin/SystemPluginAdmin.php:5217
-#: admin/SystemPluginAdmin.php:5234
-#: admin/SystemPluginAdmin.php:5357
-#: admin/SystemPluginAdmin.php:5374
-#: admin/SystemPluginAdmin.php:5516
-#: admin/SystemPluginAdmin.php:5533
+#: admin/SystemPluginAdmin.php:4299
+#: admin/SystemPluginAdmin.php:4306
+#: admin/SystemPluginAdmin.php:4357
+#: admin/SystemPluginAdmin.php:4364
+#: admin/SystemPluginAdmin.php:4476
+#: admin/SystemPluginAdmin.php:4494
+#: admin/SystemPluginAdmin.php:4534
+#: admin/SystemPluginAdmin.php:4682
+#: admin/SystemPluginAdmin.php:4699
+#: admin/SystemPluginAdmin.php:4821
+#: admin/SystemPluginAdmin.php:4838
+#: admin/SystemPluginAdmin.php:4952
+#: admin/SystemPluginAdmin.php:4969
+#: admin/SystemPluginAdmin.php:5100
+#: admin/SystemPluginAdmin.php:5117
+#: admin/SystemPluginAdmin.php:5248
+#: admin/SystemPluginAdmin.php:5265
+#: admin/SystemPluginAdmin.php:5388
+#: admin/SystemPluginAdmin.php:5405
+#: admin/SystemPluginAdmin.php:5547
+#: admin/SystemPluginAdmin.php:5564
 #, php-format
 msgid "Unable to add the station %s."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:4283
-#: admin/SystemPluginAdmin.php:4341
-#: admin/SystemPluginAdmin.php:4474
+#: admin/SystemPluginAdmin.php:4314
+#: admin/SystemPluginAdmin.php:4372
+#: admin/SystemPluginAdmin.php:4505
 msgid "No station to add."
 msgstr ""
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4425
-#: admin/SystemPluginAdmin.php:4629
-#: admin/SystemPluginAdmin.php:4768
-#: admin/SystemPluginAdmin.php:4899
-#: admin/SystemPluginAdmin.php:5047
-#: admin/SystemPluginAdmin.php:5195
-#: admin/SystemPluginAdmin.php:5335
-#: admin/SystemPluginAdmin.php:5494
-#: includes/classes/StationHelper.php:578
+#: admin/SystemPluginAdmin.php:4456
+#: admin/SystemPluginAdmin.php:4660
+#: admin/SystemPluginAdmin.php:4799
+#: admin/SystemPluginAdmin.php:4930
+#: admin/SystemPluginAdmin.php:5078
+#: admin/SystemPluginAdmin.php:5226
+#: admin/SystemPluginAdmin.php:5366
+#: admin/SystemPluginAdmin.php:5525
+#: includes/classes/StationHelper.php:582
 #, php-format
 msgid "The station %s has been correctly updated."
 msgstr ""
 
 #. translators: %s: name of the station
 #. translators: %s: station name
-#: admin/SystemPluginAdmin.php:4439
-#: admin/SystemPluginAdmin.php:4458
-#: admin/SystemPluginAdmin.php:4508
-#: admin/SystemPluginAdmin.php:4645
-#: admin/SystemPluginAdmin.php:4663
-#: admin/SystemPluginAdmin.php:4784
-#: admin/SystemPluginAdmin.php:4802
-#: admin/SystemPluginAdmin.php:4915
-#: admin/SystemPluginAdmin.php:4933
-#: admin/SystemPluginAdmin.php:5063
-#: admin/SystemPluginAdmin.php:5081
-#: admin/SystemPluginAdmin.php:5211
-#: admin/SystemPluginAdmin.php:5229
-#: admin/SystemPluginAdmin.php:5351
-#: admin/SystemPluginAdmin.php:5369
-#: admin/SystemPluginAdmin.php:5510
-#: admin/SystemPluginAdmin.php:5528
-#: includes/classes/StationHelper.php:593
+#: admin/SystemPluginAdmin.php:4470
+#: admin/SystemPluginAdmin.php:4489
+#: admin/SystemPluginAdmin.php:4539
+#: admin/SystemPluginAdmin.php:4676
+#: admin/SystemPluginAdmin.php:4694
+#: admin/SystemPluginAdmin.php:4815
+#: admin/SystemPluginAdmin.php:4833
+#: admin/SystemPluginAdmin.php:4946
+#: admin/SystemPluginAdmin.php:4964
+#: admin/SystemPluginAdmin.php:5094
+#: admin/SystemPluginAdmin.php:5112
+#: admin/SystemPluginAdmin.php:5242
+#: admin/SystemPluginAdmin.php:5260
+#: admin/SystemPluginAdmin.php:5382
+#: admin/SystemPluginAdmin.php:5400
+#: admin/SystemPluginAdmin.php:5541
+#: admin/SystemPluginAdmin.php:5559
+#: includes/classes/StationHelper.php:597
 #, php-format
 msgid "Unable to update the station %s."
 msgstr ""
 
-#: admin/SystemPluginAdmin.php:5313
-#: admin/SystemPluginAdmin.php:5455
+#: admin/SystemPluginAdmin.php:5344
+#: admin/SystemPluginAdmin.php:5486
 msgid "no name"
 msgstr ""
 
 #. translators: %s: name of the PHP constant
-#: functions.php:1140
+#: functions.php:1180
 #, php-format
 msgid "Defined in wp-config.php (%s): change it in that file."
 msgstr ""
@@ -4403,7 +4407,7 @@ msgid "30 days"
 msgstr ""
 
 #: includes/classes/DashboardHelper.php:110
-#: includes/classes/StationHelper.php:671
+#: includes/classes/StationHelper.php:675
 msgid "Boxes"
 msgstr ""
 
@@ -4587,7 +4591,7 @@ msgstr ""
 #. translators: %s: date, shown in a tooltip
 #: includes/classes/ListTableLog.php:53
 #: includes/classes/ListTableLog.php:97
-#: includes/traits/DataOutput.php:7424
+#: includes/traits/DataOutput.php:7425
 msgid "Event"
 msgstr ""
 
@@ -4600,21 +4604,21 @@ msgstr ""
 #: includes/traits/DataDateTimeConversion.php:344
 #: includes/traits/DataDateTimeConversion.php:622
 #: includes/traits/DataDateTimeConversion.php:672
-#: includes/traits/DataOutput.php:6913
-#: includes/traits/DataOutput.php:6964
-#: includes/traits/DataOutput.php:7005
-#: includes/traits/DataOutput.php:7060
-#: includes/traits/DataOutput.php:7093
-#: includes/traits/DataOutput.php:7127
-#: includes/traits/DataOutput.php:7141
-#: includes/traits/DataOutput.php:9599
-#: includes/traits/DataOutput.php:9604
-#: includes/traits/DataOutput.php:9609
-#: includes/traits/DataOutput.php:9614
-#: includes/traits/DataOutput.php:9619
-#: includes/traits/DataOutput.php:9624
-#: includes/traits/DataOutput.php:9629
-#: includes/traits/DataOutput.php:9863
+#: includes/traits/DataOutput.php:6914
+#: includes/traits/DataOutput.php:6965
+#: includes/traits/DataOutput.php:7006
+#: includes/traits/DataOutput.php:7061
+#: includes/traits/DataOutput.php:7094
+#: includes/traits/DataOutput.php:7128
+#: includes/traits/DataOutput.php:7142
+#: includes/traits/DataOutput.php:9606
+#: includes/traits/DataOutput.php:9611
+#: includes/traits/DataOutput.php:9616
+#: includes/traits/DataOutput.php:9621
+#: includes/traits/DataOutput.php:9626
+#: includes/traits/DataOutput.php:9631
+#: includes/traits/DataOutput.php:9636
+#: includes/traits/DataOutput.php:9870
 msgid "N/A"
 msgstr ""
 
@@ -4859,8 +4863,8 @@ msgid "disabled task"
 msgstr ""
 
 #: includes/classes/ListTableTasks.php:77
-#: includes/traits/DataOutput.php:11974
-#: includes/traits/DataOutput.php:11987
+#: includes/traits/DataOutput.php:11981
+#: includes/traits/DataOutput.php:11994
 #: includes/traits/DataTypeDescription.php:1106
 #: includes/traits/SystemSchedulesHandling.php:443
 msgid "unknown"
@@ -4999,7 +5003,7 @@ msgid "Unable to update this map."
 msgstr ""
 
 #: includes/classes/MapHelper.php:203
-#: includes/classes/StationHelper.php:602
+#: includes/classes/StationHelper.php:606
 msgid "Unable to perform this operation."
 msgstr ""
 
@@ -5085,9 +5089,9 @@ msgid "4. Copy the following shortcode"
 msgstr ""
 
 #: includes/classes/Module.php:690
-#: includes/traits/DataOutput.php:7271
-#: includes/traits/DataOutput.php:8016
-#: includes/traits/DataOutput.php:8041
+#: includes/traits/DataOutput.php:7272
+#: includes/traits/DataOutput.php:8023
+#: includes/traits/DataOutput.php:8048
 msgid "No data"
 msgstr ""
 
@@ -6020,125 +6024,125 @@ msgid "Weather data"
 msgstr ""
 
 #. translators: %s: station name
-#: includes/classes/StationHelper.php:442
+#: includes/classes/StationHelper.php:446
 #, php-format
 msgid "Data export for the station %s has been launched. You will be notified by email of the end of treatment."
 msgstr ""
 
 #. translators: %s: station name
-#: includes/classes/StationHelper.php:449
+#: includes/classes/StationHelper.php:453
 #, php-format
 msgid "Unable to launch data export for the station %s."
 msgstr ""
 
 #. translators: %s: station name
-#: includes/classes/StationHelper.php:496
+#: includes/classes/StationHelper.php:500
 #, php-format
 msgid "Data import for the station %s has been launched. You will be notified by email of the end of treatment."
 msgstr ""
 
 #. translators: %s: station name
-#: includes/classes/StationHelper.php:503
+#: includes/classes/StationHelper.php:507
 #, php-format
 msgid "Unable to launch data import for the station %s."
 msgstr ""
 
 #. translators: %s: name of the weather service
-#: includes/classes/StationHelper.php:561
+#: includes/classes/StationHelper.php:565
 #, php-format
 msgid "Unable to activate data sharing with %s."
 msgstr ""
 
 #. translators: %s: station name
-#: includes/classes/StationHelper.php:569
+#: includes/classes/StationHelper.php:573
 #, php-format
 msgid "Unable to activate data sharing for the station %s."
 msgstr ""
 
-#: includes/classes/StationHelper.php:673
+#: includes/classes/StationHelper.php:677
 msgid "Modules"
 msgstr ""
 
-#: includes/classes/StationHelper.php:739
+#: includes/classes/StationHelper.php:743
 msgid "BloomSky stopped its service in 2022: this station is no longer updated, but its stored data are kept."
 msgstr ""
 
-#: includes/classes/StationHelper.php:744
+#: includes/classes/StationHelper.php:748
 msgid "This station is no longer updated."
 msgstr ""
 
-#: includes/classes/StationHelper.php:744
+#: includes/classes/StationHelper.php:748
 msgid "WeatherFlow only lets you read the stations of your own account: edit this station and enter the personal access token of its owner."
 msgstr ""
 
-#: includes/classes/StationHelper.php:748
+#: includes/classes/StationHelper.php:752
 msgid "This station is no longer collected because the OpenWeatherMap station service is no longer supported."
 msgstr ""
 
-#: includes/classes/StationHelper.php:751
+#: includes/classes/StationHelper.php:755
 msgid "This station is not public."
 msgstr ""
 
-#: includes/classes/StationHelper.php:751
+#: includes/classes/StationHelper.php:755
 msgid "The visitors of your site see nothing of it (shortcodes, widgets, maps and feeds). You, as an administrator, see everything. To show it, tick \"Public\" in the Visibility box."
 msgstr ""
 
 #. translators: %s: name of this plugin
-#: includes/classes/StationHelper.php:805
+#: includes/classes/StationHelper.php:809
 #, php-format
 msgid "This station is no longer collected by %s because Weather Underground no longer provides the corresponding service."
 msgstr ""
 
 #. translators: %s: name of this plugin
 #. translators: %s: name of the plugin
-#: includes/classes/StationHelper.php:808
+#: includes/classes/StationHelper.php:812
 #: includes/traits/DBStorage.php:735
 #, php-format
 msgid "To know the reasons for this, and discover alternative methods to collect weather data with %s, please read the following article:"
 msgstr ""
 
-#: includes/classes/StationHelper.php:824
+#: includes/classes/StationHelper.php:828
 #: includes/traits/DataTypeDescription.php:910
 msgid "Visibility"
 msgstr ""
 
-#: includes/classes/StationHelper.php:826
+#: includes/classes/StationHelper.php:830
 msgid "Tools"
 msgstr ""
 
-#: includes/classes/StationHelper.php:828
+#: includes/classes/StationHelper.php:832
 msgid "Data publishing"
 msgstr ""
 
-#: includes/classes/StationHelper.php:831
+#: includes/classes/StationHelper.php:835
 msgid "Sharing with WOW-BE"
 msgstr ""
 
-#: includes/classes/StationHelper.php:832
+#: includes/classes/StationHelper.php:836
 msgid "Sharing with PWS Weather"
 msgstr ""
 
-#: includes/classes/StationHelper.php:833
+#: includes/classes/StationHelper.php:837
 msgid "Sharing with OpenWeatherMap"
 msgstr ""
 
-#: includes/classes/StationHelper.php:835
+#: includes/classes/StationHelper.php:839
 msgid "Sharing with Weather Underground"
 msgstr ""
 
-#: includes/classes/StationHelper.php:838
+#: includes/classes/StationHelper.php:842
 msgid "Station pages"
 msgstr ""
 
-#: includes/classes/StationHelper.php:975
+#: includes/classes/StationHelper.php:979
 msgid "Authentication key"
 msgstr ""
 
-#: includes/classes/StationHelper.php:992
+#: includes/classes/StationHelper.php:996
 msgid "Station key"
 msgstr ""
 
-#: includes/classes/StationHelper.php:997
+#: includes/classes/StationHelper.php:1001
 msgid "This station is currently shared on"
 msgstr ""
 
@@ -6350,7 +6354,7 @@ msgstr ""
 
 #: includes/classes/WidgetOutdoor.php:535
 #: includes/classes/WidgetSolar.php:362
-#: includes/traits/DataOutput.php:11377
+#: includes/traits/DataOutput.php:11384
 #: includes/traits/DataTypeDescription.php:827
 #: public/partials/WidgetOutdoorDisplay.php:121
 #: public/partials/WidgetSolarDisplay.php:81
@@ -6416,16 +6420,16 @@ msgid "Display thunderstorm conditions recorded by a station added to %s."
 msgstr ""
 
 #: includes/classes/WidgetThunderstorm.php:352
-#: includes/traits/DataOutput.php:11113
+#: includes/traits/DataOutput.php:11120
 msgid "/ 3 hr"
 msgstr ""
 
 #: includes/classes/WidgetThunderstorm.php:360
-#: includes/traits/DataOutput.php:11038
-#: includes/traits/DataOutput.php:11134
-#: includes/traits/DataOutput.php:11162
-#: includes/traits/DataOutput.php:11442
-#: includes/traits/DataOutput.php:11496
+#: includes/traits/DataOutput.php:11045
+#: includes/traits/DataOutput.php:11141
+#: includes/traits/DataOutput.php:11169
+#: includes/traits/DataOutput.php:11449
+#: includes/traits/DataOutput.php:11503
 msgid "now"
 msgstr ""
 
@@ -8109,7 +8113,7 @@ msgstr ""
 
 #: includes/system/Logger.php:588
 #: includes/system/Logger.php:668
-#: includes/traits/DataOutput.php:12445
+#: includes/traits/DataOutput.php:12452
 #: includes/traits/DataTypeDescription.php:1066
 msgid "Unknown"
 msgid_plural "Unknown"
@@ -8466,9 +8470,9 @@ msgstr ""
 #: includes/traits/DataArraysGenerator.php:3553
 #: includes/traits/DataArraysGenerator.php:3567
 #: includes/traits/DataArraysGenerator.php:3582
-#: includes/traits/DataOutput.php:12156
-#: includes/traits/DataOutput.php:12404
-#: includes/traits/DataOutput.php:12451
+#: includes/traits/DataOutput.php:12163
+#: includes/traits/DataOutput.php:12411
+#: includes/traits/DataOutput.php:12458
 msgid "Medium"
 msgstr ""
 
@@ -9592,9 +9596,9 @@ msgstr ""
 #: includes/traits/DataArraysGenerator.php:2576
 #: includes/traits/DataOutput.php:4025
 #: includes/traits/DataOutput.php:4147
-#: includes/traits/DataOutput.php:7225
-#: includes/traits/DataOutput.php:7351
-#: includes/traits/DataOutput.php:7587
+#: includes/traits/DataOutput.php:7226
+#: includes/traits/DataOutput.php:7352
+#: includes/traits/DataOutput.php:7588
 msgid "Grouped"
 msgstr ""
 
@@ -9604,20 +9608,20 @@ msgstr ""
 #: includes/traits/DataArraysGenerator.php:2577
 #: includes/traits/DataOutput.php:4025
 #: includes/traits/DataOutput.php:4147
-#: includes/traits/DataOutput.php:7225
-#: includes/traits/DataOutput.php:7351
-#: includes/traits/DataOutput.php:7457
-#: includes/traits/DataOutput.php:7558
-#: includes/traits/DataOutput.php:7587
-#: includes/traits/DataOutput.php:7678
+#: includes/traits/DataOutput.php:7226
+#: includes/traits/DataOutput.php:7352
+#: includes/traits/DataOutput.php:7458
+#: includes/traits/DataOutput.php:7559
+#: includes/traits/DataOutput.php:7588
+#: includes/traits/DataOutput.php:7679
 msgid "Stacked"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:2112
 #: includes/traits/DataArraysGenerator.php:2125
-#: includes/traits/DataOutput.php:7457
-#: includes/traits/DataOutput.php:7558
-#: includes/traits/DataOutput.php:7678
+#: includes/traits/DataOutput.php:7458
+#: includes/traits/DataOutput.php:7559
+#: includes/traits/DataOutput.php:7679
 msgid "Expanded"
 msgstr ""
 
@@ -9671,8 +9675,8 @@ msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:2211
 #: includes/traits/DataArraysGenerator.php:3240
-#: includes/traits/DataOutput.php:12162
-#: includes/traits/DataOutput.php:12398
+#: includes/traits/DataOutput.php:12169
+#: includes/traits/DataOutput.php:12405
 msgid "Full"
 msgstr ""
 
@@ -9833,8 +9837,8 @@ msgid "XS"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:2446
-#: includes/traits/DataOutput.php:12266
-#: includes/traits/DataOutput.php:12296
+#: includes/traits/DataOutput.php:12273
+#: includes/traits/DataOutput.php:12303
 msgid "S"
 msgstr ""
 
@@ -10110,7 +10114,7 @@ msgid "%1$s outputs Font Awesome %2$s as %3$s"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:2858
-#: includes/traits/DataOutput.php:14331
+#: includes/traits/DataOutput.php:14338
 msgid "Scientific"
 msgstr ""
 
@@ -10231,7 +10235,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:2704
 #: includes/traits/DataOutput.php:2730
 #: includes/traits/DataOutput.php:2736
-#: includes/traits/DataOutput.php:9084
+#: includes/traits/DataOutput.php:9091
 #: includes/traits/DataTypeDescription.php:185
 #: includes/traits/DataTypeDescription.php:382
 #: includes/traits/DataTypeDescription.php:502
@@ -10709,7 +10713,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:4729
 #: includes/traits/DataOutput.php:5441
 #: includes/traits/DataOutput.php:5615
-#: includes/traits/DataOutput.php:5948
+#: includes/traits/DataOutput.php:5949
 msgid "No Data To Display"
 msgstr ""
 
@@ -10717,16 +10721,16 @@ msgstr ""
 #: includes/traits/DataOutput.php:3490
 #: includes/traits/DataOutput.php:5444
 #: includes/traits/DataOutput.php:5490
-#: includes/traits/DataOutput.php:5951
-#: includes/traits/DataOutput.php:5965
-#: includes/traits/DataOutput.php:6218
-#: includes/traits/DataOutput.php:6276
-#: includes/traits/DataOutput.php:6280
-#: includes/traits/DataOutput.php:7729
-#: includes/traits/DataOutput.php:7738
-#: includes/traits/DataOutput.php:7838
-#: includes/traits/DataOutput.php:9367
-#: includes/traits/DataOutput.php:14389
+#: includes/traits/DataOutput.php:5952
+#: includes/traits/DataOutput.php:5966
+#: includes/traits/DataOutput.php:6219
+#: includes/traits/DataOutput.php:6277
+#: includes/traits/DataOutput.php:6281
+#: includes/traits/DataOutput.php:7730
+#: includes/traits/DataOutput.php:7739
+#: includes/traits/DataOutput.php:7839
+#: includes/traits/DataOutput.php:9374
+#: includes/traits/DataOutput.php:14396
 #: public/SystemPluginFrontend.php:476
 msgid "Malformed shortcode. Please verify it!"
 msgstr ""
@@ -10734,7 +10738,7 @@ msgstr ""
 #. translators: %s: date, shown in a tooltip
 #: includes/traits/DataOutput.php:4950
 #: includes/traits/DataOutput.php:4953
-#: includes/traits/DataOutput.php:7430
+#: includes/traits/DataOutput.php:7431
 #, php-format
 msgid "%s <br/>No data"
 msgstr ""
@@ -10744,14 +10748,14 @@ msgstr ""
 msgid "day"
 msgstr ""
 
-#: includes/traits/DataOutput.php:6346
-#: includes/traits/DataOutput.php:6354
+#: includes/traits/DataOutput.php:6347
+#: includes/traits/DataOutput.php:6355
 msgid "Not enough data to perform this computation."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/traits/DataOutput.php:7095
-#: includes/traits/DataOutput.php:7124
+#: includes/traits/DataOutput.php:7096
+#: includes/traits/DataOutput.php:7125
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -10759,85 +10763,85 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: start date, 2: end date
-#: includes/traits/DataOutput.php:7138
+#: includes/traits/DataOutput.php:7139
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %s: date, shown in a tooltip
-#: includes/traits/DataOutput.php:7423
+#: includes/traits/DataOutput.php:7424
 #, php-format
 msgid "%s <br/>No event"
 msgstr ""
 
 #. translators: 1: minimum value, 2: unit name
-#: includes/traits/DataOutput.php:7425
+#: includes/traits/DataOutput.php:7426
 #, php-format
 msgid "Less than %1$s %2$s."
 msgstr ""
 
 #. translators: 1: lower value, 2: upper value, 3: unit name
-#: includes/traits/DataOutput.php:7425
+#: includes/traits/DataOutput.php:7426
 #, php-format
 msgid "Between %1$s and %2$s %3$s."
 msgstr ""
 
 #. translators: 1: maximum value, 2: unit name
-#: includes/traits/DataOutput.php:7425
+#: includes/traits/DataOutput.php:7426
 #, php-format
 msgid "More than %1$s %2$s."
 msgstr ""
 
 #. translators: 1: date, 2: measurement name, 3: value
-#: includes/traits/DataOutput.php:7430
+#: includes/traits/DataOutput.php:7431
 #, php-format
 msgid "%1$s <br/>%2$s at %3$s"
 msgstr ""
 
 #. translators: 1: date, 2: measurement name, 3: value
-#: includes/traits/DataOutput.php:7431
+#: includes/traits/DataOutput.php:7432
 msgid "Criticality"
 msgstr ""
 
 #. translators: 1: measurement name, 2: value
-#: includes/traits/DataOutput.php:7432
+#: includes/traits/DataOutput.php:7433
 #, php-format
 msgid "%1$s lower than %2$s."
 msgstr ""
 
 #. translators: 1: measurement name, 2: lower value, 3: upper value
-#: includes/traits/DataOutput.php:7432
+#: includes/traits/DataOutput.php:7433
 #, php-format
 msgid "%1$s between %2$s and %3$s."
 msgstr ""
 
 #. translators: 1: measurement name, 2: value
-#: includes/traits/DataOutput.php:7432
+#: includes/traits/DataOutput.php:7433
 #, php-format
 msgid "%1$s greater than %2$s."
 msgstr ""
 
-#: includes/traits/DataOutput.php:7457
-#: includes/traits/DataOutput.php:7558
-#: includes/traits/DataOutput.php:7678
+#: includes/traits/DataOutput.php:7458
+#: includes/traits/DataOutput.php:7559
+#: includes/traits/DataOutput.php:7679
 msgid "Stream"
 msgstr ""
 
-#: includes/traits/DataOutput.php:7765
+#: includes/traits/DataOutput.php:7766
 msgid "No timelapse for this date."
 msgstr ""
 
-#: includes/traits/DataOutput.php:8012
-#: includes/traits/DataOutput.php:8037
+#: includes/traits/DataOutput.php:8019
+#: includes/traits/DataOutput.php:8044
 msgid "Error code "
 msgstr ""
 
-#: includes/traits/DataOutput.php:8207
+#: includes/traits/DataOutput.php:8214
 #: includes/traits/DataTypeDescription.php:182
 msgid "Outdoor"
 msgstr ""
 
-#: includes/traits/DataOutput.php:9084
+#: includes/traits/DataOutput.php:9091
 #: includes/traits/DataTypeDescription.php:514
 #: includes/traits/DataTypeDescription.php:518
 #: includes/traits/DataTypeDescription.php:522
@@ -10845,828 +10849,828 @@ msgstr ""
 msgid "Gust"
 msgstr ""
 
-#: includes/traits/DataOutput.php:10982
+#: includes/traits/DataOutput.php:10989
 msgid "hum"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11015
+#: includes/traits/DataOutput.php:11022
 msgid "hlth"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11025
-#: includes/traits/DataOutput.php:11654
+#: includes/traits/DataOutput.php:11032
+#: includes/traits/DataOutput.php:11661
 #: includes/traits/DataTypeDescription.php:261
 msgid "CBi"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11040
-#: includes/traits/DataOutput.php:11051
-#: includes/traits/DataOutput.php:11143
-#: includes/traits/DataOutput.php:11171
+#: includes/traits/DataOutput.php:11047
+#: includes/traits/DataOutput.php:11058
+#: includes/traits/DataOutput.php:11150
+#: includes/traits/DataOutput.php:11178
 msgid "/ 1 hr"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11061
+#: includes/traits/DataOutput.php:11068
 msgid "month"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11071
+#: includes/traits/DataOutput.php:11078
 msgid "year"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11081
-#: includes/traits/DataOutput.php:11140
-#: includes/traits/DataOutput.php:11168
+#: includes/traits/DataOutput.php:11088
+#: includes/traits/DataOutput.php:11147
+#: includes/traits/DataOutput.php:11175
 #: public/partials/WidgetFireDisplay.php:181
 #: public/partials/WidgetOutdoorDisplay.php:193
 msgid "today"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11091
+#: includes/traits/DataOutput.php:11098
 msgid "yda."
 msgstr ""
 
-#: includes/traits/DataOutput.php:11101
+#: includes/traits/DataOutput.php:11108
 msgid "season"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11137
-#: includes/traits/DataOutput.php:11165
+#: includes/traits/DataOutput.php:11144
+#: includes/traits/DataOutput.php:11172
 msgid "gust"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11317
-#: includes/traits/DataOutput.php:11339
+#: includes/traits/DataOutput.php:11324
+#: includes/traits/DataOutput.php:11346
 msgid "sat."
 msgstr ""
 
-#: includes/traits/DataOutput.php:11399
+#: includes/traits/DataOutput.php:11406
 msgid "wet"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11411
-#: includes/traits/DataOutput.php:11423
+#: includes/traits/DataOutput.php:11418
+#: includes/traits/DataOutput.php:11430
 msgid "moist"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11433
+#: includes/traits/DataOutput.php:11440
 msgid "evap"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11460
-#: includes/traits/DataOutput.php:11470
+#: includes/traits/DataOutput.php:11467
+#: includes/traits/DataOutput.php:11477
 msgid "last"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11651
+#: includes/traits/DataOutput.php:11658
 msgid "health"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11659
+#: includes/traits/DataOutput.php:11666
 #: includes/traits/DataTypeDescription.php:250
 msgid "CO₂"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11662
+#: includes/traits/DataOutput.php:11669
 #: includes/traits/DataTypeDescription.php:268
 #: includes/traits/DataTypeDescription.php:279
 msgid "CO"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11665
+#: includes/traits/DataOutput.php:11672
 #: includes/traits/DataTypeDescription.php:276
 #: includes/traits/DataTypeDescription.php:286
 msgid "O₃"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11675
+#: includes/traits/DataOutput.php:11682
 msgid "humidity"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11680
+#: includes/traits/DataOutput.php:11687
 msgid "noise"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11689
+#: includes/traits/DataOutput.php:11696
 msgid "rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11692
-#: includes/traits/DataOutput.php:11950
+#: includes/traits/DataOutput.php:11699
+#: includes/traits/DataOutput.php:11957
 msgid "snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11712
+#: includes/traits/DataOutput.php:11719
 msgid "wind"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11718
+#: includes/traits/DataOutput.php:11725
 msgid "atm pressure"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11724
+#: includes/traits/DataOutput.php:11731
 msgid "baro pressure"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11727
+#: includes/traits/DataOutput.php:11734
 msgid "dew point"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11730
+#: includes/traits/DataOutput.php:11737
 msgid "air"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11733
+#: includes/traits/DataOutput.php:11740
 msgid "frost point"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11736
+#: includes/traits/DataOutput.php:11743
 msgid "heat-index"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11739
+#: includes/traits/DataOutput.php:11746
 msgid "humidex"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11742
+#: includes/traits/DataOutput.php:11749
 msgid "steadman"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11745
+#: includes/traits/DataOutput.php:11752
 msgid "simmer"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11748
+#: includes/traits/DataOutput.php:11755
 msgid "wind chill"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11751
+#: includes/traits/DataOutput.php:11758
 msgid "cloud base"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11754
+#: includes/traits/DataOutput.php:11761
 #: includes/traits/DataTypeDescription.php:796
 msgid "Pressure alt."
 msgstr ""
 
-#: includes/traits/DataOutput.php:11757
+#: includes/traits/DataOutput.php:11764
 #: includes/traits/DataTypeDescription.php:800
 msgid "Density alt."
 msgstr ""
 
-#: includes/traits/DataOutput.php:11761
+#: includes/traits/DataOutput.php:11768
 msgid "forecast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11766
+#: includes/traits/DataOutput.php:11773
 msgid "cloudiness"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11779
+#: includes/traits/DataOutput.php:11786
 msgid "temperature"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11785
+#: includes/traits/DataOutput.php:11792
 msgid "dawn"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11791
+#: includes/traits/DataOutput.php:11798
 msgid "dusk"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11795
+#: includes/traits/DataOutput.php:11802
 #: includes/traits/DataTypeDescription.php:780
 msgid "EMC"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11798
+#: includes/traits/DataOutput.php:11805
 msgid "enthalpy"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11803
+#: includes/traits/DataOutput.php:11810
 msgid "vapor"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11808
+#: includes/traits/DataOutput.php:11815
 msgid "irradiance"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11811
+#: includes/traits/DataOutput.php:11818
 msgid "sunshine"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11816
+#: includes/traits/DataOutput.php:11823
 msgid "illuminance"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11819
+#: includes/traits/DataOutput.php:11826
 msgid "wetness"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11827
+#: includes/traits/DataOutput.php:11834
 msgid "moisture"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11830
+#: includes/traits/DataOutput.php:11837
 #: includes/traits/DataTypeDescription.php:870
 msgid "ET"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11833
+#: includes/traits/DataOutput.php:11840
 msgid "distance"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11838
+#: includes/traits/DataOutput.php:11845
 msgid "visibility"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11841
+#: includes/traits/DataOutput.php:11848
 msgid "bearing"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11845
+#: includes/traits/DataOutput.php:11852
 msgid "strike"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11920
+#: includes/traits/DataOutput.php:11927
 msgid "thunderstorm with light rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11921
+#: includes/traits/DataOutput.php:11928
 msgid "thunderstorm with rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11922
+#: includes/traits/DataOutput.php:11929
 msgid "thunderstorm with heavy rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11923
+#: includes/traits/DataOutput.php:11930
 msgid "light thunderstorm"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11924
+#: includes/traits/DataOutput.php:11931
 msgid "thunderstorm"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11925
+#: includes/traits/DataOutput.php:11932
 msgid "heavy thunderstorm"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11926
+#: includes/traits/DataOutput.php:11933
 msgid "ragged thunderstorm"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11927
+#: includes/traits/DataOutput.php:11934
 msgid "thunderstorm with light drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11928
+#: includes/traits/DataOutput.php:11935
 msgid "thunderstorm with drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11929
+#: includes/traits/DataOutput.php:11936
 msgid "thunderstorm with heavy drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11930
+#: includes/traits/DataOutput.php:11937
 msgid "light intensity drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11931
+#: includes/traits/DataOutput.php:11938
 msgid "drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11932
+#: includes/traits/DataOutput.php:11939
 msgid "heavy intensity drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11933
+#: includes/traits/DataOutput.php:11940
 msgid "light intensity drizzle rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11934
+#: includes/traits/DataOutput.php:11941
 msgid "drizzle rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11935
+#: includes/traits/DataOutput.php:11942
 msgid "heavy intensity drizzle rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11936
+#: includes/traits/DataOutput.php:11943
 msgid "shower rain and drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11937
+#: includes/traits/DataOutput.php:11944
 msgid "heavy shower rain and drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11938
+#: includes/traits/DataOutput.php:11945
 msgid "shower drizzle"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11939
+#: includes/traits/DataOutput.php:11946
 msgid "light rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11940
+#: includes/traits/DataOutput.php:11947
 msgid "moderate rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11941
+#: includes/traits/DataOutput.php:11948
 msgid "heavy intensity rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11942
+#: includes/traits/DataOutput.php:11949
 msgid "very heavy rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11943
+#: includes/traits/DataOutput.php:11950
 msgid "extreme rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11944
+#: includes/traits/DataOutput.php:11951
 msgid "freezing rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11945
+#: includes/traits/DataOutput.php:11952
 msgid "light intensity shower rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11946
+#: includes/traits/DataOutput.php:11953
 msgid "shower rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11947
+#: includes/traits/DataOutput.php:11954
 msgid "heavy intensity shower rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11948
+#: includes/traits/DataOutput.php:11955
 msgid "ragged shower rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11949
+#: includes/traits/DataOutput.php:11956
 msgid "light snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11951
+#: includes/traits/DataOutput.php:11958
 msgid "heavy snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11952
+#: includes/traits/DataOutput.php:11959
 msgid "sleet"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11953
+#: includes/traits/DataOutput.php:11960
 msgid "shower sleet"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11954
+#: includes/traits/DataOutput.php:11961
 msgid "light rain and snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11955
+#: includes/traits/DataOutput.php:11962
 msgid "rain and snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11956
+#: includes/traits/DataOutput.php:11963
 msgid "light shower snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11957
+#: includes/traits/DataOutput.php:11964
 msgid "shower snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11958
+#: includes/traits/DataOutput.php:11965
 msgid "heavy shower snow"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11959
+#: includes/traits/DataOutput.php:11966
 msgid "mist"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11960
+#: includes/traits/DataOutput.php:11967
 msgid "smoke"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11961
+#: includes/traits/DataOutput.php:11968
 msgid "haze"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11962
+#: includes/traits/DataOutput.php:11969
 msgid "sand, dust whirls"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11963
+#: includes/traits/DataOutput.php:11970
 msgid "fog"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11964
+#: includes/traits/DataOutput.php:11971
 msgid "sand"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11965
+#: includes/traits/DataOutput.php:11972
 msgid "dust"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11966
+#: includes/traits/DataOutput.php:11973
 msgid "volcanic ash"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11967
+#: includes/traits/DataOutput.php:11974
 msgid "squalls"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11968
+#: includes/traits/DataOutput.php:11975
 msgid "tornado"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11969
+#: includes/traits/DataOutput.php:11976
 msgid "clear sky"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11970
+#: includes/traits/DataOutput.php:11977
 msgid "few clouds"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11971
+#: includes/traits/DataOutput.php:11978
 msgid "scattered clouds"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11972
+#: includes/traits/DataOutput.php:11979
 msgid "broken clouds"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11973
+#: includes/traits/DataOutput.php:11980
 msgid "overcast clouds"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11989
+#: includes/traits/DataOutput.php:11996
 msgid "Settled fine"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11990
+#: includes/traits/DataOutput.php:11997
 msgid "Fine weather"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11991
+#: includes/traits/DataOutput.php:11998
 msgid "Becoming fine"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11992
+#: includes/traits/DataOutput.php:11999
 msgid "Fine, becoming less settled"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11993
+#: includes/traits/DataOutput.php:12000
 msgid "Fine, possible showers"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11994
+#: includes/traits/DataOutput.php:12001
 msgid "Fairly fine, improving"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11995
+#: includes/traits/DataOutput.php:12002
 msgid "Fairly fine, possible showers early"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11996
+#: includes/traits/DataOutput.php:12003
 msgid "Fairly fine, showery later"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11997
+#: includes/traits/DataOutput.php:12004
 msgid "Showery early, improving"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11998
+#: includes/traits/DataOutput.php:12005
 msgid "Changeable, mending"
 msgstr ""
 
-#: includes/traits/DataOutput.php:11999
+#: includes/traits/DataOutput.php:12006
 msgid "Fairly fine, showers likely"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12000
+#: includes/traits/DataOutput.php:12007
 msgid "Rather unsettled clearing later"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12001
+#: includes/traits/DataOutput.php:12008
 msgid "Unsettled, probably improving"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12002
+#: includes/traits/DataOutput.php:12009
 msgid "Showery, bright intervals"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12003
+#: includes/traits/DataOutput.php:12010
 msgid "Showery, becoming less settled"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12004
+#: includes/traits/DataOutput.php:12011
 msgid "Changeable, some rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12005
+#: includes/traits/DataOutput.php:12012
 msgid "Unsettled, short fine intervals"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12006
+#: includes/traits/DataOutput.php:12013
 msgid "Unsettled, rain later"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12007
+#: includes/traits/DataOutput.php:12014
 msgid "Unsettled, some rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12008
+#: includes/traits/DataOutput.php:12015
 msgid "Mostly very unsettled"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12009
+#: includes/traits/DataOutput.php:12016
 msgid "Occasional rain, worsening"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12010
+#: includes/traits/DataOutput.php:12017
 msgid "Rain at times, very unsettled"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12011
+#: includes/traits/DataOutput.php:12018
 msgid "Rain at frequent intervals"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12012
+#: includes/traits/DataOutput.php:12019
 msgid "Rain, very unsettled"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12013
+#: includes/traits/DataOutput.php:12020
 msgid "Stormy, may improve"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12014
+#: includes/traits/DataOutput.php:12021
 msgid "Stormy, much rain"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12019
+#: includes/traits/DataOutput.php:12026
 msgid "Exceptional Weather: "
 msgstr ""
 
-#: includes/traits/DataOutput.php:12150
-#: includes/traits/DataOutput.php:12407
-#: includes/traits/DataOutput.php:12454
+#: includes/traits/DataOutput.php:12157
+#: includes/traits/DataOutput.php:12414
+#: includes/traits/DataOutput.php:12461
 msgid "Very low"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12153
-#: includes/traits/DataOutput.php:12216
+#: includes/traits/DataOutput.php:12160
+#: includes/traits/DataOutput.php:12223
 msgid "Low"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12159
-#: includes/traits/DataOutput.php:12210
-#: includes/traits/DataOutput.php:12401
-#: includes/traits/DataOutput.php:12448
+#: includes/traits/DataOutput.php:12166
+#: includes/traits/DataOutput.php:12217
+#: includes/traits/DataOutput.php:12408
+#: includes/traits/DataOutput.php:12455
 msgid "High"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12165
+#: includes/traits/DataOutput.php:12172
 msgid "AC Power"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12168
+#: includes/traits/DataOutput.php:12175
 msgid "Unknown Power State"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12181
+#: includes/traits/DataOutput.php:12188
 msgid "Healthy"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12183
+#: includes/traits/DataOutput.php:12190
 msgid "Fine"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12186
+#: includes/traits/DataOutput.php:12193
 msgid "Fair"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12189
+#: includes/traits/DataOutput.php:12196
 msgid "Poor"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12192
+#: includes/traits/DataOutput.php:12199
 msgid "Unhealthy"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12205
+#: includes/traits/DataOutput.php:12212
 msgid "Extreme"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12207
+#: includes/traits/DataOutput.php:12214
 msgid "Very high"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12213
+#: includes/traits/DataOutput.php:12220
 msgid "Moderate"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12258
-#: includes/traits/DataOutput.php:12288
-#: includes/traits/DataOutput.php:12304
-msgid "N"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12259
-#: includes/traits/DataOutput.php:12289
-msgid "N-NE"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12260
-#: includes/traits/DataOutput.php:12290
-msgid "NE"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12261
-#: includes/traits/DataOutput.php:12291
-msgid "E-NE"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12262
-#: includes/traits/DataOutput.php:12292
-msgid "E"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12263
-#: includes/traits/DataOutput.php:12293
-msgid "E-SE"
-msgstr ""
-
-#: includes/traits/DataOutput.php:12264
-#: includes/traits/DataOutput.php:12294
-msgid "SE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12265
 #: includes/traits/DataOutput.php:12295
-msgid "S-SE"
+#: includes/traits/DataOutput.php:12311
+msgid "N"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12266
+#: includes/traits/DataOutput.php:12296
+msgid "N-NE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12267
 #: includes/traits/DataOutput.php:12297
-msgid "S-SW"
+msgid "NE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12268
 #: includes/traits/DataOutput.php:12298
-msgid "SW"
+msgid "E-NE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12269
 #: includes/traits/DataOutput.php:12299
-msgid "W-SW"
+msgid "E"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12270
 #: includes/traits/DataOutput.php:12300
-msgid "W"
+msgid "E-SE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12271
 #: includes/traits/DataOutput.php:12301
-msgid "W-NW"
+msgid "SE"
 msgstr ""
 
 #: includes/traits/DataOutput.php:12272
 #: includes/traits/DataOutput.php:12302
+msgid "S-SE"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12274
+#: includes/traits/DataOutput.php:12304
+msgid "S-SW"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12275
+#: includes/traits/DataOutput.php:12305
+msgid "SW"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12276
+#: includes/traits/DataOutput.php:12306
+msgid "W-SW"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12277
+#: includes/traits/DataOutput.php:12307
+msgid "W"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12278
+#: includes/traits/DataOutput.php:12308
+msgid "W-NW"
+msgstr ""
+
+#: includes/traits/DataOutput.php:12279
+#: includes/traits/DataOutput.php:12309
 msgid "NW"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12273
-#: includes/traits/DataOutput.php:12303
+#: includes/traits/DataOutput.php:12280
+#: includes/traits/DataOutput.php:12310
 msgid "N-NW"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12320
-#: includes/traits/DataOutput.php:12336
+#: includes/traits/DataOutput.php:12327
+#: includes/traits/DataOutput.php:12343
 msgid "North"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12321
+#: includes/traits/DataOutput.php:12328
 msgid "North-Northeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12322
+#: includes/traits/DataOutput.php:12329
 msgid "Northeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12323
+#: includes/traits/DataOutput.php:12330
 msgid "East-Northeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12324
+#: includes/traits/DataOutput.php:12331
 msgid "East"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12325
+#: includes/traits/DataOutput.php:12332
 msgid "East-Southeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12326
+#: includes/traits/DataOutput.php:12333
 msgid "Southeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12327
+#: includes/traits/DataOutput.php:12334
 msgid "South-Southeast"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12328
+#: includes/traits/DataOutput.php:12335
 msgid "South"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12329
+#: includes/traits/DataOutput.php:12336
 msgid "South-Southwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12330
+#: includes/traits/DataOutput.php:12337
 msgid "Southwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12331
+#: includes/traits/DataOutput.php:12338
 msgid "West-Southwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12332
+#: includes/traits/DataOutput.php:12339
 msgid "West"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12333
+#: includes/traits/DataOutput.php:12340
 msgid "West-Northwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12334
+#: includes/traits/DataOutput.php:12341
 msgid "Northwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12335
+#: includes/traits/DataOutput.php:12342
 msgid "North-Northwest"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12410
+#: includes/traits/DataOutput.php:12417
 msgid "No RF Signal"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12457
+#: includes/traits/DataOutput.php:12464
 msgid "No WiFi Signal"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12473
+#: includes/traits/DataOutput.php:12480
 msgid "Rising"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12476
+#: includes/traits/DataOutput.php:12483
 msgid "Falling"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12479
+#: includes/traits/DataOutput.php:12486
 msgid "Stable"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12534
-#: includes/traits/DataOutput.php:12542
+#: includes/traits/DataOutput.php:12541
+#: includes/traits/DataOutput.php:12549
 msgid "New Moon"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12535
+#: includes/traits/DataOutput.php:12542
 msgid "Waxing Crescent"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12536
+#: includes/traits/DataOutput.php:12543
 msgid "First Quarter"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12537
+#: includes/traits/DataOutput.php:12544
 msgid "Waxing Gibbous"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12538
+#: includes/traits/DataOutput.php:12545
 msgid "Full Moon"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12539
+#: includes/traits/DataOutput.php:12546
 msgid "Waning Gibbous"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12540
+#: includes/traits/DataOutput.php:12547
 msgid "Third Quarter"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12541
+#: includes/traits/DataOutput.php:12548
 msgid "Waning Crescent"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12677
-#: includes/traits/DataOutput.php:12866
+#: includes/traits/DataOutput.php:12684
+#: includes/traits/DataOutput.php:12873
 msgid "Successful operation"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12680
-#: includes/traits/DataOutput.php:12869
+#: includes/traits/DataOutput.php:12687
+#: includes/traits/DataOutput.php:12876
 #: includes/traits/DBQuery.php:605
 #: includes/traits/DBQuery.php:633
 #: includes/traits/DBQuery.php:663
@@ -11679,69 +11683,69 @@ msgstr ""
 msgid "Database contains inconsistent measurements"
 msgstr ""
 
-#: includes/traits/DataOutput.php:12941
-#: includes/traits/DataOutput.php:12951
+#: includes/traits/DataOutput.php:12948
+#: includes/traits/DataOutput.php:12958
 msgid "O/DR"
 msgstr ""
 
 #. translators: appears in LCD display, so must not be longer than 6 characters, including punctuation
-#: includes/traits/DataOutput.php:12995
+#: includes/traits/DataOutput.php:13002
 msgid "clouds"
 msgstr ""
 
-#: includes/traits/DataOutput.php:13209
+#: includes/traits/DataOutput.php:13216
 msgid "All data have been filtered: nothing to show"
 msgstr ""
 
-#: includes/traits/DataOutput.php:13942
+#: includes/traits/DataOutput.php:13949
 msgid "rev."
 msgstr ""
 
-#: includes/traits/DataOutput.php:14136
+#: includes/traits/DataOutput.php:14143
 msgid "Cooling degree day (Denmark)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14137
+#: includes/traits/DataOutput.php:14144
 msgid "Cooling degree day (E.U.)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14138
+#: includes/traits/DataOutput.php:14145
 msgid "Cooling degree day (Finland)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14139
+#: includes/traits/DataOutput.php:14146
 msgid "Cooling degree day (Switzerland)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14140
+#: includes/traits/DataOutput.php:14147
 msgid "Cooling degree day (U.S.A.)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14141
+#: includes/traits/DataOutput.php:14148
 msgid "Heating degree day (Denmark)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14142
+#: includes/traits/DataOutput.php:14149
 msgid "Heating degree day (E.U.)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14143
+#: includes/traits/DataOutput.php:14150
 msgid "Heating degree day (Finland)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14144
+#: includes/traits/DataOutput.php:14151
 msgid "Heating degree day (Switzerland)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14145
+#: includes/traits/DataOutput.php:14152
 msgid "Heating degree day (U.S.A.)"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14146
+#: includes/traits/DataOutput.php:14153
 msgid "Frost score"
 msgstr ""
 
-#: includes/traits/DataOutput.php:14147
+#: includes/traits/DataOutput.php:14154
 msgid "Hellmann score"
 msgstr ""
 
@@ -13633,12 +13637,12 @@ msgstr ""
 msgid "Wrong number of fields: exactly %1$d fields separated by a comma are expected, %2$d found."
 msgstr ""
 
-#: includes/traits/SystemOptionsHandling.php:445
-#: includes/traits/SystemOptionsHandling.php:446
-#: includes/traits/SystemOptionsHandling.php:447
-#: includes/traits/SystemOptionsHandling.php:448
-#: includes/traits/SystemOptionsHandling.php:449
-#: includes/traits/SystemOptionsHandling.php:450
+#: includes/traits/SystemOptionsHandling.php:474
+#: includes/traits/SystemOptionsHandling.php:475
+#: includes/traits/SystemOptionsHandling.php:476
+#: includes/traits/SystemOptionsHandling.php:477
+#: includes/traits/SystemOptionsHandling.php:478
+#: includes/traits/SystemOptionsHandling.php:479
 msgid "Customized palette"
 msgstr ""
 

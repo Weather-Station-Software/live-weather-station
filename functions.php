@@ -813,8 +813,8 @@ function live_weather_station_renew_lock($lock, $ttl) {
 /**
  * Is the station readable by the visitors of the site?
  *
- * A station is public when its box "Public" is ticked (Publishing tab of the station). An unknown station is reported
- * as public: it has no data, so nothing is revealed (an unknown and a private station give the same, empty, result).
+ * A station is public when its box "Public" is ticked (Publishing tab of the station). An unknown station is not public:
+ * data can be left over from a station that an import removed (an unknown and a private station give the same, empty, result).
  *
  * @param string $station_id The id of the station (the device_id of its measurements).
  * @return bool True if the visitors may read it.
@@ -830,7 +830,8 @@ function live_weather_station_station_is_public($station_id) {
         $table = $wpdb->prefix . 'live_weather_station_stations';
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, the name comes from the plugin itself; cached for the request just above.
         $value = $wpdb->get_var($wpdb->prepare("SELECT public_access FROM " . $table . " WHERE station_id=%s LIMIT 1", $station_id));
-        $cache[$station_id] = ($value === null) ? true : ((int)$value === 1);
+        // A station without a row is not public: its data may be left over from a station removed by an import.
+        $cache[$station_id] = ($value !== null) && ((int)$value === 1);
     }
     return $cache[$station_id];
 }
@@ -849,10 +850,10 @@ function live_weather_station_visitor_may_see($attributes) {
     if (!is_array($attributes)) {
         return true;
     }
-    if ((function_exists('wp_doing_cron') && wp_doing_cron()) || (defined('WP_CLI') && WP_CLI)) {
-        return true;
-    }
-    if (current_user_can(live_weather_station_manage_capability())) {
+    if (live_weather_station_sees_everything()) {
+        if ((function_exists('wp_doing_cron') && wp_doing_cron()) || (defined('WP_CLI') && WP_CLI)) {
+            return true;
+        }
         // The administrator sees a station or a module that the visitors may not see: the page must not be cached and
         // then served to them by a page cache.
         if (!live_weather_station_attributes_are_public($attributes)) {
@@ -861,6 +862,45 @@ function live_weather_station_visitor_may_see($attributes) {
         return true;
     }
     return live_weather_station_attributes_are_public($attributes);
+}
+
+/**
+ * Does the current request see everything, the stations which are not public and the hidden modules included?
+ *
+ * @return bool True for an administrator (who can manage the plugin), WP-Cron and WP-CLI.
+ * @since 4.0.0
+ */
+function live_weather_station_sees_everything() {
+    if ((function_exists('wp_doing_cron') && wp_doing_cron()) || (defined('WP_CLI') && WP_CLI)) {
+        return true;
+    }
+    return current_user_can(live_weather_station_manage_capability());
+}
+
+/**
+ * Removes the rows of the modules that the current request may not see.
+ *
+ * A station-wide request (aggregated, outdoor, radial...) names no module: the visibility check of its attributes cannot see
+ * the hidden modules, so their rows are removed here, before they are formatted.
+ *
+ * @param array $rows The rows, each one with a module_id key.
+ * @return array The rows that may be shown.
+ * @since 4.0.0
+ */
+function live_weather_station_filter_hidden_modules($rows) {
+    if (!is_array($rows) || live_weather_station_sees_everything()) {
+        return $rows;
+    }
+    $result = array();
+    foreach ($rows as $key => $row) {
+        if (is_array($row) && array_key_exists('module_id', $row) && is_scalar($row['module_id'])) {
+            if (!live_weather_station_attributes_are_public(array('module_id' => (string)$row['module_id']))) {
+                continue;
+            }
+        }
+        $result[$key] = $row;
+    }
+    return $result;
 }
 
 /**

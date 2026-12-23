@@ -41,7 +41,8 @@ class WPFetcher implements FetcherInterface
         foreach ($this->wpHeader as $f=>$v) {
             $args['headers'][$f] = $v;
         }
-        $response = wp_remote_get($url, $args);
+        // The API host is fixed and public: wp_safe_remote_get() refuses a redirection to a private or local address.
+        $response = wp_safe_remote_get($url, $args);
         if (is_wp_error($response)) {
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
             throw new \Exception(substr(sanitize_text_field($response->get_error_message()), 0, 200), 999);

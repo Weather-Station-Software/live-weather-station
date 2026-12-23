@@ -294,6 +294,8 @@ class Handling {
                         if (($guid != 0) && ($guid == $this->station_guid)) {
                             $station = $this->get_station_information_by_guid($guid);
                             $was_public = !empty($station['public_access']);
+                            // Hiding or showing a module changes what the visitors may see, as the visibility of the station does.
+                            $modules_changed = false;
                             $update = true;
                             if (array_key_exists('submit-visibility', $_POST)) {
                                 $station['public_access'] = array_key_exists('public_access', $_POST) ? 1 : 0;
@@ -414,12 +416,14 @@ class Handling {
                                     if (count($modules) > 0) {
                                         DeviceManager::set_modules_details($modules);
                                         $save = true;
+                                        $modules_changed = true;
                                     }
                                 }
                             }
                             if (array_key_exists('reset-manage-modules', $_POST)) {
                                 DeviceManager::reset_modules_details($station['station_id']);
                                 $reset = true;
+                                $modules_changed = true;
                             }
                             if (array_key_exists('do-export-data', $_POST)) {
                                 $success = false;
@@ -581,7 +585,7 @@ class Handling {
                                         Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Station updated.');
                                         Framework::apply_configuration();
                                         // A page cached while the station was public would keep showing it: the caches are emptied.
-                                        if ($was_public !== !empty($station['public_access'])) {
+                                        if ($modules_changed || $was_public !== !empty($station['public_access'])) {
                                             Cache::flush_frontend(false);
                                             Cache::purge_page_caches();
                                             Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Visibility changed: caches emptied.');

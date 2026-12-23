@@ -2658,7 +2658,7 @@ trait Query {
 
     /**
      * Remove the credentials embedded in a station service_id: WeatherLink stores "id|token|password" (LIVE_WEATHER_STATION_SERVICE_SEPARATOR),
-     * file based stations may store "scheme://user:password@host/path".
+     * file based stations may store "scheme://user:password@host/path" or "user:password@host/path".
      *
      * @param mixed $service_id The service_id of a station.
      * @return string The service_id without any credential.
@@ -2673,8 +2673,27 @@ trait Query {
             }
             return implode(LIVE_WEATHER_STATION_SERVICE_SEPARATOR, $parts);
         }
-        $stripped = preg_replace('#^([a-z][a-z0-9+.\-]*://)[^/\s]*@#i', '$1', $service_id);
-        return is_string($stripped) ? $stripped : $service_id;
+        // A local path (absolute, or with a drive letter) carries no credential.
+        if ($service_id === '' || $service_id[0] === '/' || $service_id[0] === '\\' || preg_match('#^[a-z]:[\\\\/]#i', $service_id)) {
+            return $service_id;
+        }
+        // The user part ends at the last '@' of the authority, with or without a scheme (FTP stations store "user:password@host/path").
+        $scheme = '';
+        $rest = $service_id;
+        if (preg_match('#^([a-z][a-z0-9+.\-]*://)(.*)$#is', $service_id, $m)) {
+            $scheme = $m[1];
+            $rest = $m[2];
+        }
+        $slash = strpos($rest, '/');
+        $authority = ($slash === false) ? $rest : substr($rest, 0, $slash);
+        $path = ($slash === false) ? '' : substr($rest, $slash);
+        $at = strrpos($authority, '@');
+        if ($at !== false) {
+            $authority = substr($authority, $at + 1);
+        }
+        // A query string or a fragment may carry a key or a token.
+        $cut = strcspn($path, '?#');
+        return $scheme . $authority . substr($path, 0, $cut);
     }
 
     /**

@@ -71,7 +71,7 @@ jobs:
               --json number,title,url,closedAt,author \
               --jq "[.[] | select(.closedAt >= \"$PREV_DATE\")] | sort_by(.closedAt) | reverse" \
               > /tmp/issues.json
-            { echo; echo "## Closed issues"; echo; jq -r '.[] | "- [#\(.number)](\(.url)) \(.title)"' /tmp/issues.json; } >> /tmp/notes.md
+            { echo; echo "## Closed issues"; echo; jq -r '.[] | "- [#\(.number)](\(.url)) \(.title | gsub("(?<c>[\\\\`*_{}\\[\\]<>()#!|~])"; "\\\(.c)") | gsub("@"; "@\u200b"))"' /tmp/issues.json; } >> /tmp/notes.md
             jq -r '.[].author.login' /tmp/issues.json >> "$CONTRIBUTORS_FILE"
             gh api --paginate "repos/$GITHUB_REPOSITORY/compare/$PREV_TAG...$GITHUB_REF_NAME?per_page=100" \
               --jq '.commits[].author.login | select(. != null)' >> "$CONTRIBUTORS_FILE"

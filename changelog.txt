@@ -1,4 +1,7 @@
 #4.0.0 / not released yet
+* Bug fix: the hidden modules of a public station stay hidden in every control, and hiding a module empties the caches.
+* Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
+* Improvement: the imported settings are kept within the ranges of the settings screens.
 * Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.
 * Improvement: the purge of the collected data asks for a confirmation, and the export with credentials has its own security token.
 * Changed: a site updated from 3.x gets the default request limit of the feeds (60 requests per minute, can be set to 0 in the system settings).

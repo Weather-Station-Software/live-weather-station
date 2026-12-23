@@ -86,6 +86,28 @@ class Framework {
     }
 
     /**
+     * Is a row of the log still allowed for a request error of a visitor (unknown station, feed not enabled...)?
+     *
+     * @return boolean True if a log row may be written now.
+     * @since 4.0.0
+     */
+    private static function may_log_request_error() {
+        // At most 20 rows an hour for all the visitors: a day of such requests cannot push the other events out of the log,
+        // which keeps its newest rows only.
+        $now = time();
+        $state = get_transient('lws_standalone_log_rate_e');
+        if (!is_array($state) || !isset($state['s'], $state['c']) || ($now - (int)$state['s']) >= HOUR_IN_SECONDS) {
+            $state = array('s' => $now, 'c' => 0);
+        }
+        if ((int)$state['c'] >= 20) {
+            return false;
+        }
+        $state['c'] = (int)$state['c'] + 1;
+        set_transient('lws_standalone_log_rate_e', $state, 2 * HOUR_IN_SECONDS);
+        return true;
+    }
+
+    /**
      * Rate limit the logging of this anonymous endpoint (max 60 log rows per minute) to avoid log flooding.
      *
      * @param boolean $critical Optional. The row is a critical one.
@@ -159,7 +181,12 @@ class Framework {
             $generator->send(array('station' => $station), $subformat);
         }
         catch (LoggableException $ex) {
-            Logger::exception($ex);
+            // A request error of a visitor (unknown station, feed not enabled...) is logged within the shared cap of the
+            // feeds: an anonymous visitor must not be able to fill the log and push the other events out of it.
+            $code = (int)$ex->getCode();
+            if ($code < 400 || $code > 499 || self::may_log_request_error()) {
+                Logger::exception($ex);
+            }
             self::error(self::error_code($ex));
         }
         catch (\Throwable $ex) {

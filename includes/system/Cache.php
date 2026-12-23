@@ -316,24 +316,58 @@ class Cache {
             $count = wp_cache_incr($bucket, 1, 'live_weather_station');
             return ($count === false) || ((int)$count <= $max);
         }
-        // Without an object cache each bookkeeping write is a database write: the counter is written once every
-        // 20 items (the cap is soft, a few more items than the cap can pass).
+        // Without an object cache each bookkeeping write is a database write: the items of one request are counted in
+        // memory and written once, every 20 items and at the end of the request (the cap is soft, a few more items than
+        // the cap can pass).
         $state = get_transient($bucket);
         $now = time();
         if (!is_array($state) || !isset($state['start'], $state['count']) || ($now - (int)$state['start']) >= HOUR_IN_SECONDS) {
             $state = array('start' => $now, 'count' => 0);
         }
-        if ((int)$state['count'] >= $max) {
+        $pending = isset(self::$budget_pending[$bucket]) ? self::$budget_pending[$bucket] : 0;
+        if ((int)$state['count'] + $pending >= $max) {
             return false;
         }
-        $step = self::$budget_pending[$bucket] = (isset(self::$budget_pending[$bucket]) ? self::$budget_pending[$bucket] : 0) + 1;
-        if ($step >= 20 || !isset($state['seen'])) {
-            $state['count'] = (int)$state['count'] + $step;
-            $state['seen'] = 1;
-            self::$budget_pending[$bucket] = 0;
-            set_transient($bucket, $state, HOUR_IN_SECONDS - min(HOUR_IN_SECONDS - 1, max(0, $now - (int)$state['start'])));
+        if (empty(self::$budget_pending)) {
+            register_shutdown_function(array(__CLASS__, 'flush_write_budgets'));
+        }
+        self::$budget_pending[$bucket] = $pending + 1;
+        if (self::$budget_pending[$bucket] >= 20) {
+            self::flush_write_budget($bucket);
         }
         return true;
+    }
+
+    /**
+     * Adds the items counted in memory to the stored counter of one bucket.
+     *
+     * @param string $bucket The name of the counter.
+     * @since 4.0.0
+     */
+    private static function flush_write_budget($bucket) {
+        $pending = isset(self::$budget_pending[$bucket]) ? (int)self::$budget_pending[$bucket] : 0;
+        if ($pending <= 0) {
+            return;
+        }
+        $state = get_transient($bucket);
+        $now = time();
+        if (!is_array($state) || !isset($state['start'], $state['count']) || ($now - (int)$state['start']) >= HOUR_IN_SECONDS) {
+            $state = array('start' => $now, 'count' => 0);
+        }
+        $state['count'] = (int)$state['count'] + $pending;
+        self::$budget_pending[$bucket] = 0;
+        set_transient($bucket, $state, HOUR_IN_SECONDS - min(HOUR_IN_SECONDS - 1, max(0, $now - (int)$state['start'])));
+    }
+
+    /**
+     * Adds the items counted in memory to the stored counters, at the end of the request.
+     *
+     * @since 4.0.0
+     */
+    public static function flush_write_budgets() {
+        foreach (array_keys(self::$budget_pending) as $bucket) {
+            self::flush_write_budget($bucket);
+        }
     }
 
     /**

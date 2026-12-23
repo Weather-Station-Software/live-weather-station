@@ -5821,7 +5821,8 @@ trait Output {
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
         $sql = "SELECT DISTINCT module_id, module_type FROM " . $table_name . " WHERE device_id = " . self::sql_literal($attributes['device_id']) . "";
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
-        $rows = $wpdb->get_results($sql, ARRAY_A);
+        // The radial chart names no module: the hidden modules must not be chosen for a visitor.
+        $rows = live_weather_station_filter_hidden_modules($wpdb->get_results($sql, ARRAY_A));
         $temp = array();
         $rain = array();
         foreach ($rows as $row) {
@@ -7970,7 +7971,9 @@ trait Output {
             'device_id' => Guard::token(isset($attributes['device_id']) ? $attributes['device_id'] : '', ''),
             'module_id' => Guard::token(isset($attributes['module_id']) ? $attributes['module_id'] : '', ''),
             'measure_type' => Guard::token(isset($attributes['measure_type']) ? $attributes['measure_type'] : '', ''));
-        $fingerprint = md5(wp_json_encode($attributes));
+        // An administrator also sees the hidden modules: the answers of the two audiences are not cached together.
+        $sees_everything = live_weather_station_sees_everything();
+        $fingerprint = md5(wp_json_encode($attributes) . ($sees_everything ? '|all' : '|public'));
         $response = Cache::get_frontend($fingerprint);
         if ($response) {
             return $response;
@@ -7996,6 +7999,10 @@ trait Output {
         }
         else {
             $raw_measurements = $this->get_module_measurements($module_id, (OWM_Base_Collector::is_owm_pollution_module($module_id) ? false : true));
+        }
+        // A station-wide answer names no module: the rows of the hidden modules are removed here.
+        if (!array_key_exists('condition', $raw_measurements)) {
+            $raw_measurements = live_weather_station_filter_hidden_modules($raw_measurements);
         }
         $response = array();
         // Error responses (unknown station / module...) are not cached: their key is chosen by the caller.

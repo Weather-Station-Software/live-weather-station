@@ -213,7 +213,35 @@ trait Handling {
     }
 
     /**
-     * Check that an imported integer is in a sane range: never negative, and an HTTP timeout never above 600 seconds.
+     * The range of the integer options that the settings screens bound: an imported value gets the same range.
+     *
+     * @return array array(min, max) by option name.
+     * @since 4.0.0
+     */
+    private static function imported_int_ranges() {
+        return array(
+            'live_weather_station_analytics_cutoff' => array(3, 30),
+            'live_weather_station_cache_budget' => array(0, 10000000),
+            'live_weather_station_cache_budget_text' => array(0, 10000000),
+            'live_weather_station_collection_http_timeout' => array(1, 90),
+            'live_weather_station_file_retention' => array(1, 90),
+            'live_weather_station_late_collection_minutes' => array(0, 10080),
+            'live_weather_station_lcd_font' => array(0, 3),
+            'live_weather_station_logger_retention' => array(2, 400),
+            'live_weather_station_logger_rotate' => array(1000, 100000),
+            'live_weather_station_rate_limit_feed' => array(0, 100000),
+            'live_weather_station_rate_limit_public' => array(0, 100000),
+            'live_weather_station_retention_history' => array(0, 600),
+            'live_weather_station_retention_notifications' => array(1, 30),
+            'live_weather_station_sharing_http_timeout' => array(1, 90),
+            'live_weather_station_system_http_timeout' => array(1, 60),
+            'live_weather_station_time_shift_threshold' => array(0, 300),
+        );
+    }
+
+    /**
+     * Check that an imported integer is in the range of its settings screen; any other integer is never negative nor
+     * above 10,000,000, and an HTTP timeout never above 600 seconds.
      *
      * @param string $name The name of the option.
      * @param int $value The imported (already validated) integer.
@@ -221,13 +249,14 @@ trait Handling {
      * @since 4.0.0
      */
     private static function is_imported_int_in_bounds($name, $value) {
-        if ($value < 0) {
+        $ranges = self::imported_int_ranges();
+        if (array_key_exists($name, $ranges)) {
+            return ($value >= $ranges[$name][0]) && ($value <= $ranges[$name][1]);
+        }
+        if ($value < 0 || $value > 10000000) {
             return false;
         }
         if (substr($name, -13) === '_http_timeout' && $value > 600) {
-            return false;
-        }
-        if ($name === 'live_weather_station_late_collection_minutes' && $value > 10080) {
             return false;
         }
         return true;
