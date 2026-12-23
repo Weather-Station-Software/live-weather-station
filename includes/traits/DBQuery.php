@@ -1304,6 +1304,17 @@ trait Query {
             foreach ($modules as $key => $module) {
                 $station = $this->get_station_information_by_station_id($key);
                 if (count($station) > 0) {
+                    // Written only when a count changed: this runs at every collection, for every station.
+                    $changed = false;
+                    foreach (array('comp_bas', 'comp_ext', 'comp_int', 'comp_xtd', 'comp_vrt') as $field) {
+                        if (!isset($station[$field]) || (int)$station[$field] !== (int)$module[$field]) {
+                            $changed = true;
+                            break;
+                        }
+                    }
+                    if (!$changed) {
+                        continue;
+                    }
                     $station['comp_bas'] = $module['comp_bas'];
                     $station['comp_ext'] = $module['comp_ext'];
                     $station['comp_int'] = $module['comp_int'];
