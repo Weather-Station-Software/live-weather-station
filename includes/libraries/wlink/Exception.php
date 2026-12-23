@@ -7,7 +7,7 @@ namespace WeatherStation\SDK\WeatherLink;
  * or an argument error.
  *
  * @package Includes\Libraries
- * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
+ * @author Based on the OpenWeatherMap PHP API client (MIT) by Christian Flach <https://github.com/cmfcmf/OpenWeatherMap-PHP-API>.
  * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.8.0
  * @license MIT

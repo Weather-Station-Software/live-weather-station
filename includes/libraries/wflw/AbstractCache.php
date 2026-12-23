@@ -6,7 +6,7 @@ namespace WeatherStation\SDK\WeatherFlow;
  * Abstract cache class to be overwritten by custom cache implementations.
  *
  * @package Includes\Libraries
- * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
+ * @author Based on the OpenWeatherMap PHP API client (MIT) by Christian Flach <https://github.com/cmfcmf/OpenWeatherMap-PHP-API>.
  * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.3.0
  * @license MIT
