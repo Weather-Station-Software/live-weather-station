@@ -94,10 +94,16 @@ trait Conversion {
         }
         $current = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
         $util = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
-        $year = $start->format('Y');
-        $month = $start->format('m');
         $end = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
-        while ($year != $end->format('Y') || $month != $end->format('m')) {
+        if ($start > $end) {
+            // An oldest date in the future (wrong clock, wrong time zone) would never reach the current month.
+            $start = clone $end;
+            $current = clone $end;
+            $util = clone $end;
+        }
+        $year = (int)$start->format('Y');
+        $month = (int)$start->format('m');
+        while ($year * 12 + $month < (int)$end->format('Y') * 12 + (int)$end->format('m')) {
             $current->setDate($year, $month, 1);
             $util->setDate($year, $month, $current->format('t'));
             $fixed_month[] = array($current->format('Y-m-d') . ':' . $util->format('Y-m-d'), date_i18n('Y, F', strtotime($current->format('Y-m-d H:i:s'))));

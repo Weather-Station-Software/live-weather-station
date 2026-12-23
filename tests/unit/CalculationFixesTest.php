@@ -34,4 +34,23 @@ class CalculationFixesTest extends WP_UnitTestCase {
 		$mild = $c->call( 'compute_health_index', 19, 52, 600, 30 );
 		$this->assertGreaterThan( 80, $mild['health_idx'] );
 	}
+
+	public function test_period_list_ends_when_the_oldest_date_is_in_the_future() {
+		$t = new class() {
+			use \WeatherStation\Data\DateTime\Conversion;
+		};
+		$station = array( 'loc_timezone' => 'Europe/Paris', 'loc_latitude' => 45.0 );
+		$past    = $t->get_period_values( $station, gmdate( 'Y-m-d', strtotime( '-14 months' ) ) );
+		$future  = $t->get_period_values( $station, gmdate( 'Y-m-d', strtotime( '+3 years' ) ) );
+		$months  = static function ( $list ) {
+			foreach ( $list as $item ) {
+				if ( 'fixed-month' === $item[0] ) {
+					return $item[1];
+				}
+			}
+			return array();
+		};
+		$this->assertCount( 15, $months( $past ) );
+		$this->assertCount( 1, $months( $future ) );
+	}
 }

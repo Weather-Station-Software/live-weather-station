@@ -3034,10 +3034,10 @@ trait Generator {
         $models[] = 'La Crosse - WS-1900 Series';
         $models[] = 'La Crosse - WS-2000 Series';
         $models[] = 'Luftt - WS600/601';
-        $models[] = 'Maede - TE821';
-        $models[] = 'Maede - TE827';
-        $models[] = 'Maede - TE923';
-        $models[] = 'Maede - TE928';
+        $models[] = 'Meade - TE821';
+        $models[] = 'Meade - TE827';
+        $models[] = 'Meade - TE923';
+        $models[] = 'Meade - TE928';
         $models[] = 'Maximum Inc. - Blackwatch';
         $models[] = 'Maximum Inc. - Catalina';
         $models[] = 'Maximum Inc. - Executive';
