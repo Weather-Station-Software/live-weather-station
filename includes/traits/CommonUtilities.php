@@ -311,11 +311,11 @@ trait Utilities {
         $W = 330 + (0.452 * $t) + (0.00415 * pow($t, 2));
         $k = 0.791 + (4.63 * pow (10, -4) * $t) - (8.44 * pow (10, -7) * pow($t, 2));
         $k1 = 6.34 + (7.75 * pow (10, -4) * $t) - (9.35 * pow (10, -5) * pow($t, 2));
-        $k2 = 1.09 + (2.84 * pow (10, -4) * $t) - (9.04 * pow (10, -5) * pow($t, 2));
+        $k2 = 1.09 + (2.84 * pow (10, -2) * $t) - (9.04 * pow (10, -5) * pow($t, 2));
         $a = $k * $h;
         $b = 1 - $a;
-        $c = ($k1 * $k * $h) + (2 * $k1 * $k2 * pow($k2, 2) * pow($h, 2));
-        $d = 1 + ($k1 * $k * $h) + ($k1 * $k2 * pow($k2, 2) * pow($h, 2));
+        $c = ($k1 * $k * $h) + (2 * $k1 * $k2 * pow($k, 2) * pow($h, 2));
+        $d = 1 + ($k1 * $k * $h) + ($k1 * $k2 * pow($k, 2) * pow($h, 2));
         if ($W == 0 || $b == 0 || $d == 0) {
             return 0;
         }
@@ -600,7 +600,6 @@ trait Utilities {
      * @since 3.1.0
      */
     public function compute_health_index($temperature, $humidity, $co2, $noise) {
-        $max = 100000;
         $result = array();
         if (isset($temperature)) {
             $val = abs($temperature-19);
@@ -728,7 +727,7 @@ trait Utilities {
                 $result['hi_humidex'] = -40;
             }
             else {
-                $result['hi_humidex'] = $max;
+                $result['hi_humidex'] = -100;
             }
         }
         $val = 50;
