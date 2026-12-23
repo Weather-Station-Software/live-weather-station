@@ -1,9 +1,9 @@
 === Weather Station ===
 Contributors: jaz_on
 Tags: weather, openweathermap, netatmo, weatherflow, weatherstation
-Requires at least: 4.9
+Requires at least: 6.0
 Tested up to: 7.1
-Requires PHP: 7.1
+Requires PHP: 8.2
 Stable tag: 4.0.0-beta.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -165,9 +165,9 @@ Translations (WordPress.org): WordPress.org is the platform every WordPress site
 
 = What are the requirements for this plugin to work? =
 
-You need **WordPress 4.9** and at least **PHP 7.1**. See full [requirements](https://weather.station.software/handbook/requirements/).
+You need **WordPress 6.0** and at least **PHP 8.2**. See full [requirements](https://weather.station.software/handbook/requirements/).
 
-PHP 8.2 and later are supported and tested with every release. Older versions of PHP may still work but are not supported: please ask your host to upgrade.
+PHP 8.2 to 8.5 are tested with every release. If your site runs an older PHP, ask your host to upgrade before installing 4.0.0: the plugin will not activate.
 
 = Can this plugin work on multisite? =
 
@@ -256,7 +256,7 @@ See [full changelog](https://weather.station.software/handbook/changelog/).
 == Upgrade Notice ==
 
 = 4.0.0 =
-PHP 8.2 and later are supported and tested. Versions of PHP older than 8.2 are not supported.
+Weather Station now requires PHP 8.2 and WordPress 6.0. On an older PHP or WordPress, keep 3.8.x until your host upgrades.
 
 Please, see [full changelog](https://weather.station.software/handbook/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).
 

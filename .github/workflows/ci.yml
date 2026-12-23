@@ -23,8 +23,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 7.1 is the `Requires PHP` floor, 8.2 to 8.5 are the tested versions.
-        php: ['7.1', '8.2', '8.3', '8.4', '8.5']
+        # 8.2 is the `Requires PHP` floor, 8.2 to 8.5 are the tested versions.
+        php: ['8.2', '8.3', '8.4', '8.5']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,7 +95,7 @@ jobs:
       fail-fast: false
       matrix:
         # The upper bound is the newest tested PHP: a bare `8.2-` also reports PHP 8.6 changes (trim() default characters).
-        range: ['7.1-8.5', '8.2-8.5']
+        range: ['8.2-8.5']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

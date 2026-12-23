@@ -12,10 +12,9 @@ widgets, shortcodes, and blocks. Published on wordpress.org
 
 ## Stack
 
-- WordPress 4.9+, PHP 7.1+ (the `Requires PHP` floor, so first-party syntax stays PHP 7.1
-  compatible). PHP 8.2 to 8.5 are supported and tested by CI (`php -l` on 7.1 and 8.2-8.5,
-  PHPCompatibility); the supported floor becomes 8.3 in 2027. Policy in
-  `.claude/rules/php-support.md`.
+- WordPress 6.0+, PHP 8.2+ since 4.0.0 (`Requires at least` and `Requires PHP`). PHP 8.2 to
+  8.5 are tested by CI (`php -l` and PHPCompatibility `8.2-8.5`); the floor becomes 8.3 in
+  2027. Policy in `.claude/rules/php-support.md`.
 - No JS/CSS build step — assets under `admin/{css,js}` and `public/{css,js,font}`
   are committed directly, not compiled.
 - No Composer, no `package.json`, no configured linter (phpcs/phpstan) or test

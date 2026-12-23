@@ -1,26 +1,28 @@
-# PHP support: blocking
+# PHP and WordPress support: blocking
 
-The plugin keeps `Requires PHP: 7.1` but only recent PHP versions are supported and tested. Before merging (or proposing to mark ready) a PR that touches PHP code, the CI matrix, `Requires PHP` or the readme, check the rules below.
+Since 4.0.0 the plugin requires PHP 8.2 and WordPress 6.0. Before merging (or proposing to mark ready) a PR that touches PHP code, the CI matrix, `Requires PHP`, `Requires at least` or the readme, check the rules below.
 
 ## What is supported
 
 - **Supported** = the PHP versions still maintained by php.net at release time (https://www.php.net/supported-versions.php).
-- **Tested today**: 8.2, 8.3, 8.4 and 8.5. The `CI` workflow (`.github/workflows/ci.yml`) runs `php -l` on 7.1 and 8.2 to 8.5, and PHPCompatibility for `7.1-8.5` and `8.2-8.5`.
-- **Floor**: the supported floor becomes **8.3** in 2027 (when 8.2 leaves php.net security support). The 2027 version then drops 8.2 from the matrix and from the readme wording.
-- **7.1 syntax stays valid** while `Requires PHP` is 7.1: no typed properties, `fn`, `match`, `?->`, union types, constructor promotion, nor PHP 8-only functions without a guard. Vendored libraries may carry minimal, commented compat patches (`// PHP 8.x compat: ...`).
+- **Tested today**: 8.2, 8.3, 8.4 and 8.5. The `CI` workflow (`.github/workflows/ci.yml`) runs `php -l` on 8.2 to 8.5 and PHPCompatibility for `8.2-8.5`.
+- **Floor**: 8.2 today; it becomes **8.3** in 2027 (when 8.2 leaves php.net security support). The 2027 version then drops 8.2 from the matrix, the readme and `init.php`.
+- PHP 8.2 syntax and functions can be used freely. No guard for a WordPress function older than 6.0 (`determine_locale()`, `wp_timezone_string()`...).
+- Vendored libraries may carry minimal, commented compat patches (`// PHP 8.x compat: ...`).
 
-## Changing `Requires PHP`
+## Changing a minimum
 
 - It only changes in an announced release, with a `changelog.txt` line and a `readme.txt` note (FAQ and Upgrade Notice).
-- **4.0.0 is reserved** for the future block-editor rebuild. A PHP floor change is never a reason for a major version.
 
-## Keep consistent (all four, same PR)
+## Keep consistent (all, same PR)
 
-1. `readme.txt`: `Requires PHP:` and the FAQ / Upgrade Notice wording.
-2. `live-weather-station.php`: header `Requires PHP:` (added in 3.9.0).
-3. The CI matrix in `.github/workflows/ci.yml` (`php` and PHPCompatibility ranges).
-4. `.claude/CLAUDE.md`: the Stack section.
+1. `readme.txt`: `Requires at least:`, `Requires PHP:` and the FAQ / Upgrade Notice wording.
+2. `live-weather-station.php`: headers `Requires at least:` and `Requires PHP:`.
+3. `init.php`: `LIVE_WEATHER_STATION_MINIMUM_WP_VERSION` and `LIVE_WEATHER_STATION_MINIMUM_PHP_VERSION`.
+4. The CI matrix in `.github/workflows/ci.yml` (`php` and PHPCompatibility ranges) and `phpcs.xml.dist` (`testVersion`, `minimum_wp_version`).
+5. `.claude/CLAUDE.md`: the Stack section.
+6. The Requirements page of the handbook: https://weather.station.software/handbook/requirements/
 
 ## Before each release
 
-Check https://www.php.net/supported-versions.php and, if a version entered or left the supported list, update the four places above and the changelog. A new PHP release (8.6...) is added to the matrix as soon as `shivammathur/setup-php` supports it; its deprecations are fixed before the release that claims support.
+Check https://www.php.net/supported-versions.php and, if a version entered or left the supported list, update the places above and the changelog. A new PHP release (8.6...) is added to the matrix as soon as `shivammathur/setup-php` supports it; its deprecations are fixed before the release that claims support.

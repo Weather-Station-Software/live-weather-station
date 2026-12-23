@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.5).
 * Bug fix: the new WeatherFlow station form no longer starts with WeatherLink defaults, and several chart display errors (windrose redraw, radar chart with empty data, LCD canvas state) are fixed.
 * Bug fix: invalid HTML, missing labels and stray characters fixed on several admin screens (settings, connection and station forms), and the Healthy Home Coach link points to dev.netatmo.com.
 * Bug fix: removed a PHP 8.2 deprecation and a broken fallback in the admin list tables, and event texts are now translatable.

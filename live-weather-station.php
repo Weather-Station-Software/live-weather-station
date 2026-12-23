@@ -19,7 +19,8 @@ use WeatherStation\System\Plugin\Deactivator;
  * Domain Path:     /languages
  * License:         GPLv2 or later
  * License URI:     http://www.gnu.org/licenses/gpl-2.0.txt
- * Requires PHP:    7.1
+ * Requires at least: 6.0
+ * Requires PHP:    8.2
  * Version:         4.0.0-beta.1
  * GitHub Plugin URI: https://github.com/Weather-Station-Software/live-weather-station
  * Primary Branch:   main
