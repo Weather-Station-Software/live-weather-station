@@ -63,6 +63,14 @@ This plugin is free and provided without warranty of any kind. Use it at your ow
 - Actual maintainer (since v3.8.12): [Jason Rouet](https://profiles.wordpress.org/jaz_on/)
 - Original author: [Pierre Lannoy](https://profiles.wordpress.org/pierrelannoy/) (see props.txt for more details)
 
+= Bundled libraries =
+Weather Station ships these front-end libraries, all free software, loaded only on the pages that need them:
+- Leaflet 1.9.4 (maps)
+- d3 3.5.17 and d3 4.13.0, NVD3 1.8.5, Cal-Heatmap 3.6.2, colorbrewer (charts)
+- SteelSeries 0.14.16, Tween.js, Raphaël 2.1.4 and JustGage (gauges)
+- spin.js 2.3.2 (loading indicator)
+- Font Awesome 4.7.0 and Font Awesome Free 5.7.0 (icons, fonts in woff2 and woff formats), Weather Icons 2.99
+
 = Support the Development =
 Weather Station is completely free and open source, but your support helps maintain and improve it!
 
