@@ -25,6 +25,7 @@
 		"lint": "find . -name '*.php' -not -path './vendor/*' -not -path './.git/*' -not -path './.claude/*' -print0 | xargs -0 -n1 -P4 php -d error_reporting=-1 -d display_errors=1 -l | { grep -v '^No syntax errors detected' || true; } | tee lint.log; test ! -s lint.log; rc=$?; rm -f lint.log; exit $rc",
 		"phpcs": "phpcs",
 		"phpstan": "phpstan analyse --memory-limit=1G",
-		"test": "phpunit"
+		"test": "phpunit",
+		"test:multisite": "phpunit -c phpunit-multisite.xml.dist"
 	}
 }

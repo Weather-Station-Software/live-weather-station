@@ -15,7 +15,10 @@ The tests run on the WordPress test suite, locally (there is no paid CI). You ne
 ```
 composer install
 composer test
+composer test:multisite
 ```
+
+`composer test:multisite` runs the same suite on a network (WordPress multisite), plus the tests of `tests/integration/MultisiteTest.php`: what a site administrator may reach, and what is left to the network administrator. Run both before a release.
 
 `tests/unit/CalculationsTest.php` pins every calculation to what 3.8.13 returned (`tests/fixtures/calculations-3.8.13.json`, recorded by `tests/tools/make-golden-calculations.php`). When a formula is fixed on purpose, list it in `INTENDED_CHANGES` with the reason.
 
