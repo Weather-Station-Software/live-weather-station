@@ -4,8 +4,8 @@ namespace WeatherStation\SDK\Pioupiou\Fetcher;
 
 /**
  * @package Includes\Libraries
- * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Based on the OpenWeatherMap PHP API client (MIT) by Christian Flach <https://github.com/cmfcmf/OpenWeatherMap-PHP-API>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.7.5
  * @license MIT
  */
@@ -15,11 +15,17 @@ class WPFetcher implements FetcherInterface
     public function fetch($url)
     {
         $args = array(
-            'user-agent' => LWS_PLUGIN_AGENT,
-            'timeout' => get_option('live_weather_station_collection_http_timeout'),
+            'user-agent' => LIVE_WEATHER_STATION_PLUGIN_AGENT,
+            'timeout' => ((int)get_option('live_weather_station_collection_http_timeout') > 0 ? max(5, min(120, (int)get_option('live_weather_station_collection_http_timeout'))) : 10),
             'blocking'    => true,
+            'redirection' => 3,
+            'limit_response_size' => 2097152,
         );
-        $response = wp_remote_get($url, $args);
+        // The API host is fixed and public: wp_safe_remote_get() refuses a redirection to a private or local address.
+        $response = wp_safe_remote_get($url, $args);
+        if (is_wp_error($response)) {
+            return '';
+        }
         return wp_remote_retrieve_body($response);
     }
 }

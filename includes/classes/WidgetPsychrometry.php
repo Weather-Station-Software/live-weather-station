@@ -2,6 +2,7 @@
 
 namespace WeatherStation\UI\Widget;
 
+use WeatherStation\System\Output\Guard;
 use WeatherStation\Data\Output;
 use WeatherStation\Utilities\ColorsManipulation as Color;
 use WeatherStation\Data\ID\Handling as ID;
@@ -10,7 +11,7 @@ use WeatherStation\Data\ID\Handling as ID;
  * Psychrometric weather widget class for Weather Station plugin
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.3.0
  */
@@ -34,17 +35,20 @@ class Psychrometry extends Base {
      * @since 3.3.0
      */
     public function __construct() {
-        load_plugin_textdomain( 'live-weather-station' );
         parent::__construct(
             'Live_Weather_Station_Widget_Psychrometry',
             '<>🌡 ' .__( 'Psychrometry' , 'live-weather-station'),
-            array( 'description' => sprintf(__('Display psychrometric values of a station added to %s.' , 'live-weather-station'), LWS_PLUGIN_NAME))
+            array( 'description' => sprintf(/* translators: %s: name of this plugin */ __('Display psychrometric values of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -85,7 +89,7 @@ class Psychrometry extends Base {
                 'night_url' => '',
                 'dawn_url' => '',
                 'dusk_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -100,7 +104,7 @@ class Psychrometry extends Base {
         $result['show_emc'] = !empty($result['show_emc']) ? 1 : 0;
         $result['show_enthalpy'] = !empty($result['show_enthalpy']) ? 1 : 0;
         $result['show_location'] = !empty($result['show_location']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_light'] = !empty($result['follow_light']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -110,7 +114,7 @@ class Psychrometry extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.3.0
      */
     public function form($instance) {
@@ -136,7 +140,7 @@ class Psychrometry extends Base {
         $show_emc = (bool)$instance['show_emc'] ;
         $show_enthalpy = (bool)$instance['show_enthalpy'] ;
         $show_location = (bool)$instance['show_location'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_light = (bool)$instance['follow_light'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $day_url = $instance['day_url'];
@@ -144,7 +148,7 @@ class Psychrometry extends Base {
         $dawn_url = $instance['dawn_url'];
         $dusk_url = $instance['dusk_url'];
         $stations = $this->get_operational_stations_list();
-        include(LWS_ADMIN_DIR.'partials/WidgetPsychrometrySettings.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/WidgetPsychrometrySettings.php');
     }
 
     /**
@@ -158,24 +162,25 @@ class Psychrometry extends Base {
      * @param string $attachment Optional. CSS for background-attachment.
      * @since 3.3.0
      */
-    public function css($instance, $uid, $flat_design, $dawndusk=100, $background='', $attachment) {
-        lws_font_awesome();
+    public function css($instance, $uid, $flat_design, $dawndusk, $background, $attachment) {
+        live_weather_station_font_awesome();
         try
         {
-            $maxwidth = round ($instance['width']);
+            $maxwidth = is_numeric($instance['width']) ? (int)round($instance['width']) : 0;
 
         }
         catch(\Exception $ex)
         {
             $maxwidth = 0;
         }
-        $txt_color = $instance['txt_color'];
-        $bg_color = $instance['bg_color'];
+        $txt_color = self::sanitize_color($instance['txt_color'], '');
+        $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {
             $txt_color = '#444444';
         }
         if (!$bg_color) {
             $txt_color = '#FFFFFF';
+            $bg_color = '#444444';
         }
         if ($flat_design) {
             $fact = 80;
@@ -190,7 +195,7 @@ class Psychrometry extends Base {
         else {
             $color = $c;
         }
-        $opacity = (11 - $instance['bg_opacity'])/11;
+        $opacity = (11 - absint($instance['bg_opacity']))/11;
         if ($opacity < 0.1) {
             $opacity = 0;
         }
@@ -248,14 +253,14 @@ class Psychrometry extends Base {
         $text_shadows = WidgetHelper::text_shadow();
         $box_shadows = WidgetHelper::box_shadow();
         $box_radius = WidgetHelper::box_radius();
-        if (LWS_FA_SVG) {
+        if (LIVE_WEATHER_STATION_FA_SVG) {
             $svg = 'svg{' . WidgetHelper::svg_shadow() . '}';
         }
         else {
             $svg = '';
         }
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
         return ob_get_clean();
     }
 
@@ -270,13 +275,13 @@ class Psychrometry extends Base {
     public function update($new_instance, $old_instance) {
         $instance = $this->_get_instance($old_instance);
         $new_instance = $this->_get_instance($new_instance);
-        $instance['title'] = strip_tags($new_instance['title']);
-        $instance['subtitle'] = $new_instance['subtitle'];
-        $instance['station'] = $new_instance['station'];
-        $instance['bg_color'] = $new_instance['bg_color'];
-        $instance['bg_opacity'] = $new_instance['bg_opacity'];
-        $instance['width'] = $new_instance['width'];
-        $instance['txt_color'] = $new_instance['txt_color'];
+        $instance['title'] = wp_strip_all_tags($new_instance['title']);
+        $instance['subtitle'] = absint($new_instance['subtitle']);
+        $instance['station'] = Guard::token($new_instance['station'], 'N/A');
+        $instance['bg_color'] = self::sanitize_color($new_instance['bg_color'], '#444444');
+        $instance['bg_opacity'] = absint($new_instance['bg_opacity']);
+        $instance['width'] = absint($new_instance['width']);
+        $instance['txt_color'] = self::sanitize_color($new_instance['txt_color'], '#ffffff');
         $instance['show_tooltip'] = !empty($new_instance['show_tooltip']) ? 1 : 0;
         $instance['show_borders'] = !empty($new_instance['show_borders']) ? 1 : 0;
         $instance['hide_obsolete'] = !empty($new_instance['hide_obsolete']) ? 1 : 0;
@@ -291,13 +296,13 @@ class Psychrometry extends Base {
         $instance['show_emc'] = !empty($new_instance['show_emc']) ? 1 : 0;
         $instance['show_enthalpy'] = !empty($new_instance['show_enthalpy']) ? 1 : 0;
         $instance['show_location'] = !empty($new_instance['show_location']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_light'] = !empty($new_instance['follow_light']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
-        $instance['day_url'] = $new_instance['day_url'];
-        $instance['night_url'] = $new_instance['night_url'];
-        $instance['dawn_url'] = $new_instance['dawn_url'];
-        $instance['dusk_url'] = $new_instance['dusk_url'];
+        $instance['day_url'] = self::sanitize_url($new_instance['day_url']);
+        $instance['night_url'] = self::sanitize_url($new_instance['night_url']);
+        $instance['dawn_url'] = self::sanitize_url($new_instance['dawn_url']);
+        $instance['dusk_url'] = self::sanitize_url($new_instance['dusk_url']);
         return $instance;
     }
 
@@ -337,16 +342,15 @@ class Psychrometry extends Base {
         if ($fixed_background) {
             $background_attachment = 'fixed';
         }
-        $day_url = $this->get_picture_url($instance['station'], $instance['day_url']);
-        $night_url = $this->get_picture_url($instance['station'], $instance['night_url']);
-        $dawn_url = $this->get_picture_url($instance['station'], $instance['dawn_url']);
-        $dusk_url = $this->get_picture_url($instance['station'], $instance['dusk_url']);
+        $day_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['day_url']));
+        $night_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['night_url']));
+        $dawn_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dawn_url']));
+        $dusk_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dusk_url']));
         $bg_url = '';
         $sunrise_a = 0;
         $sunrise = 0;
         $sunset = 0;
         $sunset_a = 0;
-        $isday = false;
         $isnight = false;
         $isdawn = false;
         $isdusk = false;
@@ -572,13 +576,8 @@ class Psychrometry extends Base {
             $show_temperature = false ;
             $show_humidity = false ;
         }
-        if (!$NACurrent) {
-            $show_current = false ;
-        }
         if (!$NAComputed) {
-            $show_snow = false ;
             $show_dew = false ;
-
         }
         if ($isnight = $this->is_it_night($sunrise_a, $sunset_a)) {
             $dawndusk = 0;
@@ -599,7 +598,6 @@ class Psychrometry extends Base {
             $dawndusk = 100 - $this->dusk_percentage($sunset, $sunset_a);
         }
         if (!$isnight && !$isdawn && !$isdusk) {
-            $isday = true;
             $dawndusk = 100;
             if ($day_url != '') {
                 $bg_url = 'background-image: url("' . $day_url . '");';
@@ -611,7 +609,7 @@ class Psychrometry extends Base {
         $result = $args['before_widget'];
         $result .= $this->css($instance, $id, $flat, $dawndusk, $bg_url, $background_attachment);
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetPsychrometryDisplay.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetPsychrometryDisplay.php';
         $result .= ob_get_clean();
         $result .= $args['after_widget'];
         return $result;

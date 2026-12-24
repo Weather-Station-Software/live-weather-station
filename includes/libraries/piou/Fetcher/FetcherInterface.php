@@ -4,8 +4,8 @@ namespace WeatherStation\SDK\Pioupiou\Fetcher;
 
 /**
  * @package Includes\Libraries
- * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Based on the OpenWeatherMap PHP API client (MIT) by Christian Flach <https://github.com/cmfcmf/OpenWeatherMap-PHP-API>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.5.0
  * @license MIT
  */

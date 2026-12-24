@@ -2,6 +2,7 @@
 
 namespace WeatherStation\UI\Widget;
 
+use WeatherStation\System\Output\Guard;
 use WeatherStation\Data\Output;
 use WeatherStation\Utilities\ColorsManipulation as Color;
 use WeatherStation\Data\ID\Handling as ID;
@@ -10,7 +11,7 @@ use WeatherStation\Data\ID\Handling as ID;
  * Thunderstorm weather widget class for Weather Station plugin
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.3.0
  */
@@ -33,18 +34,21 @@ class Thunderstorm extends Base {
      * @since 3.3.0
      */
     public function __construct() {
-        load_plugin_textdomain( 'live-weather-station' );
         $icon =
         parent::__construct(
             'Live_Weather_Station_Widget_Thunderstorm',
             '<>⚡ ' . __( 'Thunderstorm' , 'live-weather-station'),
-            array( 'description' => sprintf(__('Display thunderstorm conditions recorded by a station added to %s.' , 'live-weather-station'), LWS_PLUGIN_NAME))
+            array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display thunderstorm conditions recorded by a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -78,7 +82,7 @@ class Thunderstorm extends Base {
                 'night_url' => '',
                 'dawn_url' => '',
                 'dusk_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -86,7 +90,7 @@ class Thunderstorm extends Base {
         $result['show_strikecount'] = !empty($result['show_strikecount']) ? 1 : 0;
         $result['show_strikedistance'] = !empty($result['show_strikedistance']) ? 1 : 0;
         $result['show_strikebearing'] = !empty($result['show_strikebearing']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_light'] = !empty($result['follow_light']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -96,7 +100,7 @@ class Thunderstorm extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.3.0
      */
     public function form($instance) {
@@ -115,7 +119,7 @@ class Thunderstorm extends Base {
         $show_strikecount = (bool)$instance['show_strikecount'] ;
         $show_strikedistance = (bool)$instance['show_strikedistance'] ;
         $show_strikebearing = (bool)$instance['show_strikebearing'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_light = (bool)$instance['follow_light'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $day_url = $instance['day_url'];
@@ -123,7 +127,7 @@ class Thunderstorm extends Base {
         $dawn_url = $instance['dawn_url'];
         $dusk_url = $instance['dusk_url'];
         $stations = $this->get_operational_thunderstorm_stations_list();
-        include(LWS_ADMIN_DIR.'partials/WidgetThunderstormSettings.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/WidgetThunderstormSettings.php');
     }
 
     /**
@@ -137,24 +141,17 @@ class Thunderstorm extends Base {
      * @param string $attachment Optional. CSS for background-attachment.
      * @since 3.3.0
      */
-    public function css($instance, $uid, $flat_design, $dawndusk=100, $background='', $attachment) {
-        lws_font_awesome();
-        try
-        {
-            $maxwidth = round ($instance['width']);
-
-        }
-        catch(\Exception $ex)
-        {
-            $maxwidth = 0;
-        }
-        $txt_color = $instance['txt_color'];
-        $bg_color = $instance['bg_color'];
+    public function css($instance, $uid, $flat_design, $dawndusk, $background, $attachment) {
+        live_weather_station_font_awesome();
+        $maxwidth = is_numeric($instance['width']) ? (int)round($instance['width']) : 0;
+        $txt_color = self::sanitize_color($instance['txt_color'], '');
+        $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {
             $txt_color = '#444444';
         }
         if (!$bg_color) {
             $txt_color = '#FFFFFF';
+            $bg_color = '#444444';
         }
         if ($flat_design) {
             $fact = 80;
@@ -169,7 +166,7 @@ class Thunderstorm extends Base {
         else {
             $color = $c;
         }
-        $opacity = (11 - $instance['bg_opacity'])/11;
+        $opacity = (11 - absint($instance['bg_opacity']))/11;
         if ($opacity < 0.1) {
             $opacity = 0;
         }
@@ -227,14 +224,14 @@ class Thunderstorm extends Base {
         $text_shadows = WidgetHelper::text_shadow();
         $box_shadows = WidgetHelper::box_shadow();
         $box_radius = WidgetHelper::box_radius();
-        if (LWS_FA_SVG) {
+        if (LIVE_WEATHER_STATION_FA_SVG) {
             $svg = 'svg{' . WidgetHelper::svg_shadow() . '}';
         }
         else {
             $svg = '';
         }
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
         return ob_get_clean();
     }
 
@@ -249,13 +246,13 @@ class Thunderstorm extends Base {
     public function update($new_instance, $old_instance) {
         $instance = $this->_get_instance($old_instance);
         $new_instance = $this->_get_instance($new_instance);
-        $instance['title'] = strip_tags($new_instance['title']);
-        $instance['subtitle'] = $new_instance['subtitle'];
-        $instance['station'] = $new_instance['station'];
-        $instance['bg_color'] = $new_instance['bg_color'];
-        $instance['bg_opacity'] = $new_instance['bg_opacity'];
-        $instance['width'] = $new_instance['width'];
-        $instance['txt_color'] = $new_instance['txt_color'];
+        $instance['title'] = wp_strip_all_tags($new_instance['title']);
+        $instance['subtitle'] = absint($new_instance['subtitle']);
+        $instance['station'] = Guard::token($new_instance['station'], 'N/A');
+        $instance['bg_color'] = self::sanitize_color($new_instance['bg_color'], '#444444');
+        $instance['bg_opacity'] = absint($new_instance['bg_opacity']);
+        $instance['width'] = absint($new_instance['width']);
+        $instance['txt_color'] = self::sanitize_color($new_instance['txt_color'], '#ffffff');
         $instance['show_tooltip'] = !empty($new_instance['show_tooltip']) ? 1 : 0;
         $instance['show_borders'] = !empty($new_instance['show_borders']) ? 1 : 0;
         $instance['hide_obsolete'] = !empty($new_instance['hide_obsolete']) ? 1 : 0;
@@ -263,13 +260,13 @@ class Thunderstorm extends Base {
         $instance['show_strikecount'] = !empty($new_instance['show_strikecount']) ? 1 : 0;
         $instance['show_strikedistance'] = !empty($new_instance['show_strikedistance']) ? 1 : 0;
         $instance['show_strikebearing'] = !empty($new_instance['show_strikebearing']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_light'] = !empty($new_instance['follow_light']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
-        $instance['day_url'] = $new_instance['day_url'];
-        $instance['night_url'] = $new_instance['night_url'];
-        $instance['dawn_url'] = $new_instance['dawn_url'];
-        $instance['dusk_url'] = $new_instance['dusk_url'];
+        $instance['day_url'] = self::sanitize_url($new_instance['day_url']);
+        $instance['night_url'] = self::sanitize_url($new_instance['night_url']);
+        $instance['dawn_url'] = self::sanitize_url($new_instance['dawn_url']);
+        $instance['dusk_url'] = self::sanitize_url($new_instance['dusk_url']);
         return $instance;
     }
 
@@ -302,10 +299,10 @@ class Thunderstorm extends Base {
         if ($fixed_background) {
             $background_attachment = 'fixed';
         }
-        $day_url = $this->get_picture_url($instance['station'], $instance['day_url']);
-        $night_url = $this->get_picture_url($instance['station'], $instance['night_url']);
-        $dawn_url = $this->get_picture_url($instance['station'], $instance['dawn_url']);
-        $dusk_url = $this->get_picture_url($instance['station'], $instance['dusk_url']);
+        $day_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['day_url']));
+        $night_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['night_url']));
+        $dawn_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dawn_url']));
+        $dusk_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dusk_url']));
         $bg_url = '';
         $sunrise_a = 0;
         $sunrise = 0;
@@ -348,7 +345,7 @@ class Thunderstorm extends Base {
                         }
                         break;
                     case 'NAModule7': // Thunderstorm
-                        if (array_key_exists('strike_count', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_count']['value'], $module['measurements']['strike_count']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikecount'] = array();
                             $measurements['strikecount']['value'] = $module['measurements']['strike_count']['value'];
@@ -356,7 +353,7 @@ class Thunderstorm extends Base {
                             $measurements['strikecount']['icon'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-big-icon-' . $id);
                             $measurements['strikecount']['icon2'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
-                        elseif (array_key_exists('strike_instant', $module['measurements'])) {
+                        elseif (isset($module['measurements']['strike_instant']['value'], $module['measurements']['strike_instant']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikecount'] = array();
                             $measurements['strikecount']['value'] = $module['measurements']['strike_instant']['value'];
@@ -368,17 +365,17 @@ class Thunderstorm extends Base {
                             $show_strikecount = false;
                         }
 
-                        if (array_key_exists('strike_bearing', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_bearing']['value'], $module['measurements']['strike_bearing']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strikebearing'] = array();
-                            $measurements['strikebearing']['value'] = $module['measurements']['strike_count']['value'];
+                            $measurements['strikebearing']['value'] = $module['measurements']['strike_bearing']['value'];
                             $measurements['strikebearing']['unit'] = $this->get_angle_text($module['measurements']['strike_bearing']['raw_value']);
                             $measurements['strikebearing']['icon'] = $this->output_iconic_value($module['measurements']['strike_bearing']['raw_value'], 'strike_bearing', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
                         else {
                             $show_strikebearing = false;
                         }
-                        if (array_key_exists('strike_distance', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_distance']['value'], $module['measurements']['strike_distance']['unit']['unit'], $module['measurements']['strike_distance']['raw_value'], $module['measurements']['strike_distance']['timestamp'])) {
                             $measurements['strikedistance'] = array();
                             $measurements['strikedistance']['value'] = $module['measurements']['strike_distance']['value'];
                             $measurements['strikedistance']['unit'] = $module['measurements']['strike_distance']['unit']['unit'];
@@ -398,6 +395,10 @@ class Thunderstorm extends Base {
             $show_strikebearing = false ;
             $show_strikedistance = false;
             $show_strikecount = false;
+        }
+        // No detector or no count: no empty header.
+        if (!array_key_exists('strikecount', $measurements)) {
+            $show_current = false;
         }
 
         if ($isnight = $this->is_it_night($sunrise_a, $sunset_a)) {
@@ -431,7 +432,7 @@ class Thunderstorm extends Base {
         $result = $args['before_widget'];
         $result .= $this->css($instance, $id, $flat, $dawndusk, $bg_url, $background_attachment);
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetThunderstormDisplay.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetThunderstormDisplay.php';
         $result .= ob_get_clean();
         $result .= $args['after_widget'];
         return $result;

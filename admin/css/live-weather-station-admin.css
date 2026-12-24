@@ -132,7 +132,7 @@ select.option-at-100 {
     padding: 0;
 }
 
-#lws-connect-navionics .inside {
+#lws-connect-stadia .inside {
     margin: 0;
     padding: 0;
 }
@@ -214,7 +214,7 @@ select.option-at-100 {
     transform: rotate(315deg);
 }
 
-#span-sync, #netatmo-span-sync, #netatmohc-span-sync, #owm-span-sync, #wug-span-sync, #windy-span-sync, #navionics-span-sync, #thunderforest-span-sync, #mapbox-span-sync, #maptiler-span-sync, #bloomsky-span-sync, #ambient-span-sync {
+#span-sync, #netatmo-span-sync, #netatmohc-span-sync, #owm-span-sync, #wug-span-sync, #windy-span-sync, #stadia-span-sync, #thunderforest-span-sync, #mapbox-span-sync, #maptiler-span-sync, #bloomsky-span-sync, #ambient-span-sync {
     color: #666;
 }
 
@@ -366,3 +366,36 @@ div.lws-brandicon {
 .lws-input-field {
     width: 70% !important;
 }
+/* Service panels footer (Settings > Services) */
+.lws-service-actions{display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid #dcdcde;background:#f6f7f7}
+.lws-service-actions-buttons{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.lws-service-actions:not(:has(input,button)){display:none}
+
+
+/* Dashboard welcome panel: welcome, then the three steps to get started */
+#welcome-panel.lws-welcome{position:relative;margin:16px 0 20px;padding:18px 20px;min-height:0;background:#fff;color:#1d2327;border:1px solid #c3c4c7;border-radius:4px;font-size:13px}
+#welcome-panel.lws-welcome::before{display:none}
+#welcome-panel .welcome-panel-close{top:12px;right:14px;font-size:13px;color:#2271b1}
+#welcome-panel .welcome-panel-close:before{color:#2271b1}
+.lws-welcome-head{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-right:90px}
+.lws-welcome-logo{width:48px;height:48px;flex:none;box-sizing:border-box;padding:7px;border-radius:8px;background:radial-gradient(circle at top left,#2d7dd2 10%,#104e8c 100%)}
+.lws-welcome-head h2{margin:0 0 2px;padding:0;font-size:17px;line-height:1.4;color:#1d2327}
+.lws-welcome-head p{margin:0;font-size:13px;color:#50575e}
+.lws-welcome-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+@media (max-width:900px){.lws-welcome-steps{grid-template-columns:1fr}}
+.lws-welcome-steps li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0;padding:16px 18px;border:1px solid #dcdcde;border-radius:6px}
+.lws-welcome-steps li.lws-done{background:#f6fbf7;border-color:#b8e6c4}
+.lws-welcome-mark{display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;flex:none;border:2px solid #2271b1;border-radius:50%;color:#2271b1;font-size:12px;font-weight:700}
+.lws-done .lws-welcome-mark{background:#00a32a;border-color:#00a32a;color:#fff}
+.lws-welcome-text{flex:1 1 200px;min-width:0}
+.lws-welcome-text strong{display:block;margin:2px 0 4px;font-size:14px}
+.lws-welcome-desc{display:block;color:#50575e}
+.lws-welcome-steps .button{flex:none}
+.lws-welcome-foot{margin:12px 0 0;color:#50575e}
+
+/* Settings > Services: the panels flow in columns, each one with its own height, in a fixed order */
+.lws-services-flow{clear:both;padding-top:8px}
+.lws-services-flow .meta-box-sortables{columns:3 380px;column-gap:16px;min-height:0}
+.lws-services-flow .postbox{display:inline-block;width:100%;margin:0 0 16px;break-inside:avoid}
+.lws-services-flow .postbox-header .hndle{cursor:default}
+.lws-services-flow .handle-actions{display:none}

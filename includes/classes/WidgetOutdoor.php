@@ -2,6 +2,7 @@
 
 namespace WeatherStation\UI\Widget;
 
+use WeatherStation\System\Output\Guard;
 use WeatherStation\Data\Output;
 use WeatherStation\Utilities\ColorsManipulation as Color;
 use WeatherStation\Data\ID\Handling as ID;
@@ -10,7 +11,7 @@ use WeatherStation\Data\ID\Handling as ID;
  * Outdoor weather widget class for Weather Station plugin
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
@@ -33,17 +34,20 @@ class Outdoor extends Base {
      * @since 1.0.0
      */
     public function __construct() {
-        load_plugin_textdomain( 'live-weather-station' );
         parent::__construct(
             'Live_Weather_Station_Widget_Outdoor',
             '<>🌤 ' . __( 'Outdoor weather summary' , 'live-weather-station'),
-            array( 'description' => sprintf(__('Display outdoor measurements of a station added to %s.' , 'live-weather-station'), LWS_PLUGIN_NAME))
+            array( 'description' => sprintf(/* translators: %s: Name of the plugin. */ __('Display outdoor measurements of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
-            add_action( 'admin_enqueue_scripts', function () {wp_enqueue_script( 'wp-color-picker' );});
-            wp_enqueue_style( 'wp-color-picker' );
-            wp_enqueue_script( 'wp-color-picker' );
-            wp_enqueue_script( 'underscore' );
+            add_action('admin_enqueue_scripts', function ($hook_suffix) {
+                // The color picker is only needed by the widget forms (widgets screen, customizer, site editor).
+                if (in_array($hook_suffix, array('widgets.php', 'customize.php', 'site-editor.php'), true)) {
+                    wp_enqueue_style('wp-color-picker');
+                    wp_enqueue_script('wp-color-picker');
+                    wp_enqueue_script('underscore');
+                }
+            });
         }
     }
 
@@ -92,7 +96,7 @@ class Outdoor extends Base {
                 'night_url' => '',
                 'dawn_url' => '',
                 'dusk_url' => '',
-                'flat_design' => false));
+                'flat_design' => WidgetHelper::STYLE_DEFAULT));
         $result['show_tooltip'] = !empty($result['show_tooltip']) ? 1 : 0;
         $result['show_borders'] = !empty($result['show_borders']) ? 1 : 0;
         $result['hide_obsolete'] = !empty($result['hide_obsolete']) ? 1 : 0;
@@ -115,7 +119,7 @@ class Outdoor extends Base {
         $result['show_cloud_cover'] = !empty($result['show_cloud_cover']) ? 1 : 0;
         $result['show_strike'] = !empty($result['show_strike']) ? 1 : 0;
         $result['show_uv'] = !empty($result['show_uv']) ? 1 : 0;
-        $result['flat_design'] = !empty($result['flat_design']) ? 1 : 0;
+        $result['flat_design'] = WidgetHelper::sanitize_style($result['flat_design']);
         $result['follow_light'] = !empty($result['follow_light']) ? 1 : 0;
         $result['fixed_background'] = !empty($result['fixed_background']) ? 1 : 0;
         return $result;
@@ -125,7 +129,7 @@ class Outdoor extends Base {
      * Get the settings form.
      *
      * @param    array  $instance   An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since    1.0.0
      * @access   public
      */
@@ -160,7 +164,7 @@ class Outdoor extends Base {
         $show_cloud_cover = (bool)$instance['show_cloud_cover'] ;
         $show_strike = (bool)$instance['show_strike'] ;
         $show_uv = (bool)$instance['show_uv'] ;
-        $flat_design = (bool)$instance['flat_design'] ;
+        $flat_design = WidgetHelper::sanitize_style($instance['flat_design']);
         $follow_light = (bool)$instance['follow_light'] ;
         $fixed_background = (bool)$instance['fixed_background'] ;
         $day_url = $instance['day_url'];
@@ -168,7 +172,7 @@ class Outdoor extends Base {
         $dawn_url = $instance['dawn_url'];
         $dusk_url = $instance['dusk_url'];
         $stations = $this->get_operational_stations_list();
-        include(LWS_ADMIN_DIR.'partials/WidgetOutdoorSettings.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/WidgetOutdoorSettings.php');
     }
 
     /**
@@ -182,24 +186,25 @@ class Outdoor extends Base {
      * @param string $attachment Optional. CSS for background-attachment.
      * @since 1.0.0
      */
-    public function css($instance, $uid, $flat_design, $dawndusk=100, $background='', $attachment) {
-        lws_font_awesome();
+    public function css($instance, $uid, $flat_design, $dawndusk, $background, $attachment) {
+        live_weather_station_font_awesome();
         try
         {
-            $maxwidth = round ($instance['width']);
+            $maxwidth = is_numeric($instance['width']) ? (int)round($instance['width']) : 0;
 
         }
         catch(\Exception $ex)
         {
             $maxwidth = 0;
         }
-        $txt_color = $instance['txt_color'];
-        $bg_color = $instance['bg_color'];
+        $txt_color = self::sanitize_color($instance['txt_color'], '');
+        $bg_color = self::sanitize_color($instance['bg_color'], '');
         if (!$txt_color) {
             $txt_color = '#444444';
         }
         if (!$bg_color) {
             $txt_color = '#FFFFFF';
+            $bg_color = '#444444';
         }
         if ($flat_design) {
             $fact = 80;
@@ -214,7 +219,7 @@ class Outdoor extends Base {
         else {
             $color = $c;
         }
-        $opacity = (11 - $instance['bg_opacity'])/11;
+        $opacity = (11 - absint($instance['bg_opacity']))/11;
         if ($opacity < 0.1) {
             $opacity = 0;
         }
@@ -272,14 +277,14 @@ class Outdoor extends Base {
         $text_shadows = WidgetHelper::text_shadow();
         $box_shadows = WidgetHelper::box_shadow();
         $box_radius = WidgetHelper::box_radius();
-        if (LWS_FA_SVG) {
+        if (LIVE_WEATHER_STATION_FA_SVG) {
             $svg = 'svg{' . WidgetHelper::svg_shadow() . '}';
         }
         else {
             $svg = '';
         }
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetDisplayCSS.php';
         return ob_get_clean();
     }
 
@@ -295,13 +300,13 @@ class Outdoor extends Base {
     public function update($new_instance, $old_instance) {
         $instance = $this->_get_instance($old_instance);
         $new_instance = $this->_get_instance($new_instance);
-        $instance['title'] = strip_tags($new_instance['title']);
-        $instance['subtitle'] = $new_instance['subtitle'];
-        $instance['station'] = $new_instance['station'];
-        $instance['bg_color'] = $new_instance['bg_color'];
-        $instance['bg_opacity'] = $new_instance['bg_opacity'];
-        $instance['width'] = $new_instance['width'];
-        $instance['txt_color'] = $new_instance['txt_color'];
+        $instance['title'] = wp_strip_all_tags($new_instance['title']);
+        $instance['subtitle'] = absint($new_instance['subtitle']);
+        $instance['station'] = Guard::token($new_instance['station'], 'N/A');
+        $instance['bg_color'] = self::sanitize_color($new_instance['bg_color'], '#444444');
+        $instance['bg_opacity'] = absint($new_instance['bg_opacity']);
+        $instance['width'] = absint($new_instance['width']);
+        $instance['txt_color'] = self::sanitize_color($new_instance['txt_color'], '#ffffff');
         $instance['show_tooltip'] = !empty($new_instance['show_tooltip']) ? 1 : 0;
         $instance['show_borders'] = !empty($new_instance['show_borders']) ? 1 : 0;
         $instance['hide_obsolete'] = !empty($new_instance['hide_obsolete']) ? 1 : 0;
@@ -324,13 +329,13 @@ class Outdoor extends Base {
         $instance['show_cloud_cover'] = !empty($new_instance['show_cloud_cover']) ? 1 : 0;
         $instance['show_strike'] = !empty($new_instance['show_strike']) ? 1 : 0;
         $instance['show_uv'] = !empty($new_instance['show_uv']) ? 1 : 0;
-        $instance['flat_design'] = !empty($new_instance['flat_design']) ? 1 : 0;
+        $instance['flat_design'] = WidgetHelper::sanitize_style(isset($new_instance['flat_design']) ? $new_instance['flat_design'] : 0);
         $instance['follow_light'] = !empty($new_instance['follow_light']) ? 1 : 0;
         $instance['fixed_background'] = !empty($new_instance['fixed_background']) ? 1 : 0;
-        $instance['day_url'] = $new_instance['day_url'];
-        $instance['night_url'] = $new_instance['night_url'];
-        $instance['dawn_url'] = $new_instance['dawn_url'];
-        $instance['dusk_url'] = $new_instance['dusk_url'];
+        $instance['day_url'] = self::sanitize_url($new_instance['day_url']);
+        $instance['night_url'] = self::sanitize_url($new_instance['night_url']);
+        $instance['dawn_url'] = self::sanitize_url($new_instance['dawn_url']);
+        $instance['dusk_url'] = self::sanitize_url($new_instance['dusk_url']);
         return $instance;
     }
 
@@ -378,10 +383,10 @@ class Outdoor extends Base {
         if ($fixed_background) {
             $background_attachment = 'fixed';
         }
-        $day_url = $this->get_picture_url($instance['station'], $instance['day_url']);
-        $night_url = $this->get_picture_url($instance['station'], $instance['night_url']);
-        $dawn_url = $this->get_picture_url($instance['station'], $instance['dawn_url']);
-        $dusk_url = $this->get_picture_url($instance['station'], $instance['dusk_url']);
+        $day_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['day_url']));
+        $night_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['night_url']));
+        $dawn_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dawn_url']));
+        $dusk_url = self::sanitize_url($this->get_picture_url($instance['station'], $instance['dusk_url']));
         $bg_url = '';
         $sunrise_a = 0;
         $sunrise = 0;
@@ -535,30 +540,30 @@ class Outdoor extends Base {
                         }
                         break;
                     case 'NAModule7': // Thunderstorm
-                        if (array_key_exists('strike_count', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_count']['value'], $module['measurements']['strike_count']['unit']['unit'], $module['measurements']['strike_count']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strike'] = array();
                             $measurements['strike']['value'] = $module['measurements']['strike_count']['value'];
                             $measurements['strike']['unit'] = $module['measurements']['strike_count']['unit']['unit'];
                             $measurements['strike']['icon'] = $this->output_iconic_value($module['measurements']['strike_count']['raw_value'], 'strike_count', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
-                        elseif (array_key_exists('strike_instant', $module['measurements'])) {
+                        elseif (isset($module['measurements']['strike_instant']['value'], $module['measurements']['strike_instant']['unit']['unit'], $module['measurements']['strike_instant']['raw_value'])) {
                             $NAModule7 = true;
                             $measurements['strike'] = array();
                             $measurements['strike']['value'] = $module['measurements']['strike_instant']['value'];
                             $measurements['strike']['unit'] = $module['measurements']['strike_instant']['unit']['unit'];
-                            $measurements['strike']['icon'] = $this->output_iconic_value($module['measurements']['strike']['raw_value'], 'strike', null, true, 'inherit', 'lws-widget-icon-' . $id);
+                            $measurements['strike']['icon'] = $this->output_iconic_value($module['measurements']['strike_instant']['raw_value'], 'strike_instant', null, true, 'inherit', 'lws-widget-icon-' . $id);
                         }
                         else {
                             $show_strike = false;
                         }
-                        if (array_key_exists('strike_bearing', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_bearing']['raw_value'])) {
                             $bearing = $this->get_angle_text($module['measurements']['strike_bearing']['raw_value']) . ', ';
                         }
                         else {
                             $bearing = '';
                         }
-                        if (array_key_exists('strike_distance', $module['measurements'])) {
+                        if (isset($module['measurements']['strike_distance']['value'], $module['measurements']['strike_distance']['unit']['unit'], $module['measurements']['strike_distance']['raw_value'], $module['measurements']['strike_distance']['timestamp'])) {
                             $measurements['strike_distance'] = array();
                             $measurements['strike_distance']['value'] = $bearing . $module['measurements']['strike_distance']['value'];
                             $measurements['strike_distance']['unit'] = $module['measurements']['strike_distance']['unit']['unit'];
@@ -645,12 +650,16 @@ class Outdoor extends Base {
                             $dew_ref = $module['measurements']['dew_point']['raw_value'];
                             $measurements['heat'] = array();
                             $measurements['heat']['value'] = $module['measurements']['heat_index']['value'];
+                            $measurements['heat']['unit'] = isset($module['measurements']['heat_index']['unit']['unit']) ? $module['measurements']['heat_index']['unit']['unit'] : '';
                             $measurements['humidex'] = array();
                             $measurements['humidex']['value'] = $module['measurements']['humidex']['value'];
+                            $measurements['humidex']['unit'] = isset($module['measurements']['humidex']['unit']['unit']) ? $module['measurements']['humidex']['unit']['unit'] : '';
                             $measurements['summer_simmer'] = array();
                             $measurements['summer_simmer']['value'] = $module['measurements']['summer_simmer']['value'];
+                            $measurements['summer_simmer']['unit'] = isset($module['measurements']['summer_simmer']['unit']['unit']) ? $module['measurements']['summer_simmer']['unit']['unit'] : '';
                             $measurements['steadman'] = array();
                             $measurements['steadman']['value'] = $module['measurements']['steadman']['value'];
+                            $measurements['steadman']['unit'] = isset($module['measurements']['steadman']['unit']['unit']) ? $module['measurements']['steadman']['unit']['unit'] : '';
                             $measurements['heat']['icon'] = $this->output_iconic_value($module['measurements']['heat_index']['raw_value'], 'heat_index', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $measurements['humidex']['icon'] = $this->output_iconic_value($module['measurements']['humidex']['raw_value'], 'humidex', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $measurements['summer_simmer']['icon'] = $this->output_iconic_value($module['measurements']['summer_simmer']['raw_value'], 'summer_simmer', null, true, 'inherit', 'lws-widget-icon-' . $id);
@@ -672,6 +681,7 @@ class Outdoor extends Base {
                             $temp_ref = $module['measurements']['temperature_ref']['raw_value'];
                             $measurements['windchill'] = array();
                             $measurements['windchill']['value'] = $module['measurements']['wind_chill']['value'];
+                            $measurements['windchill']['unit'] = isset($module['measurements']['wind_chill']['unit']['unit']) ? $module['measurements']['wind_chill']['unit']['unit'] : '';
                             $measurements['windchill']['icon'] = $this->output_iconic_value($module['measurements']['wind_chill']['raw_value'], 'wind_chill', null, true, 'inherit', 'lws-widget-icon-' . $id);
                             $show_windchill = $show_windchill && $this->is_valid_wind_chill($temp_ref, $measurements['windchill']['value']);
                         } else {
@@ -694,7 +704,7 @@ class Outdoor extends Base {
         $has_current = (count($current) > 0);
         if (!$NAMain && $has_current) {
             $NAMain = true;
-            if (array_key_exists('pressure', $current['measurements'])) {
+            if (array_key_exists('pressure_sl', $current['measurements'])) {
                 $measurements['pressure_sl'] = array();
                 $measurements['pressure_sl']['value'] = $current['measurements']['pressure_sl']['value'];
                 $measurements['pressure_sl']['unit'] = $current['measurements']['pressure_sl']['unit']['unit'];
@@ -834,7 +844,7 @@ class Outdoor extends Base {
         $result = $args['before_widget'];
         $result .= $this->css($instance, $id, $flat, $dawndusk, $bg_url, $background_attachment);
         ob_start();
-        include LWS_PUBLIC_DIR.'partials/WidgetOutdoorDisplay.php';
+        include LIVE_WEATHER_STATION_PUBLIC_DIR.'partials/WidgetOutdoorDisplay.php';
         $result .= ob_get_clean();
         $result .= $args['after_widget'];
         return $result;

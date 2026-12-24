@@ -7,7 +7,6 @@ use WeatherStation\SDK\OpenWeatherMap\CurrentWeather;
 use WeatherStation\SDK\OpenWeatherMap\Exception as OWMException;
 use WeatherStation\SDK\OpenWeatherMap\Fetcher\WPFetcher;
 use WeatherStation\SDK\OpenWeatherMap\Fetcher\FetcherInterface;
-use WeatherStation\SDK\OpenWeatherMap\Fetcher\FileGetContentsFetcher;
 use WeatherStation\SDK\OpenWeatherMap\WeatherForecast;
 use WeatherStation\SDK\OpenWeatherMap\WeatherHistory;
 
@@ -16,7 +15,7 @@ use WeatherStation\SDK\OpenWeatherMap\WeatherHistory;
  *
  * @package Includes\Libraries
  * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 2.0.0
  * @license MIT
  */
@@ -73,8 +72,7 @@ class OWMApiClient
      * Constructs the OpenWeatherMap object.
      *
      * @param null|FetcherInterface $fetcher    The interface to fetch the data from OpenWeatherMap. Defaults to
-     *                                          WPFetcher(). Otherwise defaults to
-     *                                          FileGetContentsFetcher() using 'file_get_contents()'.
+     *                                          WPFetcher().
      * @param bool|string           $cacheClass If set to false, caching is disabled. Otherwise this must be a class
      *                                          extending AbstractCache. Defaults to false.
      * @param int                   $seconds    How long weather data shall be cached. Default 10 minutes.
@@ -85,7 +83,7 @@ class OWMApiClient
     public function __construct($fetcher = null, $cacheClass = false, $seconds = 600)
     {
         if ($cacheClass !== false && !($cacheClass instanceof AbstractCache)) {
-            throw new \Exception("The cache class must implement the FetcherInterface!");
+            throw new \Exception("The cache class must extend AbstractCache!");
         }
         if (!is_numeric($seconds)) {
             throw new \Exception("\$seconds must be numeric.");
@@ -150,15 +148,16 @@ class OWMApiClient
         $answer = $this->getRawWeatherData($query, $units, $lang, $appid, 'xml');
 
         try {
-            $xml = new \SimpleXMLElement($answer);
+            $xml = new \SimpleXMLElement($answer, LIBXML_NONET);
         } catch (\Exception $e) {
             // Invalid xml format. This happens in case OpenWeatherMap returns an error.
             // OpenWeatherMap always uses json for errors, even if one specifies xml as format.
             $error = json_decode($answer, true);
             if (isset($error['message'])) {
-                throw new OWMException($error['message'], $error['cod']);
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
+                throw new OWMException(substr(sanitize_text_field((string)$error['message']), 0, 200), isset($error['cod']) ? (int)$error['cod'] : 0);
             } else {
-                throw new OWMException('Unknown fatal error: OpenWeatherMap returned the following json object: ' . $answer);
+                throw new OWMException('Unknown fatal error: OpenWeatherMap returned an unexpected answer.');
             }
         }
 
@@ -220,15 +219,16 @@ class OWMApiClient
         }
 
         try {
-            $xml = new \SimpleXMLElement($answer);
+            $xml = new \SimpleXMLElement($answer, LIBXML_NONET);
         } catch (\Exception $e) {
             // Invalid xml format. This happens in case OpenWeatherMap returns an error.
             // OpenWeatherMap always uses json for errors, even if one specifies xml as format.
             $error = json_decode($answer, true);
             if (isset($error['message'])) {
-                throw new OWMException($error['message'], $error['cod']);
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
+                throw new OWMException(substr(sanitize_text_field((string)$error['message']), 0, 200), isset($error['cod']) ? (int)$error['cod'] : 0);
             } else {
-                throw new OWMException('Unknown fatal error: OpenWeatherMap returned the following json object: ' . $answer);
+                throw new OWMException('Unknown fatal error: OpenWeatherMap returned an unexpected answer.');
             }
         }
 
@@ -285,8 +285,12 @@ class OWMApiClient
 
         $xml = json_decode($this->getRawWeatherHistory($query, $start, $endOrCount, $type, $units, $lang, $appid), true);
 
+        if (!is_array($xml) || !isset($xml['cod'])) {
+            throw new OWMException('Unknown fatal error: OpenWeatherMap returned an unexpected answer.');
+        }
         if ($xml['cod'] != 200) {
-            throw new OWMException($xml['message'], $xml['cod']);
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
+            throw new OWMException(isset($xml['message']) ? substr(sanitize_text_field((string)$xml['message']), 0, 200) : 'Unknown error', (int)$xml['cod']);
         }
 
         return new WeatherHistory($xml, $query);
@@ -365,9 +369,9 @@ class OWMApiClient
     {
         //$url = $this->buildUrl($query, $units, $lang, $appid, $mode, $this->stationUrl);
 
-        $url = $this->stationUrl . 'ID=' . $query;
+        $url = $this->stationUrl . 'ID=' . rawurlencode((string)$query);
         if (!empty($appid)) {
-            $url .= "&APPID=$appid";
+            $url .= '&APPID=' . rawurlencode((string)$appid);
         }
 
         return $this->cacheOrFetchResult($url);
@@ -465,7 +469,7 @@ class OWMApiClient
         if ($cnt > 16) {
             throw new \InvalidArgumentException('$cnt must be 16 or below!');
         }
-        $url = $this->buildUrl($query, $units, $lang, $appid, $mode, $this->weatherDailyForecastUrl) . "&cnt=$cnt";
+        $url = $this->buildUrl($query, $units, $lang, $appid, $mode, $this->weatherDailyForecastUrl) . "&cnt=" . (int)$cnt;
 
         return $this->cacheOrFetchResult($url);
     }
@@ -531,10 +535,10 @@ class OWMApiClient
         } else {
             throw new \InvalidArgumentException('$endOrCount must be either a \DateTime or a positive integer.');
         }
-        $queryUrl .= "&type=$type&units=$units&lang=$lang";
+        $queryUrl .= '&type=' . rawurlencode($type) . '&units=' . rawurlencode((string)$units) . '&lang=' . rawurlencode((string)$lang);
 
         if (!empty($appid)) {
-            $queryUrl .= "&APPID=$appid";
+            $queryUrl .= '&APPID=' . rawurlencode((string)$appid);
         }
 
         return $this->cacheOrFetchResult($queryUrl);
@@ -585,9 +589,9 @@ class OWMApiClient
     {
         $queryUrl = $this->buildQueryUrlParameter($query);
 
-        $url = $url . "$queryUrl&units=$units&lang=$lang&mode=$mode";
+        $url = $url . $queryUrl . '&units=' . rawurlencode((string)$units) . '&lang=' . rawurlencode((string)$lang) . '&mode=' . rawurlencode((string)$mode);
         if (!empty($appid)) {
-            $url .= "&APPID=$appid";
+            $url .= '&APPID=' . rawurlencode((string)$appid);
         }
 
         return $url;
@@ -605,15 +609,15 @@ class OWMApiClient
      */
     private function buildQueryUrlParameter($query)
     {
-        switch ($query) {
-            case (is_array($query) && isset($query['lat']) && isset($query['lon']) && is_numeric($query['lat']) && is_numeric($query['lon'])):
-                return "lat={$query['lat']}&lon={$query['lon']}";
-            case (is_numeric($query)):
-                return "id=$query";
-            case (is_string($query)):
-                return "q=" . urlencode($query);
-            default:
-                throw new \InvalidArgumentException('Error: $query has the wrong format. See the documentation of OpenWeatherMap::getRawData() to read about valid formats.');
+        if (is_array($query) && isset($query['lat']) && isset($query['lon']) && is_numeric($query['lat']) && is_numeric($query['lon'])) {
+            return "lat={$query['lat']}&lon={$query['lon']}";
         }
+        if (is_numeric($query)) {
+            return "id=$query";
+        }
+        if (is_string($query)) {
+            return "q=" . urlencode($query);
+        }
+        throw new \InvalidArgumentException('Error: $query has the wrong format. See the documentation of OpenWeatherMap::getRawData() to read about valid formats.');
     }
 }

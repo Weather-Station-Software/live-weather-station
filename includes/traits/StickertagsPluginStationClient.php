@@ -18,7 +18,7 @@ use WeatherStation\System\Schedules\Watchdog;
  * Stickertags station client for Weather Station plugin.
  *
  * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.3.0
  */
@@ -30,6 +30,31 @@ trait StationClient {
     protected $service = 'File Handler - Stickertags';
 
     /**
+     * Convert the time of a stickertags file (24 or 12 hour clock) to HH:MM on a 24 hour clock.
+     *
+     * 12 am is midnight (00:xx) and 12 pm is noon (12:xx).
+     *
+     * @param string $time The time, like "9:05 am", " 9:05pm", "12:30 AM" or "21:45".
+     * @return string The time as HH:MM.
+     * @since 4.0.0
+     */
+    protected function normalize_clock_time($time) {
+        $time = strtolower(trim((string)$time));
+        $pm = (strpos($time, 'p') !== false);
+        $am = (strpos($time, 'a') !== false);
+        $hm = explode(':', preg_replace('/[^0-9:]/', '', $time));
+        $hour = (int)$hm[0];
+        $minute = isset($hm[1]) ? (int)$hm[1] : 0;
+        if ($pm && $hour < 12) {
+            $hour += 12;
+        }
+        elseif ($am && $hour == 12) {
+            $hour = 0;
+        }
+        return sprintf('%02d:%02d', $hour % 24, $minute % 60);
+    }
+
+    /**
      * Format and store data.
      *
      * @param string $raw_data Weather raw data.
@@ -39,28 +64,20 @@ trait StationClient {
      */
     private function format_and_store($raw_data, $station) {
         $raw_data = str_replace(array("\n\r", "\n", "\r"), '', $raw_data);
-        $weather = $this->explode_data($raw_data);
+        if (is_string($raw_data) && strpos($raw_data, 'Err #') === 0) {
+            // The file could not be fetched: get_data() already explains why.
+            throw new \Exception($raw_data); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
+        }
+        $error = '';
+        $weather = $this->explode_data($raw_data, $error);
         if (!$weather) {
-            throw new \Exception('Bad file format.');
+            throw new \Exception('Bad file format: ' . $error); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is only logged by the caller (Logger), never printed.
         }
-        Logger::debug($this->facility, $this->service, null, null, null, null, null, print_r($weather, true));
-        $ttime = strtolower($weather[0]);
-        foreach (array('am', 'a') as $ampm) {
-            if (strpos($ttime, $ampm) !== false) {
-                $ttime = str_replace($ampm, '', $ttime);
-            }
-        }
-        foreach (array('pm', 'p') as $ampm) {
-            if (strpos($ttime, $ampm) !== false) {
-                $ttime = str_replace($ampm, '', $ttime);
-                $hm = explode(':', $ttime);
-                $ttime = (string)($hm[0] + 12) . ':' . $hm[1];
-            }
-        }
-        $weather[0] = str_replace(' ', '0', $ttime);
+        Logger::debug($this->facility, $this->service, null, null, null, null, null, Logger::dump($weather));
+        $weather[0] = $this->normalize_clock_time($weather[0]);
         $timezone = $station['loc_timezone'];
         $locat_ts = gmmktime($weather[0][0].$weather[0][1], $weather[0][3].$weather[0][4], '00', $weather[1][3].$weather[1][4], $weather[1][0].$weather[1][1], '20'.$weather[1][strlen($weather[1])-2].$weather[1][strlen($weather[1])-1]);
-        $timestamp = date('Y-m-d H:i:s', $this->get_date_from_tz($locat_ts, $timezone));
+        $timestamp = gmdate('Y-m-d H:i:s', $this->get_date_from_tz($locat_ts, $timezone));
         $units = explode('|', strtolower($weather[17]));
         $wind_unit = 0;
         $temperature_unit = 0;
@@ -110,9 +127,9 @@ trait StationClient {
         $updates['module_id'] = $station['station_id'];
         $updates['module_type'] = $type;
         $updates['module_name'] = $this->get_fake_module_name($type);
-        $updates['measure_timestamp'] = date('Y-m-d H:i:s');
+        $updates['measure_timestamp'] = gmdate('Y-m-d H:i:s');
         $updates['measure_type'] = 'last_refresh';
-        $updates['measure_value'] = date('Y-m-d H:i:s');
+        $updates['measure_value'] = gmdate('Y-m-d H:i:s');
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'last_seen';
         $updates['measure_value'] = $timestamp;
@@ -147,11 +164,11 @@ trait StationClient {
                 $temperature = 15.0;
             }
             $updates['measure_type'] = 'pressure';
-            $pressure_ref = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_latitude'], $temperature);
+            $pressure_ref = $this->convert_from_mslp_to_baro($updates['measure_value'], $station['loc_altitude'], $temperature);
             $updates['measure_value'] = $pressure_ref;
             $this->update_data_table($updates, $timezone);
         }
-        $station['last_refresh'] = date('Y-m-d H:i:s');
+        $station['last_refresh'] = gmdate('Y-m-d H:i:s');
         $station['last_seen'] = $timestamp;
         $this->update_table(self::live_weather_station_stations_table(), $station);
         Logger::debug($this->facility, $this->service, $updates['device_id'], $updates['device_name'], $updates['module_id'], $updates['module_name'], 0, 'Success while collecting current weather data.');
@@ -164,9 +181,9 @@ trait StationClient {
         $updates['module_id'] = $this->get_fake_modulex_id($station['guid'], 1);
         $updates['module_type'] = $type;
         $updates['module_name'] = $this->get_fake_module_name($type);
-        $updates['measure_timestamp'] = date('Y-m-d H:i:s');
+        $updates['measure_timestamp'] = gmdate('Y-m-d H:i:s');
         $updates['measure_type'] = 'last_refresh';
-        $updates['measure_value'] = date('Y-m-d H:i:s');
+        $updates['measure_value'] = gmdate('Y-m-d H:i:s');
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'last_seen';
         $updates['measure_value'] = $timestamp;
@@ -178,9 +195,9 @@ trait StationClient {
             $updates['measure_value'] = $temperature_ref;
             $this->update_data_table($updates, $timezone);
         }
-        if (isset($weather[5])) {
+        if (isset($weather[5]) && is_numeric($weather[5])) {
             $updates['measure_type'] = 'humidity';
-            $humidity_ref = $weather[5];
+            $humidity_ref = live_weather_station_clean_number($weather[5]);
             $updates['measure_value'] = $humidity_ref;
             $this->update_data_table($updates, $timezone);
         }
@@ -199,9 +216,9 @@ trait StationClient {
         $updates['module_id'] = $this->get_fake_modulex_id($station['guid'], 2);
         $updates['module_type'] = $type;
         $updates['module_name'] = $this->get_fake_module_name($type);
-        $updates['measure_timestamp'] = date('Y-m-d H:i:s');
+        $updates['measure_timestamp'] = gmdate('Y-m-d H:i:s');
         $updates['measure_type'] = 'last_refresh';
-        $updates['measure_value'] = date('Y-m-d H:i:s');
+        $updates['measure_value'] = gmdate('Y-m-d H:i:s');
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'last_seen';
         $updates['measure_value'] = $timestamp;
@@ -213,13 +230,13 @@ trait StationClient {
             $updates['measure_value'] = $angle;
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'winddirection';
-            $updates['measure_value'] = (int)floor(($angle + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$angle + 180, 360);
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'gustangle';
             $updates['measure_value'] = $angle;
             $this->update_data_table($updates, $timezone);
             $updates['measure_type'] = 'gustdirection';
-            $updates['measure_value'] = (int)floor(($angle + 180) % 360);
+            $updates['measure_value'] = (int)fmod((float)$angle + 180, 360);
             $this->update_data_table($updates, $timezone);
         }
         if (isset($weather[9])) {
@@ -245,9 +262,9 @@ trait StationClient {
         $updates['module_id'] = $this->get_fake_modulex_id($station['guid'], 3);
         $updates['module_type'] = $type;
         $updates['module_name'] = $this->get_fake_module_name($type);
-        $updates['measure_timestamp'] = date('Y-m-d H:i:s');
+        $updates['measure_timestamp'] = gmdate('Y-m-d H:i:s');
         $updates['measure_type'] = 'last_refresh';
-        $updates['measure_value'] = date('Y-m-d H:i:s');
+        $updates['measure_value'] = gmdate('Y-m-d H:i:s');
         $this->update_data_table($updates, $timezone);
         $updates['measure_type'] = 'last_seen';
         $updates['measure_value'] = $timestamp;
@@ -265,20 +282,34 @@ trait StationClient {
      * Explode raw data.
      *
      * @param string $raw_data Raw data to explode.
+     * @param string $error Optional. Filled with the reason of the rejection, when the result is false.
      * @return array|boolean Exploded data array if all is ok, false otherwise.
      * @since 3.3.0
      */
-    public function explode_data($raw_data) {
+    public function explode_data($raw_data, &$error = null) {
+        $expected = 18;
         try {
+            $error = FileClient::diagnose_raw($raw_data);
+            if ($error !== '') {
+                return false;
+            }
+            $error = FileClient::diagnose_separator($raw_data, ',');
+            if ($error !== '') {
+                return false;
+            }
             $weather = explode(',', $raw_data);
-            if (count($weather) != 18) {
+            if (count($weather) != $expected) {
+                /* translators: 1: the number of fields expected, 2: the number of fields found. */
+                $error = sprintf(__('Wrong number of fields: exactly %1$d fields separated by a comma are expected, %2$d found.', 'live-weather-station'), $expected, count($weather));
                 return false;
             }
         }
-        catch(\Exception $ex)
+        catch (\Throwable $ex)
         {
+            $error = __('Unexpected error while reading the file.', 'live-weather-station');
             return false;
         }
+        $error = '';
         return $weather;
     }
 
@@ -294,12 +325,13 @@ trait StationClient {
         $result = '';
         $raw_data = $this->get_data($connection_type, $resource);
         if (strpos($raw_data, 'Err #') !== false) {
-            $result = $raw_data;
+            $result = live_weather_station_clean_text($raw_data, 200);
         }
         else {
-            $weather = $this->explode_data($raw_data);
+            $error = '';
+            $weather = $this->explode_data(str_replace(array("\n\r", "\n", "\r"), '', $raw_data), $error);
             if (!is_array($weather)) {
-                $result = __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station');
+                $result = ($error !== '' ? $error : __('Unable to read this file. This may mean that the file is inaccessible, unreadable, contains corrupted data, or is not in the correct format.', 'live-weather-station'));
             }
         }
         return $result;
@@ -321,9 +353,9 @@ trait StationClient {
             $result = $collector->getRawStationData($resource);
             Logger::notice($this->facility, $this->service, $device_id, $device_name, null, null, 0, 'Data retrieved.');
         }
-        catch(\Exception $ex)
+        catch (\Throwable $ex)
         {
-            $msg = $ex->getMessage();
+            $msg = substr(sanitize_text_field($ex->getMessage()), 0, 200);
             if ($msg == '') {
                 $msg = 'Unknown error';
             }
@@ -366,8 +398,8 @@ trait StationClient {
                 $raw_data = $this->get_data($station['connection_type'], $station['service_id'], $station['station_id'], $station['station_name']);
                 $this->format_and_store($raw_data, $station);
             }
-            catch (\Exception $ex) {
-                Logger::error($this->facility, $this->service, $station['station_id'], $station['station_name'], null, null, $ex->getCode(), 'Error while collecting weather from Stickertags file data: ' . $ex->getMessage());
+            catch (\Throwable $ex) {
+                Logger::error($this->facility, $this->service, $station['station_id'], $station['station_name'], null, null, $ex->getCode(), 'Error while collecting weather from Stickertags file data: ' . substr(sanitize_text_field($ex->getMessage()), 0, 500));
                 continue;
             }
         }
@@ -387,14 +419,14 @@ trait StationClient {
             $this->get_and_store_data();
             $err = 'computing weather';
             $weather = new Weather_Index_Computer();
-            $weather->compute(LWS_TXT_SID);
+            $weather->compute(LIVE_WEATHER_STATION_TXT_SID);
             $err = 'computing ephemeris';
             $ephemeris = new Ephemeris_Computer();
-            $ephemeris->compute(LWS_TXT_SID);
+            $ephemeris->compute(LIVE_WEATHER_STATION_TXT_SID);
             Logger::info($system, $this->service, null, null, null, null, 0, 'Job done: collecting from Realtime file and computing weather and ephemeris data.');
         }
-        catch (\Exception $ex) {
-            Logger::critical($system, $this->service, null, null, null, null, $ex->getCode(), 'Error while ' . $err . ' data: ' . $ex->getMessage());
+        catch (\Throwable $ex) {
+            Logger::critical($system, $this->service, null, null, null, null, $ex->getCode(), 'Error while ' . $err . ' data: ' . substr(sanitize_text_field($ex->getMessage()), 0, 500));
         }
         $this->synchronize_modules_count();
         Watchdog::stop_chrono($cron_id);

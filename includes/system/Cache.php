@@ -2,6 +2,7 @@
 
 namespace WeatherStation\System\Cache;
 use WeatherStation\System\Logs\Logger;
+use WeatherStation\System\SQL\Guard;
 use WeatherStation\DB\Storage;
 use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\Environment\Manager as Env;
@@ -10,7 +11,7 @@ use WeatherStation\System\Environment\Manager as Env;
  * The class to manage backend and frontend cache.
  *
  * @package Includes\System
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
@@ -23,6 +24,8 @@ class Cache {
     private $facility = 'Cache Manager';
     private static $chrono = array();
     private static $stats = array();
+    private static $budget_pending = array();
+    private static $query_group = 'live_weather_station_query';
     public static $backend_expiry = 900;   // 15 minutes
     public static $frontend_expiry = 119;  // 2 minutes - 1 second
     public static $widget_expiry = 119;    // 2 minutes - 1 second
@@ -73,45 +76,34 @@ class Cache {
      */
     private static function _flush($pref='lws_', $expired=true) {
     	$cron_id = Watchdog::init_chrono(Watchdog::$cache_flush_name);
-        if (LWS_FILE_CACHE) {
-            $expiry = 0;
-            if (strpos($pref, self::$widget) !== false) {
-                $expiry = self::$widget_expiry;
+        global $wpdb;
+        $result = 0;
+        if (wp_using_ext_object_cache()) {
+            // With an external object cache the transients are not in the options table: nothing can be listed there. The
+            // expired ones are evicted by the cache itself; a full purge empties the group of the transients when the cache
+            // can do it.
+            if (!$expired && function_exists('wp_cache_supports') && wp_cache_supports('flush_group') && function_exists('wp_cache_flush_group')) {
+                wp_cache_flush_group('transient');
             }
-            if (strpos($pref, self::$dgraph) !== false) {
-                $expiry = self::$dgraph_expiry;
-            }
-            if (strpos($pref, self::$ygraph) !== false) {
-                $expiry = self::$ygraph_expiry;
-            }
-            if (strpos($pref, self::$cgraph) !== false) {
-                $expiry = self::$cgraph_expiry;
-            }
-            if (strpos($pref, self::$frontend) !== false) {
-                $expiry = self::$frontend_expiry;
-            }
-            if (strpos($pref, self::$backend) !== false) {
-                $expiry = self::$backend_expiry;
-            }
-            if (strpos($pref, self::$i18n) !== false) {
-                $expiry = self::$i18n_expiry;
-            }
-            $result = lws_meta_flcache($pref, $expiry);
+            Watchdog::stop_chrono($cron_id);
+            return 0;
+        }
+        if ($expired) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WordPress options table: expired transients of this plugin are purged live (a cached list would defeat the purge); the LIKE pattern and the timestamp go through $wpdb->prepare()
+            $delete = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value < %d;", $wpdb->esc_like('_transient_timeout_' . $pref) . '%', time()));
         }
         else {
-            global $wpdb;
-            $result = 0;
-            if ($expired) {
-                $delete = $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout_" . $pref . "%' AND option_value < ".time().";");
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WordPress options table: expired transients of this plugin are purged live (a cached list would defeat the purge); the LIKE pattern and the timestamp go through $wpdb->prepare()
+            $delete = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s;", $wpdb->esc_like('_transient_timeout_' . $pref) . '%'));
+        }
+        foreach($delete as $transient) {
+            $key = str_replace('_transient_timeout_', '', $transient);
+            if (delete_transient($key)) {
+                $result += 1;
             }
             else {
-                $delete = $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '_transient_timeout_" . $pref . "%';");
-            }
-            foreach($delete as $transient) {
-                $key = str_replace('_transient_timeout_', '', $transient);
-                /*if (delete_transient($key)) {
-                    $result += 1;
-                }*/
+                // The value is already gone: do not leave its timeout row behind.
+                delete_option($transient);
             }
         }
         Watchdog::stop_chrono($cron_id);
@@ -192,12 +184,12 @@ class Cache {
      */
     public static function get_backend($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$backend.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_backend_cache')) {
             return false;
         }
         else {
-            if ($r = lws_meta_uncache(self::$backend.'_'.$cache_id, self::$backend_expiry)) {
+            self::_init_chrono(self::$backend.'_'.$cache_id);
+            if ($r = live_weather_station_meta_uncache(self::$backend.'_'.$cache_id, self::$backend_expiry)) {
                 self::_stop_chrono(self::$backend.'_'.$cache_id);
             }
             return $r;
@@ -222,7 +214,7 @@ class Cache {
             return false;
         }
         else {
-            $r = lws_meta_cache(self::$backend.'_'.$cache_id, $value, self::$backend_expiry);
+            $r = live_weather_station_meta_cache(self::$backend.'_'.$cache_id, $value, self::$backend_expiry);
             self::_stop_chrono(self::$backend.'_'.$cache_id, false);
             return $r;
         }
@@ -242,7 +234,7 @@ class Cache {
             return false;
         }
         else {
-            return lws_meta_rmcache(self::$backend.'_'.$cache_id);
+            return live_weather_station_meta_rmcache(self::$backend.'_'.$cache_id);
         }
     }
 
@@ -283,15 +275,98 @@ class Cache {
      */
     public static function get_frontend($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$frontend.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_frontend_cache')) {
             return false;
         }
         else {
-            if ($r = lws_meta_uncache(self::$frontend.'_'.$cache_id, self::$frontend_expiry)) {
+            self::_init_chrono(self::$frontend.'_'.$cache_id);
+            if ($r = live_weather_station_meta_uncache(self::$frontend.'_'.$cache_id, self::$frontend_expiry)) {
                 self::_stop_chrono(self::$frontend.'_'.$cache_id);
             }
             return $r;
+        }
+    }
+
+    /**
+     * Check that a write to the public caches (frontend, graph, widget) stays bounded.
+     *
+     * The name must fit in a transient name (172 characters), and the number of entries written per hour is capped
+     * (same mechanism as the budget of the lttextual cache in DataOutput). The cap is far above what a site needs
+     * (entries are shared between visitors and live 2 minutes); when it is reached, the value is just not cached.
+     *
+     * @param string $name The full name of the cache item.
+     * @param string $bucket The name of the counter.
+     * @param integer $max Optional. The maximum number of writes per hour (default: the option, 6000; 0 removes the limit).
+     * @return boolean True if the item can be written.
+     * @since 4.0.0
+     */
+    private static function public_write_allowed($name, $bucket, $max=null) {
+        if (strlen($name) > 150) {
+            return false;
+        }
+        if ($max === null) {
+            $max = (int)apply_filters('live_weather_station_cache_budget', (int)get_option('live_weather_station_cache_budget', 6000), $bucket);
+        }
+        if ($max <= 0) {
+            return true;
+        }
+        if (wp_using_ext_object_cache()) {
+            // Atomic counter in the object cache: no write in the database at all.
+            wp_cache_add($bucket, 0, 'live_weather_station', HOUR_IN_SECONDS);
+            $count = wp_cache_incr($bucket, 1, 'live_weather_station');
+            return ($count === false) || ((int)$count <= $max);
+        }
+        // Without an object cache each bookkeeping write is a database write: the items of one request are counted in
+        // memory and written once, every 20 items and at the end of the request (the cap is soft, a few more items than
+        // the cap can pass).
+        $state = get_transient($bucket);
+        $now = time();
+        if (!is_array($state) || !isset($state['start'], $state['count']) || ($now - (int)$state['start']) >= HOUR_IN_SECONDS) {
+            $state = array('start' => $now, 'count' => 0);
+        }
+        $pending = isset(self::$budget_pending[$bucket]) ? self::$budget_pending[$bucket] : 0;
+        if ((int)$state['count'] + $pending >= $max) {
+            return false;
+        }
+        if (empty(self::$budget_pending)) {
+            register_shutdown_function(array(__CLASS__, 'flush_write_budgets'));
+        }
+        self::$budget_pending[$bucket] = $pending + 1;
+        if (self::$budget_pending[$bucket] >= 20) {
+            self::flush_write_budget($bucket);
+        }
+        return true;
+    }
+
+    /**
+     * Adds the items counted in memory to the stored counter of one bucket.
+     *
+     * @param string $bucket The name of the counter.
+     * @since 4.0.0
+     */
+    private static function flush_write_budget($bucket) {
+        $pending = isset(self::$budget_pending[$bucket]) ? (int)self::$budget_pending[$bucket] : 0;
+        if ($pending <= 0) {
+            return;
+        }
+        $state = get_transient($bucket);
+        $now = time();
+        if (!is_array($state) || !isset($state['start'], $state['count']) || ($now - (int)$state['start']) >= HOUR_IN_SECONDS) {
+            $state = array('start' => $now, 'count' => 0);
+        }
+        $state['count'] = (int)$state['count'] + $pending;
+        self::$budget_pending[$bucket] = 0;
+        set_transient($bucket, $state, HOUR_IN_SECONDS - min(HOUR_IN_SECONDS - 1, max(0, $now - (int)$state['start'])));
+    }
+
+    /**
+     * Adds the items counted in memory to the stored counters, at the end of the request.
+     *
+     * @since 4.0.0
+     */
+    public static function flush_write_budgets() {
+        foreach (array_keys(self::$budget_pending) as $bucket) {
+            self::flush_write_budget($bucket);
         }
     }
 
@@ -313,7 +388,10 @@ class Cache {
             return false;
         }
         else {
-            $r = lws_meta_cache(self::$frontend.'_'.$cache_id, $value, self::$frontend_expiry);
+            if (!self::public_write_allowed(self::$frontend.'_'.$cache_id, 'lws_frontend_cache_budget')) {
+                return false;
+            }
+            $r = live_weather_station_meta_cache(self::$frontend.'_'.$cache_id, $value, self::$frontend_expiry);
             self::_stop_chrono(self::$frontend.'_'.$cache_id, false);
             return $r;
         }
@@ -333,7 +411,7 @@ class Cache {
             return false;
         }
         else {
-            return lws_meta_rmcache(self::$frontend.'_'.$cache_id);
+            return live_weather_station_meta_rmcache(self::$frontend.'_'.$cache_id);
         }
     }
 
@@ -347,6 +425,45 @@ class Cache {
      */
     public static function flush_frontend($expired=true) {
         return self::_flush(self::$frontend, $expired);
+    }
+
+    /**
+     * Asks the page caches of the site to empty themselves, so that a page cached while a station was public
+     * no longer shows it. Only the caches present on the site are called; others can hook the action.
+     *
+     * @return array The names of the page caches which were asked.
+     * @since 4.0.0
+     */
+    public static function purge_page_caches() {
+        $asked = array();
+        if (function_exists('wp_cache_clear_cache')) {
+            wp_cache_clear_cache();
+            $asked[] = 'WP Super Cache';
+        }
+        if (function_exists('rocket_clean_domain')) {
+            rocket_clean_domain();
+            $asked[] = 'WP Rocket';
+        }
+        if (function_exists('w3tc_flush_all')) {
+            w3tc_flush_all();
+            $asked[] = 'W3 Total Cache';
+        }
+        if (function_exists('wpfc_clear_all_cache')) {
+            wpfc_clear_all_cache(true);
+            $asked[] = 'WP Fastest Cache';
+        }
+        if (function_exists('sg_cachepress_purge_cache')) {
+            sg_cachepress_purge_cache();
+            $asked[] = 'SiteGround Optimizer';
+        }
+        // Caches which listen to an action: calling it does nothing when they are absent.
+        do_action('litespeed_purge_all');
+        do_action('cache_enabler_clear_complete_cache');
+        do_action('breeze_clear_all_cache');
+        do_action('wphb_clear_page_cache');
+        do_action('rt_nginx_helper_purge_all');
+        do_action('live_weather_station_purge_page_cache');
+        return $asked;
     }
 
     /**
@@ -378,12 +495,12 @@ class Cache {
             $expiry = self::$dgraph_expiry;
             $cache = (bool)get_option('live_weather_station_dgraph_cache');
         }
-        self::_init_chrono($id);
         if (!$cache) {
             return false;
         }
         else {
-            if ($r = lws_meta_uncache($id, $expiry)) {
+            self::_init_chrono($id);
+            if ($r = live_weather_station_meta_uncache($id, $expiry)) {
                 self::_stop_chrono($id);
             }
             return $r;
@@ -424,7 +541,10 @@ class Cache {
             return false;
         }
         else {
-            $r = lws_meta_cache($id, $value, $expiry);
+            if (!self::public_write_allowed($id, 'lws_graph_cache_budget')) {
+                return false;
+            }
+            $r = live_weather_station_meta_cache($id, $value, $expiry);
             self::_stop_chrono($id, false);
             return $r;
         }
@@ -441,7 +561,11 @@ class Cache {
      */
     public static function invalidate_graph($cache_id, $mode='daily') {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        if ($mode == 'yearly') {
+        if ($mode == 'climat') {
+            $id = self::$cgraph.'_'.$cache_id;
+            $cache = (bool)get_option('live_weather_station_cgraph_cache');
+        }
+        elseif ($mode == 'yearly') {
             $id = self::$ygraph.'_'.$cache_id;
             $cache = (bool)get_option('live_weather_station_ygraph_cache');
         }
@@ -453,7 +577,7 @@ class Cache {
             return false;
         }
         else {
-            return lws_meta_rmcache($id);
+            return live_weather_station_meta_rmcache($id);
         }
     }
 
@@ -482,12 +606,12 @@ class Cache {
      */
     public static function get_widget($cache_id) {
         $cache_id = Env::get_cache_prefix() . $cache_id;
-        self::_init_chrono(self::$widget.'_'.$cache_id);
         if (!(bool)get_option('live_weather_station_widget_cache')) {
             return false;
         }
         else {
-            if ($r = lws_meta_uncache(self::$widget.'_'.$cache_id, self::$widget_expiry)) {
+            self::_init_chrono(self::$widget.'_'.$cache_id);
+            if ($r = live_weather_station_meta_uncache(self::$widget.'_'.$cache_id, self::$widget_expiry)) {
                 self::_stop_chrono(self::$widget.'_'.$cache_id);
             }
             return $r;
@@ -512,7 +636,10 @@ class Cache {
             return false;
         }
         else {
-            $r = lws_meta_cache(self::$widget.'_'.$cache_id, $value, self::$widget_expiry);
+            if (!self::public_write_allowed(self::$widget.'_'.$cache_id, 'lws_widget_cache_budget')) {
+                return false;
+            }
+            $r = live_weather_station_meta_cache(self::$widget.'_'.$cache_id, $value, self::$widget_expiry);
             self::_stop_chrono(self::$widget.'_'.$cache_id, false);
             return $r;
         }
@@ -532,7 +659,7 @@ class Cache {
             return false;
         }
         else {
-            return lws_meta_rmcache(self::$widget.'_'.$cache_id);
+            return live_weather_station_meta_rmcache(self::$widget.'_'.$cache_id);
         }
     }
 
@@ -561,7 +688,7 @@ class Cache {
      */
     public static function get_i18n($cache_id) {
         self::_init_chrono(self::$i18n.'_'.$cache_id);
-        if ($r = lws_meta_uncache(self::$i18n.'_'.$cache_id, self::$i18n_expiry)) {
+        if ($r = live_weather_station_meta_uncache(self::$i18n.'_'.$cache_id, self::$i18n_expiry)) {
             self::_stop_chrono(self::$i18n.'_'.$cache_id);
         }
         return $r;
@@ -580,7 +707,7 @@ class Cache {
      *
      */
     public static function set_i18n($cache_id, $value) {
-        $r = lws_meta_cache(self::$i18n.'_'.$cache_id, $value, self::$i18n_expiry);
+        $r = live_weather_station_meta_cache(self::$i18n.'_'.$cache_id, $value, self::$i18n_expiry);
         self::_stop_chrono(self::$i18n.'_'.$cache_id, false);
         return $r;
     }
@@ -594,7 +721,7 @@ class Cache {
      *
      */
     public static function invalidate_i18n($cache_id) {
-        return lws_meta_rmcache(self::$i18n.'_'.$cache_id);
+        return live_weather_station_meta_rmcache(self::$i18n.'_'.$cache_id);
     }
 
     /**
@@ -626,7 +753,7 @@ class Cache {
             return false;
         }
         else {
-            return wp_cache_get($cache_id);
+            return wp_cache_get(self::query_key($cache_id), self::$query_group);
         }
     }
 
@@ -652,7 +779,7 @@ class Cache {
             return false;
         }
         else {
-            return wp_cache_set($cache_id, $value, '', $expiry);
+            return wp_cache_set(self::query_key($cache_id), $value, self::$query_group, $expiry);
         }
     }
 
@@ -670,7 +797,7 @@ class Cache {
             return false;
         }
         else {
-            return wp_cache_delete($cache_id);
+            return wp_cache_delete(self::query_key($cache_id), self::$query_group);
         }
     }
 
@@ -682,13 +809,39 @@ class Cache {
      *
      */
     public static function flush_query() {
-    	return true;
         if (!(bool)get_option('live_weather_station_query_cache')) {
             return false;
         }
-        else {
-            return wp_cache_flush();
+        // Only the items of the plugin are concerned (the whole object cache of the site is not emptied, which is
+        // costly and hits every other plugin): the keys carry a version, a new version makes the old items unreachable
+        // (they expire by themselves).
+        return wp_cache_set('version', self::new_query_version(), self::$query_group);
+    }
+
+    /**
+     * Get a new version tag for the query cache.
+     *
+     * @return string The tag.
+     * @since 4.0.0
+     */
+    private static function new_query_version() {
+        return str_replace('.', '', (string)microtime(true)) . wp_rand(10, 99);
+    }
+
+    /**
+     * Get the key of a query cache item, which carries the current version of the cache.
+     *
+     * @param string $cache_id The cached element slug (with its prefix).
+     * @return string The key.
+     * @since 4.0.0
+     */
+    private static function query_key($cache_id) {
+        $version = wp_cache_get('version', self::$query_group);
+        if ($version === false) {
+            $version = self::new_query_version();
+            wp_cache_set('version', $version, self::$query_group);
         }
+        return $version . '_' . $cache_id;
     }
 
     /**
@@ -748,19 +901,28 @@ class Cache {
      * @since 3.1.0
      */
     public static function write_stats(){
-        $now = date('Y-m-d H') . ':00:00';
+        $now = gmdate('Y-m-d H') . ':00:00';
         global $wpdb;
         $err_bup = $wpdb->show_errors(false);
         $fields = array ('hit_count', 'hit_time', 'miss_count', 'miss_time');
         $field_insert = array('timestamp');
-        $value_insert = array("'".$now."'");
+        $value_insert = array('%s');
         $value_update = array();
+        $args_insert = array($now);
+        $args_update = array();
         foreach (self::$stats as $key => $values) {
             foreach ($fields as $field) {
                 if (self::$stats[$key][$field] >0) {
-                    $field_insert[] = $key.'_'.$field;
-                    $value_insert[] = self::$stats[$key][$field];
-                    $value_update[] = $key.'_'.$field . '=' . $key.'_'.$field . '+' . self::$stats[$key][$field];
+                    $column = Guard::ident($key.'_'.$field);
+                    if ($column === null) {
+                        continue;
+                    }
+                    $type = (substr($field, -5) === '_time') ? '%f' : '%d';
+                    $field_insert[] = $column;
+                    $value_insert[] = $type;
+                    $args_insert[] = self::$stats[$key][$field];
+                    $value_update[] = $column . '=' . $column . '+' . $type;
+                    $args_update[] = self::$stats[$key][$field];
                 }
             }
         }
@@ -769,7 +931,8 @@ class Cache {
             $sql .= "(" . implode(',', $field_insert) . ") ";
             $sql .= "VALUES (" . implode(',', $value_insert) . ") ";
             $sql .= "ON DUPLICATE KEY UPDATE " . implode(',', $value_update) . ";";
-            $wpdb->query($sql);
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_performance_cache: column names are checked by Guard::ident(), values are bound through the %d/%f placeholders of $wpdb->prepare(); write path, cannot be cached
+            $wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update)));
         }
         $wpdb->show_errors($err_bup);
     }
@@ -781,9 +944,10 @@ class Cache {
      */
     public static function rotate() {
         global $wpdb;
-        $now = date('Y-m-d H:i:s', time() - MONTH_IN_SECONDS);
+        $now = gmdate('Y-m-d H:i:s', time() - MONTH_IN_SECONDS);
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_performance_cache_table() . " WHERE ";
-        $sql .= "timestamp<'" . $now . "';";
-        $wpdb->query($sql);
+        $sql .= "timestamp<%s;";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_performance_cache: table name from self::live_weather_station_performance_cache_table(), the date is bound by $wpdb->prepare(); write path, cannot be cached
+        $wpdb->query($wpdb->prepare($sql, $now));
     }
 }

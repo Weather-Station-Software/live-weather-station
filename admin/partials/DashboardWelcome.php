@@ -1,7 +1,7 @@
 <?php
 /**
  * @package Admin\Partials
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
@@ -9,61 +9,70 @@
 use WeatherStation\UI\SVG\Handling as SVG;
 use WeatherStation\System\Help\InlineHelp as Help;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
 $welcome_checked = get_user_meta(get_current_user_id(), 'show_lws_welcome_panel', true);
-$welcome = true;
-
+$lws_services = \WeatherStation\UI\Dashboard\Handling::get_connected_services();
+$lws_stations = \WeatherStation\UI\Dashboard\Handling::get_stations_count();
+$lws_steps = array(
+    array(
+        'done' => count($lws_services) > 0,
+        'title' => __('Connect a service', 'live-weather-station'),
+        'text' => count($lws_services) > 0
+            ? sprintf(/* translators: %s: number of connected services */ _n('%s service connected.', '%s services connected.', count($lws_services), 'live-weather-station'), number_format_i18n(count($lws_services)))
+            : __('Netatmo, Ambient, OpenWeatherMap…', 'live-weather-station'),
+        'url' => live_weather_station_get_admin_page_url('lws-settings', null, 'services'),
+        'action' => count($lws_services) > 0 ? __('Manage services', 'live-weather-station') : __('Connect a service', 'live-weather-station'),
+    ),
+    array(
+        'done' => $lws_stations > 0,
+        'title' => __('Add a station', 'live-weather-station'),
+        'text' => $lws_stations > 0
+            ? sprintf(/* translators: %s: number of weather stations */ _n('%s station.', '%s stations.', $lws_stations, 'live-weather-station'), number_format_i18n($lws_stations))
+            : __('Your own station, or one created from a location.', 'live-weather-station'),
+        'url' => live_weather_station_get_admin_page_url('lws-stations'),
+        'action' => $lws_stations > 0 ? __('Manage stations', 'live-weather-station') : __('Add a station', 'live-weather-station'),
+    ),
+    array(
+        'done' => \WeatherStation\UI\Dashboard\Handling::is_data_shown(),
+        'title' => __('Show it on your site', 'live-weather-station'),
+        'text' => __('Use a widget or a shortcode.', 'live-weather-station'),
+        'url' => Help::url(19),
+        'action' => __('See how', 'live-weather-station'),
+    ),
+);
+$lws_next = null;
+foreach ($lws_steps as $lws_index => $lws_step) {
+    if (!$lws_step['done']) {
+        $lws_next = $lws_index;
+        break;
+    }
+}
 ?>
-
-<div id="welcome-panel" class="welcome-panel<?php echo ($welcome_checked ? '' : ' hidden'); ?>" style="padding: 0px">
-    <?php wp_nonce_field( 'lws-welcome-panel-nonce', 'lwswelcomepanelnonce', false ); ?>
-    <a class="welcome-panel-close" href="#" aria-label="<?php esc_attr_e('Dismiss this welcome panel', 'live-weather-station'); ?>"><?php _e('Dismiss', 'live-weather-station'); ?></a>
-    <div class="welcome-panel-content" style="margin: 0px; padding: 0px; max-width: none;">
-        <h2 style="padding: 23px 23px 0;"><?php echo sprintf(__('Welcome to %s!', 'live-weather-station'), LWS_FULL_NAME); ?></h2>
-        <p style="padding: 0 23px 0;" class="about-description"><?php _e( 'We\'ve assembled some links to get you started:', 'live-weather-station'); ?></p>
-        <div class="welcome-panel-column-container" style="overflow: hidden;">
-            <div class="welcome-panel-column" style="padding-left: 23px;margin-right: -23px;">
-                <div class="lws-brandicon" >
-                    <img style="width:80px;" src="<?php echo set_url_scheme(SVG::get_base64_lws_icon()); ?>" />
-
-                </div>
-                <h3><?php _e('Connect!', 'live-weather-station'); ?></h3>
-                <a class="button button-primary button-hero" href="<?php echo LWS_ADMIN_PHP_URL; ?>?page=lws-settings&tab=services"><?php _e('Services Settings', 'live-weather-station'); ?></a>
-                <br/>&nbsp;<br/>&nbsp;<br/>
-            </div>
-            <div class="welcome-panel-column" style="padding-left: 23px;margin-right: -50px;">
-                <h3><?php _e('Next steps', 'live-weather-station'); ?></h3>
-                <ul>
-                    <li><i class="<?php echo LWS_FAS;?> fa-lg fa-fw fa-plus" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="#" class="add-trigger"><?php echo __('Add a new station', 'live-weather-station');?></a></li>
-                    <li><i class="<?php echo LWS_FAS;?> fa-lg fa-fw fa-list-ul" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo lws_get_admin_page_url('lws-stations'); ?>"><?php echo __('Manage stations', 'live-weather-station');?></a></li>
-                </ul>
-            </div>
-            <div class="welcome-panel-column welcome-panel-last" style="padding-left: 23px;margin-right: -23px;">
-                <h3><?php _e('Go Further', 'live-weather-station'); ?></h3>
-                <ul>
-                    <ul>
-                        <li><i class="<?php echo LWS_FAS;?> fa-lg fa-fw fa-cogs" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo lws_get_admin_page_url('lws-settings'); ?>"><?php echo __('Adjust settings', 'live-weather-station');?></a></li>
-                        <li><i class="<?php echo LWS_FAR;?> fa-lg fa-fw fa-<?php echo LWS_FA5?'newspaper':'newspaper-o';?>" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<a href="<?php echo lws_get_admin_page_url('lws-events'); ?>"><?php echo __('Browse events log', 'live-weather-station');?></a></li>
-                        <li><i class="<?php echo LWS_FAS;?> fa-lg fa-fw fa-graduation-cap" style="color:#888;" aria-hidden="true"></i>&nbsp;&nbsp;<?php echo Help::get(14, '%s', __('Learn more about getting started', 'live-weather-station'));?></li>
-                    </ul>
-                </ul>
-            </div>
-            <div class="welcome-panel-column" style="width:100%;">
-                <div class="add-text" style="display:none;">
-                <div id="wpcom-stats-meta-box-container" class="metabox-holder">
-                    <div class="postbox-container" style="width:100%;">
-                        <?php include(LWS_ADMIN_DIR.'partials/ChooseStationType.php'); ?>
-                    </div>
-                </div>
-            </div>
-            </div>
-            <script type="text/javascript">
-                jQuery(document).ready(function($) {
-                    $(".add-trigger").click(function() {
-                        $(".add-text").slideToggle(400);
-                    });
-                });
-            </script>
+<div id="welcome-panel" class="welcome-panel lws-welcome<?php echo ($welcome_checked ? '' : ' hidden'); ?>">
+    <?php wp_nonce_field('lws-welcome-panel-nonce', 'lwswelcomepanelnonce', false); ?>
+    <a class="welcome-panel-close" href="#" aria-label="<?php esc_attr_e('Dismiss this welcome panel', 'live-weather-station'); ?>"><?php esc_html_e('Dismiss', 'live-weather-station'); ?></a>
+    <div class="lws-welcome-head">
+        <img alt="" class="lws-welcome-logo" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_lws_icon())); ?>" />
+        <div>
+            <h2><?php echo esc_html(sprintf(/* translators: %s: name of the plugin */ __('Welcome to %s!', 'live-weather-station'), LIVE_WEATHER_STATION_FULL_NAME)); ?></h2>
+            <p><?php esc_html_e('Three steps to show your weather data on your site.', 'live-weather-station'); ?></p>
         </div>
     </div>
+    <ol class="lws-welcome-steps">
+        <?php foreach ($lws_steps as $lws_index => $lws_step) { ?>
+            <li<?php echo ($lws_step['done'] ? ' class="lws-done"' : ''); ?>>
+                <span class="lws-welcome-mark" aria-hidden="true"><?php echo ($lws_step['done'] ? '&#10003;' : esc_html((string)($lws_index + 1))); ?></span>
+                <span class="lws-welcome-text">
+                    <strong><?php echo esc_html($lws_step['title']); ?></strong>
+                    <?php if ($lws_step['done']) { ?><span class="screen-reader-text"><?php esc_html_e('(done)', 'live-weather-station'); ?></span><?php } ?>
+                    <span class="lws-welcome-desc"><?php echo esc_html($lws_step['text']); ?></span>
+                </span>
+                <a class="button<?php echo ($lws_next === $lws_index ? ' button-primary' : ''); ?>" href="<?php echo esc_url($lws_step['url']); ?>"><?php echo esc_html($lws_step['action']); ?></a>
+            </li>
+        <?php } ?>
+    </ol>
+    <p class="lws-welcome-foot"><?php esc_html_e('Need help?', 'live-weather-station'); ?> <a href="<?php echo esc_url(Help::url(14)); ?>"><?php esc_html_e('Getting started guide', 'live-weather-station'); ?></a> · <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events')); ?>"><?php esc_html_e('Events log', 'live-weather-station'); ?></a></p>
 </div>
-

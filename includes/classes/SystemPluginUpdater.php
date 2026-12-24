@@ -3,7 +3,6 @@
 namespace WeatherStation\System\Plugin;
 
 use WeatherStation\System\Logs\Logger;
-use WeatherStation\System\Quota\Quota;
 use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\URL\Handling as Url;
 use WeatherStation\DB\Storage as Storage;
@@ -18,7 +17,7 @@ use WeatherStation\System\Help\InlineHelp;
  * This class defines all code necessary to run during the plugin's update.
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.0.0
  */
@@ -33,39 +32,37 @@ class Updater {
      * Updates the plugin.
      *
      * Creates table if needed and updates existing ones. Activates post update too.
+     * The oldest version migrated is 3.8.0: a site older than that has to go through a 3.8.x release first.
      *
      * @param string $oldversion Version id before migration.
-     * @param boolean $overwrite Don't migrate but overwrite.
+     * @return boolean True if the migration ran, false if another one is already running (nothing was done).
      * @since 2.0.0
      */
-    public static function update($oldversion, $overwrite) {
+    public static function update($oldversion) {
         if (get_transient(self::$transient_name)) {
-            return;
+            return false;
         }
         set_transient(self::$transient_name, 1, self::$transient_expiry);
-        if ($overwrite) {
-            Logger::emergency('Updater',null,null,null,null,null,null,'Unable to update this old version of ' . LWS_PLUGIN_NAME . '... Full reinstallation will be necessary.');
-            Logger::notice('Updater',null,null,null,null,null,null,'Starting ' . LWS_PLUGIN_NAME . ' installation.');
-            Watchdog::stop();
-            self::drop_tables(false);
-            self::create_tables();
-            Logger::notice('Updater',null,null,null,null,null,null,'Starting ' . LWS_PLUGIN_NAME . '.');
-            Logger::notice('Updater',null,null,null,null,null,null, LWS_PLUGIN_NAME . ' successfully installed.');
-        }
-        else {
-            Logger::notice('Updater',null,null,null,null,null,null,'Starting ' . LWS_PLUGIN_NAME . ' update.', $oldversion);
+        try {
+            if (version_compare((string)$oldversion, '3.8.0', '<')) {
+                Logger::warning('Updater',null,null,null,null,null,null,'Updating from a version older than 3.8.0 is not supported. Update to a 3.8.x version first, then to this one.', $oldversion);
+            }
+            Logger::notice('Updater',null,null,null,null,null,null,'Starting ' . LIVE_WEATHER_STATION_PLUGIN_NAME . ' update.', $oldversion);
             Watchdog::stop();
             self::create_tables();
             self::update_tables($oldversion);
-            Logger::notice('Updater',null,null,null,null,null,null,'Restarting ' . LWS_PLUGIN_NAME . '.', $oldversion);
-            Logger::notice('Updater',null,null,null,null,null,null, LWS_PLUGIN_NAME . ' successfully updated from version ' . $oldversion . ' to version ' . LWS_VERSION . '.');
+            self::migrate_options($oldversion);
+            Logger::notice('Updater',null,null,null,null,null,null,'Restarting ' . LIVE_WEATHER_STATION_PLUGIN_NAME . '.', $oldversion);
+            Logger::notice('Updater',null,null,null,null,null,null, LIVE_WEATHER_STATION_PLUGIN_NAME . ' successfully updated from version ' . $oldversion . ' to version ' . LIVE_WEATHER_STATION_VERSION . '.');
+            update_option('live_weather_station_last_update', time());
+            Cache::reset();
+            self::_clean_usermeta('lws-analytics');
+            Logger::notice('Updater', null, null, null, null, null, 0, 'Analytics view has been reset to defaults.');
+            Watchdog::start();
         }
-        update_option('live_weather_station_last_update', time());
-        Cache::reset();
-        self::_clean_usermeta('lws-analytics');
-        Logger::notice('Updater', null, null, null, null, null, 0, 'Analytics view has been reset to defaults.');
-        Watchdog::start();
-        delete_transient(self::$transient_name);
+        finally {
+            delete_transient(self::$transient_name);
+        }
         if (Manager::is_updated($oldversion)) {
             update_option('live_weather_station_show_update', 1);
             if (defined('DISABLE_NAG_NOTICES')) {
@@ -73,7 +70,46 @@ class Updater {
                     update_option('live_weather_station_show_update', 0);
                 }
             }
-            Notifier::info(sprintf(__('%s has been updated.', 'live-weather-station'), LWS_PLUGIN_NAME), InlineHelp::whats_new_url(), sprintf(__('Your site now uses version %s.', 'live-weather-station'), LWS_VERSION));
+            Notifier::info(sprintf(/* translators: %s: plugin name */ __('%s has been updated.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), InlineHelp::whats_new_url(), sprintf(/* translators: %s: plugin version number */ __('Your site now uses version %s.', 'live-weather-station'), LIVE_WEATHER_STATION_VERSION));
+        }
+        return true;
+    }
+
+    /**
+     * Migrates the options removed or replaced by a new version.
+     *
+     * @param string $oldversion Version id before migration.
+     * @since 4.0.0
+     */
+    private static function migrate_options($oldversion) {
+        // Every step below is idempotent, so it also cleans the sites coming from a 4.0.0 pre-release.
+        // The public CDN option (jsDelivr) and the hoster lookup (ip-api.com) were removed.
+        delete_option('live_weather_station_use_cdn');
+        delete_option('live_weather_station_hoster_lookup');
+        // The plugin statistics (setting, daily job and cached WordPress.org data) only fed the plugin website (#209).
+        delete_option('live_weather_station_plugin_stat');
+        delete_option('live_weather_station_misc_stat');
+        delete_option('live_weather_station_translation_stat');
+        // The plugin no longer forces its own automatic update: the sites that relied on it (the default) are added to the
+        // list of WordPress itself, where the setting is visible and can be changed on the Plugins screen.
+        // On a multisite network the list is shared: the preference of one site must not apply to all the others, so it is only
+        // migrated when the network has no list yet.
+        if (get_option('live_weather_station_auto_update')) {
+            $basename = plugin_basename(LIVE_WEATHER_STATION_PLUGIN_DIR . 'live-weather-station.php');
+            $list = get_site_option('auto_update_plugins', false);
+            if (!is_multisite() || $list === false) {
+                $enabled = (array)$list;
+                if (!in_array($basename, $enabled, true)) {
+                    $enabled[] = $basename;
+                    update_site_option('auto_update_plugins', $enabled);
+                }
+            }
+        }
+        delete_option('live_weather_station_auto_update');
+        // The feeds had no request limit by default before 4.0.0 (0): a site coming from 3.x gets the new default.
+        // A 4.0.0 pre-release is not concerned, its value was chosen with the new default in place.
+        if (version_compare((string)$oldversion, '4.0.0-dev', '<') && (int)get_option('live_weather_station_rate_limit_feed', 0) === 0) {
+            update_option('live_weather_station_rate_limit_feed', 60);
         }
     }
 }

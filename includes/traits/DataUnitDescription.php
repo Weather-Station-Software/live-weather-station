@@ -6,7 +6,7 @@ namespace WeatherStation\Data\Unit;
  * Units descriptions functionalities for Weather Station plugin.
  *
  * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
@@ -1307,6 +1307,21 @@ trait Description {
         $result = array();
         $result[] = array(0, __( 'Towards... (points to the degree)' , 'live-weather-station'));
         $result[] = array(1, __( 'From... (points directly away from the degree)' , 'live-weather-station'));
+        return $result;
+    }
+
+    /**
+     * Get the fonts available for LCD displays (DSEG, SIL Open Font License 1.1).
+     *
+     * @return array An array containing the available LCD fonts.
+     * @since 4.0.0
+     */
+    protected function get_lcd_fonts_array() {
+        $result = array();
+        $result[] = array(0, 'DSEG7 Classic');
+        $result[] = array(1, 'DSEG7 Classic Bold');
+        $result[] = array(2, 'DSEG7 Classic Mini');
+        $result[] = array(3, 'DSEG7 Modern');
         return $result;
     }
 

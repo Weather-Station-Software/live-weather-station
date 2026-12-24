@@ -1,0 +1,2737 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Admin\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Admin\:\:get_cscheme\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Undefined variable\: \$station$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Function live_weather_station_esc_html_e__\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: functions.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Dashboard\\Handling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/DashboardHelper.php
+
+		-
+			message: '#^Method WeatherStation\\DB\\Stats\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/DatabaseStats.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Generic\\Plugin\\Ephemeris\\Computer\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/EphemerisComputer.php
+
+		-
+			message: '#^Method WeatherStation\\Data\\History\\Builder\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/HistoryBuilder.php
+
+		-
+			message: '#^Method WeatherStation\\Data\\History\\Cleaner\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/HistoryCleaner.php
+
+		-
+			message: '#^Method WeatherStation\\System\\I18N\\Handling\:\:download_mo_file\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/I18nHelper.php
+
+		-
+			message: '#^Call to static method get_default_primary_column_name\(\) on an unknown class WeatherStation\\UI\\ListTable\\Live_Weather_Station_List_Table\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTable.php
+
+		-
+			message: '#^Found usage of constant DOING_AJAX\. Use wp_doing_ajax\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 1
+			path: includes/classes/ListTable.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\ListTable\\Base\:\:__isset\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ListTable.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableFile.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableFile.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableFile.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableFile.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\ListTable\\File\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ListTableFile.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\ListTable\\Log\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Static call to instance method WeatherStation\\UI\\ListTable\\Log\:\:get_station\(\)\.$#'
+			identifier: method.staticCall
+			count: 1
+			path: includes/classes/ListTableLog.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableMaps.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableMaps.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableMaps.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableMaps.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\ListTable\\Maps\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ListTableMaps.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableStations.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableStations.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ListTableStations.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ListTableStations.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\ListTable\\Stations\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ListTableStations.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: includes/classes/ListTableTasks.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\BaseHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\BaseHandling\:\:color\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\Handling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapMapboxHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapMapboxHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapMapboxHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapMapboxHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\MapboxHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapMapboxHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapMaptilerHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapMaptilerHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapMaptilerHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapMaptilerHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\MaptilerHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapMaptilerHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapOpenweathermapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapOpenweathermapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapOpenweathermapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapOpenweathermapHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\OpenweathermapHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapOpenweathermapHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapStamenHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapStamenHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapStamenHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapStamenHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\StamenHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapStamenHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapThunderforestHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapThunderforestHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapThunderforestHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapThunderforestHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\ThunderforestHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapThunderforestHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapWindyHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapWindyHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/MapWindyHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/MapWindyHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\WindyHandling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapWindyHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/Module.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/Module.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/Module.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/Module.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Maintainer\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/Module.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatLines.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatLines.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatLines.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatLines.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Climat\\Lines\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleClimatLines.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatRadial.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Climat\\Radial\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleClimatRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleClimatTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleClimatTextual.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Climat\\Textual\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleClimatTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentGauge.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentGauge.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentGauge.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentGauge.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Gauge\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentGauge.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentIcon.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentIcon.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentIcon.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentIcon.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Icon\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentIcon.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentLcd.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentLcd.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentLcd.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentLcd.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Lcd\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentLcd.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentMeter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentMeter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentMeter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentMeter.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Meter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentMeter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentSnapshot.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentSnapshot.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentSnapshot.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentSnapshot.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Snapshot\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentSnapshot.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleCurrentTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleCurrentTextual.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Current\\Textual\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleCurrentTextual.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleYearlyRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleYearlyRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleYearlyRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleYearlyRadial.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Yearly\\Radial\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleYearlyRadial.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleYearlyTimelapse.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleYearlyTimelapse.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/ModuleYearlyTimelapse.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/ModuleYearlyTimelapse.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Module\\Yearly\\Timelapse\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/ModuleYearlyTimelapse.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/PageStandaloneStickertagsGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/PageStandaloneStickertagsGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/PageStandaloneStickertagsGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/PageStandaloneStickertagsGenerator.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Page\\Standalone\\Stickertags\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/PageStandaloneStickertagsGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/PageStandaloneYowindowGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/PageStandaloneYowindowGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/PageStandaloneYowindowGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/PageStandaloneYowindowGenerator.php
+
+		-
+			message: '#^Method WeatherStation\\Engine\\Page\\Standalone\\Yowindow\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/PageStandaloneYowindowGenerator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/SettingsHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/SettingsHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/SettingsHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/SettingsHelper.php
+
+		-
+			message: '#^Method WeatherStation\\Utilities\\Settings\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SettingsHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/StationHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/StationHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/StationHelper.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/StationHelper.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Station\\Handling\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/StationHelper.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Device\\Manager\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SystemDeviceManager.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Plugin\\Activator\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/SystemPluginActivator.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Activator\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginActivator.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Activator\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginActivator.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Activator\:\:get_cscheme\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SystemPluginActivator.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Plugin\\Core\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Core\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Core\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Core\:\:get_cscheme\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SystemPluginCore.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Plugin\\Deactivator\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/SystemPluginDeactivator.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Deactivator\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginDeactivator.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Deactivator\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginDeactivator.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Deactivator\:\:get_cscheme\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SystemPluginDeactivator.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Plugin\\Uninstaller\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/SystemPluginUninstaller.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Uninstaller\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginUninstaller.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Uninstaller\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginUninstaller.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Uninstaller\:\:get_cscheme\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/SystemPluginUninstaller.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Plugin\\Updater\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/classes/SystemPluginUpdater.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Updater\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginUpdater.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Plugin\\Updater\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/classes/SystemPluginUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\OpenWeatherMap\\Plugin\\BaseCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherBaseOpenWeatherMapCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Generic\\Plugin\\Weather\\Current\\Pusher\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Generic\\Plugin\\Weather\\Current\\Pusher\:\:push_data\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Ambient\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Ambient\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentAmbientStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Ambient\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAmbientStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\BloomSky\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\BloomSky\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentBloomSkyStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\BloomSky\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentBloomSkyStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Clientraw\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Clientraw\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentClientrawStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Clientraw\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentClientrawStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\Collector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\HCCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoHCCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\HCInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoHCInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\HCUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoHCUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\Initiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Netatmo\\Plugin\\Updater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentNetatmoUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\OpenWeatherMap\\Plugin\\CurrentCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\OpenWeatherMap\\Plugin\\CurrentInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentOpenWeatherMapUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\OpenWeatherMap\\Plugin\\CurrentUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentOpenWeatherMapUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Pioupiou\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentPioupiouStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Pioupiou\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentPioupiouStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Pioupiou\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentPioupiouStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Realtime\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Realtime\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentRealtimeStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Realtime\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentRealtimeStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Stickertags\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Stickertags\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentStickertagsStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Stickertags\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentStickertagsStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherFlow\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherFlow\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherFlowStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherFlow\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherFlowStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherLink\\Plugin\\StationCollector\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationInitiator.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherLink\\Plugin\\StationInitiator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationInitiator.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationUpdater.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WeatherCurrentWeatherLinkStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\WeatherLink\\Plugin\\StationUpdater\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentWeatherLinkStationUpdater.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Generic\\Plugin\\Weather\\Index\\Computer\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherIndexComputer.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: includes/classes/WidgetBase.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Ephemeris\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Ephemeris\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetEphemeris.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Fire\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Fire\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetFire.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Indoor\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Indoor\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetIndoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Outdoor\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Outdoor\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetOutdoor.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Psychrometry\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Psychrometry\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetPsychrometry.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Solar\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Solar\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetSolar.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Thunderstorm\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Widget\\Thunderstorm\:\:form\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Result of method WP_Widget\<array\<string, mixed\>\>\:\:__construct\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\IdentifierLowercaser\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/IdentifierLowercaser.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\LineExporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/LineExporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\LineImporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/LineImporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\LineNdjsonExporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/LineNdjsonExporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\LineNdjsonImporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/LineNdjsonImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/LineXsvExporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/LineXsvExporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/LineXsvExporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/LineXsvExporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\LineXsvExporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/LineXsvExporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Cannot unset property WeatherStation\\Process\\NetatmoImporter\:\:\$netatmo_measurements because it might have hooks in a subclass\.$#'
+			identifier: unset.possiblyHookedProperty
+			count: 6
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\NetatmoImporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/NetatmoImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/PioupiouImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/PioupiouImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/PioupiouImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/PioupiouImporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\PioupiouImporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/PioupiouImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/PressureExpander.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/PressureExpander.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/process/PressureExpander.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/PressureExpander.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\PressureExpander\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/PressureExpander.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\Process\\Process\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/process/Process.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\Process\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/process/Process.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\Process\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/process/Process.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: includes/process/Process.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\SunshineAggregator\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/SunshineAggregator.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\Process\\WeatherFlowImporter\:\:\$available_types\.$#'
+			identifier: property.notFound
+			count: 7
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\Process\\WeatherFlowImporter\:\:\$netatmo_measurements\.$#'
+			identifier: property.notFound
+			count: 7
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 4
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 4
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:get_measures\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:get_oldest_measure\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:has_computer\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\WeatherFlowImporter\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\WeatherFlowWindFixer\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/WeatherFlowWindFixer.php
+
+		-
+			message: '#^Method WeatherStation\\Process\\WindExpander\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/process/WindExpander.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: includes/system/BackgroundProcessManager.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Background\\ProcessManager\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/system/BackgroundProcessManager.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Cache\\Cache\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/Cache.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Cache\\Cache\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Cache.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Cache\\Cache\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Cache.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Data\\Data\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/Data.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Data\\Data\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Data.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Data\\Data\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Data.php
+
+		-
+			message: '#^Call to static method Instance\(\) on an unknown class Weglot\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/system/Environment.php
+
+		-
+			message: '#^Function bbl_get_current_content_lang_code not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/system/Environment.php
+
+		-
+			message: '#^Function pll_current_language not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/system/Environment.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Help\\InlineHelp\:\:\$dynamic_icons\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_all_formatted_measurements\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_angle_full_text\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_angle_text\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_available_operations\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_date_from_mysql_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_date_from_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_period_values\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_time_diff_from_mysql_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_time_diff_from_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_time_from_mysql_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:get_time_from_utc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:output_coordinate\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:output_iconic_value\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:output_unit\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Help\\InlineHelp\:\:output_value\(\)\.$#'
+			identifier: method.notFound
+			count: 17
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Help\\InlineHelp\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/system/InlineHelp.php
+
+		-
+			message: '#^Found usage of constant DOING_CRON\. Use wp_doing_cron\(\) instead\.$#'
+			identifier: phpstanWP.wpConstant.fetch
+			count: 1
+			path: includes/system/Logger.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Logs\\Logger\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/system/Logger.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Notifications\\Notifier\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/system/Notifier.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Analytics\\Performance\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/Performance.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Analytics\\Performance\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Performance.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Analytics\\Performance\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Performance.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: includes/system/Performance.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Quota\\Quota\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/Quota.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Quota\\Quota\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Quota.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Quota\\Quota\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Quota.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\System\\Schedules\\Watchdog\:\:\$min_max_trend\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/system/Watchdog.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Schedules\\Watchdog\:\:get_station\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Watchdog.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\System\\Schedules\\Watchdog\:\:get_station_information_by_station_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/system/Watchdog.php
+
+		-
+			message: '#^Class WeatherStation\\SDK\\MetOffice\\Plugin\\Pusher does not have a constructor and must be instantiated without any parameters\.$#'
+			identifier: new.noConstructor
+			count: 1
+			path: includes/system/Watchdog.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_0 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/SystemPluginFrontend.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_1 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/SystemPluginFrontend.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_2 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 1
+			path: public/SystemPluginFrontend.php
+
+		-
+			message: '#^Access to constant RADIO_THRESHOLD_3 on an unknown class WeatherStation\\SDK\\Netatmo\\Common\\NARadioRssiTreshold\.$#'
+			identifier: class.notFound
+			count: 2
+			path: public/SystemPluginFrontend.php
+
+		-
+			message: '#^Method WeatherStation\\System\\Plugin\\Frontend\:\:clear_all_stations_by_type\(\) should return array but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: public/SystemPluginFrontend.php

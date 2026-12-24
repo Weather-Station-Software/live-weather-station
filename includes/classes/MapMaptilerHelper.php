@@ -5,12 +5,13 @@ namespace WeatherStation\UI\Map;
 use WeatherStation\Data\Output;
 use WeatherStation\System\Quota\Quota;
 use WeatherStation\Data\Arrays\Generator;
+use WeatherStation\System\Output\Guard;
 
 /**
  * This class builds elements of the map view for Maptiler maps.
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.8.0
  */
@@ -55,14 +56,16 @@ class MaptilerHandling extends BaseHandling {
         $result = array();
         $result['controls'] = $this->map_params['specific']['controls'];
         $result['options'] = $this->map_params['specific']['options'];
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Only called by MapBaseHelper::save_map(), itself called by MapHelper::edit_map() after wp_verify_nonce() and the capability check.
         if (array_key_exists('controls-zoom', $_POST)) {
             $result['controls']['zoom'] = ($_POST['controls-zoom'] == 'on');
         }
         if (array_key_exists('options-overlay', $_POST)) {
-            if (in_array($_POST['options-overlay'], array('styles:basic', 'styles:bright', 'styles:darkmatter', 'styles:hybrid', 'styles:positron', 'styles:streets', 'styles:topo', 'styles:voyager', 'data:hillshades', 'data:terrain-rgb'))) {
-                $result['options']['overlay'] = $_POST['options-overlay'];
+            if (is_string($_POST['options-overlay']) && in_array(sanitize_text_field(wp_unslash($_POST['options-overlay'])), array('styles:basic', 'styles:bright', 'styles:darkmatter', 'styles:hybrid', 'styles:positron', 'styles:streets', 'styles:topo', 'styles:voyager', 'data:hillshades', 'data:terrain-rgb'), true)) {
+                $result['options']['overlay'] = sanitize_text_field(wp_unslash($_POST['options-overlay']));
             }
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         return $result;
     }
 
@@ -74,6 +77,9 @@ class MaptilerHandling extends BaseHandling {
      */
     protected function specific_resources(){
         $result = '';
+        if ((string)get_option('live_weather_station_maptiler_apikey') === '') {
+            $result .= $this->key_fallback_notice('MapTiler');
+        }
         return $result;
     }
 
@@ -109,37 +115,42 @@ class MaptilerHandling extends BaseHandling {
      * @since 3.8.0
      */
     protected function specific_script(){
-        $style = explode(':', $this->map_params['specific']['options']['overlay']);
-        $ext = 'png';
-        if (count($style) === 2) {
-            if ($style[1] == 'hybrid') {
-                $ext = 'jpg';
-            }
-            if ($style[0] == 'styles') {
-                $style[0] = 'maps';
-            }
-            if ($style[0] == 'data') {
-                $style[0] = 'tiles';
-            }
-            $result = '';
-            $result .= "var layer = new L.tileLayer('https://api.maptiler.com/" . $style[0] . "/" . $style[1] . "/{z}/{x}/{y}." . $ext . "?key={accessToken}', {" . PHP_EOL;
+        if ((string)get_option('live_weather_station_maptiler_apikey') === '') {
+            $result = $this->osm_fallback_layer_script();
         }
         else {
-            $result = '';
-            $result .= "var layer = new L.tileLayer('https://api.maptiler.com/styles/hybrid/{z}/{x}/{y}.jpg?key={accessToken}', {" . PHP_EOL;
-        }
+            $style = explode(':', $this->map_params['specific']['options']['overlay']);
+            $ext = 'png';
+            if (count($style) === 2) {
+                if ($style[1] == 'hybrid') {
+                    $ext = 'jpg';
+                }
+                if ($style[0] == 'styles') {
+                    $style[0] = 'maps';
+                }
+                if ($style[0] == 'data') {
+                    $style[0] = 'tiles';
+                }
+                $result = '';
+                $result .= "var layer = new L.tileLayer(" . Guard::js('https://api.maptiler.com/' . rawurlencode($style[0]) . '/' . rawurlencode($style[1]) . '/{z}/{x}/{y}.' . $ext . '?key={accessToken}') . ", {" . PHP_EOL;
+            }
+            else {
+                $result = '';
+                $result .= "var layer = new L.tileLayer('https://api.maptiler.com/styles/hybrid/{z}/{x}/{y}.jpg?key={accessToken}', {" . PHP_EOL;
+            }
 
-        $result .= '  attribution: "Maps &copy; <a href=\"https://www.maptiler.com/\">Maptiler</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
-        $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
-        $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
-        $result .= '  accessToken: "' . get_option('live_weather_station_maptiler_apikey') . '"' . PHP_EOL;
-        $result .= '});' . PHP_EOL;
+            $result .= '  attribution: "Maps &copy; <a href=\"https://www.maptiler.com/\">Maptiler</a>. Data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",' . PHP_EOL;
+            $result .= '  maxZoom: ' . $this->maxzoom . ',' . PHP_EOL;
+            $result .= '  minZoom: ' . $this->minzoom . ',' . PHP_EOL;
+            $result .= '  accessToken: ' . Guard::js(get_option('live_weather_station_maptiler_apikey')) . PHP_EOL;
+            $result .= '});' . PHP_EOL;
+        }
         $result .= "var map = new L.Map('maptiler-" . $this->uniq . "', {" . PHP_EOL;
-        $result .= "  center: new L.LatLng(" . $this->map_params['common']['loc_latitude'] . ", " . $this->map_params['common']['loc_longitude'] . ")," . PHP_EOL;
+        $result .= "  center: new L.LatLng(" . (float)$this->map_params['common']['loc_latitude'] . ", " . (float)$this->map_params['common']['loc_longitude'] . ")," . PHP_EOL;
         if (!$this->map_params['specific']['controls']['zoom']) {
             $result .= "  scrollWheelZoom: false," . PHP_EOL;
         }
-        $result .= "  zoom: " . $this->map_params['common']['loc_zoom'] . PHP_EOL;
+        $result .= "  zoom: " . (int)$this->map_params['common']['loc_zoom'] . PHP_EOL;
         $result .= "});" . PHP_EOL;
         $result .= "map.attributionControl.setPrefix('');" . PHP_EOL;
         $result .= "map.addLayer(layer);" . PHP_EOL;

@@ -10,7 +10,7 @@ use WeatherStation\System\Logs\Logger;
  * Class to push data to Weather Underground.
  *
  * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.6.0
  */
@@ -34,45 +34,43 @@ class Pusher extends Abstract_Pusher {
      * @since 3.0.0
      */
     protected function process_data($data) {
+        // Only the parameters of the PWS upload protocol (https://support.weather.com/s/article/PWS-Upload-Protocol),
+        // and only for the measurements which really exist: a missing value is not sent, never replaced by 0.
         $result = array();
-        if (array_key_exists('pressure', $data)) {
-            $result['barom'] = $this->get_pressure($data['pressure'], 0);
+        $has = static function ($key) use ($data) {
+            return (array_key_exists($key, $data) && $data[$key] !== null && $data[$key] !== '' && is_numeric($data[$key]));
+        };
+        if ($has('pressure')) {
             $result['baromin'] = $this->get_pressure($data['pressure'], 1);
         }
-        else {
-            $result['barom'] = 0;
-        }
-        if (array_key_exists('temperature', $data)) {
+        if ($has('temperature')) {
             $result['tempf'] = $this->get_temperature($data['temperature'], 1);
         }
-        if (array_key_exists('humidity', $data)) {
+        if ($has('humidity')) {
             $result['humidity'] = $this->get_humidity($data['humidity']);
         }
-        if (array_key_exists('rain_hour_aggregated', $data)) {
+        if ($has('rain_hour_aggregated')) {
             $result['rainin'] = $this->get_rain($data['rain_hour_aggregated'], 2);
         }
-        if (array_key_exists('rain_day_aggregated', $data)) {
+        if ($has('rain_day_aggregated')) {
             $result['dailyrainin'] = $this->get_rain($data['rain_day_aggregated'], 2);
         }
-        if (array_key_exists('windangle', $data)) {
+        if ($has('windangle')) {
             $result['winddir'] = $this->get_wind_angle($data['windangle']);
         }
-        if (array_key_exists('windstrength', $data)) {
+        if ($has('windstrength')) {
             $result['windspeedmph'] = $this->get_wind_speed($data['windstrength'], 6);
         }
-        if (array_key_exists('gustangle', $data)) {
+        if ($has('gustangle')) {
             $result['windgustdir'] = $this->get_wind_angle($data['gustangle']);
         }
-        if (array_key_exists('guststrength', $data)) {
+        if ($has('guststrength')) {
             $result['windgustmph'] = $this->get_wind_speed($data['guststrength'], 6);
         }
-        if (array_key_exists('dew_point', $data)) {
+        if ($has('dew_point')) {
             $result['dewptf'] = $this->get_temperature($data['dew_point'], 1);
         }
-        $result['dateutc'] = date('Y-m-d H:i:s', time()-60);
-        /*if (array_key_exists('timestamp', $data)) {
-            $result['dateutc'] = $data['timestamp'];
-        }*/
+        $result['dateutc'] = gmdate('Y-m-d H:i:s', time()-60);
         return $result;
     }
 
@@ -87,8 +85,8 @@ class Pusher extends Abstract_Pusher {
     protected function complete_pushed_data($device, $station) {
         $result = $device;
         $result['ID'] = $station['wug_user'];
-        $result['PASSWORD'] = ($station['wug_password']);
-        $result['softwaretype'] = (LWS_PLUGIN_SIGNATURE);
+        $result['PASSWORD'] = $station['wug_password'];
+        $result['softwaretype'] = LIVE_WEATHER_STATION_PLUGIN_SIGNATURE;
         $result['action'] = 'updateraw';
         return $result;
     }
@@ -136,7 +134,8 @@ class Pusher extends Abstract_Pusher {
     protected function process_result($content, $station) {
         $body = $content['body'];
         if (strpos(strtolower($body), 'success') === false) {
-            throw new \Exception($body);
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is stripped of tags by wp_strip_all_tags() and is only logged, never printed as HTML.
+            throw new \Exception(substr(wp_strip_all_tags($body), 0, 255));
         }
     }
 

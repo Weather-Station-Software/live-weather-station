@@ -59,8 +59,8 @@ var lws_lcd = (function() {
     var size                    = param.size || 'small';
     var animated                = param.animated === undefined ? true : param.animated;
     var duration                = clamp(0, 10, param.duration) || 0.4;
-    var cycleSpeed              = param.cycleSpeed || 2000;
-    var refreshSpeed            = param.refreshSpeed || 120000;
+    var cycleSpeed              = Math.max(1000, Number(param.cycleSpeed) || 2000);
+    var refreshSpeed            = Math.max(10000, Number(param.refreshSpeed) || 120000);
     var autoRefresh             = param.autoRefresh === undefined ? true : param.autoRefresh;
     var qDevice                 = param.qDevice || '';
     var qModule                 = param.qModule || '*';
@@ -70,14 +70,15 @@ var lws_lcd = (function() {
     var foregroundColor = 'rgb(53, 42, 52)';
     var backgroundColor = 'rgba(53, 42, 52, 0.1)';
 
-    var LCD_FONT_NAME = 'digital-7mono';
-    var lcdFontHeight = Math.floor(0.5833333333 * height);
+    // The face is declared by the plugin (font chosen in Settings > Display).
+    var LCD_FONT_NAME = 'lws-lcd';
+    var lcdFontHeight = Math.floor(0.46 * height);
     var lcdFont       = lcdFontHeight + 'px ' + LCD_FONT_NAME;
 
     var STD_FONT_NAME = 'Arial, sans-serif';
     var lcdUnitFont   = (0.26 * height) + 'px ' + LCD_FONT_NAME;
     var lcdTitleFont  = (0.16 * height) + 'px ' + STD_FONT_NAME;
-    var lcdSmallFont  = (0.1666666667 * height) + 'px ' + LCD_FONT_NAME;
+    var lcdSmallFont  = (0.13 * height) + 'px ' + LCD_FONT_NAME;
 
     var aspectRatio   = height / width;
 
@@ -98,7 +99,7 @@ var lws_lcd = (function() {
     var textBuffer    = doc.createElement('canvas');
     var iconsBuffer   = doc.createElement('canvas');
 
-    var postAction = "lws_query_lcd_datas";
+    var postAction = "lws_query_lcd_measurements";
     var odatas;
     var cycleCounter = 0;
     var maxCycleCounter = -1;
@@ -107,6 +108,8 @@ var lws_lcd = (function() {
     var alarmInterval;
     var cycleInterval;
     var refreshInterval;
+    var currentRequest = null;
+    var currentTween = null;
 
 
       // ******************** private methods ************************************
@@ -406,7 +409,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(153, 229, 255)';
         backgroundColor = 'rgba(153,229,255, 0.1)';
       } else if (design === 'flat-turqoise') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 31, 188, 156)');
         main.addColorStop(0.005, 'rgb( 31, 188, 156)');
         main.addColorStop(0.5, 'rgb( 31, 188, 156)');
@@ -415,7 +417,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-green-sea') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 26, 188, 156)');
         main.addColorStop(0.005, 'rgb( 26, 188, 156)');
         main.addColorStop(0.5, 'rgb( 26, 188, 156)');
@@ -424,7 +425,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-emerland') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 46, 204, 113)');
         main.addColorStop(0.005, 'rgb( 46, 204, 113)');
         main.addColorStop(0.5, 'rgb( 46, 204, 113)');
@@ -433,7 +433,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-nephritis') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 39, 174,  96)');
         main.addColorStop(0.005, 'rgb( 39, 174,  96)');
         main.addColorStop(0.5, 'rgb( 39, 174,  96)');
@@ -442,7 +441,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-peter-river') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 52, 152, 219)');
         main.addColorStop(0.005, 'rgb( 52, 152, 219)');
         main.addColorStop(0.5, 'rgb( 52, 152, 219)');
@@ -451,7 +449,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-belize-hole') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 41, 128, 185)');
         main.addColorStop(0.005, 'rgb( 41, 128, 185)');
         main.addColorStop(0.5, 'rgb( 41, 128, 185)');
@@ -460,7 +457,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-amythyst') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(155,  89, 182)');
         main.addColorStop(0.005, 'rgb(155,  89, 182)');
         main.addColorStop(0.5, 'rgb(155,  89, 182)');
@@ -469,7 +465,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-wisteria') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(142,  68, 173)');
         main.addColorStop(0.005, 'rgb(142,  68, 173)');
         main.addColorStop(0.5, 'rgb(142,  68, 173)');
@@ -478,7 +473,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-sunflower') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(241, 196,  15)');
         main.addColorStop(0.005, 'rgb(241, 196,  15)');
         main.addColorStop(0.5, 'rgb(241, 196,  15)');
@@ -487,7 +481,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-orange') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(243, 156,  18)');
         main.addColorStop(0.005, 'rgb(243, 156,  18)');
         main.addColorStop(0.5, 'rgb(243, 156,  18)');
@@ -496,7 +489,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-carrot') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(230, 126,  34)');
         main.addColorStop(0.005, 'rgb(230, 126,  34)');
         main.addColorStop(0.5, 'rgb(230, 126,  34)');
@@ -505,7 +497,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-pumpkin') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(211,  84,   0)');
         main.addColorStop(0.005, 'rgb(211,  84,   0)');
         main.addColorStop(0.5, 'rgb(211,  84,   0)');
@@ -514,7 +505,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-alizarin') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(231,  76,  60)');
         main.addColorStop(0.005, 'rgb(231,  76,  60)');
         main.addColorStop(0.5, 'rgb(231,  76,  60)');
@@ -523,7 +513,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-pomegranate') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(192,  57,  43)');
         main.addColorStop(0.005, 'rgb(192,  57,  43)');
         main.addColorStop(0.5, 'rgb(192,  57,  43)');
@@ -532,7 +521,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-clouds') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(236, 240, 241)');
         main.addColorStop(0.005, 'rgb(236, 240, 241)');
         main.addColorStop(0.5, 'rgb(236, 240, 241)');
@@ -541,7 +529,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(  0,   0,   0)';
         backgroundColor = 'rgba(  0,   0,   0, 0.1)';
       } else if (design === 'flat-silver') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(189, 195, 199)');
         main.addColorStop(0.005, 'rgb(189, 195, 199)');
         main.addColorStop(0.5, 'rgb(189, 195, 199)');
@@ -550,7 +537,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(  0,   0,   0)';
         backgroundColor = 'rgba(  0,   0,   0, 0.1)';
       } else if (design === 'flat-concrete') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(149, 165, 166)');
         main.addColorStop(0.005, 'rgb(149, 165, 166)');
         main.addColorStop(0.5, 'rgb(149, 165, 166)');
@@ -559,7 +545,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(  0,   0,   0)';
         backgroundColor = 'rgba(  0,   0,   0, 0.1)';
       } else if (design === 'flat-asbestos') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb(127, 140, 141)');
         main.addColorStop(0.005, 'rgb(127, 140, 141)');
         main.addColorStop(0.5, 'rgb(127, 140, 141)');
@@ -568,7 +553,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-wet-asphalt') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 52,  73,  94)');
         main.addColorStop(0.005, 'rgb( 52,  73,  94)');
         main.addColorStop(0.5, 'rgb( 52,  73,  94)');
@@ -577,7 +561,6 @@ var lws_lcd = (function() {
         foregroundColor = 'rgb(255, 255, 255)';
         backgroundColor = 'rgba(255, 255, 255, 0.1)';
       } else if (design === 'flat-midnight-blue') {
-        frame = 'rgb(255, 255, 255)';
         main.addColorStop(0.0, 'rgb( 44,  62,  80)');
         main.addColorStop(0.005, 'rgb( 44,  62,  80)');
         main.addColorStop(0.5, 'rgb( 44,  62,  80)');
@@ -608,12 +591,12 @@ var lws_lcd = (function() {
 
       ctx.clearRect(0, 0, width, height);
 
-      lcdFontHeight = Math.floor(0.5833333333 * height);
+      lcdFontHeight = Math.floor(0.46 * height);
       lcdFont       = lcdFontHeight + 'px ' + LCD_FONT_NAME;
 
       lcdUnitFont  = Math.floor(0.26 * height) + 'px ' + LCD_FONT_NAME;
       lcdTitleFont = Math.floor(0.16 * height) + 'px ' + STD_FONT_NAME;
-      lcdSmallFont = Math.floor(0.1666666667 * height) + 'px ' + LCD_FONT_NAME;
+      lcdSmallFont = Math.floor(0.13 * height) + 'px ' + LCD_FONT_NAME;
 
       ctx.font = lcdUnitFont;
       var unitWidth = ctx.measureText('0000').width;
@@ -662,7 +645,7 @@ var lws_lcd = (function() {
       ctx.fillText('8888', width - unitWidth - 0.027 * width, 0.52 * height);
 
       ctx.font         = lcdSmallFont;
-      ctx.fillText(lowerCenterTextBackground, (lowerCenterTextBackgroundWidth - width) * 0.395, 0.92 * height);
+      ctx.fillText(lowerCenterTextBackground, 0.07 * width, 0.92 * height);
       ctx.fillText(backgroundValueText, 0.03 * width, 0.23 * height);
       ctx.fillText(backgroundValueText, width - 0.03 * width - 0.27 * backgroundValueWidth, 0.23 * height);
       ctx.fillText(lowerRightTextBackground, width - 0.03 * width - 0.275 * lowerRightTextBackgroundWidth, 0.67 * height);
@@ -689,14 +672,15 @@ var lws_lcd = (function() {
       //lowerCenterText
       if (formerValueVisible) { lowerCenterText = Number(formerValue).toFixed(decimals); }
       if (lowerCenterTextVisible) {
-        var text = lowerCenterText.substring(0,lowerCenterTextBackground.length);
+        var text = String(lowerCenterText).substring(0,lowerCenterTextBackground.length);
         var sl = lowerCenterTextBackground.length - ((lowerCenterTextBackground.length-text.length)/2)-(((lowerCenterTextBackground.length-text.length)%2));
+        // '!' is the blank glyph of DSEG, as wide as a digit (a space is narrower).
         while (text.length < sl) {
-          text = ' '+text;
+          text = '!'+text;
         }
         ctx.font         = lcdSmallFont;
         ctx.textBaseline = 'bottom';
-        ctx.fillText(text, (lowerCenterTextBackgroundWidth - width) * 0.395, 0.92 * height);
+        ctx.fillText(text, 0.07 * width, 0.92 * height);
       }
 
       //upperLeftText
@@ -705,7 +689,7 @@ var lws_lcd = (function() {
         ctx.textBaseline = 'bottom';
         upperLeftText = Number(minValue).toFixed(decimals);
         while (upperLeftText.length < backgroundValueText.length) {
-          upperLeftText = ' '+upperLeftText;
+          upperLeftText = '!'+upperLeftText;
         }
         ctx.fillText(upperLeftText, 0.03 * width, 0.23 * height);
       }
@@ -716,7 +700,7 @@ var lws_lcd = (function() {
         ctx.textBaseline = 'bottom';
         upperRightText = Number(maxValue).toFixed(decimals);
         while (upperRightText.length < backgroundValueText.length) {
-          upperRightText = ' '+upperRightText;
+          upperRightText = '!'+upperRightText;
         }
         ctx.fillText(upperRightText, width - 0.03 * width - 0.27 * backgroundValueWidth, 0.23 * height);
       }
@@ -734,6 +718,7 @@ var lws_lcd = (function() {
         ctx.textBaseline = 'bottom';
         ctx.fillText(lowerRightText, width - 0.03 * width - ctx.measureText(lowerRightText).width, 0.67 * height);
       }
+      ctx.restore();
     };
 
     var drawIcons = function() {
@@ -837,6 +822,7 @@ var lws_lcd = (function() {
           ctx.bezierCurveTo(0.7954545454545454 * width, 0.9166666666666666 * height, 0.7954545454545454 * width, 0.8333333333333334 * height, 0.7954545454545454 * width, 0.8333333333333334 * height);
           ctx.closePath();
           ctx.fill();
+          ctx.restore();
         } else if (battery === 'onethird') {
           // 30%
           ctx.beginPath();
@@ -1092,6 +1078,11 @@ var lws_lcd = (function() {
       ctx.stroke();
     }
 
+    // A canvas does not wait for web fonts: draw again once the LCD font is there.
+    if (doc.fonts && doc.fonts.load) {
+      doc.fonts.load('10px ' + LCD_FONT_NAME).then(function() { if (canvas.width) { onResize(); } }, function() {});
+    }
+
     function onResize() {
       if (scalable) {
         width  = doc.getElementById(parentId).parentElement.clientWidth;
@@ -1155,10 +1146,9 @@ var lws_lcd = (function() {
     }
 
     function _setBattery(nBattery) {
-      if (battery == 'empty') {
-        if ( batteryInterval != null ) {
-          clearInterval(batteryInterval);
-        }
+      if ( batteryInterval != null ) {
+        clearInterval(batteryInterval);
+        batteryInterval = null;
       }
       battery = nBattery;
       if (battery == 'empty') {
@@ -1169,10 +1159,9 @@ var lws_lcd = (function() {
     }
 
     function _setAlarmVisible(nAlarmVisible) {
-      if (alarmVisible) {
-        if ( alarmInterval != null ) {
-          clearInterval(alarmInterval);
-        }
+      if ( alarmInterval != null ) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
       }
       alarmVisible = nAlarmVisible;
       if (alarmVisible) {
@@ -1189,6 +1178,7 @@ var lws_lcd = (function() {
     }
 
     function _setCycleSpeed(nCycleSpeed) {
+      nCycleSpeed = Math.max(1000, Number(nCycleSpeed) || 2000);
       if (cycleSpeed != nCycleSpeed) {
         if ( cycleInterval != null ) {
           clearInterval(cycleInterval);
@@ -1217,7 +1207,7 @@ var lws_lcd = (function() {
           _setTrendVisible(odatas[cycleCounter]['show_trend']);
           _setAlarmVisible(odatas[cycleCounter]['show_alarm']);
           signalStrength = odatas[cycleCounter]['signal'];
-          decimals = odatas[cycleCounter]['decimals'];
+          decimals = clamp(0, 6, parseInt(odatas[cycleCounter]['decimals'], 10) || 0);
           batteryVisible = true;
           lowerCenterTextVisible = true;
           drawIcons();
@@ -1253,25 +1243,33 @@ var lws_lcd = (function() {
 
     function getDatas() {
       if (qDevice!='') {
+        // The periodic refresh is armed once, before the first request, so a failed first request does not stop it for good
+        if (autoRefresh && !refreshInterval) {
+          refreshInterval = setInterval(getDatas, refreshSpeed);
+        }
+        if (currentRequest !== null) {
+          currentRequest.abort();
+        }
         var http = new XMLHttpRequest();
+        currentRequest = http;
         var params = 'action=' + postAction;
-        params = params+'&device_id='+qDevice;
-        params = params+'&module_id='+qModule;
-        params = params+'&measure_type='+qMeasure;
+        params = params+'&device_id='+encodeURIComponent(qDevice);
+        params = params+'&module_id='+encodeURIComponent(qModule);
+        params = params+'&measure_type='+encodeURIComponent(qMeasure);
         http.open('POST', postUrl, true);
         http.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
         http.onreadystatechange = function () {
           if (http.readyState == 4 && http.status == 200) {
-            odatas = JSON.parse(http.responseText);
+            try {
+              odatas = JSON.parse(http.responseText);
+            }
+            catch (e) {
+              // Malformed response: keep the current display
+              return;
+            }
             if ( typeof odatas != 'undefined' && odatas instanceof Array ) {
               maxCycleCounter = odatas.length-1;
               refreshDatas();
-              if (autoRefresh) {
-                if ( refreshInterval != null ) {
-                  clearInterval(refreshInterval);
-                }
-                refreshInterval = setInterval(getDatas, refreshSpeed);
-              }
             }
             else {
               maxCycleCounter = -1;
@@ -1313,7 +1311,7 @@ var lws_lcd = (function() {
 
     this.getLowerRightText = function() { return lowerRightText; };
     this.setLowerRightText = function(nLowerRightText) {
-      lowerRightText = text;
+      lowerRightText = nLowerRightText;
       drawText();
       repaint();
     };
@@ -1353,7 +1351,11 @@ var lws_lcd = (function() {
       formerValue = value;
       value = parseFloat(nValue);
       if (animated) {
+        if (currentTween !== null) {
+          currentTween.stop();
+        }
         var tween = new Tween(new Object(), '', Tween.regularEaseInOut, formerValue, value, duration);
+        currentTween = tween;
         tween.onMotionChanged = function(event) {
           value = event.target._pos;
           drawText();
@@ -1582,255 +1584,6 @@ var lws_lcd = (function() {
     return this;
   };
 
-  // Tools
-  var point = function(parameters) {
-    var param  = parameters || {};
-    this.start = param.x || 0;
-    this.stop  = param.y || 0;
-  };
-  point.prototype = {
-    getX       : function() { return this.x; },
-    setX       : function(x) { this.x = x; },
-    getY       : function() { return this.y; },
-    setY       : function(y) { this.y = y; },
-    distanceTo : function(point) {
-      return Math.sqrt(((this.x - point.getX()) * (this.x - point.getX())) + ((this.y - point.getY()) * (this.y - point.getY())));
-    }
-  };
-
-  var section = function(parameters) {
-    var param  = parameters || {};
-    this.start = param.start || 0;
-    this.stop  = param.stop || 0;
-    this.text  = param.text || '';
-    this.color = param.color || 'rgb(200, 100, 0)';
-    this.image = param.image || '';
-  };
-  section.prototype = {
-    getStart : function() {
-      return this.start;
-    },
-    setStart : function(start) {
-      this.start = start;
-    },
-    getStop  : function() {
-      return this.stop;
-    },
-    setStop  : function(stop) {
-      this.stop = stop;
-    },
-    getColor : function() {
-      return this.color;
-    },
-    setColor : function(color) {
-      this.color = color;
-    },
-    getImage : function() {
-      return this.image;
-    },
-    setImage : function(image) {
-      this.image = image;
-    },
-    contains : function(value) {
-      return (value >= this.start && value <= this.stop);
-    }
-  };
-
-  var marker = function(parameters) {
-    var param = parameters || {};
-    this.value = param.value || 0;
-    this.text = param.text || '';
-    this.color = param.color || 'rgb(255, 0, 0)';
-    this.exceeded = false;
-  };
-  marker.prototype = {
-    getValue: function() {
-      return this.value;
-    },
-    setValue: function(value) {
-      this.value = value;
-    },
-    getText: function() {
-      return this.text;
-    },
-    setText: function(text) {
-      this.text = text;
-    },
-    getColor: function() {
-      return this.color;
-    },
-    setColor: function(color) {
-      this.color = color;
-    }
-  };
-
-  var color = function(parameters) {
-    var param = parameters || {};
-    this.red = param.red || 0;
-    this.green = param.green || 0;
-    this.blue = param.blue || 0;
-    this.opacity = param.opacity || 1;
-  };
-  color.prototype = {
-    getRed: function() {
-      return this.red;
-    },
-    setRed: function(red) {
-      this.red = red;
-    },
-    getGreen: function() {
-      return this.green;
-    },
-    setGreen: function(green) {
-      this.green = green;
-    },
-    getBlue: function() {
-      return this.blue;
-    },
-    setBlue: function(blue) {
-      this.blue = blue;
-    },
-    getOpacity: function() {
-      return this.opacity;
-    },
-    setOpacity: function(opacity) {
-      this.opacity = opacity;
-    },
-    get: function() {
-      return this;
-    },
-    getRgb: function() {
-      return 'rgb(' + this.red + ',' + this.green + ',' + this.blue + ')'
-    },
-    getArgb: function() {
-      return 'argb(' + this.opacity + ',' + this.red + ',' + this.green + ',' + this.blue + ')'
-    }
-  };
-
-  var stop = function(parameters) {
-    var param = parameters || {};
-    this.offset = param.offset || 0;
-    this.color = param.color || new enzo.Color();
-  };
-  stop.prototype = {
-    getOffset: function() {
-      return this.offset;
-    },
-    setOffset: function(offset) {
-      this.offset = offset;
-    },
-    getColor: function() {
-      return this.color;
-    },
-    setColor: function(color) {
-      this.color = color;
-    }
-  };
-
-  var gradientLookup = function(stops) {
-    this.stops = stops;
-  };
-  gradientLookup.prototype = {
-    getColorAt: function(positionOfColor) {
-      var position = positionOfColor < 0 ? 0 : (positionOfColor > 1 ? 1 : positionOfColor);
-      var color;
-      if (this.stops.length === 1) {
-        if (this.stops[0].stop === undefined)
-          return new enzo.Color();
-        color = this.stops[0].stop.getColor().get();
-      } else {
-        var lowerBound = this.stops[0].stop;
-        var upperBound = this.stops[this.stops.length - 1].stop;
-        for (var i = 0; i < this.stops.length; i++) {
-          var offset = this.stops[i].stop.getOffset();
-          if (offset < position) {
-            lowerBound = this.stops[i].stop;
-          }
-          if (offset > position) {
-            upperBound = this.stops[i].stop;
-            break;
-          }
-        }
-        color = this.interpolateColor(lowerBound, upperBound, position);
-      }
-      return color;
-    },
-    interpolateColor: function(lowerBound, upperBound, position) {
-      var pos = (position - lowerBound.getOffset()) / (upperBound.getOffset() - lowerBound.getOffset());
-
-      var deltaRed = (upperBound.getColor().getRed() - lowerBound.getColor().getRed()) * 0.00392 * pos;
-      var deltaGreen = (upperBound.getColor().getGreen() - lowerBound.getColor().getGreen()) * 0.00392 * pos;
-      var deltaBlue = (upperBound.getColor().getBlue() - lowerBound.getColor().getBlue()) * 0.00392 * pos;
-      var deltaOpacity = (upperBound.getColor().getOpacity() - lowerBound.getColor().getOpacity()) * pos;
-
-      var red = parseInt((lowerBound.getColor().getRed() * 0.00392 + deltaRed) * 255);
-      var green = parseInt((lowerBound.getColor().getGreen() * 0.00392 + deltaGreen) * 255);
-      var blue = parseInt((lowerBound.getColor().getBlue() * 0.00392 + deltaBlue) * 255);
-      var opacity = lowerBound.getColor().getOpacity() + deltaOpacity;
-
-      red = red < 0 ? 0 : (red > 255 ? 255 : red);
-      green = green < 0 ? 0 : (green > 255 ? 255 : green);
-      blue = blue < 0 ? 0 : (blue > 255 ? 255 : blue);
-      opacity = opacity < 0 ? 0 : (opacity > 255 ? 255 : opacity);
-
-      return new enzo.Color({red: red, green: green, blue: blue, opacity: opacity});
-    }
-  };
-
-  function deriveColor(color, offset) {
-    if (offset < 0)
-      offset = 0;
-    if (offset > 100)
-      offset = 100;
-  }
-
-  function deriveColor(color, percent) {
-    var num;
-    if (color.indexOf('#') > -1) {
-      num = parseInt(color.slice(1), 16);
-    } else {
-      num = parseInt(color, 16);
-    }
-    var amt = Math.round(2.55 * percent);
-    var R = (num >> 16) + amt;
-    var G = (num >> 8 & 0x00FF) + amt;
-    var B = (num & 0x0000FF) + amt;
-
-    return '#' + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 + (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 + (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
-  }
-
-  function deriveHexColor(hex, percent) {
-    // validate hex string
-    hex = String(hex).replace(/[^0-9a-f]/gi, '');
-    if (hex.length < 6) {
-      hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-    }
-    percent = percent || 0;
-
-    // convert to decimal and change luminosity
-    var rgb = "#", c, i;
-    for (i = 0; i < 3; i++) {
-      c = parseInt(hex.substr(i * 2, 2), 16);
-      c = Math.round(Math.min(Math.max(0, c + (c * percent)), 255)).toString(16);
-      rgb += ("00" + c).substr(c.length);
-    }
-    return rgb;
-  }
-
-  function getSmoothingOffset(calculatedLineWidth) {
-    var translate = (size * 0.0055 % 2) / 2;
-    // To get crisp drawings do
-    // ctx.translate(translate, translate);
-    // before drawing lines
-    // and
-    // ctx.translate(-translate, -translate);
-    // when finished drawing
-    return translate;
-  }
-
-  Math.radians = function(degrees) { return degrees * Math.PI / 180; };
-  Math.degrees = function(radians) { return radians * 180 / Math.PI; };
-
   // Tweening functionality
   function Delegate() {}
   Delegate.create = function(o, f) {
@@ -1977,7 +1730,7 @@ var lws_lcd = (function() {
   };
 
   t.playing = function() {
-    return isPlaying();
+    return this.isPlaying;
   };
 
   t.continueTo = function(finish, duration) {
@@ -2030,120 +1783,11 @@ var lws_lcd = (function() {
   t.getTimer = function() {
     return new Date().getTime() - this._time;
   };
-  Tween.backEaseIn = function(t, b, c, d, a, p) {
-    if (s === undefined)
-      var s = 1.70158;
-    return c * (t /= d) * t * ((s + 1) * t - s) + b;
-  };
-  Tween.backEaseOut = function(t, b, c, d, a, p) {
-    if (s === undefined)
-      var s = 1.70158;
-    return c * ((t = t / d - 1) * t * ((s + 1) * t + s) + 1) + b;
-  };
-  Tween.backEaseInOut = function(t, b, c, d, a, p) {
-    if (s === undefined)
-      var s = 1.70158;
-    if ((t /= d / 2) < 1)
-      return c / 2 * (t * t * (((s *= (1.525)) + 1) * t - s)) + b;
-    return c / 2 * ((t -= 2) * t * (((s *= (1.525)) + 1) * t + s) + 2) + b;
-  };
-  Tween.elasticEaseIn = function(t, b, c, d, a, p) {
-    if (t === 0)
-      return b;
-    if ((t /= d) === 1)
-      return b + c;
-    if (!p)
-      p = d * .3;
-    if (!a || a < Math.abs(c)) {
-      a = c;
-      var s = p / 4;
-    } else
-      var s = p / (2 * Math.PI) * Math.asin(c / a);
-
-    return -(a * Math.pow(2, 10 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p)) + b;
-
-  };
-  Tween.elasticEaseOut = function(t, b, c, d, a, p) {
-    if (t === 0)
-      return b;
-    if ((t /= d) === 1)
-      return b + c;
-    if (!p)
-      p = d * .3;
-    if (!a || a < Math.abs(c)) {
-      a = c;
-      var s = p / 4;
-    } else
-      var s = p / (2 * Math.PI) * Math.asin(c / a);
-    return (a * Math.pow(2, -10 * t) * Math.sin((t * d - s) * (2 * Math.PI) / p) + c + b);
-  };
-  Tween.elasticEaseInOut = function(t, b, c, d, a, p) {
-    if (t === 0)
-      return b;
-    if ((t /= d / 2) === 2)
-      return b + c;
-    if (!p)
-      var p = d * (.3 * 1.5);
-    if (!a || a < Math.abs(c)) {
-      var a = c;
-      var s = p / 4;
-    } else
-      var s = p / (2 * Math.PI) * Math.asin(c / a);
-    if (t < 1)
-      return -.5 * (a * Math.pow(2, 10 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p)) + b;
-    return a * Math.pow(2, -10 * (t -= 1)) * Math.sin((t * d - s) * (2 * Math.PI) / p) * .5 + c + b;
-  };
-
-  Tween.bounceEaseOut = function(t, b, c, d) {
-    if ((t /= d) < (1 / 2.75)) {
-      return c * (7.5625 * t * t) + b;
-    } else if (t < (2 / 2.75)) {
-      return c * (7.5625 * (t -= (1.5 / 2.75)) * t + .75) + b;
-    } else if (t < (2.5 / 2.75)) {
-      return c * (7.5625 * (t -= (2.25 / 2.75)) * t + .9375) + b;
-    } else {
-      return c * (7.5625 * (t -= (2.625 / 2.75)) * t + .984375) + b;
-    }
-  };
-  Tween.bounceEaseIn = function(t, b, c, d) {
-    return c - Tween.bounceEaseOut(d - t, 0, c, d) + b;
-  };
-  Tween.bounceEaseInOut = function(t, b, c, d) {
-    if (t < d / 2)
-      return Tween.bounceEaseIn(t * 2, 0, c, d) * .5 + b;
-    else
-      return Tween.bounceEaseOut(t * 2 - d, 0, c, d) * .5 + c * .5 + b;
-  };
-
-  Tween.strongEaseInOut = function(t, b, c, d) {
-    return c * (t /= d) * t * t * t * t + b;
-  };
-
-  Tween.regularEaseIn = function(t, b, c, d) {
-    return c * (t /= d) * t + b;
-  };
-  Tween.regularEaseOut = function(t, b, c, d) {
-    return -c * (t /= d) * (t - 2) + b;
-  };
-
   Tween.regularEaseInOut = function(t, b, c, d) {
     if ((t /= d / 2) < 1)
       return c / 2 * t * t + b;
     return -c / 2 * ((--t) * (t - 2) - 1) + b;
   };
-  Tween.strongEaseIn = function(t, b, c, d) {
-    return c * (t /= d) * t * t * t * t + b;
-  };
-  Tween.strongEaseOut = function(t, b, c, d) {
-    return c * ((t = t / d - 1) * t * t * t * t + 1) + b;
-  };
-
-  Tween.strongEaseInOut = function(t, b, c, d) {
-    if ((t /= d / 2) < 1)
-      return c / 2 * t * t * t * t * t + b;
-    return c / 2 * ((t -= 2) * t * t * t * t + 2) + b;
-  };
-
 
   return {
     LCDPanel : lcdPanel

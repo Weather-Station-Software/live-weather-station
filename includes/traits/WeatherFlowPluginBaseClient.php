@@ -2,17 +2,15 @@
 
 namespace WeatherStation\SDK\WeatherFlow\Plugin;
 
-use WeatherStation\SDK\WeatherFlow\WFLWApiClient;
 use WeatherStation\Data\Dashboard\Handling as Dashboard_Manipulation;
 use WeatherStation\Data\ID\Handling as Id_Manipulation;
-use WeatherStation\System\Quota\Quota;
 use WeatherStation\Data\Type\Description;
 
 /**
- * WeatherUnderground base client for Weather Station plugin.
+ * WeatherFlow base client for Weather Station plugin.
  *
  * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.3.0
  */
