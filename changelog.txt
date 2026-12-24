@@ -7,6 +7,8 @@
 * Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
 * Bug fix: in a network, a site administrator can no longer set or import a station which reads a private address.
 * Bug fix: the errors of the public feeds are logged within their hourly limit.
+* Bug fix: the files read by FTP are fetched from the server of the station only, and the public feeds are no longer kept by page caches.
+* Bug fix: a broken oldest date of a station no longer makes the list of the months endless.
 * Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
 * Improvement: the imported settings are kept within the ranges of the settings screens.
 * Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.

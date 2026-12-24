@@ -177,6 +177,8 @@ class Framework {
         try {
             $classname = '\WeatherStation\Engine\Page\Standalone\\' . ucfirst($type);
             $generator = new $classname();
+            // The feed changes with each measurement, and it stops when its owner turns it off: a page cache must not keep it.
+            live_weather_station_do_not_cache();
             status_header(200);
             $generator->send(array('station' => $station), $subformat);
         }

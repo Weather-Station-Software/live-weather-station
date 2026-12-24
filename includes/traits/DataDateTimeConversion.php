@@ -95,6 +95,13 @@ trait Conversion {
         $current = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
         $util = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
         $end = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
+        // A date before 1990 (a broken timestamp of a station) would make thousands of months: the list starts in 1990 at most.
+        $floor = new \DateTime('1990-01-01 12:00:00', self::safe_timezone($station['loc_timezone']));
+        if ($start < $floor) {
+            $start = clone $floor;
+            $current = clone $floor;
+            $util = clone $floor;
+        }
         if ($start > $end) {
             // An oldest date in the future (wrong clock, wrong time zone) would never reach the current month.
             $start = clone $end;

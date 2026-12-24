@@ -370,6 +370,65 @@ class FileGetContentsFetcher implements FetcherInterface
     }
 
     /**
+     * Reads a file by FTP with cURL, which connects the data channel to the checked address of the server.
+     *
+     * The FTP wrapper of PHP connects the data channel to the address that the server gives in its reply to PASV: a
+     * hostile server could send the plugin to an address that the checks refuse. cURL ignores that address
+     * (CURLOPT_FTP_SKIP_PASV_IP), and the connection is pinned to the addresses checked by validate().
+     *
+     * @param string $url The ftp:// or ftps:// address.
+     * @return string The content.
+     * @throws \Exception If the file cannot be read.
+     */
+    private static function ftp_get($url){
+        $ips = self::reject_link_local($url);
+        $explicit_tls = (stripos($url, 'ftps://') === 0);
+        // ftps:// of PHP is explicit TLS (AUTH TLS) on port 21: cURL does it with ftp:// and CURLOPT_USE_SSL.
+        $curl_url = $explicit_tls ? 'ftp://' . substr($url, 6) : $url;
+        $host = trim(self::host_of($url), '[]');
+        $port = (int)wp_parse_url($url, PHP_URL_PORT);
+        $port = ($port > 0 ? $port : 21);
+        $result = '';
+        $too_big = false;
+        $ch = curl_init();
+        $options = array(
+            CURLOPT_URL => $curl_url,
+            CURLOPT_PROTOCOLS => CURLPROTO_FTP | CURLPROTO_FTPS,
+            CURLOPT_FTP_SKIP_PASV_IP => true,
+            CURLOPT_FTP_USE_EPRT => false,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_PROXY => '',
+            CURLOPT_WRITEFUNCTION => function ($handle, $chunk) use (&$result, &$too_big) {
+                if (strlen($result) + strlen($chunk) > self::MAX_SIZE) {
+                    $too_big = true;
+                    return 0;
+                }
+                $result .= $chunk;
+                return strlen($chunk);
+            },
+        );
+        if ($explicit_tls) {
+            $options[CURLOPT_USE_SSL] = CURLUSESSL_ALL;
+        }
+        if (is_array($ips) && count($ips) > 0 && !filter_var($host, FILTER_VALIDATE_IP)) {
+            $options[CURLOPT_RESOLVE] = array($host . ':' . $port . ':' . implode(',', array_map(function ($ip) {
+                return (strpos($ip, ':') !== false && $ip[0] !== '[') ? '[' . $ip . ']' : $ip;
+            }, $ips)));
+        }
+        curl_setopt_array($ch, $options);
+        $ok = curl_exec($ch);
+        if ($too_big) {
+            throw new \Exception('Unable to access file (the file is too large)', 12);
+        }
+        if ($ok === false) {
+            throw new \Exception('Unable to access file (the FTP server refused the connection or the file)', 12);
+        }
+        return $result;
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function fetch($url){
@@ -395,6 +454,9 @@ class FileGetContentsFetcher implements FetcherInterface
                 throw new \Exception('Unable to access file (HTTP ' . (int)wp_remote_retrieve_response_code($response) . ')', 12);
             }
             $result = wp_remote_retrieve_body($response);
+        }
+        elseif ($kind === 'ftp' && function_exists('curl_init')) {
+            $result = self::ftp_get($url);
         }
         else {
             $context = stream_context_create(array('ftp' => array('proxy' => null), 'http' => array('timeout' => 10)));
