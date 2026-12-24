@@ -5,7 +5,7 @@
 * Bug fix: the widgets, the map markers and the Stickertags and YoWindow feeds no longer show the hidden modules, and the indoor widget follows the visibility of its station.
 * Bug fix: deleting a station or importing a configuration empties the caches of the pages.
 * Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
-* Bug fix: in a network, a site administrator can no longer set or import a station which reads a private address.
+* Bug fix: in a network, a site administrator can no longer set or import a station which reads a private address, and the collection of a site other than the main site keeps the same rule (filter `live_weather_station_sites_reach_server_network` to allow it).
 * Bug fix: the errors of the public feeds are logged within their hourly limit.
 * Bug fix: the files read by FTP are fetched from the server of the station only, and the public feeds are no longer kept by page caches.
 * Bug fix: a broken oldest date of a station no longer makes the list of the months endless.

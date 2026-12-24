@@ -97,12 +97,24 @@ class FileGetContentsFetcher implements FetcherInterface
     }
 
     /**
-     * Is the current user a site administrator of a network, who may not reach the files and the network of the server?
+     * Must the files and the network of the server be kept out of reach? In a network, they belong to the network
+     * administrator: a site administrator may not reach them, neither while logged in nor through the collection of
+     * the stations of their site, which runs without a user (an address may also resolve to another host later).
+     * A network may give them to every site with the filter 'live_weather_station_sites_reach_server_network'.
      *
-     * @return bool True for a logged-in user who is not a network administrator, in a network.
+     * @return bool True for a site administrator of a network, or for the collection of a site which is not the main site.
      */
     private static function restricted_user(){
-        return function_exists('is_multisite') && is_multisite() && function_exists('is_user_logged_in') && is_user_logged_in() && !is_super_admin();
+        if (!function_exists('is_multisite') || !is_multisite()) {
+            return false;
+        }
+        if (function_exists('is_user_logged_in') && is_user_logged_in()) {
+            return !is_super_admin();
+        }
+        if (function_exists('is_main_site') && is_main_site()) {
+            return false;
+        }
+        return !(bool)apply_filters('live_weather_station_sites_reach_server_network', false);
     }
 
     /**
