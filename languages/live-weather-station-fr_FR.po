@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Weather Station 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-"
 "station\n"
-"POT-Creation-Date: 2026-12-28T11:22:11+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:29:27+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -79,7 +79,7 @@ msgstr "Cache"
 #: admin/partials/Analytics.php:42 admin/SystemPluginAdmin.php:1716
 #: admin/SystemPluginAdmin.php:1738 includes/classes/AnalyticsHelper.php:107
 #: includes/classes/AnalyticsHelper.php:124
-#: includes/classes/DashboardHelper.php:263 includes/system/InlineHelp.php:595
+#: includes/classes/DashboardHelper.php:264 includes/system/InlineHelp.php:595
 #: includes/traits/DataOutput.php:7416
 msgid "Events"
 msgstr "Évènements"
@@ -175,9 +175,9 @@ msgstr "Appels"
 #: includes/classes/AnalyticsHelper.php:104
 #: includes/classes/AnalyticsHelper.php:106
 #: includes/classes/AnalyticsHelper.php:107
-#: includes/classes/DashboardHelper.php:256
-#: includes/classes/DashboardHelper.php:261
-#: includes/classes/DashboardHelper.php:263
+#: includes/classes/DashboardHelper.php:257
+#: includes/classes/DashboardHelper.php:262
+#: includes/classes/DashboardHelper.php:264
 msgid "24 hours"
 msgstr "24 heures"
 
@@ -1067,9 +1067,8 @@ msgstr ""
 "votre accord."
 
 #: admin/partials/DashboardNews.php:48
-msgid "Show the project news (reads the feed of weather.station.software)"
-msgstr ""
-"Afficher les actualités du projet (lit le flux de weather.station.software)"
+msgid "Show the project news"
+msgstr "Afficher les actualités du projet"
 
 #: admin/partials/DashboardNews.php:50
 msgid "An administrator of the site can allow it."
@@ -1220,7 +1219,7 @@ msgstr "Adresse e-mail"
 #. translators: %s: plugin name
 #. translators: %s: Name of the plugin.
 #: admin/partials/DashboardSignup.php:26
-#: includes/classes/DashboardHelper.php:271 includes/system/InlineHelp.php:598
+#: includes/classes/DashboardHelper.php:272 includes/system/InlineHelp.php:598
 msgid "Subscribe"
 msgstr "S’abonner"
 
@@ -5122,13 +5121,13 @@ msgstr "Défini dans wp-config.php (%s) : modifiez-le dans ce fichier."
 #. translators: %s: Name of the plugin.
 #: includes/classes/AnalyticsHelper.php:96
 #: includes/classes/AnalyticsHelper.php:113
-#: includes/classes/DashboardHelper.php:256 includes/system/InlineHelp.php:593
+#: includes/classes/DashboardHelper.php:257 includes/system/InlineHelp.php:593
 msgid "Quota usage"
 msgstr "Utilisation du quota"
 
 #: includes/classes/AnalyticsHelper.php:104
 #: includes/classes/AnalyticsHelper.php:121
-#: includes/classes/DashboardHelper.php:261 includes/system/InlineHelp.php:594
+#: includes/classes/DashboardHelper.php:262 includes/system/InlineHelp.php:594
 msgid "Cache performance"
 msgstr "Performance du cache"
 
@@ -5156,59 +5155,59 @@ msgid "%s Dashboard"
 msgstr "Tableau de bord %s"
 
 #. translators: %s: Name of the plugin.
-#: includes/classes/DashboardHelper.php:248 includes/system/InlineHelp.php:592
+#: includes/classes/DashboardHelper.php:249 includes/system/InlineHelp.php:592
 msgid "At a Glance"
 msgstr "D’un coup d’œil"
 
-#: includes/classes/DashboardHelper.php:250
+#: includes/classes/DashboardHelper.php:251
 msgid "Latest notifications"
 msgstr "Dernières notifications"
 
-#: includes/classes/DashboardHelper.php:264 includes/system/InlineHelp.php:596
+#: includes/classes/DashboardHelper.php:265 includes/system/InlineHelp.php:596
 msgid "Versions"
 msgstr "Versions"
 
-#: includes/classes/DashboardHelper.php:268 includes/system/InlineHelp.php:599
+#: includes/classes/DashboardHelper.php:269 includes/system/InlineHelp.php:599
 msgid "Translation"
 msgstr "Traduction"
 
 #. translators: %s: plugin name
 #. translators: %s: Name of the plugin.
-#: includes/classes/DashboardHelper.php:270 includes/system/InlineHelp.php:597
+#: includes/classes/DashboardHelper.php:271 includes/system/InlineHelp.php:597
 #, php-format
 msgid "%s News"
 msgstr "Actualités %s"
 
-#: includes/classes/DashboardHelper.php:272 includes/system/InlineHelp.php:600
+#: includes/classes/DashboardHelper.php:273 includes/system/InlineHelp.php:600
 msgid "About"
 msgstr "À propos"
 
 #. translators: %s: Name of the plugin.
-#: includes/classes/DashboardHelper.php:273 includes/system/InlineHelp.php:601
+#: includes/classes/DashboardHelper.php:274 includes/system/InlineHelp.php:601
 msgid "Licenses and trademarks"
 msgstr "Licences et marques"
 
 #. translators: %s: number of weather stations
-#: includes/classes/DashboardHelper.php:297
+#: includes/classes/DashboardHelper.php:298
 #, php-format
 msgid "%s Weather station"
 msgid_plural "%s Weather stations"
 msgstr[0] "%s station météorologique"
 msgstr[1] "%s stations météorologiques"
 
-#: includes/classes/DashboardHelper.php:300
+#: includes/classes/DashboardHelper.php:301
 msgid "No weather station"
 msgstr "Aucune station météorologique"
 
 #. translators: %s: number of weather maps
-#: includes/classes/DashboardHelper.php:306
+#: includes/classes/DashboardHelper.php:307
 #, php-format
 msgid "%s Weather map"
 msgid_plural "%s Weather maps"
 msgstr[0] "%s carte météorologique"
 msgstr[1] "%s cartes météorologiques"
 
-#: includes/classes/DashboardHelper.php:309
+#: includes/classes/DashboardHelper.php:310
 msgid "No weather map"
 msgstr "Aucune carte météorologique"
 

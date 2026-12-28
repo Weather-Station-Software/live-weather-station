@@ -187,6 +187,12 @@ select.option-at-100 {
     padding-bottom: 8px;
 }
 
+#lws-licenses h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 1em 0 0.5em;
+}
+
 #lws-news form {
     padding: 0 12px;
 }

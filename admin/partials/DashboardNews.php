@@ -45,7 +45,7 @@ if (empty($consent)) { ?>
     <input type="hidden" name="lws-news-consent" value="allow" />
     <p><?php esc_html_e('The news of the project are read from its public feed, on weather.station.software. Nothing is requested until you agree.', 'live-weather-station'); ?></p>
     <?php if (!empty($can_manage)) { ?>
-    <p><button type="submit" class="button"><?php esc_html_e('Show the project news (reads the feed of weather.station.software)', 'live-weather-station'); ?></button></p>
+    <p><button type="submit" class="button button-primary"><?php esc_html_e('Show the project news', 'live-weather-station'); ?></button></p>
     <?php } else { ?>
     <p><?php esc_html_e('An administrator of the site can allow it.', 'live-weather-station'); ?></p>
     <?php } ?>
