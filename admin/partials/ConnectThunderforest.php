@@ -39,18 +39,18 @@ $warning = __('All the maps associated to this service will no longer be display
             <tbody>
             <?php if (get_option('live_weather_station_thunderforest_apikey') == '') { ?>
                 <tr>
-                    <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
+                    <th class="lws-login" width="20%" align="left" scope="row"><label for="key"><?php esc_html_e('API key', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input id="key" name="key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
                     </td>
                 </tr>
                 <tr>
-                    <th class="lws-password" width="20%" align="left" scope="row"><?php esc_html_e('API plan', 'live-weather-station');?></th>
+                    <th class="lws-password" width="20%" align="left" scope="row"><label for="thunderforest-plan"><?php esc_html_e('API plan', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="select-option">
-                            <select class="option-at-100" name="plan">
+                            <select class="option-at-100" id="thunderforest-plan" name="plan">
                                 <?php foreach ($thunderforest_plan as $plan) { ?>
                                     <option value="<?php echo esc_attr($plan[0]) ?>"<?php if (get_option('live_weather_station_thunderforest_plan')==$plan[0]):?> selected="selected"<?php endif;?>><?php echo esc_html($plan[1]) ?></option>;
                                 <?php } ?>

@@ -98,14 +98,14 @@ $station_name_icn = $this->output_iconic_value(0, 'station_name', false, false, 
                 <span style="width:100%;cursor: default;"><?php echo wp_kses_post($module_icn); ?>&nbsp;<?php echo esc_html($this->get_module_type($module['module_type'], false)); ?></span>
                 <table cellspacing="0" class="lws-settings" style="margin-top:8px;">
                     <tr>
-                        <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('Displayed name', 'live-weather-station' );?></th>
+                        <th class="lws-login" width="38%" align="left" scope="row"><label for="<?php echo esc_attr('lws-name-' . $module['module_id']) ?>"><?php esc_html_e('Displayed name', 'live-weather-station' );?></label></th>
                         <td width="2%"></td>
                         <td align="left">
                             <span class="login"><input id="<?php echo esc_attr('lws-name-' . $module['module_id']) ?>" name="<?php echo esc_attr('lws-name-' . $module['module_id']) ?>" type="text" size="60" value="<?php echo esc_attr($module['screen_name']) ?>" class="regular-text" /></span>
                         </td>
                     </tr>
                     <tr>
-                        <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
+                        <th class="lws-login" width="38%" align="left" scope="row"><label for="<?php echo esc_attr('lws-hidden-' . $module['module_id']) ?>"><?php esc_html_e('Status', 'live-weather-station');?></label></th>
                         <td width="2%"></td>
                         <td align="left">
                             <span class="login">

@@ -27,7 +27,7 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
             <tbody>
             <?php if (get_option('live_weather_station_bloomsky_connected') == 0) { ?>
                 <tr>
-                    <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
+                    <th class="lws-login" width="35%" align="left" scope="row"><label for="apikey"><?php esc_html_e('API key', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input id="apikey" name="apikey" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
