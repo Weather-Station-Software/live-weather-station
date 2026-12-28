@@ -195,33 +195,7 @@ class Stations extends Base {
         else {
             $comp[] = '';
         }
-        $result = '';
-        for ($i = 0; $i <= 4; $i++) {
-            if ($result == '') {
-                $result = $comp[$i];
-            }
-            else {
-                if ($i < 4 && ($comp[$i] != '')) {
-                    $follow = false;
-                    for ($j = $i+1; $j <= 4; $j++) {
-                        if ($comp[$j] != '') {
-                            $follow = true;
-                        }
-                    }
-                    if ($follow) {
-                        $result .= ', ' . $comp[$i];
-                    }
-                    else {
-                        $result .= ' ' . __('and', 'live-weather-station') . ' ' . $comp[$i];
-                    }
-                }
-                else {
-                    if ($comp[$i] != '') {
-                        $result .= ' ' . __('and', 'live-weather-station') . ' ' . $comp[$i];
-                    }
-                }
-            }
-        }
+        $result = wp_sprintf('%l', array_values(array_filter($comp)));
         if ($result == '') {
             $result = __('none', 'live-weather-station');
         }

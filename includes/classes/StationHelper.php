@@ -859,7 +859,7 @@ class Handling {
             $station['txt_location'] = $station['loc_city'] . ', ' . $this->get_country_name($station['loc_country_code']);
             $station['txt_timezone'] = $this->output_timezone($station['loc_timezone']);
             if ($station['oldest_data'] != '0000-00-00') {
-                $station['oldest_data_txt'] = __('Oldest data from', 'live-weather-station') . ' ' .$this->output_value($station['oldest_data'], 'oldest_data', false, false, 'NAMain', $station['loc_timezone']);
+                $station['oldest_data_txt'] = sprintf(/* translators: %s: Date and time of the oldest data of the station. */ __('Oldest data from %s', 'live-weather-station'), $this->output_value($station['oldest_data'], 'oldest_data', false, false, 'NAMain', $station['loc_timezone']));
                 $station['oldest_data_diff_txt'] = self::get_positive_time_diff_from_mysql_utc($station['oldest_data']);
             }
             else {

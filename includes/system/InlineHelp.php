@@ -374,6 +374,23 @@ class InlineHelp {
     }
 
     /**
+     * List the names of some fields, in bold, with the separators of the current language.
+     *
+     * @param array $names The names of the fields, already translated.
+     * @return string The list, ready to insert in a sentence.
+     * @since 4.0.0
+     */
+    private static function fields_list($names) {
+        $items = array();
+        foreach ($names as $name) {
+            // An acronym at the start of the name (API, ID) keeps its capitals.
+            $name = preg_match('/^\p{Lu}{2}/u', $name) ? $name : live_weather_station_lcfirst($name);
+            $items[] = '<strong>' . $name . '</strong>';
+        }
+        return wp_sprintf('%l', $items);
+    }
+
+    /**
      * Get a sanitized request value (GET only).
      *
      * @param string $name The name of the parameter.
@@ -898,10 +915,7 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, complete the fields', 'live-weather-station');
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Station ID', 'live-weather-station')) . '</strong>.';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Station ID', 'live-weather-station'))));
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -916,11 +930,7 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, complete the fields', 'live-weather-station');
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Device ID', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . __('API Token', 'live-weather-station') . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Password', 'live-weather-station')) . '</strong>.';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Country', 'live-weather-station'), __('Device ID', 'live-weather-station'), __('API Token', 'live-weather-station'), __('Password', 'live-weather-station'))));
                 $s2 = sprintf(/* translators: %s: Link to a video, translated separately (this video). */ __('You can learn how to obtain your API key in %s.', 'live-weather-station'), self::get(-48, '%s', __('this video', 'live-weather-station')));
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
@@ -936,11 +946,8 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Channel ID', 'live-weather-station')) . '</strong>';
-                $s1 .= ', ' . __('then choose the measure carried by each field of the channel and the units of the channel.', 'live-weather-station');
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Channel ID', 'live-weather-station'))));
+                $s1 .= ' ' . __('Then choose the measurement carried by each field of the channel and the units of the channel.', 'live-weather-station');
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -968,13 +975,7 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Station ID', 'live-weather-station')) . '</strong>.';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station model', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'), __('Station ID', 'live-weather-station'))));
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -989,16 +990,9 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p>');
 
-                $s1 = __('To add a "virtual" weather station, first complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>.';
-                $s2 = __('If you know the precise coordinates of the location, then complete the fields', 'live-weather-station');
-                $s2 .= ' <strong>' . live_weather_station_lcfirst(__('Latitude', 'live-weather-station')) . '</strong>';
-                $s2 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>. ';
-                $s2 .= sprintf(/* translators: %s: Name of the plugin. */ __('If you don\'t know these coordinates, leave the corresponding fields blank; %s will try to find them based on the city and country.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a "virtual" weather station, first fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station name', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'))));
+                $s2 = sprintf(/* translators: %s: List of the names of the fields. */ __('If you know the precise coordinates of the location, also fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Latitude', 'live-weather-station'), __('Longitude', 'live-weather-station'))));
+                $s2 .= ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('If you don\'t know these coordinates, leave the corresponding fields blank; %s will try to find them based on the city and country.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -1012,15 +1006,7 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, first select the station in the dropdown list, then complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Latitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>.';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, first select the station in the dropdown list, then fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station name', 'live-weather-station'), __('Station model', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'), __('Latitude', 'live-weather-station'), __('Longitude', 'live-weather-station'))));
                 $s2 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -1035,18 +1021,8 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p>');
 
-                $s1 = __('To add a station of this type, first complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Latitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>.';
-                $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, first fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station name', 'live-weather-station'), __('Station model', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'), __('Latitude', 'live-weather-station'), __('Longitude', 'live-weather-station'))));
+                $s1 .= ' ' . sprintf(/* translators: %s: List of the names of the fields. */ __('Then, fill in %s as follows:', 'live-weather-station'), self::fields_list(array(__('Source type', 'live-weather-station'), __('Source name', 'live-weather-station')))) . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/realtime.txt</code>', '<code>C:\path\to\realtime.txt</code>', '<code>\\\\smbserver\share\path\to\realtime.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
@@ -1067,16 +1043,8 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p>');
 
-                $s1 = __('To add a station of this type, first complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>.';
-                $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, first fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station name', 'live-weather-station'), __('Station model', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'))));
+                $s1 .= ' ' . sprintf(/* translators: %s: List of the names of the fields. */ __('Then, fill in %s as follows:', 'live-weather-station'), self::fields_list(array(__('Source type', 'live-weather-station'), __('Source name', 'live-weather-station')))) . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/clientraw.txt</code>', '<code>C:\path\to\clientraw.txt</code>', '<code>\\\\smbserver\share\path\to\clientraw.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
@@ -1096,18 +1064,8 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, first complete the fields', 'live-weather-station');
-                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Time zone', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Latitude', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>.';
-                $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
-                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
+                $s1 = sprintf(/* translators: %s: List of the names of the fields. */ __('To add a station of this type, first fill in these fields: %s.', 'live-weather-station'), self::fields_list(array(__('Station name', 'live-weather-station'), __('Station model', 'live-weather-station'), __('City', 'live-weather-station'), __('Country', 'live-weather-station'), __('Time zone', 'live-weather-station'), __('Altitude', 'live-weather-station'), __('Latitude', 'live-weather-station'), __('Longitude', 'live-weather-station'))));
+                $s1 .= ' ' . sprintf(/* translators: %s: List of the names of the fields. */ __('Then, fill in %s as follows:', 'live-weather-station'), self::fields_list(array(__('Source type', 'live-weather-station'), __('Source name', 'live-weather-station')))) . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/stickertags.txt</code>', '<code>C:\path\to\stickertags.txt</code>', '<code>\\\\smbserver\share\path\to\stickertags.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';

@@ -8005,7 +8005,7 @@ trait Output {
             $measure['sub_unit'] = '';
             $measure['show_sub_unit'] = false;
             $measure['show_min_max'] = false;
-            $measure['title'] = __( 'Error code ' , 'live-weather-station').$raw_measurements['condition']['value'];
+            $measure['title'] = sprintf(/* translators: %s: Error code returned by the service. */ __('Error code %s', 'live-weather-station'), $raw_measurements['condition']['value']);
             if ($raw_measurements['condition']['value'] == 3 || $raw_measurements['condition']['value'] == 4) {
                 $save_locale = setlocale(LC_ALL, 0);
                 setlocale(LC_ALL, live_weather_station_get_display_locale());
@@ -8030,7 +8030,7 @@ trait Output {
                 $measure['sub_unit'] = '';
                 $measure['show_sub_unit'] = false;
                 $measure['show_min_max'] = false;
-                $measure['title'] = __( 'Error code ' , 'live-weather-station').$measurements['condition']['value'];
+                $measure['title'] = sprintf(/* translators: %s: Error code returned by the service. */ __('Error code %s', 'live-weather-station'), $measurements['condition']['value']);
                 if ($measurements['condition']['value'] == 3 || $measurements['condition']['value'] == 4) {
                     $save_locale = setlocale(LC_ALL, 0);
                     setlocale(LC_ALL, live_weather_station_get_display_locale());
@@ -12092,7 +12092,7 @@ trait Output {
         if (count($f) == 2) {
             if ((int)$f[1] >= 0 && (int)$f[1] <= 25) {
                 if ($f[0] == 'X') {
-                    $result = __('Exceptional Weather: ', 'live-weather-station') . live_weather_station_lcfirst($forecast[(int)$f[1]]) . '.';
+                    $result = sprintf(/* translators: %s: Weather forecast, in lower case. */ __('Exceptional weather: %s.', 'live-weather-station'), live_weather_station_lcfirst($forecast[(int)$f[1]]));
                 }
                 else {
                     $result = $forecast[(int)$f[1]];

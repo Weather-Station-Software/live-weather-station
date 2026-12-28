@@ -209,7 +209,7 @@ trait Query {
             return $result;
         }
         catch(\Exception $ex) {
-            return array('device_name' => __('Weather Station', 'live-weather-station').' '.__('is not running...', 'live-weather-station'), 'device_id' => 'N/A') ;
+            return array('device_name' => sprintf(/* translators: %s: Name of the plugin. */ __('%s is not running…', 'live-weather-station'), __('Weather Station', 'live-weather-station')), 'device_id' => 'N/A') ;
         }
     }
 
@@ -243,7 +243,7 @@ trait Query {
             }
             return $result;
         } catch (\Exception $ex) {
-            return array('device_name' => __('Weather Station', 'live-weather-station') . ' ' . __('is not running...', 'live-weather-station'), 'device_id' => 'N/A');
+            return array('device_name' => sprintf(/* translators: %s: Name of the plugin. */ __('%s is not running…', 'live-weather-station'), __('Weather Station', 'live-weather-station')), 'device_id' => 'N/A');
         }
     }
 
@@ -266,7 +266,7 @@ trait Query {
             return $result;
         }
         catch(\Exception $ex) {
-            return array('device_name' => __('Weather Station', 'live-weather-station').' '.__('is not running...', 'live-weather-station'), 'device_id' => 'N/A') ;
+            return array('device_name' => sprintf(/* translators: %s: Name of the plugin. */ __('%s is not running…', 'live-weather-station'), __('Weather Station', 'live-weather-station')), 'device_id' => 'N/A') ;
         }
     }
 
@@ -289,7 +289,7 @@ trait Query {
             return $result;
         }
         catch(\Exception $ex) {
-            return array('device_name' => __('Weather Station', 'live-weather-station').' '.__('is not running...', 'live-weather-station'), 'device_id' => 'N/A') ;
+            return array('device_name' => sprintf(/* translators: %s: Name of the plugin. */ __('%s is not running…', 'live-weather-station'), __('Weather Station', 'live-weather-station')), 'device_id' => 'N/A') ;
         }
     }
 

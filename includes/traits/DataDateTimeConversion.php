@@ -787,7 +787,8 @@ trait Conversion {
     public static function get_age_from_days($age) {
         $days = floor($age);
         $hours = round(($age-$days)*24);
-        $result = $days.' '.__('days', 'live-weather-station').', '.$hours.' '.__('hours', 'live-weather-station');
+        $result = sprintf(/* translators: %s: number of days */ _n('%s day', '%s days', (int)$days, 'live-weather-station'), $days);
+        $result .= ', ' . sprintf(/* translators: %s: Number of hours. */ _n('%s hour', '%s hours', (int)$hours, 'live-weather-station'), $hours);
         return $result;
     }
 
@@ -800,17 +801,24 @@ trait Conversion {
      * @since 3.6.0
      */
     public static function get_age_array_from_seconds($age, $legend=false) {
-        $intervals = array(
-            array(60, __('second', 'live-weather-station'), __('seconds', 'live-weather-station')),
-            array(60, __('minute', 'live-weather-station'), __('minutes', 'live-weather-station')),
-            array(100000, __('hour', 'live-weather-station'), __('hours', 'live-weather-station'))
-        );
         $value = array();
-        foreach ($intervals as $interval) {
-            $val = $age % $interval[0];
-            $age = round(($age-$val)/$interval[0], 0);
-            if (($val > 0 && $legend) || ($val >= 0 && !$legend)) {
-                $value[] = $val . ($legend? ' ' . $interval[($val === 1?1:2)] : '');
+        foreach (array('second' => 60, 'minute' => 60, 'hour' => 100000) as $unit => $interval) {
+            $val = $age % $interval;
+            $age = round(($age-$val)/$interval, 0);
+            if (!$legend) {
+                $value[] = $val;
+            }
+            elseif ($val > 0) {
+                switch ($unit) {
+                    case 'second':
+                        $value[] = sprintf(/* translators: %s: Number of seconds. */ _n('%s second', '%s seconds', $val, 'live-weather-station'), $val);
+                        break;
+                    case 'minute':
+                        $value[] = sprintf(/* translators: %s: Number of minutes. */ _n('%s minute', '%s minutes', $val, 'live-weather-station'), $val);
+                        break;
+                    default:
+                        $value[] = sprintf(/* translators: %s: Number of hours. */ _n('%s hour', '%s hours', $val, 'live-weather-station'), $val);
+                }
             }
         }
         return array_reverse($value);
