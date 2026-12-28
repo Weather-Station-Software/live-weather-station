@@ -1,4 +1,10 @@
 #4.0.0 / not released yet
+* New: a ThingSpeak channel can be added as a station, its fields mapped to the measurements of the plugin.
+* New: air quality (index, particles and gases) is collected again for the located stations with the OpenWeather Air Pollution API.
+* New: an Analytics tab shows, for each remote service, the calls, failures and last error of the last 24 hours and 7 days.
+* Improvement: the textual shortcode accepts decimals="0" to "3" to choose the number of decimals of a computed value.
+* Improvement: the CSS of the widgets, graphs and maps goes through WordPress instead of style blocks in the page (in the head with a block theme).
+* Bug fix: the lightning counter of a WeatherFlow station no longer freezes above 50 strikes in 3 hours, and the pressure trend of the Tempest is kept.
 * Bug fix: the new Netatmo and Healthy Home Coach tokens are kept when the call made after their renewal fails, so the site is no longer disconnected.
 * Bug fix: every field of the connection forms, the links of a station, the names of the modules and the file upload have a label for screen readers.
 * Improvement: with no file to import, the import form links to the Files screen, or to the settings that show it.
