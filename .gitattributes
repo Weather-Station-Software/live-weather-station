@@ -1,3 +1,6 @@
+# Compiled translations: never merged line by line; after a conflict, rebuild the .mo from the merged .po.
+*.mo binary
+
 # Files which are not part of the plugin: left out of the archives made by git (GitHub "Download ZIP", Git Updater).
 # Keep this list in step with .distignore, which does the same for the WordPress.org package and the release zip.
 /.github export-ignore

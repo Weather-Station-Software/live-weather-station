@@ -283,36 +283,24 @@ Although it is not free of charge for its maintainer, I'd rather have your help 
 
 = 4.0.0 =
 
-**Before you update**
+* **New** · A ThingSpeak channel can be added as a station, its fields mapped to the measurements of the plugin.
+* **New** · The WeatherFlow Tempest is read (only the Air and Sky devices were).
+* **New** · Air quality (index, particles and gases) is collected again for the located stations with the OpenWeather Air Pollution API, and kept in the history for the charts. The measurements have new names (aqi, pm25, pm10, o3_conc, co_conc and others): shortcodes which used o3 or co on the pollution module have to be updated.
+* **New** · A station can share its measurements with OpenWeatherMap, from its own page: the station is registered once in your OpenWeather account with the OpenWeatherMap key of the site (Settings > Services), with no user and no password. A station whose sharing was still saved from an old version is sent again once this key is set; stop it from the same box if you do not want it.
+* **New** · Netatmo and Netatmo Healthy Home Coach are connected with the Netatmo application of your own site: a button sends you to Netatmo and brings you back, or you paste a refresh token. Netatmo no longer accepts a login with a password, so new connections and reconnections could not succeed before.
+* **New** · An Analytics tab shows, for each remote service, the calls, failures and last error of the last 24 hours and 7 days.
+* **New** · A "Weather Station" section in the Site Health screen of WordPress (Tools, Site Health, Info): version, stations by type, last refreshes, scheduled jobs, level counts of the events log and main settings, without any name, identifier, address or credential. The button "Copy site info to clipboard" of WordPress puts it in a report to paste in a support request; nothing is sent.
+* **New** · The Site Health screen of WordPress now warns when a station has not been refreshed for a while (60 minutes by default, 0 turns it off); the delay is a setting ("Late data warning") and the warning says when WP-Cron is disabled by the configuration.
+* **New** · The keys of the services can be defined in wp-config.php; their copies in the database are then deleted, and they are never exported (see the readme).
+* **New** · The plugin can be installed from the zip of a GitHub release and updated from GitHub with Git Updater.
+* **New** · The plugin suggests a text for the privacy policy of the site, including the statistics that Windy maps send to Windy.
+* **Improved** · The support report (Tools > Site Health > Info) now gives the connection state of each service and the last errors of the events log, with names, keys and addresses hidden, and a "Support report" button on the Events screen shows it in a box ready to copy.
+* **Improved** · Site Health warns when a connection still uses the keys shared by every site.
+* **Improved** · Each site can enter the application key of its own Ambient application next to its API key; it is kept secret and is only included in the export with credentials.
+* **Improved** · The textual shortcode accepts decimals="0" to "3" to choose the number of decimals of a computed value.
+Every other change of 4.0.0, grouped by theme, in the [full changelog](https://weather.station.software/handbook/changelog/).
 
-* **Changed** · The icons come from Font Awesome 7.3.1 only. Font Awesome 4 is no longer shipped nor supported: a site set to it, which was the default, moves to version 7 on its own. If your theme or your content uses the Font Awesome 4 icons loaded by the plugin (class "fa"), load them from your theme.
-* **Improved** · Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.5).
-* **Improved** · A new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in the near future.
-* **Improved** · The keys built in the plugin are only used by the Netatmo connections made before this version, which should be made again with your own application: Netatmo may refuse these keys at any time, and they will be removed in the near future.
-* **Improved** · A notice on the dashboard and on the screens of the plugin asks to connect Netatmo again while a connection still uses the shared keys.
-* **Fix** · WOW uploads now target WOW-BE (wow.meteo.be), which replaces the Met Office WOW; a notice asks you to register your station again and enter its new station ID and authentication key.
-* **Fix** · WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
-* **Fix** · BloomSky, stopped in 2022, is no longer offered when adding a station; existing BloomSky stations are marked as no longer available, are no longer requested and keep their stored data.
-* **Fix** · Stamen maps load again: the tiles are now served by Stadia Maps, which needs an API key (new "Stadia Maps (Stamen)" box in the Services settings); the Toner Hybrid and Terrain (classical) styles, which have no raster version anymore, are removed.
-* **Improved** · The Windy settings and help now state that a Windy Professional key is required in production (the free Testing version is not allowed).
-* **Removed** · The Navionics map type and its API key setting, as the Navionics Web API v2 is retired; existing Navionics maps are displayed with OpenStreetMap and the stored key is deleted on update.
-* **New** · Each station has a "Public" setting (Visibility box). A station which is not public shows nothing to the visitors of the site (shortcodes, widgets, charts, controls, maps and feeds); the administrators always see everything. The stations which exist when you update stay public; a station added afterwards is private until the box is ticked.
-* **New** · The live controls and charts (120 requests per minute and per visitor) and the /get-weather/ feeds (60) now have a request limit, also on updated sites; both can be changed in the system settings and 0 removes the limit. A visitor over the limit receives a 429 answer with a Retry-After header; users who can edit posts are not limited. Behind a CDN or a proxy, visitors may share the same counter (see the readme).
-* **Changed** · The configuration export no longer contains the keys, tokens and passwords; the "Export Configuration with Credentials" button includes them.
-* **Changed** · Deleting the plugin from WordPress now removes its settings, service keys, tokens and widgets (it removed nothing before). The data tables are kept unless "keep tables" is unchecked.
-* **Fix** · In a network, a site administrator can no longer set or import a station which reads a local file or a private address. On a site other than the main site, existing stations of this kind are no longer collected unless the filter `live_weather_station_sites_reach_server_network` allows it.
-* **Changed** · The local file of a station must be in the WordPress folder (for example in wp-content/uploads); the live_weather_station_file_allowed_folders filter adds other folders.
-* **Changed** · An internationalized domain name in the address of a station file has to be typed in its xn-- form.
-* **Changed** · A station file is read up to 2 MB.
-* **Changed** · The internal statistics shortcode (live-weather-station-admin-analytics) and the Weather Station widget of the WordPress dashboard are only displayed to the users who can manage the plugin.
-* **Improved** · Global functions, constants and hooks now carry the unique prefix `live_weather_station_` (wordpress.org naming rules). The filter `lws_manage_options_capability` is renamed `live_weather_station_manage_options_capability`; the old name is still honoured.
-* **Improved** · The languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing, and the plugin is 3 MB lighter.
-* **Changed** · The changelog shortcode (live-weather-station-changelog) is removed: it only served the plugin website, which now shows the changelog itself; the Changelog screen of the plugin does not need it.
-* **Improved** · The public CDN option (jsDelivr) is removed: scripts and styles are always served by the plugin itself.
-* **Improved** · The plugin no longer forces its own automatic update. Sites that relied on it (the default) are moved to the automatic update setting of WordPress, visible and changeable on the Plugins screen. On a multisite this setting is the one of the whole network, and the network administrator can change it at any time.
-* **Improved** · The PHP configuration screen (phpinfo) and the hoster lookup through ip-api.com (plain HTTP only) are removed.
-
-And every other change of this version, grouped by theme, in the [full changelog](https://weather.station.software/handbook/changelog/).
+Older versions: see the [full changelog](https://weather.station.software/handbook/changelog/).
 
 == Upgrade Notice ==
 

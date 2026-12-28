@@ -18,4 +18,5 @@ Before each commit touching plugin code (not `changelog.txt`, `readme.*` or docs
 
 ## readme.txt
 
-- The `== Changelog ==` section of `readme.txt` holds the `Before you update` lines of the top version only, each one starting with its type in bold (`* **Fix** · ...`), then the link to the full changelog. Keep it in step with `changelog.txt` when a line of that theme changes.
+- `changelog.txt` is the only source. The `== Changelog ==` section of `readme.txt` (the Changelog tab on WordPress.org, cut after 5,000 words) is written by `.github/scripts/readme-changelog.sh`: run it after changing `changelog.txt` and commit the result, the CI checks it. Never edit that section by hand.
+- `== Upgrade Notice ==` is written by hand, once per version: in a few sentences, what the version asks of the user (the `Before you update` lines). WordPress shows it on the update screen.

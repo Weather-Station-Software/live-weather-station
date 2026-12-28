@@ -88,6 +88,22 @@ jobs:
       - name: The "See what's new" link is the article of the current version (a warning, the release workflow makes it an error)
         run: .github/scripts/check-whatsnew.sh warn
 
+  readme-changelog:
+    name: Changelog of the readme matches changelog.txt
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The Changelog section of readme.txt is rebuilt from changelog.txt and compared with the committed one
+        run: |
+          .github/scripts/readme-changelog.sh
+          if ! git diff --exit-code --stat -- readme.txt; then
+            echo 'The Changelog section of readme.txt does not match changelog.txt: run .github/scripts/readme-changelog.sh and commit the result.'
+            exit 1
+          fi
+
   minified-js:
     name: Minified JavaScript matches its source
     runs-on: ubuntu-latest
