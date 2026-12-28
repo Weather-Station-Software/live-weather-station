@@ -29,7 +29,7 @@ class Updater {
      * Updates the plugin.
      *
      * Creates table if needed and updates existing ones. Activates post update too.
-     * The oldest version migrated is 3.8.0: a site older than that has to go through a 3.8.x release first.
+     * The oldest version migrated is 3.0.0: a site older than that has to go through a 3.x release first.
      *
      * @param string $oldversion Version id before migration.
      * @return boolean True if the migration ran, false if another one is already running (nothing was done).
@@ -41,8 +41,8 @@ class Updater {
         }
         set_transient(self::$transient_name, 1, self::$transient_expiry);
         try {
-            if (version_compare((string)$oldversion, '3.8.0', '<')) {
-                Logger::warning('Updater',null,null,null,null,null,null,'Updating from a version older than 3.8.0 is not supported. Update to a 3.8.x version first, then to this one.', $oldversion);
+            if (version_compare((string)$oldversion, '3.0.0', '<')) {
+                Logger::warning('Updater',null,null,null,null,null,null,'Updating from a version older than 3.0.0 is not supported. Update to a 3.x version first, then to this one.', $oldversion);
             }
             Logger::notice('Updater',null,null,null,null,null,null,'Starting ' . LIVE_WEATHER_STATION_PLUGIN_NAME . ' update.', $oldversion);
             Watchdog::stop();

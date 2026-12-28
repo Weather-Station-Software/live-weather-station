@@ -32,6 +32,25 @@ class UpdateLifecycleTest extends WP_UnitTestCase {
 		$this->assertFalse( get_transient( 'lws_updating_now' ) );
 	}
 
+	public function test_old_3x_steps_run_only_when_coming_from_before_them() {
+		update_option( 'live_weather_station_cbi_max_boundary', 999 );
+		update_option( 'live_weather_station_absolute_humidity_min_boundary', 5 );
+		$this->assertTrue( Updater::update( '3.8.14' ) );
+		$this->assertSame( 999, (int) get_option( 'live_weather_station_cbi_max_boundary' ) );
+
+		$this->assertTrue( Updater::update( '3.5.0' ) );
+		$this->assertSame( 999, (int) get_option( 'live_weather_station_cbi_max_boundary' ) );
+		$this->assertEquals( 0.00001, (float) get_option( 'live_weather_station_absolute_humidity_min_boundary' ) );
+	}
+
+	public function test_tables_of_1x_and_2x_are_dropped() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'live_weather_station_infos';
+		$wpdb->query( "CREATE TABLE IF NOT EXISTS `$table` (id int)" );
+		$this->assertTrue( Updater::update( '3.8.14' ) );
+		$this->assertNull( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) );
+	}
+
 	public function test_options_cleaned_even_from_a_pre_release() {
 		update_option( 'live_weather_station_plugin_stat', 1 );
 		Updater::update( '4.0.0-beta.1' );

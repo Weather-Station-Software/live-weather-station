@@ -60,7 +60,7 @@ This plugin is free and provided without warranty of any kind. Use it at your ow
 - If you want to help us translate "Weather Station" into your language, [you can do so on WordPress Translate.](https://translate.wordpress.org/projects/wp-plugins/live-weather-station/)
 
 = Credits =
-- Actual maintainer (since v3.8.12): [Jason Rouet](https://profiles.wordpress.org/jaz_on/)
+- Current maintainer (since v3.8.12): [Jason Rouet](https://jasonrouet.com/), WordPress developer and consultant
 - Original author: [Pierre Lannoy](https://profiles.wordpress.org/pierrelannoy/) (see props.txt for more details)
 
 = Bundled libraries =

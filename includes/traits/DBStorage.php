@@ -5,7 +5,6 @@ use WeatherStation\System\Logs\Logger;
 use WeatherStation\System\Cache\Cache;
 use WeatherStation\Data\History\Builder;
 use WeatherStation\System\Background\ProcessManager;
-use WeatherStation\System\Environment\Manager as Env;
 use WeatherStation\System\Notifications\Notifier;
 use WeatherStation\System\SQL\Guard;
 
@@ -705,8 +704,111 @@ trait Storage {
         global $wpdb;
         $id = $oldversion[0];
 
-        // Sites older than 3.8.0 have to go through a 3.8.x release first (see Updater::update(), which logs a warning).
+        // Sites older than 3.0.0 have to go through a 3.x release first (see Updater::update(), which logs a warning).
         if ($id < 4) {
+
+            // Tables left by the 1.x and 2.x versions.
+            foreach (array(self::live_weather_station_owm_stations_table(), self::live_weather_station_infos_table()) as $table) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                $wpdb->query('DROP TABLE IF EXISTS `' . $wpdb->prefix . $table . '`');
+            }
+
+            // VERSION 3.3.2
+            if (version_compare($oldversion, '3.3.2', '<')) {
+                $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
+                if (self::is_empty_table($table_name)) {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('DROP TABLE IF EXISTS `' . $table_name . '`');
+                    self::create_live_weather_station_stations_table();
+                } else {
+                    self::safe_add_column($table_name, 'last_refresh', 'ALTER TABLE `' . $table_name . '` ADD last_refresh datetime DEFAULT \'0000-00-00 00:00:00\' NOT NULL;');
+                    self::safe_add_column($table_name, 'last_seen', 'ALTER TABLE `' . $table_name . '` ADD last_seen datetime DEFAULT \'0000-00-00 00:00:00\' NOT NULL;');
+                }
+            }
+
+            // VERSION 3.3.3
+            if (version_compare($oldversion, '3.3.3', '<')) {
+                update_option('live_weather_station_tempext_min_boundary', -70);
+                update_option('live_weather_station_frost_point_min_boundary', -70);
+                update_option('live_weather_station_wind_chill_min_boundary', -120);
+                update_option('live_weather_station_cbi_min_boundary', -30);
+                update_option('live_weather_station_cbi_max_boundary', 160);
+            }
+
+            // VERSION 3.4.0
+            if (version_compare($oldversion, '3.4.0', '<')) {
+                $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
+                if (self::is_empty_table($table_name)) {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('DROP TABLE IF EXISTS `' . $table_name . '`');
+                    self::create_live_weather_station_stations_table();
+                } else {
+                    self::safe_add_column($table_name, 'oldest_data', 'ALTER TABLE `' . $table_name . '` ADD oldest_data date NOT NULL DEFAULT \'0000-00-00\';');
+                }
+                $table_name = $wpdb->prefix . self::live_weather_station_log_table();
+                if (self::is_empty_table($table_name)) {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('DROP TABLE IF EXISTS `' . $table_name . '`');
+                    self::create_live_weather_station_log_table();
+                } else {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('ALTER TABLE `' . $table_name . '` MODIFY COLUMN version varchar(11) NOT NULL DEFAULT \'N/A\';');
+                }
+                $table_name = $wpdb->prefix . self::live_weather_station_performance_cache_table();
+                if (self::is_empty_table($table_name)) {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('DROP TABLE IF EXISTS `' . $table_name . '`');
+                    self::create_live_weather_station_performance_cache_table();
+                } else {
+                    self::safe_add_column($table_name, 'dgraph_hit_count', 'ALTER TABLE `' . $table_name . '` ADD dgraph_hit_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'dgraph_hit_time', 'ALTER TABLE `' . $table_name . '` ADD dgraph_hit_time int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'dgraph_miss_count', 'ALTER TABLE `' . $table_name . '` ADD dgraph_miss_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'dgraph_miss_time', 'ALTER TABLE `' . $table_name . '` ADD dgraph_miss_time int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'ygraph_hit_count', 'ALTER TABLE `' . $table_name . '` ADD ygraph_hit_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'ygraph_hit_time', 'ALTER TABLE `' . $table_name . '` ADD ygraph_hit_time int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'ygraph_miss_count', 'ALTER TABLE `' . $table_name . '` ADD ygraph_miss_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'ygraph_miss_time', 'ALTER TABLE `' . $table_name . '` ADD ygraph_miss_time int(11) NOT NULL DEFAULT \'0\';');
+                }
+            }
+
+            // VERSIONS 3.5.0 to 3.7.0: their new tables are created by create_tables().
+
+            // VERSION 3.6.0
+            if (version_compare($oldversion, '3.6.0', '<')) {
+                ProcessManager::register('WindExpander');
+            }
+
+            // VERSION 3.6.3
+            if (version_compare($oldversion, '3.6.3', '<')) {
+                ProcessManager::register('PressureExpander');
+            }
+
+            // VERSION 3.7.8
+            if (version_compare($oldversion, '3.7.8', '<')) {
+                update_option('live_weather_station_absolute_humidity_min_boundary', 0.00001);
+            }
+
+            // VERSION 3.8.0
+            if (version_compare($oldversion, '3.8.0', '<')) {
+                ProcessManager::register('SunshineAggregator');
+                ProcessManager::register('IdentifierLowercaser');
+                ProcessManager::register('WeatherFlowWindFixer');
+                $table_name = $wpdb->prefix . self::live_weather_station_performance_cache_table();
+                if (self::is_empty_table($table_name)) {
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, schema statement without value.
+                    $wpdb->query('DROP TABLE IF EXISTS `' . $table_name . '`');
+                    self::create_live_weather_station_performance_cache_table();
+                } else {
+                    self::safe_add_column($table_name, 'cgraph_hit_count', 'ALTER TABLE `' . $table_name . '` ADD cgraph_hit_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'cgraph_hit_time', 'ALTER TABLE `' . $table_name . '` ADD cgraph_hit_time int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'cgraph_miss_count', 'ALTER TABLE `' . $table_name . '` ADD cgraph_miss_count int(11) NOT NULL DEFAULT \'0\';');
+                    self::safe_add_column($table_name, 'cgraph_miss_time', 'ALTER TABLE `' . $table_name . '` ADD cgraph_miss_time int(11) NOT NULL DEFAULT \'0\';');
+                }
+                $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
+                self::safe_add_column($table_name, 'link_1', 'ALTER TABLE `' . $table_name . '` ADD link_1 varchar(2000) DEFAULT \'\';');
+                self::safe_add_column($table_name, 'link_2', 'ALTER TABLE `' . $table_name . '` ADD link_2 varchar(2000) DEFAULT \'\';');
+                self::safe_add_column($table_name, 'link_3', 'ALTER TABLE `' . $table_name . '` ADD link_3 varchar(2000) DEFAULT \'\';');
+            }
 
             // VERSION 3.8.6
             if (version_compare($oldversion, '3.8.6', '<')) {
@@ -731,22 +833,6 @@ trait Storage {
 
 
             // ALL VERSION
-
-            // OUTDATED PHP
-            if (!Env::is_php_version_uptodate()) {
-                Notifier::error(__('Your PHP version is deprecated', 'live-weather-station'),
-                               'https://www.php.net/supported-versions.php',
-                                __('This version of PHP is no longer supported by the PHP team and no longer receives security fixes. You should seriously consider updating it.', 'live-weather-station') .
-                                '<br/><em>' . __('Note: Weather Station will keep working if you do not update, but technical support can no longer be provided.', 'live-weather-station') . '</em>');
-            }
-
-            // OUTDATED WordPress
-            if (!Env::is_wp_version_uptodate()) {
-                Notifier::error(__('Your WordPress version is old', 'live-weather-station'),
-                    'https://wordpress.org/download/',
-                    __('This version of WordPress is old. You should seriously consider updating it.', 'live-weather-station') .
-                    '<br/><em>' . __('Note: Weather Station will keep working if you do not update, but technical support can no longer be provided.', 'live-weather-station') . '</em>');
-            }
 
             // WUG STATION COLLECTED
             $wug = self::wug_stations();

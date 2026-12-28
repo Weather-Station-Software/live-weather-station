@@ -181,14 +181,11 @@ class InlineHelp {
         if ($number == -5) {
             $result = sprintf($message, '<a href="https://wordpress.org/support/plugin/live-weather-station/reviews/"' . $target . '>' . $anchor . '</a>');
         }
-        if ($number == -6) {
-            $result = '<a href="https://x.com/cyril_lakech"' . $target . '>Cyril Lakech</a>'. Intl::get_language_markup(array('fr'));
+        if ($number == -53) {
+            $result = sprintf($message, '<a href="https://github.com/Weather-Station-Software/live-weather-station/issues"' . $target . '>' . $anchor . '</a>');
         }
-        if ($number == -7) {
-            $result = '<a href="http://www.punz.info/"' . $target . '>Martin Punz</a>'. Intl::get_language_markup(array('de'));
-        }
-        if ($number == -8) {
-            $result = 'Patrice Corre'. Intl::get_language_markup(array('fr'));
+        if ($number == -54) {
+            $result = sprintf($message, '<a href="https://jasonrouet.com/"' . $target . '>' . $anchor . '</a>');
         }
         if ($number == -9) {
             $result = '<a href="https://creativecommons.org/licenses/by-sa/4.0/"' . $target . '>' . __('Creative Commons CC BY-SA 4.0 license', 'live-weather-station') . '</a>' . Intl::get_language_markup(array('en'));
@@ -234,9 +231,6 @@ class InlineHelp {
         }
         if ($number == -31) {
             $result = sprintf($message, '<a href="https://weather.station.software/community/general-questions/weather-underground-free-api-keys/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -32) {
-            $result = 'Francis Gedeon'. Intl::get_language_markup(array('fr'));
         }
         if ($number == -33) {
             $result = sprintf($message, '<a href="https://weather.station.software/blog/scheduled-task-interface/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
@@ -291,9 +285,6 @@ class InlineHelp {
         }
         if ($number == -51) {
             $result = sprintf($message, '<a href="https://client.stadiamaps.com/dashboard/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -50) {
-            $result = '<a href="https://redmeteo.cl/"' . $target . '>David Aguilera-Riquelme</a>'. Intl::get_language_markup(array('es'));
         }
 
         return $result;
@@ -607,12 +598,11 @@ class InlineHelp {
             $s9 = '<strong>' . __('Subscribe', 'live-weather-station') . '</strong> &mdash; ' . __('Displays a form to subscribe to the latest news by email.', 'live-weather-station');
             $s10 = '<strong>' . __('Translation', 'live-weather-station') . '</strong> &mdash; ' . __('If displayed, shows translation status.', 'live-weather-station');
             $s11= '<strong>' . __('About', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Displays information about %s and contributors.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-            $s12= '<strong>' . __('Licenses', 'live-weather-station') . '</strong> &mdash; ' . __('Displays important information about the licenses under which some weather data are published.', 'live-weather-station');
-            $s13= '<strong>' . __('Disclaimer', 'live-weather-station') . '</strong> &mdash; ' . __('Displays a warning stating who is responsible for what.', 'live-weather-station');
+            $s12= '<strong>' . __('Licenses and trademarks', 'live-weather-station') . '</strong> &mdash; ' . __('Displays the licenses of the weather data shown on your site, the bundled software and the trademarks.', 'live-weather-station');
             $tabs[] = array(
                 'title' => __('Content', 'live-weather-station'),
                 'id' => 'lws-contextual-dashboard-content',
-                'content' => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p><p>' . $s4 . '</p><p>' . $s5 . '</p><p>' . $s6 . '</p><p>' . $s7 . '</p><p>' . $s8 . '</p><p>' . $s9 . '</p><p>' . $s10 . '</p><p>' . $s11 . '</p><p>' . $s12 . '</p><p>' . $s13 . '</p>');
+                'content' => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p><p>' . $s4 . '</p><p>' . $s5 . '</p><p>' . $s6 . '</p><p>' . $s7 . '</p><p>' . $s8 . '</p><p>' . $s9 . '</p><p>' . $s10 . '</p><p>' . $s11 . '</p><p>' . $s12 . '</p>');
 
             foreach ($tabs as $tab) {
                 $screen->add_help_tab($tab);

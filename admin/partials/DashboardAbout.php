@@ -9,21 +9,22 @@ use WeatherStation\System\Help\InlineHelp as Help;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
+$name = '<em>' . esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME) . '</em>';
 ?>
 <div class="activity-block" style="padding-bottom: 0px; padding-top: 0px;">
+    <p>
+        <?php echo wp_kses_post(sprintf(/* translators: 1: plugin name, 2: maintainer name, with a link to his site */ __('%1$s is free and open source software (GPLv2 or later). Pierre Lannoy created it in 2015; %2$s has maintained it since 2023.', 'live-weather-station'), $name, Help::get(-54, '%s', 'Jason Rouet')));?>
+    </p>
+    <p>
+        <?php echo wp_kses_post(sprintf(/* translators: 1: list of names, 2: plugin name */ __('Thanks to the testers of the early versions (%1$s) and to all the volunteers who translate %2$s.', 'live-weather-station'), esc_html(wp_sprintf('%l', array('Cyril Lakech', 'Martin Punz', 'David Aguilera-Riquelme', 'Francis Gedeon', 'Patrice Corre'))), $name));?>
+    </p>
     <ul>
         <li>
-            <?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __( '%s is a free and open source plugin for WordPress. It integrates other free and open source works (as-is or modified) like the Weather Icons project by Erik Flowers, EnzoJS and SteelSeries by Gerrit Grunwald, JustGage by Bojan Đuričić, OpenWeatherMap PHP API by Christian Flach, phpcolors by Arlo Carreon, moonrise/moonset calculation from Matt "dxprog" Hackmann and moon phase calculation from Samir Shah.', 'live-weather-station'), '<em>' . LIVE_WEATHER_STATION_PLUGIN_NAME . '</em>'));?>
-            <?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __( 'Data manipulation and visualization tools included with %s are free and open source too. Notable tools are d3.js from Mike Bostock, nvd3.js from Novus Partners, Inc. and Cal-heatmap from Wan Qi Chen.', 'live-weather-station'), '<em>' . LIVE_WEATHER_STATION_PLUGIN_NAME . '</em>'));?>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: 1: plugin name, 2: link labelled "write a review on WordPress.org" */ __('Is %1$s helpful? Please %2$s.', 'live-weather-station'), $name, Help::get(-5, '%s', __('write a review on WordPress.org', 'live-weather-station'))));?></strong>
         </li>
         <li>
-            <?php echo wp_kses_post(sprintf(/* translators: 1: plugin name, 2: link to the plugin reviews page, labelled "write a review" */ __( 'Do you find %1$s useful? Please %2$s.', 'live-weather-station'), '<em>' . LIVE_WEATHER_STATION_PLUGIN_NAME . '</em>', Help::get(-5, '%s', __('write a review', 'live-weather-station'))));?>
-        </li>
-        <li>
-            <?php echo wp_kses_post(sprintf(/* translators: 1 to 5: names of contributors, each one with a link to a personal page */ __( 'Thanks to %1$s for his tools and his responsiveness, to %2$s for Netatmo tests and kindness from Austria, to %5$s for WeatherLink tests from Chile, to %4$s and to %3$s for advice, patience and kindness in testing.', 'live-weather-station'), Help::get(-6), Help::get(-7), Help::get(-8), Help::get(-32), Help::get(-50)));?>
-            <?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __( 'Many thanks also to all the translation editors and contributors who make %s available and keep it up to date in many languages.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: %s: link labelled "Open an issue on GitHub" */ __('Found a bug or have an idea? %s.', 'live-weather-station'), Help::get(-53, '%s', __('Open an issue on GitHub', 'live-weather-station'))));?></strong>
         </li>
     </ul>
 </div>
-
-

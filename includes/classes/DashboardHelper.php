@@ -270,8 +270,7 @@ class Handling {
         add_meta_box('lws-news', sprintf(/* translators: %s: plugin name */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), array($this, 'news_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-signup', __('Subscribe', 'live-weather-station'), array($this, 'signup_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-about', __('About', 'live-weather-station'), array($this, 'about_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-licenses', __('Licenses', 'live-weather-station'), array($this, 'licenses_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-disclaimer', __('Disclaimer', 'live-weather-station'), array($this, 'disclaimer_widget'), 'lws-dashboard', 'side');
+        add_meta_box('lws-licenses', __('Licenses and trademarks', 'live-weather-station'), array($this, 'licenses_widget'), 'lws-dashboard', 'side');
     }
 
     /**
@@ -440,15 +439,6 @@ class Handling {
      */
     public function licenses_widget() {
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardLicenses.php');
-    }
-
-    /**
-     * Get content of the licenses box.
-     *
-     * @since 3.7.0
-     */
-    public function disclaimer_widget() {
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardDisclaimer.php');
     }
 
     /**
