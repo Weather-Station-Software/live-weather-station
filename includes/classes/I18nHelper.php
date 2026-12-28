@@ -103,7 +103,7 @@ class Handling {
         if (!in_array($branch, array('stable', 'dev'), true) || !preg_match('/^[A-Za-z0-9_-]{2,20}$/D', (string)$this->locale_path)) {
             return false;
         }
-        return 'https://translate.wordpress.org/projects/wp-plugins/live-weather-station/' . $branch . '/' . rawurlencode($this->locale_path) . '/default/export-translations?format=mo';
+        return 'https://translate.wordpress.org/projects/wp-plugins/live-weather-station/' . $branch . '/' . rawurlencode($this->locale_path) . '/default/export-translations/?format=mo';
     }
 
     /**
