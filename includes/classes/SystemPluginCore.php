@@ -193,6 +193,7 @@ class Core {
         $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'register_scripts', 1);
         $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'register_styles', 1);
         $this->loader->add_filter('pre_do_shortcode_tag', $plugin_public, 'enqueue_shortcode_style', 10, 2);
+        $this->loader->add_filter('do_shortcode_tag', $plugin_public, 'protect_shortcode_scripts', 10, 2);
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
         $this->loader->add_action('rest_api_init', $plugin_public, 'register_live_routes');
         // The live displays use the REST API. The public AJAX actions stay for the pages kept in a cache, and for the sites which close the REST API to visitors.

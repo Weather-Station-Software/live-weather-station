@@ -87,6 +87,7 @@
 * Bug fix: charts with two series compute the range of their axes correctly for the middle of the day.
 * Bug fix: the long-term textual shortcode gives the date of the lowest and highest Finnish cooling degree-days.
 * Bug fix: the outdoor and thunderstorm widgets give the time of the last strike in the time zone of the station (it was in UTC on some stations).
+* Bug fix: with a block theme, the live controls placed in the header, the footer or a template of the site are displayed and refreshed (their script was broken).
 
 #### Maps
 * Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.

@@ -71,6 +71,27 @@ class Frontend {
 		return $output;
 	}
 
+	/**
+	 * Removes the blank lines of the scripts printed by the shortcodes of the plugin.
+	 *
+	 * In a template or a template part, WordPress runs the shortcodes before the Shortcode block, and this block
+	 * then turns every blank line into a paragraph, even in a script.
+	 *
+	 * @param string $output The output of the shortcode.
+	 * @param string $tag The name of the shortcode.
+	 * @return string The output, its scripts without blank line.
+	 * @since 4.0.0
+	 */
+	public function protect_shortcode_scripts($output, $tag) {
+		if (!is_string($output) || strpos((string)$tag, 'live-weather-station-') !== 0) {
+			return $output;
+		}
+		$result = preg_replace_callback('#(<script\b[^>]*>)(.*?)(</script>)#is', static function ($parts) {
+			return $parts[1] . trim((string)preg_replace('/\s*\n\s*/', "\n", $parts[2])) . $parts[3];
+		}, $output);
+		return $result === null ? $output : $result;
+	}
+
 
 	/**
 	 * Enqueues the scripts for the public-front side of the site.
