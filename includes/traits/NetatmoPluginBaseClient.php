@@ -154,6 +154,35 @@ trait BaseClient {
     }
 
     /**
+     * Can the history import make these calls now?
+     *
+     * The limit covers all the Netatmo calls of the site, so the import leaves room for the collection, which is never held back.
+     *
+     * @param integer $count The number of calls the import is about to make.
+     * @return boolean True if the calls fit in the limit of the current hour.
+     * @since 4.0.0
+     */
+    protected function netatmo_import_has_room($count) {
+        $limit = max(40, min(400, (int)get_option('live_weather_station_netatmo_import_rate', 50)));
+        $used = Quota::get_last_hour_count($this->service_name);
+        if ($used + $count <= $limit) {
+            return true;
+        }
+        Logger::info('Import Manager', $this->service_name, null, null, null, null, 0, sprintf('History import on hold: %s Netatmo calls in the last hour, for a limit of %s. It will resume by itself.', $used, $limit));
+        return false;
+    }
+
+    /**
+     * Was the last import call held back by a limit, rather than refused because of an error?
+     *
+     * @return boolean True if the same call can simply be made later.
+     * @since 4.0.0
+     */
+    protected function netatmo_import_held_back() {
+        return $this->netatmo_backoff_until() > 0 || ($this->last_netatmo_error === '' && $this->last_netatmo_warning === '');
+    }
+
+    /**
      * The scope asked to Netatmo by this service.
      *
      * @return string The scope.

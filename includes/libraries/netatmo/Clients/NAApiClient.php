@@ -10,6 +10,7 @@ use WeatherStation\SDK\Netatmo\Exceptions\NAInternalErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NANotLoggedErrorType;
 use WeatherStation\SDK\Netatmo\Common\NARestErrorCode;
 use WeatherStation\System\Logs\Logger;
+use WeatherStation\System\Quota\Quota;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -507,7 +508,10 @@ class NAApiClient
                         {
                             try
                             {
+                                // Netatmo counts the renewal and the replayed call too.
+                                Quota::record('Netatmo', 'POST');
                                 $this->getAccessTokenFromRefreshToken();//exception will be thrown otherwise
+                                Quota::record('Netatmo', $method);
                             }
                             catch(\Exception $ex2)
                             {

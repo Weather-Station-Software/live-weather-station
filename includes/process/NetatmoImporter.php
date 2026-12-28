@@ -20,6 +20,7 @@ abstract class NetatmoImporter extends Process {
 
     protected $terminated = false;
     protected $pressure = null;
+    protected $on_hold = false;
 
 
     /**
@@ -573,6 +574,7 @@ abstract class NetatmoImporter extends Process {
         $query_end = 0;
         $done = false;
         if (count($this->params['todo_ext']) > 0) {
+            $started = false;
             foreach ($this->params['todo_ext'] as $module) {
                 switch ($module['module_type']) {
                     case 'NAMain':
@@ -593,8 +595,18 @@ abstract class NetatmoImporter extends Process {
                 }
                 if ($this->params['process']['start_date'] <= $query_start && $query_start < $this->params['process']['end_date'] &&
                     $this->params['process']['start_date'] < $query_end && $query_end <= $this->params['process']['end_date']) {
+                    if (!$started && !$this->netatmo_import_has_room(count($this->params['todo_ext']))) {
+                        $this->on_hold = true;
+                        return;
+                    }
+                    $started = true;
                     $done = $this->get_measures($this->params['init']['station_id'], $module['module_id'], '30min', $this->available_types[$module['module_type']], $query_start, $query_end, 1024, false);
                     if (!$done) {
+                        // The whole slice is asked again later: storing its first modules now would count their days twice.
+                        if ($this->netatmo_import_held_back()) {
+                            $this->on_hold = true;
+                            return;
+                        }
                         break;
                     }
                     switch ($module['module_type']) {
@@ -690,6 +702,7 @@ abstract class NetatmoImporter extends Process {
         $query_end = 0;
         $done = false;
         if (count($this->params['todo_int']) > 0) {
+            $started = false;
             foreach ($this->params['todo_int'] as $module) {
                 $namodule = array();
                 $namodule['meta'] = $module;
@@ -701,8 +714,18 @@ abstract class NetatmoImporter extends Process {
                 }
                 if ($this->params['process']['start_date'] <= $query_start && $query_start < $this->params['process']['end_date'] &&
                     $this->params['process']['start_date'] < $query_end && $query_end <= $this->params['process']['end_date']) {
+                    if (!$started && !$this->netatmo_import_has_room(count($this->params['todo_int']))) {
+                        $this->on_hold = true;
+                        return;
+                    }
+                    $started = true;
                     $done = $this->get_measures($this->params['init']['station_id'], $module['module_id'], '30min', $this->available_types[$module['module_type']], $query_start, $query_end, 1024, false);
                     if (!$done) {
+                        // The whole slice is asked again later: storing its first modules now would count their days twice.
+                        if ($this->netatmo_import_held_back()) {
+                            $this->on_hold = true;
+                            return;
+                        }
                         break;
                     }
                     switch ($module['module_type']) {
@@ -747,11 +770,12 @@ abstract class NetatmoImporter extends Process {
                 $max += 1;
             }
         }
-        for ($i=1; $i<=$max; $i++) {
+        $this->on_hold = false;
+        for ($i=1; $i<=$max && !$this->on_hold; $i++) {
             if (count($this->params['todo_ext']) > 0) {
                 $this->run_ext();
             }
-            if (count($this->params['todo_int']) > 0) {
+            if (!$this->on_hold && count($this->params['todo_int']) > 0) {
                 $this->run_int();
             }
         }

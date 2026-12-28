@@ -15382,3 +15382,15 @@ msgstr "Vous n’êtes pas autorisé à faire cela."
 #: public/SystemPluginFrontend.php:445
 msgid "File is accessible and its format seems good."
 msgstr "Le fichier est accessible et son format semble correct."
+
+#: admin/SystemPluginAdmin.php
+msgid "Netatmo history import"
+msgstr "Import de l’historique Netatmo"
+
+#: admin/SystemPluginAdmin.php
+msgid "Maximum number of calls to Netatmo per hour while the history of a station is imported (from 40 to 400, the default is 50). All the calls of this site are counted. When the limit is reached the import waits, then resumes by itself; the collection of current data is never held back. Lower values leave more room for your other applications which use the same Netatmo account."
+msgstr "Nombre maximal d’appels à Netatmo par heure pendant l’import de l’historique d’une station (de 40 à 400, 50 par défaut). Tous les appels de ce site sont comptés. Quand la limite est atteinte, l’import attend, puis reprend de lui-même. La collecte des données actuelles n’est jamais retenue. Une valeur plus basse laisse plus de place à vos autres applications qui utilisent le même compte Netatmo."
+
+#: admin/SystemPluginAdmin.php
+msgid "calls per hour"
+msgstr "appels par heure"

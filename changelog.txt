@@ -99,6 +99,7 @@
 
 #### Stations, services and feeds
 * Improvement: when Netatmo answers that the rate limit is reached (error 26 or HTTP 429), collection pauses for the delay Netatmo gives (one hour by default) instead of calling again at every run, and a single warning is logged.
+* New: the import of the Netatmo history is limited to 50 calls per hour, a limit you can change in the system settings; it waits when the limit is reached, then resumes by itself, and the collection of current data is never held back.
 * Improvement: when a realtime.txt, clientraw.txt or stickertags source is rejected, the station form and the events log now say which check failed (unreachable file with the HTTP status or the path problem, empty file, HTML page, wrong separator, wrong number of fields, invalid value).
 * Improvement: the personal access token of a WeatherFlow station is kept secret and is excluded from the exports.
 * Improvement: the old direct feed address (…/live-weather-station/generator.php?type=…&station=…) still works: it now redirects to the same feed served by WordPress.
@@ -172,6 +173,7 @@
 * Bug fix: deleting a station or importing a configuration empties the caches of the pages.
 * Bug fix: translation files of every locale are now cleaned up and history log messages are accurate.
 * Bug fix: history exports no longer drop the last row of each 21-day chunk, and Netatmo history import no longer fails on stations without importable modules.
+* Bug fix: a Netatmo history import interrupted by a limit no longer counts the same days twice.
 * Bug fix: option resets during upgrade no longer overwrite settings, uninstall removes two leftover options, and station type filtering in station lists is fixed.
 * Bug fix: the configuration export no longer raises deprecation notices on PHP 8.3+ (static calls on traits).
 * Bug fix: the plugin header now carries the real version number.
