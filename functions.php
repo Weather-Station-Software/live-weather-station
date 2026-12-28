@@ -111,12 +111,34 @@ function live_weather_station_get_display_locale($user_id = 0) {
             $user_id = $current_user->ID;
         }
     }
-    // is_admin() is also true for the AJAX calls of the public pages: they get the language of the user (#228).
+    // The live displays ask for the language of their page: see live_weather_station_use_page_locale().
+    if (is_locale_switched()) {
+        return get_locale();
+    }
     if (function_exists('get_user_locale') && (is_admin() || is_blog_admin())) {
         return get_user_locale($user_id);
     }
     else {
         return get_locale();
+    }
+}
+
+/**
+ * Answer a live display in the language of the page it is on.
+ *
+ * Neither admin-ajax.php (language of the profile of a logged-in user, #228) nor the REST API (default language of a
+ * multilingual site) knows it: the page sends it.
+ *
+ * @param string $locale The locale of the page.
+ * @since 4.0.0
+ */
+function live_weather_station_use_page_locale($locale) {
+    if (!is_string($locale) || !preg_match('/^[A-Za-z0-9_-]{2,20}$/', $locale)) {
+        return;
+    }
+    // Refuses a language which is not installed.
+    if (switch_to_locale($locale)) {
+        (new \WeatherStation\System\Plugin\I18n())->load_shipped_translation();
     }
 }
 
@@ -417,6 +439,41 @@ function live_weather_station_ready_helper() {
         . 'function ok(){var i,j,o,p;for(i=0;g.length>i;i++){o=window;p=g[i].split(".");for(j=0;p.length>j;j++){if(!o){break;}o=o[p[j]];}if(!o){return false;}}return true;}'
         . 'function go(){if(ok()){jQuery(f);}else if(600000>Date.now()-e){setTimeout(go,10000>Date.now()-e?50:500);}else if(window.jQuery){jQuery(f);}}'
         . 'go();});';
+}
+
+/**
+ * Get the names of the widgets, as used in their class, their AJAX action and their REST route.
+ *
+ * @return array The names.
+ * @since 4.0.0
+ */
+function live_weather_station_widget_names() {
+    return array('ephemeris', 'fire', 'indoor', 'outdoor', 'psychrometry', 'solar', 'thunderstorm');
+}
+
+/**
+ * The JS helper that asks the server for the values of a live display.
+ *
+ * window.lwsQuery(route, action, params, html, done, fail) calls the REST API. When it does not answer (a security plugin
+ * closes it to visitors, or the administrator looks at a station which is not public), the display uses admin-ajax.php
+ * until the page is left. Too many requests (429) is an answer: no second try. As in the helper above, the code
+ * has no ampersand and no "lower than" sign, which the content filters of a theme could change.
+ *
+ * @return string The JS helper, ready to print in a script tag.
+ * @since 4.0.0
+ */
+function live_weather_station_query_helper() {
+    $rest = wp_make_link_relative(rest_url('live-weather-station/v1/live/'));
+    return 'window.lwsQuery||(window.lwsQuery=function(r,a,p,h,ok,ko){'
+        . 'var R=' . \WeatherStation\System\Output\Guard::js($rest) . ',A=' . \WeatherStation\System\Output\Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ',L=' . \WeatherStation\System\Output\Guard::js(live_weather_station_get_display_locale()) . ';'
+        . 'function q(o){var k,s=["lws_locale="+encodeURIComponent(L)];for(k in o){s.push(encodeURIComponent(k)+"="+encodeURIComponent(o[k]));}return s.join("\x26");}'
+        . 'function no(){if(ko){ko();}}'
+        . 'function x(m,u,b,f){var t=new XMLHttpRequest();t.open(m,u,true);if(b){t.setRequestHeader("Content-type","application/x-www-form-urlencoded");}'
+        . 't.onload=function(){f(t.status,t.responseText);};t.onerror=function(){f(0,"");};t.send(b);}'
+        . 'function old(){x("POST",A,"action="+a+"\x26"+q(p),function(s,t){var v=t;if(s!==200){no();return;}if(!h){try{v=JSON.parse(t);}catch(e){no();return;}}ok(v);});}'
+        . 'if(window.lwsNoRest){old();return;}'
+        . 'x("GET",R+r+(R.indexOf("?")===-1?"?":"\x26")+q(p),null,function(s,t){var v;if(s===200){try{v=JSON.parse(t);}catch(e){s=0;}}'
+        . 'if(s===200){ok(v);}else if(s===429){no();}else{window.lwsNoRest=true;old();}});});';
 }
 
 /**
@@ -912,37 +969,21 @@ function live_weather_station_attributes_are_public($attributes) {
 }
 
 /**
- * Cheap per-IP rate limit for public AJAX endpoints. Sends an HTTP 429 JSON response and stops when exceeded.
- *
- * Defaults: 120 requests per 60 seconds, per client IP and per endpoint. A page with many live controls makes
- * roughly 20-30 calls per endpoint, so this is comfortable for one visitor.
- * Exempt: logged-in users able to manage options or edit posts (administrators, editors, authors, contributors).
- *
- * IMPORTANT for sites behind a reverse proxy / CDN / load balancer: REMOTE_ADDR is then the proxy address, so all
- * visitors share the same counter. Supply the real client IP with the 'live_weather_station_public_rate_limit_ip' filter
- * (e.g. return $_SERVER['HTTP_CF_CONNECTING_IP'] when you trust that header), or raise/disable the limit.
- *
- * Filters:
- * - 'live_weather_station_public_rate_limit' (int $limit, string $action): max requests per window; 0 disables the limit.
- * - 'live_weather_station_public_rate_window' (int $seconds, string $action): window length, default 60.
- * - 'live_weather_station_public_rate_limit_ip' (string $ip, string $action): client IP used as the key; default REMOTE_ADDR
- *   (forwarded headers are never trusted by default since they can be forged).
- *
- * Storage: object cache (atomic increment) when a persistent one is in use; otherwise a transient which is only
- * written every few hits (coarse steps), so the options table is not hit on every request.
+ * Count a request of a public endpoint, and tell if its author sends too many of them.
  *
  * @param string $action The endpoint identifier.
+ * @return int The number of seconds to wait, 0 if the request may be answered.
  * @since 4.0.0
  */
-function live_weather_station_public_rate_limit($action) {
+function live_weather_station_public_rate_exceeded($action) {
     if (current_user_can(live_weather_station_manage_capability()) || current_user_can('edit_posts')) {
-        return;
+        return 0;
     }
     // The limits are set in the system options (0 means no limit): the live controls and charts, and the /get-weather/ feeds.
     $limit = ($action === 'feed') ? (int)get_option('live_weather_station_rate_limit_feed', 60) : (int)get_option('live_weather_station_rate_limit_public', 120);
     $limit = (int)apply_filters('live_weather_station_public_rate_limit', $limit, $action);
     if ($limit <= 0) {
-        return;
+        return 0;
     }
     $window = max(1, (int)apply_filters('live_weather_station_public_rate_window', 60, $action));
     $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
@@ -974,13 +1015,41 @@ function live_weather_station_public_rate_limit($action) {
         // Each new client creates rows in the options table: their number is capped per hour, so that a pool of addresses
         // cannot make the table grow. Past the cap, a new client is not counted until the next hour.
         if ($count === 0 && !live_weather_station_rate_limit_new_counter_allowed()) {
-            return;
+            return 0;
         }
         if ($count === 0 || wp_rand(1, $step) === 1) {
             set_transient($key, $count + ($count === 0 ? 1 : $step), $window * 2);
         }
     }
-    if ($count > $limit) {
+    return $count > $limit ? $window : 0;
+}
+
+/**
+ * Cheap per-IP rate limit for public AJAX endpoints. Sends an HTTP 429 JSON response and stops when exceeded.
+ *
+ * Defaults: 120 requests per 60 seconds, per client IP and per endpoint. A page with many live controls makes
+ * roughly 20-30 calls per endpoint, so this is comfortable for one visitor.
+ * Exempt: logged-in users able to manage options or edit posts (administrators, editors, authors, contributors).
+ *
+ * IMPORTANT for sites behind a reverse proxy / CDN / load balancer: REMOTE_ADDR is then the proxy address, so all
+ * visitors share the same counter. Supply the real client IP with the 'live_weather_station_public_rate_limit_ip' filter
+ * (e.g. return $_SERVER['HTTP_CF_CONNECTING_IP'] when you trust that header), or raise/disable the limit.
+ *
+ * Filters:
+ * - 'live_weather_station_public_rate_limit' (int $limit, string $action): max requests per window; 0 disables the limit.
+ * - 'live_weather_station_public_rate_window' (int $seconds, string $action): window length, default 60.
+ * - 'live_weather_station_public_rate_limit_ip' (string $ip, string $action): client IP used as the key; default REMOTE_ADDR
+ *   (forwarded headers are never trusted by default since they can be forged).
+ *
+ * Storage: object cache (atomic increment) when a persistent one is in use; otherwise a transient which is only
+ * written every few hits (coarse steps), so the options table is not hit on every request.
+ *
+ * @param string $action The endpoint identifier.
+ * @since 4.0.0
+ */
+function live_weather_station_public_rate_limit($action) {
+    $window = live_weather_station_public_rate_exceeded($action);
+    if ($window > 0) {
         status_header(429);
         header('Retry-After: ' . $window);
         if ($action === 'feed') {

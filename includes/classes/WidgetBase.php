@@ -104,8 +104,9 @@ abstract class Base extends \WP_Widget {
                 $result = $before . '&nbsp;';
                 $jsInitId = wp_unique_id('lws');
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+                $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
                 $result .= '  lwsReady(function($) {'.PHP_EOL;
-                $result .= '    $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: ' . Guard::js('lws_w_' . $widget) . ', wnum: ' . $number . '}).done(function(data) {$("#' . $uniq . '").html(data);}).fail(function() {$("#' . $uniq . '").hide();});' . PHP_EOL;
+                $result .= '    lwsQuery(' . Guard::js('widget/' . $widget) . ', ' . Guard::js('lws_w_' . $widget) . ', {wnum: ' . $number . '}, true, function(data) {$("#' . $uniq . '").html(data);}, function() {$("#' . $uniq . '").hide();});' . PHP_EOL;
                 $result .= '  });' . PHP_EOL;
                 $result .= live_weather_station_print_end_script($jsInitId);
                 $result .= $after;
@@ -256,21 +257,40 @@ abstract class Base extends \WP_Widget {
      */
     public static function lws_widget_callback() {
         live_weather_station_public_rate_limit('lws_widget_' . static::class);
-        $widget = new static;
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Public read-only endpoint (see the docblock above): the number of the widget instance is the only value read, cast with absint(), and the settings come from the saved widget option; no state is modified.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Public read-only endpoint (see the docblock above): only the number of the widget and the language of the page are read; no state is modified.
         $number = (isset($_POST['wnum']) && is_scalar($_POST['wnum'])) ? absint($_POST['wnum']) : 0;
-        $options = get_option('widget_' . $widget->id_base);
-        if ($number < 1 || !is_array($options) || !isset($options[$number]) || !is_array($options[$number])) {
+        if (isset($_POST['lws_locale']) && is_string($_POST['lws_locale'])) {
+            live_weather_station_use_page_locale(sanitize_text_field(wp_unslash($_POST['lws_locale'])));
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        $content = static::saved_widget_content($number);
+        if ($content === false) {
             status_header(404);
             exit ('');
+        }
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget markup (it can hold script and canvas elements) built by widget_content() of the widget classes, which escape their own values; before_widget/after_widget come from the theme sidebar definition, as for any WordPress widget.
+        echo (string)$content;
+        exit;
+    }
+
+    /**
+     * Get the content of a widget saved by the administrator.
+     *
+     * @param int $number The number of the widget.
+     * @return string|false|null The content, false if there is no such widget, null if the visitor may not see the station.
+     * @since 4.0.0
+     */
+    public static function saved_widget_content($number) {
+        $widget = new static;
+        $options = get_option('widget_' . $widget->id_base);
+        if ($number < 1 || !is_array($options) || !isset($options[$number]) || !is_array($options[$number])) {
+            return false;
         }
         $args = array('before_widget' => '', 'after_widget' => '', 'before_title' => '', 'after_title' => '');
         $instance = self::sanitize_instance($options[$number]);
         if (!live_weather_station_visitor_may_see(self::visibility_attributes($instance))) {
-            exit ('');
+            return null;
         }
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget markup (it can hold script and canvas elements) built by widget_content() of the widget classes, which escape their own values; before_widget/after_widget come from the theme sidebar definition, as for any WordPress widget.
-        echo $widget->widget_content($args, $instance);
-        exit;
+        return (string)$widget->widget_content($args, $instance);
     }
 }
