@@ -23,12 +23,12 @@ class UpdateLifecycleTest extends WP_UnitTestCase {
 
 	public function test_update_does_nothing_while_another_one_runs() {
 		set_transient( 'lws_updating_now', 1, 600 );
-		$this->assertFalse( Updater::update( '3.9.0' ) );
+		$this->assertFalse( Updater::update( '3.8.14' ) );
 		delete_transient( 'lws_updating_now' );
 	}
 
 	public function test_update_runs_and_releases_its_lock() {
-		$this->assertTrue( Updater::update( '3.9.0' ) );
+		$this->assertTrue( Updater::update( '3.8.14' ) );
 		$this->assertFalse( get_transient( 'lws_updating_now' ) );
 	}
 

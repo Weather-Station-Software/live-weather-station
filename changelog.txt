@@ -202,6 +202,9 @@
 * Bug fix: Weather Underground uploads send only the parameters of the official upload protocol and never a value (like a pressure of 0) for a measurement which is missing. It needs a real test with a Weather Underground station.
 * Improvement: OpenWeatherMap uploads use the Weather Stations API 3.0 (the old address no longer works): the station is registered once in your OpenWeather account with the OpenWeatherMap key of the site (Settings > Services), with no user and no password, then its readings are sent; the wind gust no longer replaces the mean wind speed. It needs a real test with an OpenWeather account.
 
+#3.9.0 / never released
+* Prepared after 3.8.14 but never released: its work became part of the 4.0.0 rework, above.
+
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x
 * Rewrite get_wind_angle

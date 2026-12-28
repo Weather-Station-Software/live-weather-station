@@ -30,7 +30,7 @@ trait PublicClient {
     public $detected_station_name = '';
 
     /**
-     * Split the service_id of a station: since 3.9.0 it is "station id{LIVE_WEATHER_STATION_SERVICE_SEPARATOR}personal access token".
+     * Split the service_id of a station: since 4.0.0 it is "station id{LIVE_WEATHER_STATION_SERVICE_SEPARATOR}personal access token".
      * A station saved before has only the station id, so no token.
      *
      * @param string $service_id The service_id of the station.

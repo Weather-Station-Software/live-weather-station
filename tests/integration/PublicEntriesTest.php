@@ -11,7 +11,7 @@ class PublicEntriesTest extends WP_UnitTestCase {
 	public function test_feeds_of_a_3x_site_get_a_limit() {
 		$method = new ReflectionMethod( Updater::class, 'migrate_options' );
 		update_option( 'live_weather_station_rate_limit_feed', 0 );
-		$method->invoke( null, '3.9.0' );
+		$method->invoke( null, '3.8.14' );
 		$this->assertSame( 60, (int) get_option( 'live_weather_station_rate_limit_feed' ) );
 		update_option( 'live_weather_station_rate_limit_feed', 0 );
 		$method->invoke( null, '4.0.0-beta.1' );

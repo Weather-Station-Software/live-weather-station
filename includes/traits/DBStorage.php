@@ -716,7 +716,7 @@ trait Storage {
                 update_option('live_weather_station_rain_month_aggregated_max_boundary', 1000);
             }
 
-            // VERSION 3.9.0
+            // VERSION 4.0.0. Compared with 3.9.0 (never released), not 4.0.0: a 4.0.0 pre-release site must not run them again.
             // Navionics Web API v2 is retired: its API key is removed (idempotent, explicit list of options).
             delete_option('live_weather_station_navionics_apikey');
             if (version_compare($oldversion, '3.9.0', '<')) {
@@ -752,7 +752,7 @@ trait Storage {
 
             // WUG STATION COLLECTED
             $wug = self::wug_stations();
-            // Only once, when coming from a version older than 3.9.0 (not at every later upgrade).
+            // Only once, when coming from 3.8.x or older (not at every later upgrade).
             if (count($wug) > 0 && version_compare($oldversion, '3.9.0', '<')) {
                 $st = implode('", "', array_map('esc_html', $wug));
                 $url = 'https://weather.station.software/blog/weather-underground-closes-its-doors-to-individual-users/';
@@ -796,7 +796,7 @@ trait Storage {
             update_option('live_weather_station_strike_count_max_boundary', 10000);
         }
 
-        // VERSION 3.9.0: the visitors only see the stations marked as public. The stations which already exist stay visible, so
+        // VERSION 4.0.0: the visitors only see the stations marked as public. The stations which already exist stay visible, so
         // nothing changes for the current sites; a station added afterwards is private until the box is ticked.
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
         if (self::safe_add_column($table_name, 'public_access', "ALTER TABLE " . $table_name . " ADD public_access boolean DEFAULT 0 NOT NULL")) {

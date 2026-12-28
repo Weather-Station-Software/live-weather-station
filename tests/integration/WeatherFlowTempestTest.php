@@ -127,13 +127,13 @@ class WeatherFlowTempestTest extends WP_UnitTestCase {
 
 	public function test_an_upgrade_raises_the_former_strike_boundary() {
 		update_option( 'live_weather_station_strike_count_max_boundary', 50 );
-		Updater::update( '3.9.0' );
+		Updater::update( '3.8.14' );
 		$this->assertSame( 10000, (int) get_option( 'live_weather_station_strike_count_max_boundary' ) );
 	}
 
 	public function test_an_upgrade_keeps_a_strike_boundary_set_by_the_user() {
 		update_option( 'live_weather_station_strike_count_max_boundary', 200 );
-		Updater::update( '3.9.0' );
+		Updater::update( '3.8.14' );
 		$this->assertSame( 200, (int) get_option( 'live_weather_station_strike_count_max_boundary' ) );
 	}
 }
