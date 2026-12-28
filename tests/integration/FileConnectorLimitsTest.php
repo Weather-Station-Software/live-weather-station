@@ -61,6 +61,15 @@ class FileConnectorLimitsTest extends WP_UnitTestCase {
 		$this->assertSame( 1, $calls );
 	}
 
+	public function test_ftp_read_is_refused_when_the_host_does_not_resolve() {
+		if ( ! function_exists( 'curl_init' ) ) {
+			$this->markTestSkipped( 'cURL is not available.' );
+		}
+		$fetcher = new FileGetContentsFetcher();
+		$this->expectExceptionMessage( 'Unable to resolve host' );
+		$fetcher->fetch( 'ftp://lws-does-not-exist.invalid/realtime.txt' );
+	}
+
 	public function test_file_content_is_not_quoted() {
 		$this->assertSame( '"12.5"', FileClient::quote_value( '12.5' ) );
 		$this->assertStringNotContainsString( 'root', FileClient::quote_value( 'root:x:0:0:root' ) );

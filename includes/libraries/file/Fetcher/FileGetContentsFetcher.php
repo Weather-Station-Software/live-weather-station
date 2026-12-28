@@ -398,6 +398,11 @@ class FileGetContentsFetcher implements FetcherInterface
         // ftps:// of PHP is explicit TLS (AUTH TLS) on port 21: cURL does it with ftp:// and CURLOPT_USE_SSL.
         $curl_url = $explicit_tls ? 'ftp://' . substr($url, 6) : $url;
         $host = trim(self::host_of($url), '[]');
+        if (!filter_var($host, FILTER_VALIDATE_IP) && (!is_array($ips) || count($ips) === 0)) {
+            // Without a checked address, cURL would resolve the name again and could reach an address that the checks
+            // refuse (DNS rebinding): the read is refused, like in pin() for http.
+            throw new \Exception('Unable to resolve host', 12);
+        }
         $port = (int)wp_parse_url($url, PHP_URL_PORT);
         $port = ($port > 0 ? $port : 21);
         $result = '';
@@ -424,7 +429,7 @@ class FileGetContentsFetcher implements FetcherInterface
         if ($explicit_tls) {
             $options[CURLOPT_USE_SSL] = CURLUSESSL_ALL;
         }
-        if (is_array($ips) && count($ips) > 0 && !filter_var($host, FILTER_VALIDATE_IP)) {
+        if (!filter_var($host, FILTER_VALIDATE_IP)) {
             $options[CURLOPT_RESOLVE] = array($host . ':' . $port . ':' . implode(',', array_map(function ($ip) {
                 return (strpos($ip, ':') !== false && $ip[0] !== '[') ? '[' . $ip . ']' : $ip;
             }, $ips)));
