@@ -626,13 +626,12 @@ class InlineHelp {
 
         $s1 = __('To obtain an API key to access Ambient Weather Network, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-27, /* translators: %s: Link text, translated separately (your Ambient dashboard). */ __('Log in to %s.', 'live-weather-station'), __('your Ambient dashboard', 'live-weather-station'));
-        $s3 = self::get(-28, /* translators: %s: Link text, translated separately (account settings). */ __('In your %s, at the bottom of the page, click on "Create API Key".', 'live-weather-station'), __('account settings', 'live-weather-station'));
-        $s4 = __('Then, copy and paste your API key in the single field of the "Ambient Weather Network" box and click on the "connect" button.', 'live-weather-station');
-        $s5 = sprintf(/* translators: %s: Name of the plugin. */ __('Note: the Ambient Weather Network dashboard allows you to create two sorts of keys: an <em>Application API key</em> or an <em>API key</em>. %s doesn\'t need an <em>Application API key</em>, just a simple <em>API key</em>.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s3 = self::get(-28, /* translators: %s: Link text, translated separately (account settings). */ __('In your %s, at the bottom of the page, create an application key and an API key.', 'live-weather-station'), __('account settings', 'live-weather-station'));
+        $s4 = __('Then, copy and paste both keys in the "Ambient Weather Network" box and click on the "connect" button.', 'live-weather-station');
         $tabs[] = array(
             'title'    => 'Ambient Weather Network',
             'id'       => 'lws-contextual-station-settings-ambt',
-            'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
+            'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
 
         $s1 = __('To obtain your BloomSky API key, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-29, /* translators: %s: Link text, translated separately (your BloomSky dashboard). */ __('Log in to %s.', 'live-weather-station'), __('your BloomSky dashboard', 'live-weather-station'));

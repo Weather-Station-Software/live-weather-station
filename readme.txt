@@ -206,7 +206,7 @@ The Patchstack team will assist you with verification, CVE assignment, and notif
 Alternatively, you can also [contact me directly by email](mailto:weather@station.network).
 
 = Where are the credentials of the weather services stored? =
-The passwords and access tokens that the plugin needs to talk to the services (for example the Netatmo tokens, or the identifiers used to share your data with PWS Weather or WOW-BE) are stored in the database of your site, in clear, like the secrets stored by WordPress itself and by most plugins. The configuration export only contains them if you tick the option to include the credentials.
+The passwords and access tokens that the plugin needs to talk to the services (for example the Netatmo tokens, or the identifiers used to share your data with PWS Weather or WOW-BE) are stored in the database of your site, in clear, like the secrets stored by WordPress itself and by most plugins. The configuration export only contains them if you use the "Export Configuration with Credentials" button.
 Protect your database and its backups like you protect your site. When a service gives you a key dedicated to your station or to an application, use it instead of the password of your main account: if it leaks, you can replace it without changing your account password.
 
 To keep the keys of the services out of the database, define them in `wp-config.php`, before the line `/* That's all, stop editing! */`. Each constant has the name of the option in upper case, for example:
@@ -226,6 +226,11 @@ It depends on the services you use:
 * WOW: the Met Office service is replaced by WOW-BE. Register your station again on [wow.meteo.be](https://wow.meteo.be/), then enter its new station ID and authentication key in the sharing settings of your station.
 * WeatherFlow: edit each station saved without a personal access token and enter yours. Only the stations of your own account can be read.
 * Stamen maps (Settings, Services): enter a Stadia Maps key.
+* Windy maps: a Windy Professional key is required on a public site.
+* Stations read from a local file: the file must be in the WordPress folder, for example in `wp-content/uploads`.
+* Font Awesome 4: if your theme or your content relied on the one of the plugin, load it from your theme.
+
+The full list, with the steps for each service, is [in the handbook](https://weather.station.software/handbook/updating-to-4-0/).
 
 The stations you already have stay public. A station added after the update is private until you tick its "Public" box.
 
