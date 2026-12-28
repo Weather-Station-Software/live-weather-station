@@ -31,7 +31,7 @@ use WeatherStation\System\Storage\Manager as FS;
 
 //---------------------------------------------------------------------------------------------------
 
-define('LIVE_WEATHER_STATION_VERSION', '4.0.0-beta.1');
+define('LIVE_WEATHER_STATION_VERSION', '4.0.0');
 
 define('LIVE_WEATHER_STATION_CODENAME', '"Danakil"');
 define('LIVE_WEATHER_STATION_WHATSNEW', 'https://weather.station.software/blog/weather-station-3-8-danakil/');
