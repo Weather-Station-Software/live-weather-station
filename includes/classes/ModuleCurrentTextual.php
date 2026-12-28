@@ -102,7 +102,7 @@ class Textual extends \WeatherStation\Engine\Module\Maintainer {
         $content .= $this->get_color_picker('current-textual-measurements-color-'. $this->station_guid, __('Animation color', 'live-weather-station'));
 
 
-        $content .= '<style>.wp-picker-container .wp-color-result.button {width: 100% !important;}</style>';
+        $content .= live_weather_station_inline_style('.wp-picker-container .wp-color-result.button {width: 100% !important;}');
         $jsInitId = md5(random_bytes(18));
         $content .= live_weather_station_print_begin_script($jsInitId);
         $content .= '    ( function( $ ){';

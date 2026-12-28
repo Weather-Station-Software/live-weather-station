@@ -338,8 +338,7 @@ abstract class BaseHandling {
             $shadow_marker_layer = $shadow_shadow_layer;
         }
         $shadow_popup_layer = $shadow_shadow_layer;
-        $result = '<style>';
-        $result .= $this->specific_styles();
+        $result = $this->specific_styles();
         $result .= '#' . $this->uniq .' .leaflet-shadow-pane {';
         $result .= $shadow_shadow_layer;
         $result .= '}';
@@ -446,8 +445,7 @@ abstract class BaseHandling {
         $result .= 'text-decoration: none;';
         $result .= 'color: ' . $this->color(3) . ';';
         $result .= '}';
-        $result .= '</style>';
-        return $result;
+        return live_weather_station_inline_style($result);
     }
 
     /**

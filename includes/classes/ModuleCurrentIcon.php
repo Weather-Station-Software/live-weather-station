@@ -100,7 +100,7 @@ class Icon extends \WeatherStation\Engine\Module\Maintainer {
         $content .= $this->get_key_value_option_select('current-icon-measurements-animation-'. $this->station_guid, __('Animation type', 'live-weather-station'), $this->get_textual_animation_js_array(), true, 'none');
         $content .= $this->get_key_value_option_select('current-icon-measurements-speed-'. $this->station_guid, __('Animation speed', 'live-weather-station'), $this->get_lcd_speed_js_array(), true, '2000');
         $content .= $this->get_color_picker('current-icon-measurements-color-'. $this->station_guid, __('Animation color', 'live-weather-station'));
-        $content .= '<style>.wp-picker-container .wp-color-result.button {width: 100% !important;}</style>';
+        $content .= live_weather_station_inline_style('.wp-picker-container .wp-color-result.button {width: 100% !important;}');
         $jsInitId = md5(random_bytes(18));
         $content .= live_weather_station_print_begin_script($jsInitId);
         $content .= '    ( function( $ ){';

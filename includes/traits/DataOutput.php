@@ -3599,12 +3599,12 @@ trait Output {
                     $legendColors[] = self::js_palette_color($c);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
-            $result .= '#' . $titl . ' {' . $titlestyle . '}' . PHP_EOL;
+            $_style = '';
+            $_style .= '#' . $titl . ' {' . $titlestyle . '}' . PHP_EOL;
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' text {' . $prop['text'] . '}' . PHP_EOL;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
             // BEGIN MAIN BODY
             if ($color != 'self' && !$custom) {
                 $body .= '    var color' . $uniq . ' = colorbrewer.' . $color . '[' . $cpt . '].slice(0);' . PHP_EOL;
@@ -3691,27 +3691,27 @@ trait Output {
                     $legendColors[2] = '"' . ColorBrewer::get($color, 3, 2) . '"';
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '#' . $svg . ' .nvd3 .nv-ticks .negative rect {stroke:' . str_replace('"', '', $legendColors[0]) . ' !important;fill:' . str_replace('"', '', $legendColors[0]) . ' !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-ticks .positive rect {stroke:' . str_replace('"', '', $legendColors[2]) . ' !important;fill:' . str_replace('"', '', $legendColors[2]) . '  !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-ticks line {stroke:' . str_replace('"', '', $legendColors[1]) . ' !important;}' . PHP_EOL;
-            $result .= '</style>' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-ticks .negative rect {stroke:' . str_replace('"', '', $legendColors[0]) . ' !important;fill:' . str_replace('"', '', $legendColors[0]) . ' !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-ticks .positive rect {stroke:' . str_replace('"', '', $legendColors[2]) . ' !important;fill:' . str_replace('"', '', $legendColors[2]) . '  !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-ticks line {stroke:' . str_replace('"', '', $legendColors[1]) . ' !important;}' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      function sprintf(format){for( var i=1; i < arguments.length; i++ ) {format = format.replace( /%s/, arguments[i] );}return format;}' . PHP_EOL;
@@ -3839,25 +3839,25 @@ trait Output {
                     $legendColors[] = self::js_palette_color($c);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
 
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      var shift' . $uniq . ' = new Date();' . PHP_EOL;
@@ -3971,25 +3971,25 @@ trait Output {
                     $legendColors[] = self::js_palette_color($c);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
 
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      var shift' . $uniq . ' = new Date();' . PHP_EOL;
@@ -4095,25 +4095,25 @@ trait Output {
                     $legendColors = array_reverse($legendColors);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
 
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      var shift' . $uniq . ' = new Date();' . PHP_EOL;
@@ -4203,49 +4203,49 @@ trait Output {
                     $legendColors = array_reverse($legendColors);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
             $i = 1;
             foreach ($items as $item) {
                 if ($item['dot_style'] == 'small-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'small-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
                 }
                 if ($item['line_mode'] == 'transparent' || $item['line_mode'] == 'area') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
                 }
                 $i += 1;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      var shift' . $uniq . ' = new Date();' . PHP_EOL;
@@ -4417,51 +4417,51 @@ trait Output {
             else {
                 $unit = '';
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
 
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '#' . $svg . ' .nvd3 .nv-y2 .nv-wrap g .tick text {text-anchor: end !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-y2 .nv-wrap g .tick text {text-anchor: end !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
             $i = 1;
             foreach ($items as $item) {
                 if ($item['dot_style'] == 'small-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'small-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
                 }
                 if ($item['line_mode'] == 'transparent' || $item['line_mode'] == 'area') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
                 }
                 $i += 1;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      function sprintf(format){for( var i=1; i < arguments.length; i++ ) {format = format.replace( /%s/, arguments[i] );}return format;}' . PHP_EOL;
@@ -4632,49 +4632,49 @@ trait Output {
             else {
                 $unit = '';
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
 
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '#' . $svg . ' .nvd3 .nv-y2 text {text-anchor: end !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-y2 text {text-anchor: end !important;}' . PHP_EOL;
             if (array_key_exists(2, $items)) {
                 if ($items[2]['line_style'] == 'dotted') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-dasharray:2,2;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-dasharray:2,2;}' . PHP_EOL;
                 }
                 if ($items[2]['line_style'] == 'dashed') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-dasharray:10,10;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-dasharray:10,10;}' . PHP_EOL;
                 }
                 if ($items[2]['dot_style'] == 'small-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
                 }
                 if ($items[2]['dot_style'] == 'large-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
                 }
                 if ($items[2]['dot_style'] == 'small-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
                 }
                 if ($items[2]['dot_style'] == 'large-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
                 }
                 if ($items[2]['line_mode'] == 'transparent' || $items[2]['line_mode'] == 'area') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .nv-series-0 .nv-line {stroke-opacity:0;}' . PHP_EOL;
                 }
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      function sprintf(format){for( var i=1; i < arguments.length; i++ ) {format = format.replace( /%s/, arguments[i] );}return format;}' . PHP_EOL;
@@ -4899,14 +4899,14 @@ trait Output {
             wp_enqueue_script('lws-cal-heatmap');
             wp_enqueue_script('lws-colorbrewer');
             wp_enqueue_script('lws-spin');
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $calendar . ' text.graph-label {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $calendar . ' text.graph-label {' . $prop['text'] . '}' . PHP_EOL;
             }
-            $result .= '.ch-tooltip {width:auto !important;box-shadow: none !important;background: rgba(255,255,255, 0.8) !important;border: 1px solid rgba(0,0,0,0.5) !important;border-radius: 4px !important;position: absolute !important;color: rgba(0,0,0,1.0) !important;padding: 8px !important;z-index: 10000 !important;font-family: Arial !important;font-size: 13px !important;text-align: left !important;pointer-events: none !important;white-space: nowrap !important;-webkit-touch-callout: none !important;-webkit-user-select: none !important;-khtml-user-select: none !important;-moz-user-select: none !important;-ms-user-select: none !important;user-select: none !important;}' . PHP_EOL;
-            $result .= '.ch-tooltip::after{display:none !important;}' . PHP_EOL;
-            $result .= implode(PHP_EOL, $legendColors) . PHP_EOL;
-            $result .= '</style>' . PHP_EOL;
+            $_style .= '.ch-tooltip {width:auto !important;box-shadow: none !important;background: rgba(255,255,255, 0.8) !important;border: 1px solid rgba(0,0,0,0.5) !important;border-radius: 4px !important;position: absolute !important;color: rgba(0,0,0,1.0) !important;padding: 8px !important;z-index: 10000 !important;font-family: Arial !important;font-size: 13px !important;text-align: left !important;pointer-events: none !important;white-space: nowrap !important;-webkit-touch-callout: none !important;-webkit-user-select: none !important;-khtml-user-select: none !important;-moz-user-select: none !important;-ms-user-select: none !important;user-select: none !important;}' . PHP_EOL;
+            $_style .= '.ch-tooltip::after{display:none !important;}' . PHP_EOL;
+            $_style .= implode(PHP_EOL, $legendColors) . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      var shift' . $uniq . ' = new Date();' . PHP_EOL;
@@ -5047,21 +5047,21 @@ trait Output {
                     $legendColors = array_reverse($legendColors);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
-            $result .= '#' . $titl . ' {' . $titlestyle . '}' . PHP_EOL;
+            $_style = '';
+            $_style .= '#' . $titl . ' {' . $titlestyle . '}' . PHP_EOL;
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .lwsLegend text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .lwsLegend text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .lwsAxis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .lwsAxis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .lwsAxisWrapper circle {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .lwsAxisWrapper circle {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .lwsAxisWrapper text {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .lwsAxisWrapper text {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
             // BEGIN MAIN BODY
             if ($color != 'self' && $color != 'std' && !$custom) {
                 $body .= '    var color' . $uniq . ' = colorbrewer.' . $color . '[' . $steps . '].slice(0);' . PHP_EOL;
@@ -5526,49 +5526,49 @@ trait Output {
                     $legendColors = array_reverse($legendColors);
                 }
             }
-            $result .= '<style type="text/css">' . PHP_EOL;
+            $_style = '';
             if ($prop['text'] != '') {
-                $result .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 text {' . $prop['text'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-domain'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis path.domain {' . $prop['nv-axis-domain'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axis-line'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis line {' . $prop['nv-axis-line'] . '}' . PHP_EOL;
             }
             if ($prop['nv-axislabel'] != '') {
-                $result .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-axis text.nv-axislabel {' . $prop['nv-axislabel'] . '}' . PHP_EOL;
             }
             if ($fixed_timescale) {
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
-                $result .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:first-of-type text {text-anchor: start !important;}' . PHP_EOL;
+                $_style .= '#' . $svg . ' .nvd3 .nv-x .nv-wrap g .tick:last-of-type text {text-anchor: end !important;}' . PHP_EOL;
             }
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
-            $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dashed-line {stroke-dasharray:10,10 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-dotted-line {stroke-dasharray:2,2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thin-line {stroke-width: 1 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-regular-line {stroke-width: 2 !important;}' . PHP_EOL;
+            $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-thick-line {stroke-width: 3 !important;}' . PHP_EOL;
             $i = 1;
             foreach ($items as $item) {
                 if ($item['dot_style'] == 'small-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:1;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-dot') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:1;stroke-opacity:1;stroke-width:3;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'small-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:12;}' . PHP_EOL;
                 }
                 if ($item['dot_style'] == 'large-circle') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-point {fill-opacity:0;stroke-opacity:1;stroke-width:16;}' . PHP_EOL;
                 }
                 if ($item['line_mode'] == 'transparent' || $item['line_mode'] == 'area') {
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
-                    $result .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-area {stroke-opacity:0;}' . PHP_EOL;
+                    $_style .= '#' . $svg . ' .nvd3 .nv-groups .lws-series-' . $i . ' .nv-line {stroke-opacity:0;}' . PHP_EOL;
                 }
                 $i += 1;
             }
-            $result .= '</style>' . PHP_EOL;
+            $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
             // BEGIN MAIN BODY
             $body .= '      function sprintf(format){for( var i=1; i < arguments.length; i++ ) {format = format.replace( /%s/, arguments[i] );}return format;}' . PHP_EOL;
@@ -6022,18 +6022,18 @@ trait Output {
         wp_enqueue_script('lws-spin');
 
         // -- STYLE
-        $result .= '<style type="text/css">' . PHP_EOL;
-        $result .= '#' . $svg . ' .axis path, #' . $svg . ' .axis tick, #' . $svg . ' .axis line {fill: none;stroke: none;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .axis text {' . $prop['text'] . 'font-weight: 200;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .labelTitle {' . $prop['title'] . ';font-weight: 600;text-anchor: middle;text-transform: uppercase;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .labelSubTitle {' . $prop['subtitle'] . ';font-weight: 400;text-anchor: middle;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .month {' . $prop['text'] . ';font-weight: 400;text-anchor: middle;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .axisText {' . $prop['text'] . ';font-weight: 200;text-anchor: middle;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .monthText {' . $prop['text'] . ';font-weight: 200;text-anchor: middle;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .axisCircles {' . $prop['nv-axis-line'] . 'fill: none;stroke-width: 1px;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .precipitationCircle {fill: #1959B3;fill-opacity: 0.2;}' . PHP_EOL;
-        $result .= '#' . $svg . ' .monthArc {fill: none;stroke: none;fill-opacity: 1;}' . PHP_EOL;
-        $result .= '</style>' . PHP_EOL;
+        $_style = '';
+        $_style .= '#' . $svg . ' .axis path, #' . $svg . ' .axis tick, #' . $svg . ' .axis line {fill: none;stroke: none;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .axis text {' . $prop['text'] . 'font-weight: 200;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .labelTitle {' . $prop['title'] . ';font-weight: 600;text-anchor: middle;text-transform: uppercase;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .labelSubTitle {' . $prop['subtitle'] . ';font-weight: 400;text-anchor: middle;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .month {' . $prop['text'] . ';font-weight: 400;text-anchor: middle;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .axisText {' . $prop['text'] . ';font-weight: 200;text-anchor: middle;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .monthText {' . $prop['text'] . ';font-weight: 200;text-anchor: middle;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .axisCircles {' . $prop['nv-axis-line'] . 'fill: none;stroke-width: 1px;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .precipitationCircle {fill: #1959B3;fill-opacity: 0.2;}' . PHP_EOL;
+        $_style .= '#' . $svg . ' .monthArc {fill: none;stroke: none;fill-opacity: 1;}' . PHP_EOL;
+        $result .= live_weather_station_inline_style($_style) . PHP_EOL;
 
         // BEGIN MAIN BODY
         $body = '';
@@ -7274,7 +7274,7 @@ trait Output {
                     return '<h4 style="padding:20px;"><span>'. esc_html__('No data', 'live-weather-station' ) . '</span></h4>';
                 }
                 $height = ($_attributes['height'] == '' ? '500px' : $_attributes['height']);
-                $result .= '<style type="text/css">.dashed-line {stroke-dasharray:5,5;}.hidden-line {display:none;}</style>' . PHP_EOL;
+                $result .= live_weather_station_inline_style('.dashed-line {stroke-dasharray:5,5;}.hidden-line {display:none;}') . PHP_EOL;
                 $result .= '<div id="selectors-'.$uniq.'" class="wp-core-ui">' . PHP_EOL;
                 foreach ($services as $service) {
                     $s = str_replace(' ', '', strtolower($service));

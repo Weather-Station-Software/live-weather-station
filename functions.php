@@ -539,6 +539,35 @@ function live_weather_station_ready_helper() {
 }
 
 /**
+ * Give the CSS of an element to WordPress instead of printing a <style> block next to it (#74).
+ * While a page is being built, the CSS joins the style queue: a block theme prints it in the <head>, a classic theme
+ * at the end of the page with the other late styles. Elsewhere (REST, AJAX, a page already printed, the command line)
+ * nothing would print the queue, so the <style> block is returned as before.
+ *
+ * @param string $css The CSS, already validated by the caller.
+ * @return string The <style> block to print, or an empty string when WordPress prints the CSS itself.
+ * @since 4.0.0
+ */
+function live_weather_station_inline_style($css) {
+    $css = str_ireplace('</style', '', (string)$css);
+    if (trim($css) === '') {
+        return '';
+    }
+    $rest = (defined('REST_REQUEST') && REST_REQUEST) || wp_doing_ajax() || (defined('WP_CLI') && WP_CLI) || wp_is_json_request();
+    $building = is_admin() ? did_action('admin_enqueue_scripts') : did_action('template_redirect');
+    $printed = did_action('wp_print_footer_scripts') || did_action('admin_print_footer_scripts');
+    if ($rest || !$building || $printed) {
+        return '<style type="text/css">' . $css . '</style>';
+    }
+    // One handle for each element: a handle already printed in the <head> would not print a CSS added afterwards.
+    $handle = wp_unique_id('live-weather-station-inline-');
+    wp_register_style($handle, false, array(), LIVE_WEATHER_STATION_VERSION);
+    wp_add_inline_style($handle, $css);
+    wp_enqueue_style($handle);
+    return '';
+}
+
+/**
  * Print the beginning of the script tag.
  *
  * @param string $jsInitId Optional. The uid of the init function.
