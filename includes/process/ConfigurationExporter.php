@@ -7,7 +7,7 @@ use WeatherStation\System\Storage\Manager as FS;
 use WeatherStation\System\Logs\Logger;
 
 /**
- * A process to export data line after line.
+ * A process to export the configuration of the plugin.
  *
  * @since 3.8.0
  */

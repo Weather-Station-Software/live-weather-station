@@ -2132,10 +2132,9 @@ trait Query {
     }
 
     /**
-     * Clear a list of all stations of a given type.
+     * Delete all the stations of a given type.
      *
      * @param integer $type The type of stations.
-     * @return array An array containing the details of all stations.
      * @since 3.0.0
      */
     protected function clear_all_stations_by_type($type) {

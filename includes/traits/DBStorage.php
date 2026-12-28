@@ -705,7 +705,7 @@ trait Storage {
         global $wpdb;
         $id = $oldversion[0];
 
-        // Sites older than 3.8.0 have to go through a 3.8.x release first (see SystemPluginCore::check_and_perform_update).
+        // Sites older than 3.8.0 have to go through a 3.8.x release first (see Updater::update(), which logs a warning).
         if ($id < 4) {
 
             // VERSION 3.8.6

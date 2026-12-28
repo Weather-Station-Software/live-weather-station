@@ -12,7 +12,7 @@ use WeatherStation\Data\Type\Description as Description;
 
 
 /**
- * Netatmo client for Weather Station plugin.
+ * Ambient base client for Weather Station plugin.
  *
  * @since 3.6.0
  */

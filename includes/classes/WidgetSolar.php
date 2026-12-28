@@ -92,7 +92,7 @@ class Solar extends Base {
      * Get the settings form.
      *
      * @param array $instance An array containing settings for the widget.
-     * @return boolean Nothing.
+     * @return void
      * @since 3.3.0
      */
     public function form($instance) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * @since 3.§.0
+ * @since 3.6.0
  */
 
 use WeatherStation\System\Output\Guard;

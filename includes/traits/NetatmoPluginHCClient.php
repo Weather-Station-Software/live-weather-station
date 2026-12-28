@@ -34,7 +34,7 @@ trait HCClient {
      * @param boolean $store Optional. Store the data.
      *
      * @return array The netatmo collected measurements.
-     * @since 3.0
+     * @since 3.1.0
      */
     public function get_measurements($store=true) {
         $refresh_token = get_option('live_weather_station_netatmohc_refresh_token');

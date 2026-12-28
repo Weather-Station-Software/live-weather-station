@@ -12728,7 +12728,7 @@ trait Output {
      * @since 3.6.0
      */
     protected function get_picture_url_by_module($id, $replacement='') {
-        //TODO: not used for now (no station has this ability)
+        // No station gives a picture by module: the station id stays empty and the replacement is used.
         if (strpos($replacement, 'http') === false) {
             $station_id = '';
             return self::get_picture_url($station_id, $replacement);
@@ -13633,7 +13633,7 @@ trait Output {
         if (isset($pressure)) {
             $s = '';
             if (isset($pressure_trend)) {
-                // Security: XML escaping (esc_xml() does not exist before WordPress 5.5). Every other value of this feed is formatted as a number.
+                // Security: XML escaping. Every other value of this feed is formatted as a number.
                 $s = ' trend="' . htmlspecialchars((string)$pressure_trend, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '"';
             }
             $values .= '   <pressure value="' . $pressure . '"' . $s . ' unit="hPa"/>' . PHP_EOL;

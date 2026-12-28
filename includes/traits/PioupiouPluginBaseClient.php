@@ -9,7 +9,7 @@ use WeatherStation\System\Quota\Quota;
 use WeatherStation\Data\Type\Description;
 
 /**
- * WeatherUnderground base client for Weather Station plugin.
+ * Pioupiou base client for Weather Station plugin.
  *
  * @since 3.5.0
  */

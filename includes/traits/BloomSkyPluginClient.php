@@ -12,7 +12,7 @@ use WeatherStation\System\HTTP\Handling as HTTP;
 use WeatherStation\Data\ID\Handling as IDManager;
 
 /**
- * Netatmo client for Weather Station plugin.
+ * BloomSky client for Weather Station plugin.
  *
  * @since 3.6.0
  */
@@ -119,7 +119,7 @@ trait Client {
     }
 
     /**
-     * Detect the Netatmo stations and, optionally, store them in the stations table.
+     * Detect the BloomSky stations and, optionally, store them in the stations table.
      *
      * @param boolean $store Optional. Store the found stations in the stations table.
      * @return array An array containing stations details.

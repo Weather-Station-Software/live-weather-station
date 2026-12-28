@@ -8,7 +8,7 @@ use WeatherStation\SDK\Pioupiou\Plugin\ArchiveClient;
 use WeatherStation\Data\History\Builder;
 
 /**
- * A process to import old data from a Netatmo station.
+ * A process to import old data from a Pioupiou station.
  *
  * @since 3.7.0
  */

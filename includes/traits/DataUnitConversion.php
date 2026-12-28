@@ -925,7 +925,7 @@ trait Conversion {
             case 1:  // T(°C) = ( T(°F) - 32 ) / 1.8
                 $result = ($result - 32) / 1.8;
                 break;
-            case 2:  // T(°C) = T(K) + 273.15
+            case 2:  // T(°C) = T(K) - 273.15
                 $result = $result - 273.15;
                 break;
         }

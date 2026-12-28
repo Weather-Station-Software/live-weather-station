@@ -3,7 +3,7 @@
 namespace WeatherStation\SDK\Stickertags\Plugin;
 
 /**
- * This class is responsible for all the croned updates from Realtime station data.
+ * This class is responsible for all the croned updates from Stickertags station data.
  *
  * @since 3.3.0
  */

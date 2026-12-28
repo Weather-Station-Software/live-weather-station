@@ -10,7 +10,7 @@ use WeatherStation\Data\ID\Handling as Id_Manipulation;
 use WeatherStation\Data\History\Builder;
 
 /**
- * A process to import old data from a Netatmo station.
+ * A process to import old data from a WeatherFlow station.
  *
  * @since 3.7.0
  */

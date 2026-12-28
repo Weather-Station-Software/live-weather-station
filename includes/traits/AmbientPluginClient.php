@@ -12,7 +12,7 @@ use WeatherStation\System\HTTP\Handling as HTTP;
 use WeatherStation\Data\ID\Handling as IDManager;
 
 /**
- * Netatmo client for Weather Station plugin.
+ * Ambient client for Weather Station plugin.
  *
  * @since 3.6.0
  */
@@ -25,7 +25,7 @@ trait Client {
 
 
     /**
-     * Connects to the Netatmo account.
+     * Connects to the Ambient account.
      *
      * @since 3.6.0
      */
