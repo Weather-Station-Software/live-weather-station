@@ -60,4 +60,22 @@ class HiddenCameraMediaTest extends WP_UnitTestCase {
 			$this->assertNotEmpty( $media, $name );
 		}
 	}
+	public function test_the_frontend_cache_does_not_hand_a_hidden_media_to_a_visitor() {
+		update_option( 'live_weather_station_frontend_cache', 1 );
+		do_action( 'init' );
+		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		if ( is_multisite() ) {
+			grant_super_admin( $admin );
+		}
+		foreach ( array( 'picture' => 'NAModuleP', 'video_metric' => 'NAModuleV' ) as $measure => $type ) {
+			$shortcode = '[live-weather-station-textual device_id="' . self::STATION . '" measure_type="' . $measure . '" element="measure_value" format="medias:item_url"]';
+			wp_set_current_user( 0 );
+			$this->assertSame( '', do_shortcode( $shortcode ), $measure );
+			wp_set_current_user( $admin );
+			$this->assertSame( 'https://example.org/' . $type, do_shortcode( $shortcode ), $measure );
+			wp_set_current_user( 0 );
+			$this->assertSame( '', do_shortcode( $shortcode ), $measure );
+		}
+	}
+
 }

@@ -9325,7 +9325,9 @@ trait Output {
             $_fingerprint_attributes['module_id'] = '';
         }
         $fingerprint = md5(wp_json_encode($_fingerprint_attributes));
-        $result = Cache::get_frontend($fingerprint);
+        // Who sees everything may get the media of a hidden module: the frontend cache is shared with the visitors, so it is neither read nor written.
+        $_use_cache = $_attributes['format'] !== 'medias:item_url' || !live_weather_station_sees_everything();
+        $result = $_use_cache ? Cache::get_frontend($fingerprint) : false;
         if ($result) {
             return $result;
         }
@@ -9681,7 +9683,7 @@ trait Output {
         if ($_cacheable && $_attributes['format'] === 'medias:item_url') {
             $_cacheable = in_array($_attributes['measure_type'], array('picture', 'video', 'video_imperial', 'video_metric'), true);
         }
-        if ($_cacheable) {
+        if ($_cacheable && $_use_cache) {
             Cache::set_frontend($fingerprint, $result);
         }
         return $result;
