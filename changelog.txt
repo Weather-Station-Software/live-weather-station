@@ -234,28 +234,12 @@
 * Improvement: the help of the shortcode screens explains how to use a shortcode with the block editor and with a block theme.
 
 #### Security
-* Security: hardening of stored service credentials and error output.
-* Security: SQL queries are now prepared and identifiers validated; the standalone generator validates its input.
-* Security: outputs are escaped and shortcode/widget attributes validated (JS literals, enums, tokens, colors, sizes).
-* Security: import/export, secrets, network requests and authorization checks are hardened.
-* Security: shortcode periods and graph queries are validated and bounded, and the event logger caps its output per request.
-* Security: output escaping, input sanitization, prepared queries and translator comments are reviewed on the whole code base with the wordpress.org Plugin Check tool, and the findings are fixed.
-* Security: the public gauge and meter AJAX answers are sent as JSON (not HTML) and the gauge identifier is restricted to safe characters; the credentials of the sharing services are read as text only; the uninstall cleanup of screen settings only touches the screens of the plugin.
-* Security: an anonymous visitor can no longer fill the options table by varying the attributes of a public shortcode or chart request: the public cache only keeps known combinations and is capped per hour.
-* Security: the export, import and module forms of a station each have their own security token, and the server information screens, the row actions of the lists and the credential export check the administrator capability before showing or doing anything.
-* Security: the event log, the screen names of the modules and the station names are escaped wherever they are displayed, the log messages are sanitized when written, and the uploaded and exported files are only readable by the web server user.
-* Security: the values received from the service APIs (OpenWeatherMap, Netatmo, WeatherLink, WeatherFlow, Pioupiou, clientraw files) are checked before they are stored: text where a number is expected is discarded, coordinates and names are cleaned, and the URLs sent to the services are encoded.
-* Security: the shortcode box of the admin screens no longer interprets its content as HTML, the YoWindow feed is escaped as XML, and the images and videos of the snapshot and timelapse shortcodes only accept http and https addresses.
-* Security: the station connection tests refuse link-local addresses, and the station and sharing credentials are read as text only.
-* Security: the uploads to PWS Weather use HTTPS, and the uploads to the sharing services no longer follow redirections, so the credentials and the data of a station can not be forwarded to another server.
-* Security: the data answers of the graphs are sent as plain text, so a browser never displays them as a web page.
-* Security: a logged-in user without the right to download files can no longer fill the log with refused download attempts (one entry per minute at most).
-* Security: the import of a configuration file is limited to 10 MB (a real export is about 20 KB) and a line of a data file larger than 1 MB is skipped (a real line is about 150 bytes), so a crafted file cannot exhaust the memory of the server; both limits can be changed with the live_weather_station_import_max_configuration_size and live_weather_station_import_max_line_length filters.
-* Security: the folder of the exports is also protected on IIS servers (web.config), and the Site Health screen of WordPress checks that its files cannot be read from the web, with the rule to add on nginx servers, which ignore the protection files.
-* Security: the number of color steps of a yearly calendar heat map is limited to 20, so a crafted shortcode can no longer exhaust the memory of the server.
-* Security: the public feeds (/get-weather/...) answer a station which is not public, a feed which is not enabled and an unknown station in exactly the same way (HTTP 400), so the status no longer tells which stations exist.
+* Security: broad security hardening of the whole plugin. Every site should update.
+* Changed: a configuration file is imported up to 10 MB, and a line of a data file up to 1 MB; the live_weather_station_import_max_configuration_size and live_weather_station_import_max_line_length filters change these limits.
+* Changed: a yearly calendar heat map has at most 20 color steps.
+* Changed: the public feeds (/get-weather/...) give the same answer (HTTP 400) for a station which is not public, a feed which is not enabled and an unknown station.
+* Improvement: the Site Health screen of WordPress checks the protection of the folder of the exports, and gives the rule to add on nginx servers.
 * Improvement: the event log of a refused or failed public feed request keeps an anonymized IP address and no browser identification.
-* Improvement: the JavaScript of the controls and charts is hardened (tooltips escaped, no implicit global variables, protected object merging, bounded timers) and its minified files are rebuilt from the sources.
 
 #### Under the hood
 * Improvement: PHP 8.2 to 8.5 are supported and checked by the continuous integration (syntax check and compatibility scan).
