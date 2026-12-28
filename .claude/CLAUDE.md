@@ -71,7 +71,7 @@ assuming `main` is the most advanced code.
 
 - **Always loaded**: `.claude/rules/security.md`, `.claude/rules/a11y.md`,
   `.claude/rules/changelog.md`, `.claude/rules/version-bump.md`,
-  `.claude/rules/php-support.md` — blocking.
+  `.claude/rules/php-support.md`, `.claude/rules/comments.md` — blocking.
 - **Architecture**: `.claude/ARCHITECTURE.md`.
 - **Skills** (on demand, add as needed): none yet — list them here as
   they're created, don't duplicate their content in this file.
