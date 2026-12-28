@@ -72,7 +72,7 @@ Weather Station ships these front-end libraries, all free software, loaded only 
 - d3 3.5.17 and d3 4.13.0, NVD3 1.8.5, Cal-Heatmap 3.6.2, colorbrewer, d3-scale-radial (charts)
 - SteelSeries 0.14.16, Tween.js, Raphaël 2.1.4 and JustGage (gauges)
 - spin.js 2.3.2 (loading indicator)
-- Font Awesome 4.7.0 and Font Awesome Free 5.7.0 (icons, fonts in woff2 and woff formats), Weather Icons 2.99
+- Font Awesome 4.7.0 and Font Awesome Free 7.3.1 (icons, fonts in woff2 format), Weather Icons 2.99
 - DSEG7 by keshikan (LCD displays, SIL Open Font License 1.1, https://github.com/keshikan/DSEG)
 
 Weather Station also bundles, in PHP, a modified copy of the Netatmo PHP SDK (https://github.com/Netatmo/Netatmo-API-PHP, in includes/libraries/netatmo/). The SDK repository has no licence file. It is distributed under the licence that Netatmo's API terms (https://dev.netatmo.com/legal) grant "to use the Netatmo APIs (Netatmo Smart Home API and Netatmo Weather API) in order to develop and distribute applications that interoperate with Netatmo's products and services". See includes/libraries/netatmo/README.md for the origin, the changes and the full clause.

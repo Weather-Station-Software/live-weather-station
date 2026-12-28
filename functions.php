@@ -255,8 +255,8 @@ function live_weather_station_font_awesome($all=false) {
                 define('LIVE_WEATHER_STATION_FA_SVG', false);
             }
             break;
-        case 1:                                             // Font Awesome 5 outputted by Weather Station as CSS
-            wp_enqueue_style('lws-font-awesome-5');
+        case 1:                                             // Font Awesome 7 outputted by Weather Station as CSS
+            wp_enqueue_style('lws-font-awesome-7');
             if (!defined('LIVE_WEATHER_STATION_FAR')) {
                 define('LIVE_WEATHER_STATION_FAR', 'far');
             }
@@ -273,7 +273,7 @@ function live_weather_station_font_awesome($all=false) {
                 define('LIVE_WEATHER_STATION_FA_SVG', false);
             }
             break;
-        case 2:                                             // Font Awesome 5 outputted by Weather Station as JS+SVG
+        case 2:                                             // Font Awesome 7 outputted by Weather Station as JS+SVG
             if ($all) {
                 wp_enqueue_script('lws-fa-all');
             }
@@ -299,7 +299,7 @@ function live_weather_station_font_awesome($all=false) {
             break;
         case 3:                                             // Font Awesome 4 outputted by theme or other plugin
             wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
+            wp_dequeue_style('lws-font-awesome-7');
             wp_dequeue_script('lws-fa-all');
             wp_dequeue_script('lws-fa-brands');
             wp_dequeue_script('lws-fa-regular');
@@ -322,7 +322,7 @@ function live_weather_station_font_awesome($all=false) {
             break;
         case 4:                                             // Font Awesome 5 outputted by theme or other plugin as CSS
             wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
+            wp_dequeue_style('lws-font-awesome-7');
             wp_dequeue_script('lws-fa-all');
             wp_dequeue_script('lws-fa-brands');
             wp_dequeue_script('lws-fa-regular');
@@ -345,7 +345,7 @@ function live_weather_station_font_awesome($all=false) {
             break;
         case 5:                                             // Font Awesome 5 outputted by theme or other plugin as JS+SVG
             wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
+            wp_dequeue_style('lws-font-awesome-7');
             wp_dequeue_script('lws-fa-all');
             wp_dequeue_script('lws-fa-brands');
             wp_dequeue_script('lws-fa-regular');
@@ -368,7 +368,7 @@ function live_weather_station_font_awesome($all=false) {
             break;
         case 6:                                             // Font Awesome official plugin
             wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
+            wp_dequeue_style('lws-font-awesome-7');
             wp_dequeue_script('lws-fa-all');
             wp_dequeue_script('lws-fa-brands');
             wp_dequeue_script('lws-fa-regular');

@@ -238,7 +238,7 @@
 * Improvement: the JavaScript of the controls and charts is hardened (tooltips escaped, no implicit global variables, protected object merging, bounded timers) and its minified files are rebuilt from the sources.
 
 #### Under the hood
-* Improvement: the three Font Awesome scripts still in version 5.5.0 are updated to 5.7.0, the version of the other Font Awesome files.
+* Improvement: Font Awesome 5 is updated from 5.7.0 to 7.3.1; the names of the icons do not change.
 * Improvement: PHP 8.2 to 8.5 are supported and checked by the continuous integration (syntax check and compatibility scan).
 * Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.
 * Improvement: removed unused code from the bundled API clients and fixed a PHP 8.1 deprecation in the Netatmo client.
