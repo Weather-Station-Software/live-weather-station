@@ -125,8 +125,6 @@ class Handling {
                 if (isset($this->aux_handler)) {
                     $this->aux_handler->set_map($this->map_information, '400px');
                 }
-            } else {
-                //Logger::error('Export Manager', null, $station['station_id'], $station['station_name'], null, null, null, 'Unable to launch data export.');
             }
         }
         $this->screen = $maps;

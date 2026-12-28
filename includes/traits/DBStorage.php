@@ -1628,7 +1628,6 @@ trait Storage {
             else {
                 $result = 'stable';
             }
-            //error_log ($attributes['measure_type'] . ' (' . $result . ') = ' . $value . ' / ' . $slope);
         }
         return $result;
     }

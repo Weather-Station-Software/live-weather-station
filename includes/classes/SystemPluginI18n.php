@@ -69,11 +69,7 @@ class I18n {
                 }
                 return $override;
             }
-            //error_log('USE PARTIAL TRANSLATION');
             return load_textdomain($domain, $file);
-        }
-        else {
-            //error_log('DONT USE PARTIAL TRANSLATION');
         }
         return $override;
     }

@@ -7108,7 +7108,6 @@ trait Output {
                         $rows = $ts;
                     }
                     $period = $this->get_longest_period($rows);
-                    //return print_r($rows, true);
                     if ($computed == 'duration-day') {
                         if ($period['length'] != 0) {
                             $result = sprintf(/* translators: %s: number of days */ _n('%s day', '%s days', $period['length'], 'live-weather-station'), $period['length']);
