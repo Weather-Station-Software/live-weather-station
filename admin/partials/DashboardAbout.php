@@ -26,5 +26,8 @@ $name = '<em>' . esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME) . '</em>';
         <li>
             <strong><?php echo wp_kses_post(sprintf(/* translators: %s: link labelled "Open an issue on GitHub" */ __('Found a bug or have an idea? %s.', 'live-weather-station'), Help::get(-53, '%s', __('Open an issue on GitHub', 'live-weather-station'))));?></strong>
         </li>
+        <li>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: %s: link labelled "Buy Jason a coffee" */ __('Want to support its development? %s.', 'live-weather-station'), Help::get(-55, '%s', __('Buy Jason a coffee', 'live-weather-station'))));?></strong>
+        </li>
     </ul>
 </div>

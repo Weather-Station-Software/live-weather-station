@@ -134,6 +134,7 @@
 * Bug fix: pictures and videos whose retention is set to unlimited are no longer deleted after one day.
 
 #### Administration screens and accessibility
+* Improvement: the About box of the dashboard offers to support the development of the plugin through Buy Me a Coffee.
 * Improvement: the Changelog screen shows each line with its label (new, improved, fix, changed, removed, security), the themes of each version, the newest version open and the older ones folded.
 * Improvement: the Services settings are laid out in columns, with filters for the weather stations, the weather data and the maps.
 * Improvement: the welcome panel of the dashboard shows the three steps to get started and which ones are done.

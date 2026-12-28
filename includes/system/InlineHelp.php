@@ -165,6 +165,9 @@ class InlineHelp {
         if ($number == -54) {
             $result = sprintf($message, '<a href="https://jasonrouet.com/"' . $target . '>' . $anchor . '</a>');
         }
+        if ($number == -55) {
+            $result = sprintf($message, '<a href="https://buymeacoffee.com/jasonrouet"' . $target . '>' . $anchor . '</a>');
+        }
         if ($number == -9) {
             $result = '<a href="https://creativecommons.org/licenses/by-sa/4.0/"' . $target . '>' . __('Creative Commons CC BY-SA 4.0 license', 'live-weather-station') . '</a>' . Intl::get_language_markup(array('en'));
         }
