@@ -66,6 +66,6 @@ SDK under `includes/libraries/<vendor>/`. For each vendor client:
 
 ## Enforcement
 
-- No phpcs/phpstan is configured in this repo today — review these rules by
-  reading the diff, not by running a linter. If tooling gets added later,
-  wire it in here.
+- Run `composer phpcs` (`phpcs.xml.dist`) and `composer phpstan`, and add no
+  new alert. They do not catch everything: also check these rules by reading
+  the diff.

@@ -69,7 +69,8 @@ not a gap to mass-fix.
 
 ## Design constraints to preserve
 
-- No Composer/PSR-4 autoloader by design — `autoload.php` is a hand-rolled
+- No Composer/PSR-4 autoloader by design (Composer only installs the
+  development tools) — `autoload.php` is a hand-rolled
   `spl_autoload_register`. Don't introduce a `composer.json` autoloader
   without discussing it; wordpress.org SVN deploy packages the repo as-is.
 - No JS/CSS build pipeline — assets in `admin/{css,js}` and
@@ -82,12 +83,16 @@ not a gap to mass-fix.
 
 - `.github/workflows/deploy-new-release.yml` — on a published GitHub
   release, runs `jaz-on/wordpress-actions/dotorg-plugin-deploy` to push the
-  tag to the wordpress.org SVN repo. No test/lint job runs in CI today.
+  tag to the wordpress.org SVN repo.
+- `.github/workflows/ci.yml` — PHP syntax on 8.2 to 8.5, PHPCompatibility,
+  minified JavaScript; phpcs and PHPStan on pull requests, for information
+  only. The PHPUnit suite is run locally, not in CI (see `CONTRIBUTING.md`).
 
 ## Known pitfalls
 
-- No automated tests or static analysis exist yet — changes need manual
-  verification against a real WordPress install with at least one
-  configured data source (see the `run` skill for launching one).
+- The PHPUnit suite replays recorded answers of the weather services and does
+  not check the look of pages and charts: also verify visible changes in a real
+  WordPress install with at least one configured data source (see the `run`
+  skill for launching one).
 - `readme.txt` (wordpress.org format) and `readme.md` (GitHub) are both
   maintained by hand and can drift — check both when bumping the version.
