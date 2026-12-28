@@ -127,6 +127,16 @@ class NAApiClient
     /**
      * Set token stored by application (in session generally) into this object
     **/
+    /**
+    * The tokens held by the client, without any call to Netatmo (getAccessToken() may renew them).
+    *
+    * @return array The access token and the refresh token, null when not set.
+    */
+    public function getStoredTokens()
+    {
+        return array('access_token' => $this->access_token, 'refresh_token' => $this->refresh_token);
+    }
+
     public function setTokensFromStore($value)
     {
          if(isset($value["access_token"]))

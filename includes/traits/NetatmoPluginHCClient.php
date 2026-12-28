@@ -91,6 +91,7 @@ trait HCClient {
                 }
             }
             catch (\Throwable $ex) {
+                $this->netatmo_save_tokens();
                 if ($this->netatmo_is_rate_limited($ex)) {
                     $this->netatmo_backoff_start($ex);
                     return array();

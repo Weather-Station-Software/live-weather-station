@@ -106,6 +106,30 @@ trait BaseClient {
     }
 
     /**
+     * Save the tokens held by the client when they changed, also when the call made after a renewal failed: Netatmo
+     * gives a new refresh token at each renewal and the old one stops working, so a lost token disconnects the site.
+     *
+     * @return boolean True if a token was saved.
+     * @since 4.0.0
+     */
+    protected function netatmo_save_tokens() {
+        if (!isset($this->netatmo_client) || !method_exists($this->netatmo_client, 'getStoredTokens')) {
+            return false;
+        }
+        $prefix = 'live_weather_station_' . ($this->netatmo_type == LIVE_WEATHER_STATION_NETATMOHC_SID ? 'netatmohc' : 'netatmo');
+        $tokens = $this->netatmo_client->getStoredTokens();
+        $saved = false;
+        foreach (array('refresh_token', 'access_token') as $name) {
+            $value = isset($tokens[$name]) ? (string)$tokens[$name] : '';
+            if ($value !== '' && $value !== (string)get_option($prefix . '_' . $name)) {
+                update_option($prefix . '_' . $name, $value, false);
+                $saved = true;
+            }
+        }
+        return $saved;
+    }
+
+    /**
      * Forget the pause, after a successful call.
      *
      * @since 4.0.0
