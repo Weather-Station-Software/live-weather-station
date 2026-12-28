@@ -80,7 +80,11 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 <select id="lws-ndjson" name="lws-ndjson" disabled style="width:100%;" aria-label="<?php esc_attr_e('Files', 'live-weather-station'); ?>">
                                     <option value="X"><?php esc_html_e('No file', 'live-weather-station') ?>&hellip;</option>
                                 </select>
-                                <p class="description"><?php esc_html_e('To import data, first add a file in the Files screen (shown in advanced mode): it will then be listed here.', 'live-weather-station'); ?></p>
+                                <?php if ((bool)get_option('live_weather_station_advanced_mode')) { ?>
+                                    <p class="description"><?php echo wp_kses(sprintf(/* translators: %s: link to the Files screen */ __('To import data, first add a file in the %s: it will then be listed here.', 'live-weather-station'), '<a href="' . esc_url(live_weather_station_get_admin_page_url('lws-files')) . '">' . esc_html__('Files screen', 'live-weather-station') . '</a>'), array('a' => array('href' => array()))); ?></p>
+                                <?php } else { ?>
+                                    <p class="description"><?php echo wp_kses(sprintf(/* translators: %s: link to the general settings */ __('To import data, first add a file in the Files screen: it will then be listed here. The Files screen is shown in extended mode, which you can turn on in the %s.', 'live-weather-station'), '<a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings')) . '">' . esc_html__('general settings', 'live-weather-station') . '</a>'), array('a' => array('href' => array()))); ?></p>
+                                <?php } ?>
                             </span>
                         </td>
                     </tr>
