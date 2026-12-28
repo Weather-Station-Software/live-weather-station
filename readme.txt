@@ -174,7 +174,7 @@ Newsletter (Mailchimp): only if you subscribe from the plugin screens, the e-mai
 
 News of the project: the dashboard of the plugin shows the latest articles of the public RSS feed of the blog of the project, https://weather.station.software/feed/, like the news boxes of the WordPress dashboard do. It is a plain feed, read with the feed functions of WordPress (WordPress keeps the answer in cache). Nothing is requested until an administrator clicks the button of the news box of the dashboard of the plugin, and the same box lets you stop it at any time. Nothing is sent but the usual request, so the site of the project sees the address of your server.
 
-Translations (WordPress.org): WordPress.org is the platform every WordPress site already contacts for its updates and language packs. WordPress itself downloads the language packs of the plugin. The screens of the plugin also ask translate.wordpress.org, the translation platform of WordPress.org, for the translation level of your language (the slug of the plugin is sent), and download the unfinished translation of your language from it if you turn on partial translations in the settings. [Privacy policy](https://wordpress.org/about/privacy/).
+Translations (WordPress.org): WordPress.org is the platform every WordPress site already contacts for its updates and language packs. WordPress itself downloads the language packs of the plugin. The plugin itself sends no request for its translations. [Privacy policy](https://wordpress.org/about/privacy/).
 
 == Frequently Asked Questions ==
 

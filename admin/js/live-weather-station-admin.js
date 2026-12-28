@@ -352,12 +352,6 @@ jQuery(document).ready( function($) {
         }
     });
 
-    $('#partial-translation').click( function() {
-        $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
-        $('#span-sync').show();
-    });
-
     $('#owm-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
         $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });

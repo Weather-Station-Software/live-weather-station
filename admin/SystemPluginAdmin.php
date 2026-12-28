@@ -27,7 +27,6 @@ use WeatherStation\Data\Arrays\Generator as Arrays;
 use WeatherStation\UI\Forms\Handling as FormsRenderer;
 use WeatherStation\UI\SVG\Handling as SVG;
 use WeatherStation\UI\ListTable\ColorSchemes;
-use WeatherStation\System\I18N\Handling as Intl;
 use WeatherStation\System\Subscription\Handling as Subscription;
 use WeatherStation\SDK\Netatmo\Plugin\Collector as Netatmo_Collector;
 use WeatherStation\SDK\Netatmo\Plugin\Initiator as Netatmo_Initiator;
@@ -2306,8 +2305,6 @@ class Admin {
                     case 'switch-extended': $this->switch_extended(); break;
                     case 'switch-metric': $this->switch_metric(); break;
                     case 'switch-imperial': $this->switch_imperial(); break;
-                    case 'switch-full-translation': $this->switch_full_translation(); break;
-                    case 'switch-partial-translation': $this->switch_partial_translation(); break;
                     case 'reset-dashboard': $this->reset_dashboard_meta(); break;
                     case 'reset-services': $this->reset_services_meta(); break;
                     case 'reset-stations': $this->reset_stations_meta(); break;
@@ -2536,46 +2533,6 @@ class Admin {
             self::switch_to_imperial();
             add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now displays its data in the imperial system.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now displays its data in the imperial system.');
-        } else {
-            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
-        }
-    }
-
-    /**
-     * Switch to full translation only.
-     *
-     * @since 3.0.0
-     */
-    private function switch_full_translation() {
-        if (!current_user_can($this->get_manage_options_cap())) {
-            wp_die(esc_html__('You do not have sufficient permissions to switch translation mode.', 'live-weather-station'));
-        }
-        
-        if( isset($_GET['lwssettingsswitchfulltranslationnonce']) && wp_verify_nonce( sanitize_text_field(wp_unslash($_GET['lwssettingsswitchfulltranslationnonce'])), 'lwssettingsswitchfulltranslationnonce' ) ) {
-            update_option('live_weather_station_partial_translation', 0);
-            $i18n = new Intl();
-            $i18n->delete_mo_files();
-            add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s no longer uses partial translations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
-            Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station no longer uses partial translations.');
-        } else {
-            wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
-        }
-    }
-
-    /**
-     * @since 3.0.0
-     */
-    private function switch_partial_translation() {
-        if (!current_user_can($this->get_manage_options_cap())) {
-            wp_die(esc_html__('You do not have sufficient permissions to switch translation mode.', 'live-weather-station'));
-        }
-        
-        if( isset($_GET['lwssettingsswitchpartialtranslationnonce']) && wp_verify_nonce( sanitize_text_field(wp_unslash($_GET['lwssettingsswitchpartialtranslationnonce'])), 'lwssettingsswitchpartialtranslationnonce' ) ) {
-            update_option('live_weather_station_partial_translation', 1);
-            $i18n = new Intl();
-            $i18n->cron_run(true);
-            add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the plugin */ __('%s now uses a partial translation.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), 'updated');
-            Logger::info($this->service, null, null, null, null, null, 0, 'Weather Station now uses a partial translation.');
         } else {
             wp_die(esc_html__('The security token is missing or has expired. Please reload the page and try again.', 'live-weather-station'), '', array('response' => 403));
         }

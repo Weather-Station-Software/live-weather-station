@@ -87,6 +87,13 @@ class Updater {
         delete_option('live_weather_station_plugin_stat');
         delete_option('live_weather_station_misc_stat');
         delete_option('live_weather_station_translation_stat');
+        // WordPress loads the translations: the partial translations downloaded by the plugin are removed.
+        delete_option('live_weather_station_partial_translation');
+        $upload = wp_upload_dir(null, false);
+        $files = glob(trailingslashit($upload['basedir']) . LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN . '/languages/' . LIVE_WEATHER_STATION_PLUGIN_TEXT_DOMAIN . '-*.mo');
+        foreach ((is_array($files) ? $files : array()) as $file) {
+            wp_delete_file($file);
+        }
         // The plugin no longer forces its own automatic update: the sites that relied on it (the default) are added to the
         // list of WordPress itself, where the setting is visible and can be changed on the Plugins screen.
         // On a multisite network the list is shared: the preference of one site must not apply to all the others, so it is only

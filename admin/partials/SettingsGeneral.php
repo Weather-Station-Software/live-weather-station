@@ -4,15 +4,10 @@
  */
 
 use WeatherStation\System\Help\InlineHelp;
-use WeatherStation\System\I18N\Handling as i18n;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
-$i18n = new i18n();
-
-
 ?>
 
 <?php if ((bool)get_option('live_weather_station_advanced_mode')) { ?>
@@ -34,23 +29,6 @@ $i18n = new i18n();
         <p>&nbsp;</p>
         <p><?php echo wp_kses_post(sprintf(/* translators: %s: plugin name */ __('The data displayed by %s are in <em>imperial units</em>. If that does not suit your needs, you can choose metric units.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></p>
         <p><a class="button button-primary" href="<?php echo esc_url(wp_nonce_url( live_weather_station_get_admin_page_url('lws-settings', 'switch-metric'), 'lwssettingsswitchmetricnonce', 'lwssettingsswitchmetricnonce')); ?>"><?php esc_html_e('Display Data in Metric Units', 'live-weather-station');?></a></p>
-    <?php } ?>
-<?php } ?>
-
-<?php if ($i18n->is_translatable()) { ?>
-    <p>&nbsp;</p>
-    <?php if ((bool)get_option('live_weather_station_partial_translation')) { ?>
-        <p>
-            <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('%s currently uses a partial translation into your language. To use only complete translations, click the button below:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?>
-        </p>
-        <p><a id="partial-translation" class="button button-primary" href="<?php echo esc_url(wp_nonce_url( live_weather_station_get_admin_page_url('lws-settings', 'switch-full-translation'), 'lwssettingsswitchfulltranslationnonce', 'lwssettingsswitchfulltranslationnonce')); ?>"><?php esc_html_e('Use Only Full Translation', 'live-weather-station');?></a>
-            <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Deactivating partial translation, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-    <?php } else { ?>
-        <p>
-            <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('%s is not currently displayed in your language, but a partial translation is available.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?>
-        </p>
-        <p><a id="partial-translation" class="button button-primary" href="<?php echo esc_url(wp_nonce_url( live_weather_station_get_admin_page_url('lws-settings', 'switch-partial-translation'), 'lwssettingsswitchpartialtranslationnonce', 'lwssettingsswitchpartialtranslationnonce')); ?>"><?php esc_html_e('Use Partial Translation', 'live-weather-station');?></a>
-            <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Activating partial translation, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
     <?php } ?>
 <?php } ?>
 

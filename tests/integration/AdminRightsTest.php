@@ -43,10 +43,8 @@ class AdminRightsTest extends WP_UnitTestCase {
 			'save_palette'              => array(),
 			'subscribe_email'           => array( 'someone@example.org' ),
 			'switch_extended'           => array(),
-			'switch_full_translation'   => array(),
 			'switch_imperial'           => array(),
 			'switch_metric'             => array(),
-			'switch_partial_translation' => array(),
 			'switch_simplified'         => array(),
 			'sync_data'                 => array(),
 		);
