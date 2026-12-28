@@ -10,7 +10,7 @@ use WeatherStation\System\Environment\Manager as EnvManager;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $wp_str = EnvManager::wordpress_version_text() . ' (' . EnvManager::php_version_text() . ' / ' . EnvManager::mysql_version_text() . ').';
 $lws_str = EnvManager::weatherstation_version_text();
 $last_update = (int) get_option('live_weather_station_last_update');

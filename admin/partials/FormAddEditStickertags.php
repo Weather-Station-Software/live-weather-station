@@ -8,7 +8,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 $message = __('Adding this station, please wait', 'live-weather-station');
 if ($error_message == '') {
@@ -81,8 +81,8 @@ if (!isset($station['station_model'])) {
             <script language="javascript" type="text/javascript">
                 jQuery(document).ready(function($) {
 
-                    var js_array_tz_all = <?php echo Guard::js($timezones); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with wp_json_encode() and JSON_HEX_TAG|AMP|APOS|QUOT, safe in an inline script ?>;
-                    var actual_tz = <?php echo Guard::js($station['loc_timezone']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with wp_json_encode() and JSON_HEX_TAG|AMP|APOS|QUOT, safe in an inline script ?>;
+                    var js_array_tz_all = <?php echo Guard::js($timezones); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
+                    var actual_tz = <?php echo Guard::js($station['loc_timezone']); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
                     var selected = "";
 
                     $("#loc_country_code").change(function() {

@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab selector, sanitized with sanitize_key(), no state change
 $active_tab = (isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'general');
 $page = LIVE_WEATHER_STATION_ADMIN_DIR.'partials/Analytics' . ucfirst($active_tab) . '.php';

@@ -9,7 +9,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $colors = Manager::icon_color_scheme();
 $name = '';
 $type = __('graph', 'live-weather-station');
@@ -69,16 +69,16 @@ foreach ($modules as $module) {
                 $(this).trigger("mouseout");
             });
             <?php foreach ($modules as $module) { ?>
-                $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>).mouseover(function() {
-                    $("#tip-text").html(<?php echo Guard::js($module->get_hint()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>);
+                $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>).mouseover(function() {
+                    $("#tip-text").html(<?php echo Guard::js($module->get_hint()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
                 });
                 <?php if ($module->is_selected()) { ?>
-                    $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>).click(function() {
-                        document.location.href=<?php echo Guard::js($module->get_parent_url()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>;
+                    $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>).click(function() {
+                        document.location.href=<?php echo Guard::js($module->get_parent_url()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
                     });
                 <?php } else { ?>
-                    $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>).click(function() {
-                        document.location.href=<?php echo Guard::js($module->get_module_url()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script ?>;
+                    $("#" + <?php echo Guard::js($module->get_id()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>).click(function() {
+                        document.location.href=<?php echo Guard::js($module->get_module_url()); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
                     });
                 <?php } ?>
             <?php } ?>

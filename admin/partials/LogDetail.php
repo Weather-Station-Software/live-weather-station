@@ -9,7 +9,7 @@ use WeatherStation\System\Logs\Logger;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $color = Logger::get_color($log['level']);
 if ($color != '') {
     $color = 'style="color:' . esc_attr($color) . '"';

@@ -11,7 +11,7 @@ use WeatherStation\Utilities\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $settings = new Settings();
 $windy_plan = $settings->get_windy_plan_array();
 
@@ -62,18 +62,18 @@ $warning = __('All the maps associated to this service will no longer be display
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"></td>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Windy')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is either an empty string or the literal ' target="_blank" rel="noopener noreferrer" ' set at the top of this template. ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Windy')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?></a>)</span>
                     </td>
                 </tr>
                 <tr>
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API plan', 'live-weather-station');?></th>
                     <td width="2%"></td>
                     <td align="left">
-                        <span><?php echo esc_html($plan_name) ?> (<?php echo InlineHelp::get(-35, '%s', __('get details', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp builds links to fixed weather.station.software addresses from its own tables, the anchor text and message are translated literals passed by this template. ?>)</span>
+                        <span><?php echo esc_html($plan_name) ?> (<?php echo InlineHelp::get(-35, '%s', __('get details', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?>)</span>
                     </td>
                 </tr>
             <?php } ?>
-            <?php echo live_weather_station_config_credential_row('live_weather_station_windy_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_windy_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
             </tbody>
         </table>
         <p class="description" style="margin-top:10px;"><?php esc_html_e('A Windy Professional key is required for a site in production: the free "Testing" version of the Windy API is not allowed in production.', 'live-weather-station');?></p>
@@ -93,7 +93,7 @@ $warning = __('All the maps associated to this service will no longer be display
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="reconnect" id="windy-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="disconnect" id="windy-disconnect" class="button" onclick="lws_windy_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_windy_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_windy_apikey') === null) { ?><input type="submit" name="disconnect" id="windy-disconnect" class="button" onclick="lws_windy_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_windy_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>"><?php } ?>
             </div>
         </div>
     <?php } ?>

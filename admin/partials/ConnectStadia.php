@@ -11,7 +11,7 @@ use WeatherStation\Utilities\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $settings = new Settings();
 $warning = __('All the maps associated to this service will no longer be displayed.', 'live-weather-station');
 $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
@@ -38,11 +38,11 @@ $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' 
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Stadia')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is set at the top of this file from two fixed attribute literals ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Stadia')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
             <?php } ?>
-            <?php echo live_weather_station_config_credential_row('live_weather_station_stadia_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_stadia_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
             </tbody>
         </table>
         <p class="description" style="margin-top:10px;"><?php esc_html_e('A Stadia Maps API key is required to display the Stamen maps (terrain, toner and watercolor). Without it, these maps are displayed with OpenStreetMap.', 'live-weather-station');?></p>
@@ -57,7 +57,7 @@ $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' 
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="reconnect" id="stadia-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="disconnect" id="stadia-disconnect" class="button" onclick="lws_stadia_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script and in an HTML attribute ?>); return lws_stadia_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_stadia_apikey') === null) { ?><input type="submit" name="disconnect" id="stadia-disconnect" class="button" onclick="lws_stadia_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_stadia_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
         </div>
     <?php } ?>

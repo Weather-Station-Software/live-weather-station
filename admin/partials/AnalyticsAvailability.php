@@ -10,7 +10,7 @@ use WeatherStation\System\Availability\Availability;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 if ( ! current_user_can( live_weather_station_manage_capability() ) ) {
 	wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'live-weather-station' ), '', array( 'response' => 403 ) );
 }

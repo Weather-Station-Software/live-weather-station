@@ -110,7 +110,7 @@ abstract class Base extends \WP_Widget {
                 $result .= $after;
                 Cache::set_widget($cache_id, $result);
             }
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $result was assembled above from the sidebar wrappers (before_widget/after_widget, set by the theme), a generated id, and a script whose URL and action name go through Guard::js(); the widget number is cast with (int).
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
             echo $result;
         }
         else {

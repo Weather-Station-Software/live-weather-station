@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $thsp_setting = \WeatherStation\SDK\ThingSpeak\Plugin\StationCollector::split_thsp_service_id(isset($station['service_id']) ? $station['service_id'] : '');
 $thsp_has_key = ($thsp_setting[1] !== '');
 $thsp_measures = \WeatherStation\SDK\ThingSpeak\Plugin\StationCollector::thsp_measures();

@@ -8,7 +8,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
 $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations associated to this service will be removed from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
 
@@ -76,7 +76,7 @@ $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations a
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is set at the top of this file from two fixed attribute literals ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
             <?php if (!(bool)get_option('live_weather_station_netatmo_own_keys')) { ?>
@@ -96,7 +96,7 @@ $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations a
     <div class="lws-service-actions">
         <div class="lws-service-actions-buttons">
             <input type="submit" name="reconnect" id="netatmo-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-            <input type="submit" name="disconnect" id="netatmo-disconnect" class="button" onclick="lws_netatmo_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the value with wp_json_encode() and the JSON_HEX_TAG/AMP/APOS/QUOT flags, so it is safe in an inline script and in an HTML attribute ?>); return lws_netatmo_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+            <input type="submit" name="disconnect" id="netatmo-disconnect" class="button" onclick="lws_netatmo_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_netatmo_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
         </div>
     </div>
 </form>

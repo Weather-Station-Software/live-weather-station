@@ -8,7 +8,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $service = Guard::token($service, '');
 $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending data from the station to this service.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
 
@@ -64,7 +64,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
                     <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Deactivating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span>
                 </div>
-                <input type="submit" name="<?php echo esc_attr($service); ?>-unshare" id="<?php echo esc_attr($service); ?>-unshare" class="button button-primary" onclick="lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with JSON_HEX_QUOT, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_TAG, so the literal is safe inside an HTML attribute and no quote can end it ?>); return lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <input type="submit" name="<?php echo esc_attr($service); ?>-unshare" id="<?php echo esc_attr($service); ?>-unshare" class="button button-primary" onclick="lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
             </div>
             <div class="clear"></div>
         </div>

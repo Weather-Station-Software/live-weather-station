@@ -63,9 +63,9 @@ abstract class LineExporter extends Process {
     protected function is_needed() {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- every value goes through the %s placeholders of $wpdb->prepare(); the table name is $wpdb->prefix plus a plugin table helper (self::live_weather_station_*_table()), not a request value
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT COUNT(*) as CNT FROM " . $table_name . " WHERE device_id = %s AND `timestamp` >= %s AND `timestamp` <= %s", $this->params['init']['station_id'], $this->params['init']['start_date'], $this->params['init']['end_date']);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, name from a plugin table helper; $sql was built by $wpdb->prepare() on the line above (values bound by %s placeholders); data is read or modified live (measurements, modules, history export), caching would return stale rows
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $query = $wpdb->get_results($sql, ARRAY_A);
         if (count($query) > 0) {
             $count = $query[0]['CNT'];
@@ -156,9 +156,9 @@ abstract class LineExporter extends Process {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
             $order_by = 'ORDER BY `timestamp` ASC, `module_id` ASC, `measure_type` ASC';
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- every value goes through the %s placeholders of $wpdb->prepare(); the table name is $wpdb->prefix plus a plugin table helper (self::live_weather_station_*_table()), not a request value
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id = %s AND `timestamp` >= %s AND `timestamp` <= %s " . $order_by, $this->params['init']['station_id'], $query_start, $query_end);
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, name from a plugin table helper; $sql was built by $wpdb->prepare() on the line above (values bound by %s placeholders); data is read or modified live (measurements, modules, history export), caching would return stale rows
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
             $query = $wpdb->get_results($sql, ARRAY_A);
             if (count($query) > 0) {
                 $ts = '';
@@ -226,9 +226,9 @@ abstract class LineExporter extends Process {
         $this->params['init']['loc_timezone'] = $station['loc_timezone'];
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- every value goes through the %s placeholders of $wpdb->prepare(); the table name is $wpdb->prefix plus a plugin table helper (self::live_weather_station_*_table()), not a request value
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT COUNT(*) as CNT FROM " . $table_name . " WHERE device_id = %s AND `timestamp` >= %s AND `timestamp` <= %s", $this->params['init']['station_id'], $this->params['init']['start_date'], $this->params['init']['end_date']);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, name from a plugin table helper; $sql was built by $wpdb->prepare() on the line above (values bound by %s placeholders); data is read or modified live (measurements, modules, history export), caching would return stale rows
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $query = $wpdb->get_results($sql, ARRAY_A);
         if (count($query) > 0) {
             $count = $query[0]['CNT'];

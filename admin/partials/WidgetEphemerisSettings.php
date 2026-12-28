@@ -8,7 +8,7 @@ use WeatherStation\System\Help\InlineHelp;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 ?>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>"><?php esc_html_e( 'Station to display' , 'live-weather-station'); ?></label>
@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     </select>
 </p>
 <p>
-    <label for="<?php echo esc_attr( $this->get_field_id( 'mode' ) ); ?>"><?php esc_html_e( 'Ephemeris mode' , 'live-weather-station'); echo InlineHelp::article(8); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() builds an icon link to a fixed weather.station.software address chosen in its own switch. ?></label>
+    <label for="<?php echo esc_attr( $this->get_field_id( 'mode' ) ); ?>"><?php esc_html_e( 'Ephemeris mode' , 'live-weather-station'); echo InlineHelp::article(8); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?></label>
     <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'mode' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'mode' ) ); ?>">
         <option value="0"<?php selected((int) $mode, 0); ?>><?php esc_html_e( 'Standard' , 'live-weather-station'); ?></option>
         <option value="1"<?php selected((int) $mode, 1); ?>><?php esc_html_e( 'Civil' , 'live-weather-station'); ?></option>

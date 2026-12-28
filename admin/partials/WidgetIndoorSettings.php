@@ -9,7 +9,7 @@ use WeatherStation\System\Device\Manager as DeviceManager;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 ?>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id('module') ); ?>"><?php esc_html_e('Module to display', 'live-weather-station'); ?></label>
@@ -23,13 +23,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 </p>
 <p>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_current') ); ?>"<?php checked( $show_current ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>"><?php esc_html_e( 'Display comfort summary (if available)' , 'live-weather-station'); echo InlineHelp::article(7); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() builds an icon link to a fixed weather.station.software address chosen in its own switch. ?></label>
+    <label for="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>"><?php esc_html_e( 'Display comfort summary (if available)' , 'live-weather-station'); echo InlineHelp::article(7); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_temperature') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_temperature') ); ?>"<?php checked( $show_temperature ); ?> />
     <label for="<?php echo esc_attr( $this->get_field_id('show_temperature') ); ?>"><?php esc_html_e( 'Display temperatures (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_humidity') ); ?>"<?php checked( $show_humidity ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() builds an icon link to a fixed weather.station.software address chosen in its own switch. ?></label>
+    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_co2') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_co2') ); ?>"<?php checked( $show_co2 ); ?> />
     <label for="<?php echo esc_attr( $this->get_field_id('show_co2') ); ?>"><?php esc_html_e( 'Display carbon dioxide (if available)' , 'live-weather-station'); ?></label>

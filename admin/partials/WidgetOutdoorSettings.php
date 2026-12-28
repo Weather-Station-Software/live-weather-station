@@ -8,7 +8,7 @@ use WeatherStation\System\Help\InlineHelp;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 ?>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>"><?php esc_html_e( 'Station to display' , 'live-weather-station'); ?></label>
@@ -26,11 +26,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id('show_temperature') ); ?>"><?php esc_html_e( 'Display temperatures (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_pressure') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_pressure') ); ?>"<?php checked( $show_pressure ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_pressure') ); ?>"><?php esc_html_e( 'Display barometric pressure (if available)' , 'live-weather-station'); echo InlineHelp::article(16) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_pressure') ); ?>"><?php esc_html_e( 'Display barometric pressure (if available)' , 'live-weather-station'); echo InlineHelp::article(16) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_humidity') ); ?>"<?php checked( $show_humidity ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_uv') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_uv') ); ?>"<?php checked( $show_uv ); ?> />
@@ -52,23 +52,23 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id('show_cloud_cover') ); ?>"><?php esc_html_e( 'Display cloud cover (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_cloud_ceiling') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_cloud_ceiling') ); ?>"<?php checked( $show_cloud_ceiling ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_cloud_ceiling') ); ?>"><?php esc_html_e( 'Display cloud base altitude (if available)' , 'live-weather-station'); echo InlineHelp::article(6) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_cloud_ceiling') ); ?>"><?php esc_html_e( 'Display cloud base altitude (if available)' , 'live-weather-station'); echo InlineHelp::article(6) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_dew') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_dew') ); ?>"<?php checked( $show_dew ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_dew') ); ?>"><?php esc_html_e( 'Display dew point (if available)' , 'live-weather-station'); echo InlineHelp::article(3) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_dew') ); ?>"><?php esc_html_e( 'Display dew point (if available)' , 'live-weather-station'); echo InlineHelp::article(3) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_frost') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_frost') ); ?>"<?php checked( $show_frost ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_frost') ); ?>"><?php esc_html_e( 'Display frost point (if available)' , 'live-weather-station'); echo InlineHelp::article(3) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_frost') ); ?>"><?php esc_html_e( 'Display frost point (if available)' , 'live-weather-station'); echo InlineHelp::article(3) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_heat') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_heat') ); ?>"<?php checked( $show_heat ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_heat') ); ?>"><?php esc_html_e( 'Display heat index (if available)' , 'live-weather-station'); echo InlineHelp::article(4) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_heat') ); ?>"><?php esc_html_e( 'Display heat index (if available)' , 'live-weather-station'); echo InlineHelp::article(4) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_humidex') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_humidex') ); ?>"<?php checked( $show_humidex ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_humidex') ); ?>"><?php esc_html_e( 'Display humidex (if available)' , 'live-weather-station'); echo InlineHelp::article(4) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_humidex') ); ?>"><?php esc_html_e( 'Display humidex (if available)' , 'live-weather-station'); echo InlineHelp::article(4) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
 
@@ -80,7 +80,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <br/>
 
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_windchill') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_windchill') ); ?>"<?php checked( $show_windchill ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_windchill') ); ?>"><?php esc_html_e( 'Display wind chill (if available)' , 'live-weather-station'); echo InlineHelp::article(5) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a fixed anchor (constant URL, integer-selected)
+    <label for="<?php echo esc_attr( $this->get_field_id('show_windchill') ); ?>"><?php esc_html_e( 'Display wind chill (if available)' , 'live-weather-station'); echo InlineHelp::article(5) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
 ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('hide_obsolete') ); ?>" name="<?php echo esc_attr( $this->get_field_name('hide_obsolete') ); ?>"<?php checked( $hide_obsolete ); ?> />

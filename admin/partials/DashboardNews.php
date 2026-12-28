@@ -8,7 +8,7 @@ use WeatherStation\System\I18N\Handling as Intl;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $rss = null;
 // Nothing is requested before the administrator agrees (the feed is read from weather.station.software).
 if (!empty($consent) && $url !== '') {

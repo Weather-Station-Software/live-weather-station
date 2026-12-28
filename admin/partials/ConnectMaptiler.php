@@ -11,7 +11,7 @@ use WeatherStation\Utilities\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $settings = new Settings();
 $maptiler_plan = $settings->get_maptiler_plan_array();
 
@@ -71,7 +71,7 @@ $warning = __('All the maps associated to this service will no longer be display
                     </td>
                 </tr>
             <?php } ?>
-            <?php echo live_weather_station_config_credential_row('live_weather_station_maptiler_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_maptiler_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
             </tbody>
         </table>
     </div>
@@ -85,7 +85,7 @@ $warning = __('All the maps associated to this service will no longer be display
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="reconnect" id="maptiler-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="disconnect" id="maptiler-disconnect" class="button" onclick="lws_maptiler_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes with JSON_HEX_QUOT, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_TAG, so the literal is safe inside an HTML attribute and no quote can end it ?>); return lws_maptiler_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_maptiler_apikey') === null) { ?><input type="submit" name="disconnect" id="maptiler-disconnect" class="button" onclick="lws_maptiler_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_maptiler_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
         </div>
     <?php } ?>

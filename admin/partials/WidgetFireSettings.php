@@ -8,7 +8,7 @@ use WeatherStation\System\Help\InlineHelp;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 ?>
 <p>
     <label for="<?php echo esc_attr( $this->get_field_id( 'station' ) ); ?>"><?php esc_html_e( 'Station to display' , 'live-weather-station'); ?></label>
@@ -20,18 +20,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 </p>
 <p>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_current') ); ?>"<?php checked( $show_current ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>"><?php esc_html_e( 'Display current fire risks (if available)' , 'live-weather-station'); echo InlineHelp::article(9) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a help link built from a fixed list of constant URLs, no dynamic part.
+    <label for="<?php echo esc_attr( $this->get_field_id('show_current') ); ?>"><?php esc_html_e( 'Display current fire risks (if available)' , 'live-weather-station'); echo InlineHelp::article(9) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
     ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_cbi') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_cbi') ); ?>"<?php checked( $show_cbi ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_cbi') ); ?>"><?php esc_html_e( 'Display Chandler burning index (if available)' , 'live-weather-station'); echo InlineHelp::article(9) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a help link built from a fixed list of constant URLs, no dynamic part.
+    <label for="<?php echo esc_attr( $this->get_field_id('show_cbi') ); ?>"><?php esc_html_e( 'Display Chandler burning index (if available)' , 'live-weather-station'); echo InlineHelp::article(9) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
     ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_temperature') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_temperature') ); ?>"<?php checked( $show_temperature ); ?> />
     <label for="<?php echo esc_attr( $this->get_field_id('show_temperature') ); ?>"><?php esc_html_e( 'Display temperatures (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_humidity') ); ?>"<?php checked( $show_humidity ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::article() returns a help link built from a fixed list of constant URLs, no dynamic part.
+    <label for="<?php echo esc_attr( $this->get_field_id('show_humidity') ); ?>"><?php esc_html_e( 'Display humidity (if available)' , 'live-weather-station'); echo InlineHelp::article(12) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
     ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_rain') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_rain') ); ?>"<?php checked( $show_rain ); ?> />

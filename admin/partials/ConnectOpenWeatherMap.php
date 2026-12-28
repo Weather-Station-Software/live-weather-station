@@ -11,7 +11,7 @@ use WeatherStation\Utilities\Settings;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $settings = new Settings();
 $owm_plan = $settings->get_owm_plan_array();
 
@@ -74,14 +74,14 @@ $warning = sprintf( /* translators: %s: name of the plugin */ __('All stations a
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'OpenWeatherMap')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is built above from the plugin option and fixed attribute text ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'OpenWeatherMap')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?></a>)</span>
                     </td>
                 </tr>
                 <tr>
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API plan', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php echo esc_html($plan_name) ?> (<?php echo InlineHelp::get(-3, '%s', __('get details', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::get() builds an anchor from a fixed plugin URL; the anchor text is a plugin translated string ?>)</span>
+                        <span><?php echo esc_html($plan_name) ?> (<?php echo InlineHelp::get(-3, '%s', __('get details', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?>)</span>
                     </td>
                 </tr>
                 <tr>
@@ -99,8 +99,8 @@ $warning = sprintf( /* translators: %s: name of the plugin */ __('All stations a
                 </tr>
                 <?php } ?>
             <?php } ?>
-            <?php echo live_weather_station_config_credential_row('live_weather_station_owm_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
-            <?php echo live_weather_station_config_credential_row('live_weather_station_owm_tiles_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the row is built from esc_html() and wp_kses() in live_weather_station_config_credential_row() ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_owm_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_owm_tiles_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
             </tbody>
         </table>
     </div>
@@ -114,7 +114,7 @@ $warning = sprintf( /* translators: %s: name of the plugin */ __('All stations a
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="reconnect" id="owm-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
-                <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="disconnect" id="owm-disconnect" class="button" onclick="lws_owm_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() encodes the string with wp_json_encode() and JSON_HEX_TAG|AMP|APOS|QUOT, safe in an inline attribute ?>); return lws_owm_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_owm_apikey') === null) { ?><input type="submit" name="disconnect" id="owm-disconnect" class="button" onclick="lws_owm_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_owm_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
         </div>
     <?php } ?>

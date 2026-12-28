@@ -8,7 +8,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 ?>
 
 <?php if (isset($formats)) { ?>
@@ -96,7 +96,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
         $("#lws-format").change(function() {
             <?php foreach((isset($formats) ? $formats : array()) as $key => $format) { ?>
-                if ($(this).val() == <?php echo Guard::js($key) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with the JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT flags, a safe JavaScript literal; the description is a translated string defined by the plugin ?>) {$("#lws-format-description").html(<?php echo Guard::js($format['description']) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns wp_json_encode() with the JSON_HEX_TAG, JSON_HEX_AMP, JSON_HEX_APOS and JSON_HEX_QUOT flags, a safe JavaScript literal; the description is a translated string defined by the plugin ?>);}
+                if ($(this).val() == <?php echo Guard::js($key) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>) {$("#lws-format-description").html(<?php echo Guard::js($format['description']) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);}
             <?php } ?>
             if ($(this).val() == "ndjson") {
                 $("#lws-ndjson-div").show();

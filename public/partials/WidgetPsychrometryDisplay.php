@@ -37,7 +37,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['temperature']['unit']); ?></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['temperature']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['temperature']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
@@ -62,7 +62,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['wet_bulb']['unit']); ?></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['wet_bulb']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['wet_bulb']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
@@ -82,7 +82,7 @@ if (!defined('ABSPATH')) {
                 <!-- PRESSURE -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Atmospheric pressure', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['pressure']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['pressure']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -99,7 +99,7 @@ if (!defined('ABSPATH')) {
                 <!-- HUMIDITY -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Relative humidity', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['humidity']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['humidity']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -120,7 +120,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['partial_absolute_humidity']['unit']); ?></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['partial_absolute_humidity']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['partial_absolute_humidity']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
@@ -141,7 +141,7 @@ if (!defined('ABSPATH')) {
                 <!-- DEW POINT -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Dew point', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['dew']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['dew']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -162,7 +162,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['partial_vapor_pressure']['unit']); ?></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['partial_vapor_pressure']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['partial_vapor_pressure']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
@@ -183,7 +183,7 @@ if (!defined('ABSPATH')) {
                 <!-- AIR DENSITY -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Air density', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['air_density']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['air_density']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -200,7 +200,7 @@ if (!defined('ABSPATH')) {
                 <!-- SPECIFIC ENTHALPY -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Specific enthalpy', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['specific_enthalpy']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['specific_enthalpy']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -217,7 +217,7 @@ if (!defined('ABSPATH')) {
                 <!-- EMC -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Equilibrium moisture content', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php echo $measurements['wood_emc']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the icon markup is built by output_iconic_value() (DataOutput), which restricts the color and the CSS class with a regular expression and only outputs font icon elements. ?>
+                        <?php echo $measurements['wood_emc']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
                         <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">

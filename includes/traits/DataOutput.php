@@ -806,9 +806,9 @@ trait Output {
                                 $sql_value = "SELECT `timestamp`, `module_type`, `measure_value` FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . "  ORDER BY `timestamp` ASC;";
                             }
                             try {
-                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                 $angles = $wpdb->get_results($sql_angle, ARRAY_A);
-                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                 $values = $wpdb->get_results($sql_value, ARRAY_A);
                                 $measures = array();
                                 foreach ($values as $val) {
@@ -1116,9 +1116,9 @@ trait Output {
                             $sql_angle = "SELECT `timestamp`, `module_type`, " . $val0 . " FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . "" . $set0 . " ORDER BY `timestamp` ASC;";
                             $sql_value = "SELECT `timestamp`, `module_type`, " . $val1 . " FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . "" . $set1 . " ORDER BY `timestamp` ASC;";
                             try {
-                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                 $angles = $wpdb->get_results($sql_angle, ARRAY_A);
-                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                 $values = $wpdb->get_results($sql_value, ARRAY_A);
                                 $measures = array();
                                 foreach ($values as $val) {
@@ -1527,7 +1527,7 @@ trait Output {
                                     $val = 'AVG(`measure_value`) as computed_value';
                                 }
                                 $sql_angle = "SELECT `timestamp`, `module_type`, " . $val . " FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $set . " ORDER BY `timestamp` ASC;";
-                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                 $angles = $wpdb->get_results($sql_angle, ARRAY_A);
                                 if (count($angles) > 0) {
                                     $module_type = $angles[0]['module_type'];
@@ -1659,7 +1659,7 @@ trait Output {
                         if ($type == 'cstick') {
                             $select = " AND (`measure_set`='min' OR `measure_set`='max' OR `measure_set`='avg' OR `measure_set`='med')";
                             $sql = "SELECT `timestamp`, `module_type`, `measure_type`, `measure_set`, `measure_value` FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $select . " ORDER BY `timestamp` ASC;";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($sql, ARRAY_A);
                         }
                         elseif ($type == 'ccstick') {
@@ -1687,7 +1687,7 @@ trait Output {
                             }
                             $select = " AND (`measure_set`='min' OR `measure_set`='max' OR `measure_set`='avg' OR `measure_set`='med')";
                             $sql = "SELECT `timestamp`, MONTH(`timestamp`) as t_month, DAY(`timestamp`) as t_day, `module_type`, `measure_type`, `measure_set`, `measure_value`, AVG(`measure_value`) as v_avg FROM " . $table_name . " WHERE " . $where . "`timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $select . " GROUP BY t_month, t_day, measure_set ORDER BY " . $order . " ASC;";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($sql, ARRAY_A);
                         }
                         $values = array();
@@ -1901,13 +1901,13 @@ trait Output {
                         $yearmax = substr($max, 0, 4);
                         if ($aggregated) {
                             $sql = "SELECT `timestamp`, YEAR(`timestamp`) as t_year, MONTH(`timestamp`) as t_month, DAY(`timestamp`) as t_day, `module_type`, `measure_type`, `measure_set`, `measure_value`, AVG(`measure_value`) as avg_value FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND (" . $select . ") GROUP BY t_month, t_day, measure_type, measure_set ORDER BY `timestamp` ASC;";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($sql, ARRAY_A);
                             $yearstr = $yearmin . '~' . $yearmax;
                         }
                         else {
                             $sql = "SELECT `timestamp`, YEAR(`timestamp`) as t_year, MONTH(`timestamp`) as t_month, DAY(`timestamp`) as t_day, `module_type`, `measure_type`, `measure_set`, `measure_value` FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND (" . $select . ") GROUP BY t_year, t_month, t_day, measure_type, measure_set ORDER BY YEAR(`timestamp`), MONTH(`timestamp`), DAY(`timestamp`) ASC;";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($sql, ARRAY_A);
                             $yearstr = $yearmin;
                         }
@@ -2055,7 +2055,7 @@ trait Output {
                                         $aux_set = " AND `measure_set`=" . self::sql_literal($arg['set']) . " GROUP BY MONTH(`timestamp`), DAY(`timestamp`)";
                                         $aux_val = 'AVG(`measure_value`) as aux_val';
                                         $aux_sql = "SELECT `timestamp`, " . $aux_val . " FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $aux_set . " ORDER BY `timestamp` ASC;";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $aux_query = $wpdb->get_results($aux_sql, ARRAY_A);
                                         foreach ($aux_query as $a) {
                                             $aux[substr($a['timestamp'], 5, 5)] = $a['aux_val'];
@@ -2069,7 +2069,7 @@ trait Output {
                                         $aux_set = " AND (`measure_set`='min' OR `measure_set`='max') GROUP BY MONTH(`timestamp`), DAY(`timestamp`)";
                                         $aux_val = 'ABS(MAX(`measure_value`)-MIN(`measure_value`)) as aux_val';
                                         $aux_sql = "SELECT `timestamp`, " . $aux_val . " FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $aux_set . " ORDER BY `timestamp` ASC;";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $aux_query = $wpdb->get_results($aux_sql, ARRAY_A);
                                         foreach ($aux_query as $a) {
                                             $aux[substr($a['timestamp'], 5, 5)] = $a['aux_val'];
@@ -2083,7 +2083,7 @@ trait Output {
                                         $aux_set = " AND (`measure_set`='min' OR `measure_set`='max') GROUP BY MONTH(`timestamp`), DAY(`timestamp`)";
                                         $aux_val = 'MIN(`measure_value`) + ((MAX(`measure_value`)-MIN(`measure_value`))/2) as aux_val';
                                         $aux_sql = "SELECT `timestamp`, " . $aux_val . " FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $aux_set . " ORDER BY `timestamp` ASC;";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $aux_query = $wpdb->get_results($aux_sql, ARRAY_A);
                                         foreach ($aux_query as $a) {
                                             $aux[substr($a['timestamp'], 5, 5)] = $a['aux_val'];
@@ -2092,7 +2092,7 @@ trait Output {
                                 }
                                 $sql = "SELECT `timestamp`, `module_type`, " . $val . " FROM " . $table_name . " WHERE `timestamp`>=" . self::sql_literal($min) . " AND `timestamp`<=" . self::sql_literal($max) . " AND `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . "" . $set . " ORDER BY `timestamp` ASC;";
                                 try {
-                                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                     $query = (array)$wpdb->get_results($sql);
                                     $query_a = (array)$query;
                                     if ((($type == 'bcline' && $i == 1) || $type == 'bar' || $type == 'bars' || $type == 'sareas') && $mode == 'yearly' && $timescale != 'adaptative') {
@@ -2441,7 +2441,7 @@ trait Output {
                             }
                         }
                         $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val, MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($dev) . " AND `module_id`=" . self::sql_literal($mod) . " AND `measure_type`='temperature' AND `measure_set`='avg';";
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $query = $wpdb->get_results($sql, ARRAY_A);
                         $ymin = $this->output_value($query[0]['min_val'], 'temperature');
                         $ymax = $this->output_value($query[0]['max_val'], 'temperature');
@@ -2449,7 +2449,7 @@ trait Output {
                     elseif ($type == 'cstick' || $type == 'ccstick') {
                         $arg = array_values($args)[0];
                         $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val, MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND (`measure_set`='min' OR `measure_set`='max');";
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $query = $wpdb->get_results($sql, ARRAY_A);
                         $ymin = $this->output_value($query[0]['min_val'], $arg['measurement']);
                         $ymax = $this->output_value($query[0]['max_val'], $arg['measurement']);
@@ -2457,64 +2457,64 @@ trait Output {
                     elseif (($type == 'doubleline' || $type == 'bcline') && isset($args[1]) && isset($args[2])) {
                         if ($args[1]['set'] == 'amp') {
                             $sql = "SELECT MIN(T2.amplitude) as min_val, MAX(T2.amplitude) as max_val FROM(SELECT (MAX(`measure_value`)-MIN(`measure_value`)) as amplitude FROM (SELECT `timestamp`, `measure_value` FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND (`measure_set`='min' OR `measure_set`='max')) as T1 GROUP BY T1.timestamp) as T2";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][0]['ydomain']['min'] = $query[0]['min_val'];
                             $result['extras'][0]['ydomain']['max'] = $query[0]['max_val'];
                         }
                         elseif ($args[1]['set'] == 'mid') {
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND `measure_set`='min';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $tm = $query[0]['min_val'];
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND `measure_set`='max';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][0]['ydomain']['min'] = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $args[1]['measurement']);
                             $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND `measure_set`='min';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $tm = $query[0]['min_val'];
                             $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND `measure_set`='max';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][0]['ydomain']['max'] = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $args[1]['measurement']);
                         }
                         else {
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val, MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[1]['device_id']) . " AND `module_id`=" . self::sql_literal($args[1]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[1]['measurement']) . " AND `measure_set`=" . self::sql_literal($args[1]['set']) . ";";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][0]['ydomain']['min'] = $this->output_value($query[0]['min_val'], $args[1]['measurement']);
                             $result['extras'][0]['ydomain']['max'] = $this->output_value($query[0]['max_val'], $args[1]['measurement']);
                         }
                         if ($args[2]['set'] == 'amp') {
                             $sql = "SELECT MIN(T2.amplitude) as min_val, MAX(T2.amplitude) as max_val FROM(SELECT (MAX(`measure_value`)-MIN(`measure_value`)) as amplitude FROM (SELECT `timestamp`, `measure_value` FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND (`measure_set`='min' OR `measure_set`='max')) as T1 GROUP BY T1.timestamp) as T2";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][1]['ydomain']['min'] = $query[0]['min_val'];
                             $result['extras'][1]['ydomain']['max'] = $query[0]['max_val'];
                         }
                         elseif ($args[2]['set'] == 'mid') {
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND `measure_set`='min';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $tm = $query[0]['min_val'];
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND `measure_set`='max';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][1]['ydomain']['min'] = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $args[2]['measurement']);
                             $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND `measure_set`='min';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $tm = $query[0]['min_val'];
                             $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND `measure_set`='max';";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][1]['ydomain']['max'] = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $args[2]['measurement']);
                         }
                         else {
                             $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val, MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($args[2]['device_id']) . " AND `module_id`=" . self::sql_literal($args[2]['module_id']) . " AND `measure_type`=" . self::sql_literal($args[2]['measurement']) . " AND `measure_set`=" . self::sql_literal($args[2]['set']) . ";";
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $query = $wpdb->get_results($sql, ARRAY_A);
                             $result['extras'][1]['ydomain']['min'] = $this->output_value($query[0]['min_val'], $args[2]['measurement']);
                             $result['extras'][1]['ydomain']['max'] = $this->output_value($query[0]['max_val'], $args[2]['measurement']);
@@ -2526,32 +2526,32 @@ trait Output {
                                 try {
                                     if ($arg['set'] == 'amp') {
                                         $sql = "SELECT MIN(T2.amplitude) as min_val, MAX(T2.amplitude) as max_val FROM(SELECT (MAX(`measure_value`)-MIN(`measure_value`)) as amplitude FROM (SELECT `timestamp`, `measure_value` FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND (`measure_set`='min' OR `measure_set`='max')) as T1 GROUP BY T1.timestamp) as T2";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $min = $this->rebase_value($query[0]['min_val'], $arg['measurement']);
                                         $max = $this->rebase_value($query[0]['max_val'], $arg['measurement']);
                                     }
                                     elseif ($arg['set'] == 'mid') {
                                         $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND `measure_set`='min';";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $tm = $query[0]['min_val'];
                                         $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND `measure_set`='max';";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $min = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $arg['measurement']);
                                         $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as min_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND `measure_set`='min';";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $tm = $query[0]['min_val'];
                                         $sql = "SELECT MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND `measure_set`='max';";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $max = $this->output_value($tm + (($query[0]['max_val'] - $tm) / 2), $arg['measurement']);
                                     }
                                     else {
                                         $sql = "SELECT MIN(CAST(`measure_value` AS DECIMAL(20,10))) as min_val, MAX(CAST(`measure_value` AS DECIMAL(20,10))) as max_val FROM " . $table_name . " WHERE `device_id`=" . self::sql_literal($arg['device_id']) . " AND `module_id`=" . self::sql_literal($arg['module_id']) . " AND `measure_type`=" . self::sql_literal($arg['measurement']) . " AND `measure_set`=" . self::sql_literal($arg['set']) . ";";
-                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                                         $query = $wpdb->get_results($sql, ARRAY_A);
                                         $min = $this->output_value($query[0]['min_val'], $arg['measurement']);
                                         $max = $this->output_value($query[0]['max_val'], $arg['measurement']);
@@ -5809,7 +5809,7 @@ trait Output {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
         $sql = "SELECT DISTINCT module_id, module_type FROM " . $table_name . " WHERE device_id = " . self::sql_literal($attributes['device_id']) . "";
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
         // The radial chart names no module: the hidden modules must not be chosen for a visitor.
         $rows = live_weather_station_filter_hidden_modules($wpdb->get_results($sql, ARRAY_A));
         $temp = array();
@@ -6891,11 +6891,11 @@ trait Output {
             switch ($computed) {
                 case 'simple-val':
                     if ($fixed) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                     }
                     if ($aggregated) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_aggregated_sql, ARRAY_A);
                     }
                     if ($set == 'hell' || $set == 'frst' || $set == 'cdd-da' || $set == 'cdd-eu' || $set == 'cdd-fi' || $set == 'cdd-ch' || $set == 'cdd-us' || $set == 'hdd-da' || $set == 'hdd-eu' || $set == 'hdd-fi' || $set == 'hdd-ch' || $set == 'hdd-us') {
@@ -6910,11 +6910,11 @@ trait Output {
                 case 'simple-min':
                 case 'simple-max':
                     if ($fixed) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                     }
                     if ($aggregated) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_aggregated_sql, ARRAY_A);
                     }
                     if ($set == 'amp' || $set == 'mid') {
@@ -6961,9 +6961,9 @@ trait Output {
                     }
                     break;
                 case 'simple-dev':
-                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                     $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
-                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                    // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                     $ref_rows = $wpdb->get_results($simple_aggregated_sql, ARRAY_A);
 
 
@@ -7008,11 +7008,11 @@ trait Output {
                 case 'date-min':
                 case 'date-max':
                     if ($fixed) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                     }
                     if ($aggregated) {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_aggregated_sql, ARRAY_A);
                     }
                     if ($set == 'amp' || $set == 'mid') {
@@ -7054,7 +7054,7 @@ trait Output {
                     break;
                 case 'count-day':
                     if ($set == 'amp' || $set == 'mid') {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                         $count = 0;
                         foreach ($rows as $row) {
@@ -7071,11 +7071,11 @@ trait Output {
                     }
                     else {
                         if ($set == 'cdd-da' || $set == 'cdd-eu' || $set == 'cdd-fi' || $set == 'cdd-ch' || $set == 'cdd-us' || $set == 'hdd-da' || $set == 'hdd-eu' || $set == 'hdd-fi' || $set == 'hdd-ch' || $set == 'hdd-us') {
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($nested_fixed_sql, ARRAY_A);
                         }
                         else {
-                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                             $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                         }
                     }
@@ -7087,11 +7087,11 @@ trait Output {
                 case 'duration-day':
                 case 'duration-dates':
                     if ($set == 'cdd-da' || $set == 'cdd-eu' || $set == 'cdd-fi' || $set == 'cdd-ch' || $set == 'cdd-us' || $set == 'hdd-da' || $set == 'hdd-eu' || $set == 'hdd-fi' || $set == 'hdd-ch' || $set == 'hdd-us') {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($nested_fixed_sql, ARRAY_A);
                     }
                     else {
-                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin history table, read-only query for the chosen period, not cached on purpose; table is prefix plus the histo daily/yearly table name from internal methods, every value goes through self::sql_literal() (wpdb->prepare with %s), the rest of the SQL is fixed text or integers
+                        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
                         $rows = $wpdb->get_results($simple_fixed_sql, ARRAY_A);
                     }
                     if ($set == 'amp' || $set == 'mid') {

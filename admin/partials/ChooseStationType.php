@@ -9,7 +9,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $dashboard = (isset($welcome) && $welcome);
 
 if (get_option('live_weather_station_netatmo_connected')) {
@@ -134,70 +134,70 @@ $thsp_t = '_self';
                 $(this).trigger("mouseout");
             });
             $("#netatmo").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($netatmo_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($netatmo_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#netatmo").click(function() {
-                window.open(<?php echo Guard::js($netatmo_l); ?>, <?php echo Guard::js($netatmo_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($netatmo_l); ?>, <?php echo Guard::js($netatmo_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#netatmohc").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($netatmo_hc_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($netatmo_hc_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#netatmohc").click(function() {
-                window.open(<?php echo Guard::js($netatmo_hc_l); ?>, <?php echo Guard::js($netatmo_hc_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($netatmo_hc_l); ?>, <?php echo Guard::js($netatmo_hc_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#weatherflow").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($wflw_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($wflw_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#weatherflow").click(function() {
-                window.open(<?php echo Guard::js($wflw_l); ?>, <?php echo Guard::js($wflw_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($wflw_l); ?>, <?php echo Guard::js($wflw_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#pioupiou").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($piou_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($piou_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#pioupiou").click(function() {
-                window.open(<?php echo Guard::js($piou_l); ?>, <?php echo Guard::js($piou_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($piou_l); ?>, <?php echo Guard::js($piou_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#ambient").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($ambient_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($ambient_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#ambient").click(function() {
-                window.open(<?php echo Guard::js($ambient_l); ?>, <?php echo Guard::js($ambient_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($ambient_l); ?>, <?php echo Guard::js($ambient_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#loc").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($loc_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($loc_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#loc").click(function() {
-                window.open(<?php echo Guard::js($loc_l); ?>, <?php echo Guard::js($loc_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($loc_l); ?>, <?php echo Guard::js($loc_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#real").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($real_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($real_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#real").click(function() {
-                window.open(<?php echo Guard::js($real_l); ?>, <?php echo Guard::js($real_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($real_l); ?>, <?php echo Guard::js($real_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#raw").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($raw_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($raw_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#raw").click(function() {
-                window.open(<?php echo Guard::js($raw_l); ?>, <?php echo Guard::js($raw_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($raw_l); ?>, <?php echo Guard::js($raw_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#txt").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($txt_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($txt_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#txt").click(function() {
-                window.open(<?php echo Guard::js($txt_l); ?>, <?php echo Guard::js($txt_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($txt_l); ?>, <?php echo Guard::js($txt_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#weatherlink").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($wlink_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($wlink_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#weatherlink").click(function() {
-                window.open(<?php echo Guard::js($wlink_l); ?>, <?php echo Guard::js($wlink_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($wlink_l); ?>, <?php echo Guard::js($wlink_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#thingspeak").mouseover(function() {
-                $("#tip-text").html(<?php echo Guard::js($thsp_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                $("#tip-text").html(<?php echo Guard::js($thsp_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
             $("#thingspeak").click(function() {
-                window.open(<?php echo Guard::js($thsp_l); ?>, <?php echo Guard::js($thsp_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+                window.open(<?php echo Guard::js($thsp_l); ?>, <?php echo Guard::js($thsp_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
         });
     </script>

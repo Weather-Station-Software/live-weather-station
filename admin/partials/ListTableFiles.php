@@ -8,7 +8,7 @@ use WeatherStation\UI\ListTable\File;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $upload_allowed = (bool)get_option('live_weather_station_upload_allowed');
 $file_list_table = new File();
 $file_list_table->prepare_items();

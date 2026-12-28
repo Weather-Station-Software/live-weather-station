@@ -67,10 +67,10 @@ class Quota {
                 $select = "service, " . implode(', ', $fields);
                 $where = "timestamp>=%s";
                 $sql = "SELECT " . $select . " FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $where is a literal template holding only %s placeholders, the values are passed to prepare(); the table name is the prefix plus a constant name.
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
                 $sql .= $wpdb->prepare($where, $cutoff[$mode]) . " GROUP BY service;";
                 try {
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_day: the table and column names are built from the prefix, constants and a fixed list of verbs, the values were prepared above. The result is kept by the plugin Cache class (Cache::$db_stat_quota).
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
                     $query = (array)$wpdb->get_results($sql);
                     $query_a = (array)$query;
                     foreach ($query_a as $val) {
@@ -484,10 +484,10 @@ class Quota {
             $time_max = gmdate('Y-m-d', $time - $i * DAY_IN_SECONDS) . ' 23:59:59';
             $where = "timestamp>=%s AND timestamp<=%s";
             $sql = "SELECT " . $select . " FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $where is a literal template holding only %s placeholders, the values are passed to prepare(); the table name is the prefix plus a constant name.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql .= $wpdb->prepare($where, $time_min, $time_max) . " GROUP BY service;";
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_day: the table and column names are built from the prefix, constants and a fixed list of verbs, the values were prepared above. Daily compilation run by the scheduler, it needs the live rows.
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 foreach ($query_a as $val) {
@@ -509,7 +509,7 @@ class Quota {
                         $args[] = self::get_rate_quota($detail['service'], $verb);
                     }
                     $req = "REPLACE INTO " . $wpdb->prefix.self::live_weather_station_quota_year_table() . " VALUES (" . implode(',', $replace) . ");";
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_year: the table name is the prefix plus a constant, $req only holds %s/%d/%f placeholders (one per value, built above) filled by prepare(); written live by the scheduler.
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
                     $wpdb->query($wpdb->prepare($req, $args));
                 }
             } catch (\Exception $ex) {
@@ -529,12 +529,12 @@ class Quota {
         $now = gmdate('Y-m-d', time() - 4 * DAY_IN_SECONDS) . ' 00:00:00';
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
         $sql .= "timestamp<%s;";
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_day: the table name is the prefix plus a constant, the date is bound with %s; purge of old rows, never cached.
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $wpdb->query($wpdb->prepare($sql, $now));
         $now = gmdate('Y-m-d', time() - YEAR_IN_SECONDS - DAY_IN_SECONDS) . ' 00:00:00';
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_quota_year_table() . " WHERE ";
         $sql .= "timestamp<%s;";
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_year: the table name is the prefix plus a constant, the date is bound with %s; purge of old rows, never cached.
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $wpdb->query($wpdb->prepare($sql, $now));
     }
 }

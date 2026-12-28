@@ -209,9 +209,9 @@ class WeatherFlowImporter extends Process {
 
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name from self::live_weather_station_measurements_table() prefixed by $wpdb->prefix, station id bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT device_name, module_id, module_type, module_name FROM " . $table_name . " WHERE device_id = %s", $this->params['init']['station_id']);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements, SQL prepared above; uncached because the import must list the current modules
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         $rows = $wpdb->get_results($sql, ARRAY_A);
 
 

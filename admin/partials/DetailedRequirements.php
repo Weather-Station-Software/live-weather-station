@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
         <div id="major-publishing-actions">
             <div>
-                <?php echo InlineHelp::get(11, /* translators: %s: link to the detailed requirements page */ __('You can find detailed requirements on %s.', 'live-weather-station'), __('this page', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::get() builds an <a> and a language marker from the plugin's own link table and I18nHelper::get_language_markup(), around the translated message and anchor passed here ?>
+                <?php echo InlineHelp::get(11, /* translators: %s: link to the detailed requirements page */ __('You can find detailed requirements on %s.', 'live-weather-station'), __('this page', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?>
             </div>
             <div class="clear"></div>
         </div>

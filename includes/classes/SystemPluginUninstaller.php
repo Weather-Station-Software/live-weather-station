@@ -109,7 +109,7 @@ class Uninstaller {
     public static function site_tables($tables, $site_id) {
         global $wpdb;
         $like = $wpdb->esc_like($wpdb->get_blog_prefix($site_id) . 'live_weather_station') . '%';
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- schema lookup (SHOW TABLES) of the plugin tables of a deleted site on wpmu_drop_tables, pattern bound by prepare(); runs once per site deletion, so caching is pointless
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         foreach ((array)$wpdb->get_col($wpdb->prepare('SHOW TABLES LIKE %s', $like)) as $table) {
             $tables[$table] = $table;
         }

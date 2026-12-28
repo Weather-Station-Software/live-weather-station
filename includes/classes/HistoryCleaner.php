@@ -85,9 +85,9 @@ class Cleaner
             $retention = (int)get_option($option);
             if ($retention > 0) {
                 $max = gmdate('Y-m-d H:i:s', self::get_local_n_days_ago_midnight(1 + $retention));
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_medias: the table name is $wpdb->prefix plus a live_weather_station_*_table() method and every value is bound in prepare(), a purge must act on the live table
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
                 $sql = $wpdb->prepare("DELETE FROM " . $table_name . " WHERE `timestamp`<=%s AND `module_type`=%s;", $max, $module_type);
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_medias: query prepared above, a purge must act on the live table
+                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
                 $deleted = $wpdb->query($sql);
                 if ($deleted === false) {
                     Logger::error($this->facility, null, null, null, null, null, null, 'Unable to clean old medias (' . $module_type . ').');
@@ -106,9 +106,9 @@ class Cleaner
         $max = gmdate('Y-m-d', self::get_local_n_days_ago_midnight(3, 'UTC'));
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_daily_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table (live_weather_station_medias, _measurements_day, _measurements_year): the table name is $wpdb->prefix plus a live_weather_station_*_table() method and every value is bound with %s in prepare(), a purge must act on the live table
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("DELETE FROM " . $table_name . " WHERE `timestamp`<=%s;", $max);
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table (live_weather_station_medias, _measurements_day, _measurements_year): the table name is $wpdb->prefix plus a live_weather_station_*_table() method and every value is bound with %s in prepare(), a purge must act on the live table
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $deleted = $wpdb->query($sql);
         if ($deleted === false) {
             Logger::error($this->facility, null, null, null, null, null, null, 'Unable to clean stale daily data.');
@@ -128,9 +128,9 @@ class Cleaner
             $max = gmdate('Y-m-d', self::get_local_n_days_ago_midnight(7 * $retention, $tz));
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table (live_weather_station_medias, _measurements_day, _measurements_year): the table name is $wpdb->prefix plus a live_weather_station_*_table() method and every value is bound with %s in prepare(), a purge must act on the live table
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("DELETE FROM " . $table_name . " WHERE `timestamp`<=%s AND `device_id`=%s;", $max, $device_id);
-            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table (live_weather_station_medias, _measurements_day, _measurements_year): the table name is $wpdb->prefix plus a live_weather_station_*_table() method and every value is bound with %s in prepare(), a purge must act on the live table
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $deleted = $wpdb->query($sql);
             if ($deleted === false) {
                 Logger::error($this->facility, null, $device_id, null, null, null, null, 'Unable to clean old historical data.');

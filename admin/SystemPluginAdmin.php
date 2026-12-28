@@ -238,7 +238,7 @@ class Admin {
         $s = sprintf(/* translators: %s: name of the plugin */ esc_html__('%s has been updated.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) ;
         $s .= ' '. sprintf(/* translators: %s: version number of the plugin */ esc_html__('Your site now uses version %s.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_VERSION)) ;
         $n = wp_nonce_field( 'lws-whatsnew-nonce', 'lwswhatsnewnonce', false, false );
-        print('<div id="whatsnew" class="notice notice-info is-dismissible">' . $n . '<p>' . $s . ' ' . InlineHelp::whats_new() . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $n is the output of wp_nonce_field(), $s is built just above from esc_html__() and esc_html(), InlineHelp::whats_new() returns a link whose URL goes through esc_url().
+        print('<div id="whatsnew" class="notice notice-info is-dismissible">' . $n . '<p>' . $s . ' ' . InlineHelp::whats_new() . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link.
     }
 
     /**
@@ -354,7 +354,7 @@ class Admin {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
         if (get_option('live_weather_station_wow_be_notice', '') !== 'hidden') {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table: $table_name is the prefix plus the fixed name returned by live_weather_station_stations_table(), no value is interpolated; a live count of stations still synchronized with WOW, needed to know whether the notice must be shown.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no external value.
             $count = (int)$wpdb->get_var("SELECT COUNT(*) FROM " . $table_name . " WHERE wow_sync=1");
             if ($count > 0) {
                 $nonce = wp_create_nonce('lws-wow-be-nonce');
@@ -386,7 +386,7 @@ class Admin {
             if ($no_token) {
                 print('<div class="notice notice-error"><p><strong>' . esc_html__('Some WeatherFlow stations are no longer updated.', 'live-weather-station') . '</strong> ' . esc_html__('Since 27 March 2025, WeatherFlow only lets you read the stations of your own account. Edit these stations and enter the personal access token of their owner.', 'live-weather-station') . '</p></div>');
             }
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table: $table_name is the prefix plus the fixed name returned by live_weather_station_stations_table(); the only value (the BloomSky station type constant) goes through prepare(); a live count of stations, needed to know whether the notice must be shown.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
             if ((int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM " . $table_name . " WHERE station_type=%d", (int)LIVE_WEATHER_STATION_BSKY_SID)) > 0) {
                 print('<div class="notice notice-warning"><p><strong>' . esc_html__('Service no longer available', 'live-weather-station') . '</strong> &mdash; ' . esc_html__('BloomSky stopped its service in 2022: its stations are no longer updated, but their stored data are kept.', 'live-weather-station') . '</p></div>');
             }
@@ -734,7 +734,7 @@ class Admin {
                 $mode = 2;
             }
         }
-        echo $this->field_select($this->get_history_collect_js_array(), $mode, 'lws_history_collect', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_history_collect_js_array(), $mode, 'lws_history_collect', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -744,7 +744,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_history_full_callback($args) {
-        echo $this->field_select($this->get_history_full_js_array(), get_option('live_weather_station_full_history'), 'lws_history_full', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_history_full_js_array(), get_option('live_weather_station_full_history'), 'lws_history_full', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -754,7 +754,7 @@ class Admin {
      * @since 3.4.0
      */
     public function lws_history_retention_callback($args) {
-        echo $this->field_input_number(get_option('live_weather_station_retention_history'), 'lws_history_retention', 0, 600, 1, $args[0], __('weeks', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_input_number(get_option('live_weather_station_retention_history'), 'lws_history_retention', 0, 600, 1, $args[0], __('weeks', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -764,7 +764,7 @@ class Admin {
      * @since 3.5.3
      */
     public function lws_system_fa_mode_callback($args) {
-        echo $this->field_select($this->get_fa_mode_js_array(), get_option('live_weather_station_fa_mode'), 'lws_system_fa_mode', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_fa_mode_js_array(), get_option('live_weather_station_fa_mode'), 'lws_system_fa_mode', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -783,7 +783,7 @@ class Admin {
             'id' => 'lws_system_wait_for_dom',
             'checked' => (bool)get_option('live_weather_station_wait_for_dom'),
             'description' => __('Force script loader to wait the DOM is fully loaded before activating.', 'live-weather-station'));
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -793,7 +793,7 @@ class Admin {
      * @since 3.2.0
      */
     public function lws_system_quota_callback($args) {
-        echo $this->field_select($this->get_quota_js_array(), get_option('live_weather_station_quota_mode'), 'lws_system_quota', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_quota_js_array(), get_option('live_weather_station_quota_mode'), 'lws_system_quota', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -818,7 +818,7 @@ class Admin {
                         'max' => 10000000,
                         'step' => 1,
                         'unit' => __('entries per hour', 'live-weather-station'));
-        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns markup which escapes its values.
+        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -836,7 +836,7 @@ class Admin {
                         'max' => 10080,
                         'step' => 1,
                         'unit' => __('minutes', 'live-weather-station'));
-        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns markup which is already escaped.
+        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -861,7 +861,7 @@ class Admin {
                         'max' => 100000,
                         'step' => 1,
                         'unit' => __('requests per minute', 'live-weather-station'));
-        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control
+        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -871,7 +871,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_system_log_level_callback($args) {
-        echo $this->field_select($this->get_log_level_js_array(), get_option('live_weather_station_logger_level'), 'lws_system_log_level', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_log_level_js_array(), get_option('live_weather_station_logger_level'), 'lws_system_log_level', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -881,7 +881,7 @@ class Admin {
      * @since 4.0.0
      */
     public function lws_system_log_mask_callback($args) {
-        echo $this->field_checkbox(__('Hide the personal data of the stations in the debug entries of the events log', 'live-weather-station'), 'lws_system_log_mask', (bool)get_option('live_weather_station_logger_mask_sensitive', 1), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control
+        echo $this->field_checkbox(__('Hide the personal data of the stations in the debug entries of the events log', 'live-weather-station'), 'lws_system_log_mask', (bool)get_option('live_weather_station_logger_mask_sensitive', 1), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -904,7 +904,7 @@ class Admin {
                         'max' => 400,
                         'step' => 1,
                         'unit' => __('days', 'live-weather-station'));
-        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -914,7 +914,7 @@ class Admin {
      * @since 3.8.0
      */
     public function lws_system_notif_retention_callback($args) {
-        echo $this->field_input_number(get_option('live_weather_station_retention_notifications'), 'lws_system_notif_retention', 1, 30, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_input_number(get_option('live_weather_station_retention_notifications'), 'lws_system_notif_retention', 1, 30, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -935,7 +935,7 @@ class Admin {
                         'list' => $this->get_media_conservation_js_array(),
                         'value' => get_option('live_weather_station_video_retention'),
                         'description' => __('Time during which videos and timelapses should be kept.', 'live-weather-station'));
-        echo $this->field_multi_select($sbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_select($sbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -945,7 +945,7 @@ class Admin {
      * @since 3.3.0
      */
     public function lws_system_cron_speed_callback($args) {
-        echo $this->field_select($this->get_cron_speed_array(), get_option('live_weather_station_cron_speed'), 'lws_system_cron_speed', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_cron_speed_array(), get_option('live_weather_station_cron_speed'), 'lws_system_cron_speed', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -955,7 +955,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_system_overload_hc_callback($args) {
-        echo $this->field_checkbox(__('Override Healthy Home Coach values', 'live-weather-station'), 'lws_system_overload_hc', (bool)get_option('live_weather_station_overload_hc'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_checkbox(__('Override Healthy Home Coach values', 'live-weather-station'), 'lws_system_overload_hc', (bool)get_option('live_weather_station_overload_hc'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -965,7 +965,7 @@ class Admin {
      * @since 3.8.0
      */
     public function lws_system_upload_allowed_callback($args) {
-        echo $this->field_checkbox(__('Enable "add file" in the file manager', 'live-weather-station'), 'lws_system_upload_allowed', (bool)get_option('live_weather_station_upload_allowed'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_checkbox(__('Enable "add file" in the file manager', 'live-weather-station'), 'lws_system_upload_allowed', (bool)get_option('live_weather_station_upload_allowed'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -975,7 +975,7 @@ class Admin {
      * @since 3.8.0
      */
     public function lws_system_file_retention_callback($args) {
-        echo $this->field_input_number(get_option('live_weather_station_file_retention'), 'lws_system_file_retention', 1, 90, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_input_number(get_option('live_weather_station_file_retention'), 'lws_system_file_retention', 1, 90, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -994,7 +994,7 @@ class Admin {
             'id' => 'lws_system_auto_manage_bloomsky',
             'checked' => (bool)get_option('live_weather_station_auto_manage_bloomsky'),
             'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to let %s manage BloomSky stations for you (add, remove, etc.).', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1039,7 +1039,7 @@ class Admin {
                 'checked' => (bool)get_option('live_weather_station_purge_cache'),
                 'description' => sprintf(/* translators: 1: name of the installed cache plugin, 2: name of the plugin */ __('As %1$s is installed, you can ask %2$s to flush its own cache when %1$s does.', 'live-weather-station'), EnvManager::get_installed_cache_name(), LIVE_WEATHER_STATION_PLUGIN_NAME));
         }
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1071,7 +1071,7 @@ class Admin {
             'max' => 60,
             'step' => 1,
             'unit' => __('seconds', 'live-weather-station'));
-        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1094,7 +1094,7 @@ class Admin {
             'id' => 'lws_system_keep_tables',
             'checked' => (bool)get_option('live_weather_station_keep_tables'),
             'description' => sprintf(__('Check this if you want to keep historical tables after plugin deletion.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1120,7 +1120,7 @@ class Admin {
             'id' => 'lws_system_ajax_widget',
             'checked' => (bool)get_option('live_weather_station_ajax_widget'),
             'description' => $description);
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1130,7 +1130,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_system_time_shift_threshold_callback($args) {
-        echo $this->field_input_number(get_option('live_weather_station_time_shift_threshold'), 'lws_system_time_shift_threshold', 0, 300, 1, $args[0], __('seconds', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_input_number(get_option('live_weather_station_time_shift_threshold'), 'lws_system_time_shift_threshold', 0, 300, 1, $args[0], __('seconds', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1140,7 +1140,7 @@ class Admin {
      * @since 3.2.0
      */
     public function lws_system_analytics_cutoff_callback($args) {
-        echo $this->field_input_number(get_option('live_weather_station_analytics_cutoff'), 'lws_system_analytics_cutoff', 3, 30, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_input_number(get_option('live_weather_station_analytics_cutoff'), 'lws_system_analytics_cutoff', 3, 30, 1, $args[0], __('days', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1159,7 +1159,7 @@ class Admin {
                         'id' => 'lws_system_redirect_external_links',
                         'checked' => (bool)get_option('live_weather_station_redirect_external_links'),
                         'description' => __('Check this to have all external links (like help, etc.) opened in a new window.', 'live-weather-station'));
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1169,7 +1169,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_system_show_technical_callback($args) {
-        echo $this->field_checkbox(__('Display technical information', 'live-weather-station'), 'lws_system_show_technical', (bool)get_option('live_weather_station_show_technical'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_checkbox(__('Display technical information', 'live-weather-station'), 'lws_system_show_technical', (bool)get_option('live_weather_station_show_technical'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
 
@@ -1180,7 +1180,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_temperature_unit_callback($args) {
-        echo $this->field_select($this->get_temperature_unit_name_array(), get_option('live_weather_station_unit_temperature'), 'lws_display_temperature_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_temperature_unit_name_array(), get_option('live_weather_station_unit_temperature'), 'lws_display_temperature_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1190,7 +1190,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_pressure_unit_callback($args) {
-        echo $this->field_select($this->get_pressure_unit_name_array(), get_option('live_weather_station_unit_pressure'), 'lws_display_pressure_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_pressure_unit_name_array(), get_option('live_weather_station_unit_pressure'), 'lws_display_pressure_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1200,7 +1200,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_wind_strength_unit_callback($args) {
-        echo $this->field_select($this->get_wind_speed_unit_name_array(), get_option('live_weather_station_unit_wind_strength'), 'lws_display_wind_strength_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_wind_speed_unit_name_array(), get_option('live_weather_station_unit_wind_strength'), 'lws_display_wind_strength_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1210,7 +1210,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_gas_unit_callback($args) {
-        echo $this->field_select($this->get_gas_unit_name_array(), get_option('live_weather_station_unit_gas'), 'lws_display_gas_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_gas_unit_name_array(), get_option('live_weather_station_unit_gas'), 'lws_display_gas_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1220,7 +1220,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_distance_unit_callback($args) {
-        echo $this->field_radio($this->get_distance_unit_name_array(), get_option('live_weather_station_unit_distance'), 'lws_display_distance_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_distance_unit_name_array(), get_option('live_weather_station_unit_distance'), 'lws_display_distance_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1230,7 +1230,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_altitude_unit_callback($args) {
-        echo $this->field_radio($this->get_altitude_unit_name_array(), get_option('live_weather_station_unit_altitude'), 'lws_display_altitude_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_altitude_unit_name_array(), get_option('live_weather_station_unit_altitude'), 'lws_display_altitude_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1240,7 +1240,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_density_other_callback($args) {
-        echo $this->field_radio($this->get_density_unit_name_array(), get_option('live_weather_station_unit_psychrometry'), 'lws_display_density_other', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_density_unit_name_array(), get_option('live_weather_station_unit_psychrometry'), 'lws_display_density_other', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1250,7 +1250,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_rain_snow_unit_callback($args) {
-        echo $this->field_radio($this->get_altitude_unit_name_array(), get_option('live_weather_station_unit_rain_snow'), 'lws_display_rain_snow_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_altitude_unit_name_array(), get_option('live_weather_station_unit_rain_snow'), 'lws_display_rain_snow_unit', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1260,7 +1260,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_viewing_options_callback($args) {
-        echo $this->field_checkbox(__('Display it in controls and widgets', 'live-weather-station'), 'lws_display_viewing_options', !(bool)get_option('live_weather_station_measure_only'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_checkbox(__('Display it in controls and widgets', 'live-weather-station'), 'lws_display_viewing_options', !(bool)get_option('live_weather_station_measure_only'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1270,7 +1270,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_minmax_callback($args) {
-        echo $this->field_checkbox(__('Adjusted whenever possible', 'live-weather-station'), 'lws_display_minmax', (bool)get_option('live_weather_station_min_max_mode'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_checkbox(__('Adjusted whenever possible', 'live-weather-station'), 'lws_display_minmax', (bool)get_option('live_weather_station_min_max_mode'), $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1280,7 +1280,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_obsolescence_callback($args) {
-        echo $this->field_select($this->get_obsolescence_array(), get_option('live_weather_station_obsolescence'), 'lws_display_obsolescence', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_select($this->get_obsolescence_array(), get_option('live_weather_station_obsolescence'), 'lws_display_obsolescence', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1290,7 +1290,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_windsemantics_callback($args) {
-        echo $this->field_radio($this->get_windsemantics_array(), get_option('live_weather_station_wind_semantics'), 'lws_display_windsemantics', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_windsemantics_array(), get_option('live_weather_station_wind_semantics'), 'lws_display_windsemantics', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1300,11 +1300,11 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_display_lcd_font_callback($args) {
-        echo $this->field_radio($this->get_lcd_fonts_array(), get_option('live_weather_station_lcd_font', 0), 'lws_display_lcd_font', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_lcd_fonts_array(), get_option('live_weather_station_lcd_font', 0), 'lws_display_lcd_font', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     public function lws_display_moonicons_callback($args) {
-        echo $this->field_radio($this->get_moonicons_array(), get_option('live_weather_station_moon_icons'), 'lws_display_moonicons', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_radio($this->get_moonicons_array(), get_option('live_weather_station_moon_icons'), 'lws_display_moonicons', $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1319,7 +1319,7 @@ class Admin {
             'id' => 'lws_display_force_frontend_styling',
             'checked' => (bool)get_option('live_weather_station_force_frontend_styling'),
             'description' => __('Check this to apply the standard WordPress style on buttons. Uncheck to let the current theme style them.', 'live-weather-station'));
-        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control whose dynamic parts are escaped there with esc_attr(), esc_html() and wp_kses_post().
+        echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1329,7 +1329,7 @@ class Admin {
      * @since 3.0.0
      */
     public function lws_thresholds_callback($args) {
-        echo $this->field_thresholds($args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait builder (includes/traits/Forms.php) returns a complete form control: field ids go through Guard::token(), values through esc_attr(), units and descriptions through wp_kses_post(), the remaining text is literal translated strings.
+        echo $this->field_thresholds($args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**

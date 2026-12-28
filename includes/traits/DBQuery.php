@@ -199,7 +199,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -234,7 +234,7 @@ trait Query {
         $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name, module_id, module_name FROM " . $table_name . " WHERE (module_type='NAModule4') OR (module_type='NAModule9') " . $main . ";";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); $main is built by prepare() above; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -256,7 +256,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name . " WHERE module_type='NAModule7'";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -279,7 +279,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name . " WHERE module_type='NAModule5'";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -304,7 +304,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT device_id, module_type FROM `" . $table_name . "` WHERE module_id in (SELECT DISTINCT module_id FROM `" . $table_name . "`) GROUP BY module_id;" ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $qresult = array();
@@ -392,7 +392,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -416,7 +416,7 @@ trait Query {
         $rq = $wpdb->prepare(" AND (device_id IN (" . Guard::placeholders($rq_ids, '%s') . "))", $rq_ids);
         $sql = "SELECT device_id, device_name, measure_type, measure_value FROM ".$table_name." WHERE (module_type='NAMain') AND (measure_type LIKE 'loc_%')".$rq ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); $rq is built by prepare() above; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -447,7 +447,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT device_id, device_name, module_type, measure_timestamp, measure_type, measure_value FROM ".$table_name." WHERE (module_type='NAMain' OR module_type='NAModule1' OR module_type='NAModule2' OR module_type='NACurrent') AND (measure_type='temperature' OR measure_type='humidity' OR measure_type='windstrength' OR measure_type='winddirection' OR measure_type='pressure' OR measure_type='pressure_trend' OR measure_type='pressure_sl' OR measure_type LIKE 'loc_%')" ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -525,12 +525,12 @@ trait Query {
                         $old = \DateTime::createFromFormat('Y-m-d', $station['oldest_data']);
                         if ($old !== false && time() - $old->getTimestamp() > 60 * 60 * 24 * 365) {
                             $table_name = $wpdb->prefix.self::live_weather_station_histo_yearly_table();
-                            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+                            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
                             $sql = $wpdb->prepare("SELECT module_type, MAX(measure_value) as max_pressure, MIN(measure_value) as min_pressure FROM " . $table_name . " WHERE device_id=%s AND (module_type='NAMain' OR module_type='NACurrent') AND measure_type='pressure_sl' AND measure_set='avg' GROUP BY module_type", $device_id);
                             $cache_id = 'get_min_max_pressure_'.$device_id;
                             $value = Cache::get_query($cache_id);
                             if ($value === false) {
-                                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table yearly history (name from the internal self::live_weather_station_histo_yearly_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                                 $query = $wpdb->get_results($sql, ARRAY_A);
                                 $min = null;
                                 $max = null;
@@ -575,10 +575,10 @@ trait Query {
     protected function get_operational_station_name($device_id) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT device_name FROM ".$table_name. " WHERE device_id=%s", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             if (!isset($query_a[0])) {
@@ -604,10 +604,10 @@ trait Query {
     protected function get_module_measurements($module_id, $obsolescence_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE module_id=%s", $module_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -632,10 +632,10 @@ trait Query {
     protected function get_outdoor_measurements($device_id, $obsolescence_filtering=false, $strict_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAMain' OR module_type='NAEphemer' OR module_type='NAComputed' OR module_type='NAPollution' " . ($strict_filtering ? "" : "OR module_type='NACurrent' ") . "OR module_type='NAModule1' OR module_type='NAModule2' OR module_type='NAModule3' OR module_type='NAModule5' OR module_type='NAModule6' OR module_type='NAModule7') ORDER BY module_id ASC", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -660,10 +660,10 @@ trait Query {
     protected function get_thunderstorm_measurements($device_id, $obsolescence_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAMain' OR module_type='NAEphemer' OR module_type='NAModule7') ORDER BY module_id ASC", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -688,10 +688,10 @@ trait Query {
     protected function get_solar_measurements($device_id, $obsolescence_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAMain' OR module_type='NAEphemer' OR module_type='NACurrent' OR module_type='NAModule5') ORDER BY module_id ASC", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -730,10 +730,10 @@ trait Query {
     protected function get_pollution_measurements($device_id, $obsolescence_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAPollution')", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -756,10 +756,10 @@ trait Query {
     protected function get_computed_measurements($device_id, $obsolescence_filtering=false) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAComputed')", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -782,10 +782,10 @@ trait Query {
     protected function get_ephemeris_measurements($device_id) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM ".$table_name. " WHERE device_id=%s AND (module_type='NAMain' OR module_type='NAEphemer') ORDER BY module_id ASC", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -818,7 +818,7 @@ trait Query {
             $cache_id = 'get_all_measurements_'.$device_id;
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = (array)$wpdb->get_results($sql);
                 Cache::set_query($cache_id, $query);
             }
@@ -914,7 +914,7 @@ trait Query {
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- IN() list built by Guard::placeholders(), the merged array holds exactly one value per placeholder
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND module_id=%s AND (measure_type IN (" . Guard::placeholders($sub_attributes, '%s') . "))", array_merge(array($attributes['device_id'], $attributes['module_id']), $sub_attributes));
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -950,7 +950,7 @@ trait Query {
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- column validated by Guard::ident() against an allowlist, IN() list built by Guard::placeholders(), the merged array holds exactly one value per placeholder
         $sql = $wpdb->prepare("SELECT " . $element . ", module_type" . ($element!="measure_type"?", measure_type":"") . " FROM " . $table_name . " WHERE device_id=%s AND module_id=%s AND (measure_type IN (" . Guard::placeholders($sub_attributes, '%s') . "))", array_merge(array($attributes['device_id'], $attributes['module_id']), $sub_attributes));
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             foreach ($query as $q) {
                 $tmp = (array)$q;
@@ -1011,10 +1011,10 @@ trait Query {
     private function _get_oldest_data($station) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT(`timestamp`) FROM ".$table_name. " WHERE device_id=%s ORDER BY `timestamp` ASC LIMIT 3", $station['station_id']);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table yearly history (name from the internal self::live_weather_station_histo_yearly_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $data = array();
@@ -1038,10 +1038,10 @@ trait Query {
     private function _get_youngest_data($station) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT(`timestamp`) FROM ".$table_name. " WHERE device_id=%s ORDER BY `timestamp` DESC LIMIT 3", $station['station_id']);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table yearly history (name from the internal self::live_weather_station_histo_yearly_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $data = array();
@@ -1066,9 +1066,9 @@ trait Query {
         global $wpdb;
         $result = 0;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT COUNT(*) as val FROM " . $table_name . " WHERE measure_type=%s", $type);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table yearly history (name from the internal self::live_weather_station_histo_yearly_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         $count = $wpdb->get_results($sql, ARRAY_A);
         if ($count) {
             if (is_array($count)) {
@@ -1106,10 +1106,10 @@ trait Query {
     protected function get_station_information_by_station_id($station_id) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE station_id=%s", $station_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -1156,10 +1156,10 @@ trait Query {
     protected function get_station_guid_by_station_id($station_id) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT guid FROM " . $table_name . " WHERE station_id=%s", $station_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -1188,7 +1188,7 @@ trait Query {
         $table_name = $wpdb->prefix . self::live_weather_station_maps_table();
         $sql = "SELECT * FROM " . $table_name . ";";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table maps (name from the internal self::live_weather_station_maps_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             return $wpdb->get_results($sql, ARRAY_A);
 
         } catch (\Exception $ex) {
@@ -1245,10 +1245,10 @@ trait Query {
     protected function get_map_detail($id) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_maps_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE id=%d;", intval($id));
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table maps (name from the internal self::live_weather_station_maps_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $result = $wpdb->get_results($sql, ARRAY_A);
             if (count($result) > 0) {
                 return $result[0];
@@ -1304,13 +1304,13 @@ trait Query {
     protected static function get_station($guid) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
         try {
             $cache_id = 'get_station'.$guid;
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = (array)$wpdb->get_results($sql);
                 Cache::set_query($cache_id, $query);
             }
@@ -1351,7 +1351,7 @@ trait Query {
         }
         if (strpos($id, ':') > 0) {
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $guid = $wpdb->get_var($wpdb->prepare("SELECT guid FROM " . $table_name . " WHERE station_id=%s", $id));
             return ($guid === null ? 0 : (int)$guid);
         }
@@ -1388,7 +1388,7 @@ trait Query {
 
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = $wpdb->get_results($sql, ARRAY_A);
                 if (!is_array($query)) {
                     $query = array();
@@ -1451,10 +1451,10 @@ trait Query {
     protected static function get_picture($device_id, $rank=1) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND module_type='NAModuleP'" . self::visible_media_condition() . " ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, max(0, (int)($rank-1)));
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = $wpdb->get_results($sql, ARRAY_A);
             return self::first_media($query);
         } catch (\Exception $ex) {
@@ -1474,13 +1474,13 @@ trait Query {
     protected static function get_video($device_id, $type='none', $rank=1) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND module_type='NAModuleV'" . self::visible_media_condition() . " ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, $type, max(0, (int)($rank-1)));
         try {
             $cache_id = 'get_video_'.$type . '_' . $device_id . '_' . (int)$rank . (live_weather_station_sees_everything() ? '_all' : '');
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = $wpdb->get_results($sql, ARRAY_A);
                 Cache::set_query($cache_id, $query);
             }
@@ -1502,13 +1502,13 @@ trait Query {
     protected static function get_video_by_date($device_id, $date, $type='none') {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND `timestamp`=%s AND module_type='NAModuleV'" . self::visible_media_condition(), $device_id, $type, $date);
         try {
             $cache_id = 'get_video_by_date_'.$type . '_' . $device_id . '_' . md5((string)$date) . (live_weather_station_sees_everything() ? '_all' : '');
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = $wpdb->get_results($sql, ARRAY_A);
                 Cache::set_query($cache_id, $query);
             }
@@ -1528,10 +1528,10 @@ trait Query {
     protected static function get_video_dates($device_id) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT `timestamp` FROM " . $table_name . " WHERE device_id=%s AND module_type='NAModuleV' ORDER BY `timestamp` DESC", $device_id);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = $wpdb->get_results($sql, ARRAY_A);
             if (is_array($query) && !empty($query)) {
                 return $query;
@@ -1562,7 +1562,7 @@ trait Query {
         $table_name = $wpdb->prefix . self::live_weather_station_background_process_table();
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per state), states are bound by prepare()
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE state IN (" . Guard::placeholders($states, '%s') . ") ORDER BY priority ASC", $states);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table background_process (name from the internal self::live_weather_station_background_process_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         return $wpdb->get_results($sql, ARRAY_A);
     }
 
@@ -1578,7 +1578,7 @@ trait Query {
         $table_name = $wpdb->prefix . self::live_weather_station_background_process_table();
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- IN() list built by Guard::placeholders() (one %s per state), states are bound by prepare()
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE state IN (" . Guard::placeholders($states, '%s') . ") ORDER BY priority ASC", $states);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table background_process (name from the internal self::live_weather_station_background_process_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         return $wpdb->get_results($sql, ARRAY_A);
     }
 
@@ -1614,7 +1614,7 @@ trait Query {
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
         $sql = "SELECT * FROM " . $table_name ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -1649,7 +1649,7 @@ trait Query {
             $cache_id = 'get_stations_list'.$id;
             $query = Cache::get_query($cache_id);
             if ($query === false) {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); $limit is built by prepare() above; result cached by Cache::get_query()/set_query()
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare(), result cached by Cache.
                 $query = (array)$wpdb->get_results($sql);
                 Cache::set_query($cache_id, $query);
             }
@@ -1684,7 +1684,7 @@ trait Query {
             $sql = $wpdb->prepare($sql, array_map('intval', array_values($guids)));
         }
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             return $wpdb->get_results($sql, ARRAY_A);
         }
         catch(\Exception $ex) {
@@ -1722,10 +1722,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -1771,10 +1771,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -1819,10 +1819,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -1868,10 +1868,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -1916,10 +1916,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -1964,10 +1964,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -2013,10 +2013,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -2062,10 +2062,10 @@ trait Query {
         else {
             global $wpdb;
             $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
             try {
-                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 $result = array();
@@ -2089,10 +2089,10 @@ trait Query {
     protected function get_all_id_by_type($type) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT station_id FROM " . $table_name . " WHERE station_type=%d", $type);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -2115,10 +2115,10 @@ trait Query {
     protected function get_all_stations_by_type($type) {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE station_type=%d", $type);
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -2405,7 +2405,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table measurements (name from the internal self::live_weather_station_measurements_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, live measurements must be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = array();
@@ -2422,7 +2422,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
         $sql = "SELECT DISTINCT device_id, device_name FROM ".$table_name ;
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table log (name from the internal self::live_weather_station_log_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, the log must always be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = array();
@@ -2512,10 +2512,10 @@ trait Query {
     protected function get_log_detail($log_entry) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE id=%d", intval($log_entry));
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table log (name from the internal self::live_weather_station_log_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, the log must always be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $result = array();
@@ -2542,7 +2542,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
         $sql = "SELECT DISTINCT service FROM ".$table_name . " ORDER BY service ASC";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table log (name from the internal self::live_weather_station_log_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, the log must always be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = array();
@@ -2573,7 +2573,7 @@ trait Query {
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
         $sql = "SELECT DISTINCT `system` FROM ".$table_name . " ORDER BY `system` ASC";
         try {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table log (name from the internal self::live_weather_station_log_table() method prefixed by $wpdb->prefix); static SQL without external value; uncached, the log must always be current
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = array();
@@ -2600,7 +2600,7 @@ trait Query {
     private static function get_table($table) {
         global $wpdb;
         $sql = "SELECT * FROM " . $wpdb->prefix . $table;
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, name passed by internal callers only (self::live_weather_station_*_table() constants), prefixed by $wpdb->prefix; static SQL without external value; uncached because used for backup/export
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
         return $wpdb->get_results($sql, ARRAY_A);
     }
 
@@ -2615,7 +2615,7 @@ trait Query {
         $result = 0;
         global $wpdb;
         $sql = "SELECT COUNT(*) as val FROM " . $wpdb->prefix . $table;
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, name passed by internal callers only (self::live_weather_station_*_table() constants), prefixed by $wpdb->prefix; static SQL without external value; uncached because used for backup/export
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
         $count = $wpdb->get_results($sql, ARRAY_A);
         if ($count) {
             if (is_array($count)) {
@@ -2897,7 +2897,7 @@ trait Query {
         }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transaction control, no value involved
         $wpdb->query('START TRANSACTION');
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table (name from the internal ..._table() method, quoted with backticks), static DELETE without external value, write operation so no caching
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
         $ok = ($wpdb->query('DELETE FROM `' . $full_name . '`') !== false);
         if ($ok) {
             foreach ($rows as $row) {
@@ -2911,7 +2911,7 @@ trait Query {
         $wpdb->query($ok ? 'COMMIT' : 'ROLLBACK');
         if (!$ok && self::get_count($table) !== count($backup)) {
             // The engine of the table does not support transactions: put the former rows back by hand.
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table (name from the internal ..._table() method, quoted with backticks), static DELETE without external value, write operation so no caching
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
             $wpdb->query('DELETE FROM `' . $full_name . '`');
             foreach ($backup as $row) {
                 self::insert_update_table($table, $row);

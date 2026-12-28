@@ -203,9 +203,9 @@ class PioupiouImporter extends Process {
 
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is $wpdb->prefix plus live_weather_station_measurements_table() and the station id is bound with %s in prepare(), one-shot importer that needs the live rows
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("SELECT DISTINCT device_name, module_id, module_type, module_name FROM " . $table_name . " WHERE device_id = %s", $this->params['init']['station_id']);
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_measurements: the table name is $wpdb->prefix plus live_weather_station_measurements_table() and the station id is bound with %s in prepare(), one-shot importer that needs the live rows
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $rows = $wpdb->get_results($sql, ARRAY_A);
         $this->params['todo_ext'] = array();
         $this->params['done'] = array();

@@ -232,7 +232,7 @@ class Handling {
         $result .= "        $('#common-station-selector').change()";
         $result .= "    });";
         $result .= live_weather_station_print_end_script($jsInitId);
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $result is only made of the fixed script fragments written above, wrapped by live_weather_station_print_begin_script()/end_script(); the screen id is passed through Guard::js().
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
         echo $result;
     }
 

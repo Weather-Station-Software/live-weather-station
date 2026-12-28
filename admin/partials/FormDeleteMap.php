@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 // phpcs:disable WordPress.Security.NonceVerification -- read-only lookup, the deletion itself is protected by a nonce
 $mid = 0;
 if (isset($_GET['mid'])) {

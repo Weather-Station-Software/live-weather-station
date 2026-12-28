@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
         <div id="major-publishing-actions">
             <div>
-                <?php echo InlineHelp::get(6, /* translators: %s: link to the page describing the historical data */ __('You can find detailed specifications on historical data on %s.', 'live-weather-station'), __('this page', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp::get() builds an anchor from a fixed plugin URL; message and anchor text are plugin translated strings ?>
+                <?php echo InlineHelp::get(6, /* translators: %s: link to the page describing the historical data */ __('You can find detailed specifications on historical data on %s.', 'live-weather-station'), __('this page', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?>
             </div>
             <div class="clear"></div>
         </div>

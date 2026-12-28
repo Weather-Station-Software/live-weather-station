@@ -631,7 +631,7 @@ class Handling {
         $result .= "            postboxes.add_postbox_toggles(" . Guard::js($this->screen_id) . ");";
         $result .= "    });";
         $result .= live_weather_station_print_end_script($jsInitId);
-        echo $result; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- script built by live_weather_station_print_begin_script() / _end_script() (fixed markup) around constant JS, the screen id goes through Guard::js()
+        echo $result; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
     }
 
     /**

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
                 <!-- CURRENT CONDITIONS -->
                 <div class="lws-widget-header lws-widget-header-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Current thunderstorm conditions', 'live-weather-station').'"' : ''); ?>>
                     <?php if (array_key_exists('strikecount',$measurements)):?>
-                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup built by output_iconic_value() (DataOutput.php), which whitelists the color and extra class by regex; icon and class names come from its internal tables. ?>
+                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                         <?php echo $measurements['strikecount']['icon']; ?>
                         <?php echo wp_kses_post($measurements['strikecount']['value']); ?>
                     <?php endif;?>
@@ -50,7 +50,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup built by output_iconic_value() (DataOutput.php), which whitelists the color and extra class by regex; icon and class names come from its internal tables. ?>
+                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                         <?php echo $measurements['strikecount']['icon2']; ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -72,7 +72,7 @@ if (!defined('ABSPATH')) {
                 <!-- BEARING -->
                 <div class="lws-widget-row lws-widget-row-single-<?php echo esc_attr($id) ?>"<?php echo ($show_tooltip ? ' title="'.esc_html__('Last strike bearing', 'live-weather-station').'"' : ''); ?>>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup built by output_iconic_value() (DataOutput.php), which whitelists the color and extra class by regex; icon and class names come from its internal tables. ?>
+                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                         <?php echo $measurements['strikebearing']['icon']; ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
@@ -94,7 +94,7 @@ if (!defined('ABSPATH')) {
                         <div class="lws-widget-big-unit lws-widget-big-unit-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['strikedistance']['unit']); ?></div>
                     </div>
                     <div class="lws-widget-column lws-widget-column-icon-<?php echo esc_attr($id) ?>">
-                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup built by output_iconic_value() (DataOutput.php), which whitelists the color and extra class by regex; icon and class names come from its internal tables. ?>
+                        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                         <?php echo $measurements['strikedistance']['icon']; ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">

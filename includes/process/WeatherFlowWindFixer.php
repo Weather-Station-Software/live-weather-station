@@ -163,9 +163,9 @@ class WeatherFlowWindFixer extends Process {
      */
     private function fix_table($station_id, $table_name) {
         global $wpdb;
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name passed by fix_table() callers from self::live_weather_station_histo_daily_table() and ..._yearly_table(), prefixed by $wpdb->prefix, device id bound by prepare()
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
         $sql = $wpdb->prepare("UPDATE " . $wpdb->prefix . $table_name . " SET measure_value=measure_value * 3.6 WHERE device_id=%s AND module_type ='NAModule2' AND (measure_type='windstrength' OR measure_type='guststrength')", $station_id);
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin history table, SQL prepared above; this is a write (UPDATE) so no caching applies
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         $wpdb->query($sql);
     }
 

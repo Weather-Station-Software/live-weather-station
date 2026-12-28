@@ -8,7 +8,7 @@ use WeatherStation\System\Output\Guard;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template included from a function scope: its variables are local.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
 $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations associated to this service will be removed from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
 
@@ -35,7 +35,7 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Bloomsky')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is either an empty string or the literal ' target="_blank" rel="noopener noreferrer" ' set at the top of this template. ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Bloomsky')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?></a>)</span>
                     </td>
                 </tr>
             <?php } ?>
@@ -52,7 +52,7 @@ $warning = sprintf(/* translators: %s: Name of the plugin. */ __('All stations a
         <div class="lws-service-actions">
             <div class="lws-service-actions-buttons">
                 <input type="submit" name="reconnect" id="bloomsky-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button" onclick="lws_bloomsky_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>">
+                <input type="submit" name="disconnect" id="bloomsky-disconnect" class="button" onclick="lws_bloomsky_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_bloomsky_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>">
             </div>
         </div>
     <?php } ?>

@@ -208,7 +208,7 @@ class Availability {
             $sql .= "`last_error_message`=IF(" . $better . ", VALUES(`last_error_message`), `last_error_message`), ";
             $sql .= "`last_error_time`=IF(" . $better . ", VALUES(`last_error_time`), `last_error_time`)";
             $sql = $wpdb->prepare($sql, $args);
-            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table live_weather_station_availability: the table name is the prefix plus a constant, every value goes through prepare(); written once at the end of the request, never cached.
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $wpdb->query($sql);
         }
     }
@@ -221,7 +221,7 @@ class Availability {
     public static function rotate() {
         global $wpdb;
         $limit = gmdate('Y-m-d', time() - self::$retention_days * DAY_IN_SECONDS) . ' 00:00:00';
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_availability: the table name is the prefix plus a constant, the date is bound with %s; purge of old rows, never cached.
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $wpdb->query($wpdb->prepare("DELETE FROM " . $wpdb->prefix . self::live_weather_station_availability_table() . " WHERE `timestamp`<%s", $limit));
     }
 
@@ -239,7 +239,7 @@ class Availability {
         $result = array();
         $periods = array('24h' => gmdate('Y-m-d H:00:00', $now - DAY_IN_SECONDS), '7d' => gmdate('Y-m-d H:00:00', $now - 7 * DAY_IN_SECONDS));
         foreach ($periods as $period => $since) {
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_availability: the table name is the prefix plus a constant, the date is bound with %s; read for the admin screen only.
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
             $rows = (array)$wpdb->get_results($wpdb->prepare("SELECT service, SUM(calls) AS calls, SUM(failures) AS failures, SUM(failures_remote) AS remote, SUM(failures_config) AS config, SUM(failures_other) AS other, MAX(last_success) AS last_success FROM " . $table . " WHERE `timestamp`>=%s GROUP BY service ORDER BY service ASC", $since), ARRAY_A);
             foreach ($rows as $row) {
                 $service = (string)$row['service'];
@@ -253,7 +253,7 @@ class Availability {
                 }
             }
         }
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_availability: the table name is the prefix plus a constant, the date is bound with %s; read for the admin screen only.
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
         $rows = (array)$wpdb->get_results($wpdb->prepare("SELECT service, last_error_time, last_error_code, last_error_message FROM " . $table . " WHERE `timestamp`>=%s AND last_error_time IS NOT NULL ORDER BY last_error_time DESC", $periods['7d']), ARRAY_A);
         foreach ($rows as $row) {
             $service = (string)$row['service'];
