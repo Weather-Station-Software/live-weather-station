@@ -1389,7 +1389,7 @@ trait Generator {
         $result[] = array('yoctopuce',  __('Contrasted - Dark purple', 'live-weather-station'));
         $result[] = array('black-yellow',  __('Contrasted - Black & Yellow', 'live-weather-station'));
         $result[] = array('black',  __('Contrasted - Black', 'live-weather-station'));
-        $result[] = array('gray',  __('Contrasted - Dark grey', 'live-weather-station'));
+        $result[] = array('gray',  __('Contrasted - Dark gray', 'live-weather-station'));
         $result[] = array('amber',  __('Soft - Amber', 'live-weather-station'));
         $result[] = array('green-black',  __('Soft - Dark green', 'live-weather-station'));
         $result[] = array('blue-black',  __('Soft - Blue', 'live-weather-station'));
@@ -1397,7 +1397,7 @@ trait Generator {
         $result[] = array('blue-darkblue',  __('Soft - Navy', 'live-weather-station'));
         $result[] = array('purple',  __('Soft - Purple', 'live-weather-station'));
         $result[] = array('darkpurple',  __('Soft - Dark purple', 'live-weather-station'));
-        $result[] = array('gray-purple',  __('Soft - Grey', 'live-weather-station'));
+        $result[] = array('gray-purple',  __('Soft - Gray', 'live-weather-station'));
         $result[] = array('flat-pomegranate',  __('Flat - Pomegranate', 'live-weather-station'));
         $result[] = array('flat-alizarin',  __('Flat - Alizarin', 'live-weather-station'));
         $result[] = array('flat-pumpkin',  __('Flat - Pumpkin', 'live-weather-station'));
@@ -1685,7 +1685,7 @@ trait Generator {
     protected function get_steelmeter_pointer_type_js_array() {
         $result = array();
         $result[] = array('TYPE12',  __('Thin triangle', 'live-weather-station'));
-        $result[] = array('TYPE7',  __('Fat Triangle', 'live-weather-station'));
+        $result[] = array('TYPE7',  __('Fat triangle', 'live-weather-station'));
         $result[] = array('TYPE5',  __('3D triangle', 'live-weather-station'));
         $result[] = array('TYPE2',  __('Clipped', 'live-weather-station'));
         $result[] = array('TYPE9',  __('Double clipped', 'live-weather-station'));
@@ -1785,7 +1785,7 @@ trait Generator {
         $result[] = array('SECTIONS',  __('Translucent - Gray', 'live-weather-station'));
         $result[] = array('RED_DARKRED',  __('Contrasted - Red', 'live-weather-station'));
         $result[] = array('GREEN',  __('Contrasted - Turquoise', 'live-weather-station'));
-        $result[] = array('GRAY',  __('Contrasted - Dark grey', 'live-weather-station'));
+        $result[] = array('GRAY',  __('Contrasted - Dark gray', 'live-weather-station'));
         $result[] = array('BLACK',  __('Contrasted - Black', 'live-weather-station'));
         $result[] = array('BLUE_GRAY',  __('Contrasted - Blue', 'live-weather-station'));
         $result[] = array('DARKBLUE',  __('Contrasted - Dark blue', 'live-weather-station'));
@@ -1960,14 +1960,14 @@ trait Generator {
      */
     protected function get_computation_js_array() {
         $result = array();
-        $result[] = array('simple-val',     array('fixed', 'aggregated'),   array('hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                                                          0, __('Compiled measure', 'live-weather-station'));
-        $result[] = array('simple-avg',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev'),                                                                                                                      0, __('Average measure', 'live-weather-station'));
-        $result[] = array('simple-sum',     array('fixed'),                 array('agg'),                                                                                                                                                                       0, __('Sum of measures', 'live-weather-station'));
-        $result[] = array('simple-min',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Lowest measure', 'live-weather-station'));
-        $result[] = array('simple-max',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Highest measure', 'live-weather-station'));
-        $result[] = array('date-min',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of lowest measure', 'live-weather-station'));
-        $result[] = array('date-max',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of highest measure', 'live-weather-station'));
-        $result[] = array('simple-dev',     array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),  0, __('Normal deviation', 'live-weather-station'));
+        $result[] = array('simple-val',     array('fixed', 'aggregated'),   array('hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                                                          0, __('Compiled measurement', 'live-weather-station'));
+        $result[] = array('simple-avg',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev'),                                                                                                                      0, __('Average measurement', 'live-weather-station'));
+        $result[] = array('simple-sum',     array('fixed'),                 array('agg'),                                                                                                                                                                       0, __('Sum of measurements', 'live-weather-station'));
+        $result[] = array('simple-min',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Lowest measurement', 'live-weather-station'));
+        $result[] = array('simple-max',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Highest measurement', 'live-weather-station'));
+        $result[] = array('date-min',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of lowest measurement', 'live-weather-station'));
+        $result[] = array('date-max',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of highest measurement', 'live-weather-station'));
+        $result[] = array('simple-dev',     array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),  0, __('Deviation from normal', 'live-weather-station'));
         $result[] = array('count-day',      array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Day count', 'live-weather-station'));
         $result[] = array('duration-day',   array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Longest duration', 'live-weather-station'));
         $result[] = array('duration-dates', array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Dates of longest duration', 'live-weather-station'));

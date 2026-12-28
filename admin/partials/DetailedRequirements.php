@@ -21,10 +21,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <tr>
                         <?php if (LIVE_WEATHER_STATION_PHPVERSION_OK) { ?>
                             <td width="10%"/><td width="20px"><i style="color:limegreen" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-check-circle"></i></td>
-                            <td><?php echo esc_html__('PHP version is greater than or equal to 5.6.', 'live-weather-station'); ?></td>
+                            <td><?php echo esc_html__('PHP version is 8.2 or later.', 'live-weather-station'); ?></td>
                         <?php } else { ?>
                             <td width="10%"/><td width="20px"><i style="color:red" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-minus-circle"></i></td>
-                            <td><?php echo esc_html__('PHP version is lower than 5.6.', 'live-weather-station'); ?></td>
+                            <td><?php echo esc_html__('PHP version is lower than 8.2.', 'live-weather-station'); ?></td>
                         <?php } ?>
                     </tr>
                     <tr>

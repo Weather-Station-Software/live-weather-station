@@ -679,7 +679,7 @@ abstract class Maintainer {
      */
     private function get_error_box() {
         $title = __('No data', 'live-weather-station');
-        $content = __('There is currently no data collected for this station and, for this reason, it is not possible to generate shortcodes. This is normally a temporary condition so, please, retry later or force a resynchronization.', 'live-weather-station' );
+        $content = __('No data has been collected for this station yet, so shortcodes cannot be generated. This is usually temporary: try again later or force a resynchronization.', 'live-weather-station' );
         return $this->get_box('lws-error-id', $title, $content);
     }
 

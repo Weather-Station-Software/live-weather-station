@@ -31,7 +31,7 @@ $cache_warning = sprintf( /* translators: %s: name of the plugin */ __('The %s e
 <p>&nbsp;</p>
 <p><?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Finally, you can reset some subsystems of %s if something goes wrong.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME ) );?><br/><em><?php echo esc_html__('To do it, just click on the corresponding button:', 'live-weather-station'); ?></em></p>
 <p><a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'reset-cache', 'maintenance'), 'reset-cache')); ?>"><?php echo esc_html__('Invalidate Cache', 'live-weather-station');?></a> &nbsp;&nbsp;&nbsp;
-    <a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'purge-log', 'maintenance'), 'reset-log')); ?>" onclick="lws_purgelog_confirmation = confirm(<?php echo esc_attr(Guard::js($cache_warning)); ?>); return lws_purgelog_confirmation;"><?php echo esc_html__('Purge Events Log', 'live-weather-station');?></a></p>
+    <a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'purge-log', 'maintenance'), 'reset-log')); ?>" onclick="lws_purgelog_confirmation = confirm(<?php echo esc_attr(Guard::js($cache_warning)); ?>); return lws_purgelog_confirmation;"><?php echo esc_html__('Purge Event Log', 'live-weather-station');?></a></p>
 
 <p>&nbsp;</p>
 <hr />

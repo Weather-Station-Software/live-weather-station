@@ -181,7 +181,7 @@ abstract class Process {
         /* translators: %s: name of the background process */
         $s = sprintf(__('A background process named <em>%s</em> has been launched.', 'live-weather-station'), $this->name());
         $s .= ' ' . __('This process may take from minutes to days.', 'live-weather-station');
-        $s .= ' ' . __('It will not interfere with the operation of your server and you will be notified by email of the end of treatment.', 'live-weather-station');
+        $s .= ' ' . __('It will not interfere with the operation of your server, and you will be notified by email when it ends.', 'live-weather-station');
         Notifier::warning($this->name(), $this->url(), $s);
     }
 
@@ -297,8 +297,8 @@ abstract class Process {
     public function send_end_of_process() {
         $detail = $this->message();
         $to = get_bloginfo('admin_email');
-        $subject = __('End of the background process:', 'live-weather-station') . ' ' . $this->name();
-        $message = __('Hello!', 'live-weather-station') . "\r\n" . "\r\n";
+        $subject = __('Background process completed:', 'live-weather-station') . ' ' . $this->name();
+        $message = __('Hello,', 'live-weather-station') . "\r\n" . "\r\n";
         /* translators: 1: name of this plugin, 2: name of the background process */
         $message .= sprintf(__('%1$s informs you that the background process named "%2$s" has completed successfully.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
         if ($detail !== '') {
@@ -348,8 +348,8 @@ abstract class Process {
     public function send_error_on_process() {
         $detail = $this->message();
         $to = get_bloginfo('admin_email');
-        $subject = __('Error of the background process:', 'live-weather-station') . ' ' . $this->name();
-        $message = __('Hello!', 'live-weather-station') . "\r\n" . "\r\n";
+        $subject = __('Background process error:', 'live-weather-station') . ' ' . $this->name();
+        $message = __('Hello,', 'live-weather-station') . "\r\n" . "\r\n";
         /* translators: 1: name of this plugin, 2: name of the background process */
         $message .= sprintf(__('%1$s informs you that the background process named "%2$s" has NOT completed successfully.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
         if ($detail !== '') {

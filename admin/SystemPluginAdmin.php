@@ -369,7 +369,7 @@ class Admin {
         $plugin_screen = isset($_GET['page']) && strpos(sanitize_key(wp_unslash($_GET['page'])), 'lws-') === 0;
         if (($plugin_screen || (isset($GLOBALS['pagenow']) && $GLOBALS['pagenow'] === 'index.php')) && self::netatmo_uses_shared_keys()) {
             $s = '<strong>' . esc_html__('This site still uses the Netatmo key provided by the plugin.', 'live-weather-station') . '</strong> ';
-            $s .= esc_html__('This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
+            $s .= esc_html__('This method is deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
             $s .= ' <a href="' . esc_url('https://github.com/Weather-Station-Software/live-weather-station#how-do-i-connect-netatmo-to-my-site') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('How to do it', 'live-weather-station') . '</a>';
             $s .= ' &middot; <a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Netatmo settings', 'live-weather-station') . '</a>';
             print('<div class="notice notice-error"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and links whose URLs go through esc_url().
@@ -517,7 +517,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_resources', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_quota', __('API quota policy', 'live-weather-station'),
             array($this, 'lws_system_quota_callback'), 'lws_system', 'lws_system_section',
-            array(__('Operation performed when the API usage exceeds quotas allowed by the services.', 'live-weather-station'), 'label_for' => 'lws_system_quota'));
+            array(__('What to do when API usage exceeds the quotas allowed by the services.', 'live-weather-station'), 'label_for' => 'lws_system_quota'));
         register_setting('lws_system', 'lws_system_quota', array('sanitize_callback' => 'sanitize_text_field'));
 
         add_settings_field('lws_system_rate_limit', __('Public requests limit', 'live-weather-station'),
@@ -572,7 +572,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_auto_manage', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_overload_hc', __('Health index', 'live-weather-station'),
             array($this, 'lws_system_overload_hc_callback'), 'lws_system', 'lws_system_section',
-            array(sprintf(/* translators: %s: name of the plugin */ __('If you check this, %s will override the Healthy Home Coach health index with its own computed value.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
+            array(sprintf(/* translators: %s: name of the plugin */ __('If you check this, %s will replace the Healthy Home Coach health index with its own computed value.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
         register_setting('lws_system', 'lws_system_overload_hc', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_time_shift_threshold', __('Server clock drift', 'live-weather-station'),
             array($this, 'lws_system_time_shift_threshold_callback'), 'lws_system', 'lws_system_section',
@@ -588,7 +588,7 @@ class Admin {
         register_setting('lws_system', 'lws_system_show_technical', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_fa_mode', __('Font Awesome', 'live-weather-station'),
             array($this, 'lws_system_fa_mode_callback'), 'lws_system', 'lws_system_section',
-            array(__('How Font Awesome (used by Weather Station) is enqueued, and which version.', 'live-weather-station'), 'label_for' => 'lws_system_fa_mode'));
+            array(__('How Font Awesome (used by Weather Station) is loaded, and which version.', 'live-weather-station'), 'label_for' => 'lws_system_fa_mode'));
         register_setting('lws_system', 'lws_system_fa_mode', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_compatibility', __('Compatibility modes', 'live-weather-station'),
             array($this, 'lws_system_compatibility_callback'), 'lws_system', 'lws_system_section',
@@ -632,7 +632,7 @@ class Admin {
         register_setting('lws_display', 'lws_display_wind_strength_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_gas_unit', __('Gases', 'live-weather-station'),
             array($this, 'lws_display_gas_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Way to express the concentrations of gases.', 'live-weather-station'), 'label_for' => 'lws_display_gas_unit'));
+            array(__('How gas concentrations are expressed.', 'live-weather-station'), 'label_for' => 'lws_display_gas_unit'));
         register_setting('lws_display', 'lws_display_gas_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_distance_unit', __('Distances', 'live-weather-station'),
             array($this, 'lws_display_distance_unit_callback'), 'lws_display', 'lws_display_section',
@@ -664,7 +664,7 @@ class Admin {
         register_setting('lws_display', 'lws_display_obsolescence', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_windsemantics', __('Wind icon', 'live-weather-station'),
             array($this, 'lws_display_windsemantics_callback'), 'lws_display', 'lws_display_section',
-            array(__('Semantics of the icon representing the wind direction in widgets.', 'live-weather-station')));
+            array(__('Meaning of the wind direction icon in widgets.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_windsemantics', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_moonicons', __('Moon icon set', 'live-weather-station'),
             array($this, 'lws_display_moonicons_callback'), 'lws_display', 'lws_display_section',
@@ -1081,11 +1081,11 @@ class Admin {
      */
     public function lws_system_special_callback($args) {
         $cbxs = array();
-        $cbxs[] = array('text' => __('I love data analytics', 'live-weather-station'),
+        $cbxs[] = array('text' => __('Show analytics', 'live-weather-station'),
             'id' => 'lws_system_show_analytics',
             'checked' => (bool)get_option('live_weather_station_show_analytics'),
-            'description' => sprintf(__('Check this only if you really love data analytics and visualization.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
-        $cbxs[] = array('text' => __('I want to be a time sorcerer', 'live-weather-station'),
+            'description' => sprintf(__('Check this to get access to analytics and data visualization.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+        $cbxs[] = array('text' => __('Show scheduled tasks', 'live-weather-station'),
             'id' => 'lws_system_show_tasks',
             'checked' => (bool)get_option('live_weather_station_show_tasks'),
             'description' => sprintf(__('Check this to get access to the scheduled tasks tab.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME). InlineHelp::article(10));
@@ -1604,7 +1604,7 @@ class Admin {
         if ($sec) {
             if ($action == 'update') {
                 if ($result = $this->save_options($section)) {
-                    $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s have been correctly updated.', 'live-weather-station');
+                    $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s have been updated.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . ucfirst($settings_string) . '</em>');
                     if ($this->reload) {
                         $current_url = live_weather_station_get_admin_page_url('lws-settings', null, $section);
@@ -1624,7 +1624,7 @@ class Admin {
             }
             if ($action == 'reset') {
                 if ($result = $this->reset_to_defaults($section)) {
-                    $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s have been correctly reset to defaults.', 'live-weather-station');
+                    $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s have been reset to defaults.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . ucfirst($settings_string) . '</em>');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::info($this->service, null, null, null, null, null, 0, 'Settings for '. $section . ' category has been correctly reset to defaults by an admin.');
@@ -1713,7 +1713,7 @@ class Admin {
             else {
                 $scheduler = null;
             }
-            $events = add_submenu_page('lws-dashboard', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Events log', 'live-weather-station'), __('Events', 'live-weather-station'), $manage_options_cap, 'lws-events', array($this, 'lws_load_admin_page'));
+            $events = add_submenu_page('lws-dashboard', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Event log', 'live-weather-station'), __('Events', 'live-weather-station'), $manage_options_cap, 'lws-events', array($this, 'lws_load_admin_page'));
             if ((bool)get_option('live_weather_station_show_analytics')) {
                 $analytics = add_submenu_page('lws-dashboard', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Analytics', 'live-weather-station'), __('Analytics', 'live-weather-station'), $manage_options_cap, 'lws-analytics', array($this, 'lws_load_admin_page'));
                 $this->_analytics = new Analytics(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION, $analytics);
@@ -1735,7 +1735,7 @@ class Admin {
         else {
             add_menu_page(LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Requirements', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $manage_options_cap, 'lws-requirements', array($this, 'lws_load_admin_page'), $icon_svg, '99.001357');
             $requirements = add_submenu_page('lws-requirements', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Requirements', 'live-weather-station'), __('Requirements', 'live-weather-station'), $manage_options_cap, 'lws-requirements', array($this, 'lws_load_admin_page'));
-            $events = add_submenu_page('lws-requirements', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Events log', 'live-weather-station'), __('Events', 'live-weather-station'), $manage_options_cap, 'lws-events', array($this, 'lws_load_admin_page'));
+            $events = add_submenu_page('lws-requirements', LIVE_WEATHER_STATION_FULL_NAME . ' - ' . __('Event log', 'live-weather-station'), __('Events', 'live-weather-station'), $manage_options_cap, 'lws-events', array($this, 'lws_load_admin_page'));
             InlineHelp::set_contextual_help('load-' . $requirements, 'requirements');
             InlineHelp::set_contextual_help('load-' . $events, 'events');
         }
@@ -2812,7 +2812,7 @@ class Admin {
         
         Cache::flush_backend(false);
         Logger::reset();
-        add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the item that has been reset, for example "Cache" */ __('%s has been reset.', 'live-weather-station'), __('Events log', 'live-weather-station')), 'updated');
+        add_settings_error('lws_nonce_success', 200, sprintf(/* translators: %s: name of the item that has been reset, for example "Cache" */ __('%s has been reset.', 'live-weather-station'), __('Event log', 'live-weather-station')), 'updated');
     }
 
     /**
@@ -2916,7 +2916,7 @@ class Admin {
      */
     private function relaunch_watchdog() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to relaunch watchdog.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to restart the watchdog.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to relaunch watchdog.');
             return;
         }
@@ -2927,7 +2927,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to relaunch watchdog. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to restart the watchdog. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a watchdog relaunch request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely relaunch watchdog.');
             return;
@@ -3002,7 +3002,7 @@ class Admin {
                 }
             }
             self::update_cscheme($id, array('name' => $name, 'colors' => $colors));
-            add_settings_error('lws_nonce_success', 200, __('Custom palette has been correctly updated.', 'live-weather-station'), 'updated');
+            add_settings_error('lws_nonce_success', 200, __('Custom palette has been updated.', 'live-weather-station'), 'updated');
             Logger::info($this->service, null, null, null, null, null, 0, 'Custom palette has been correctly updated.');
         }
         else {
@@ -3364,7 +3364,7 @@ class Admin {
                     Cache::purge_page_caches();
                 }
                 if ($res) {
-                    $message = /* translators: %s: name of the station */ __('The station %s has been correctly removed.', 'live-weather-station');
+                    $message = /* translators: %s: name of the station */ __('The station %s has been removed.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, $service, $station['station_id'], $station['station_name'], null, null, null, 'Station removed.');
@@ -3493,7 +3493,7 @@ class Admin {
                         Cache::flush_frontend(false);
                         Cache::purge_page_caches();
                     }
-                    $message = __('The configuration has been correctly imported.', 'live-weather-station');
+                    $message = __('The configuration has been imported.', 'live-weather-station');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, null, null, null, null, null, null, 'The configuration has been correctly imported.');
                 }
@@ -3533,7 +3533,7 @@ class Admin {
                     $success = FS::upload_file();
                 }
                 if ($success['done']) {
-                    $message = __('The file has been correctly added.', 'live-weather-station');
+                    $message = __('The file has been added.', 'live-weather-station');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, null, null, null, null, null, null, 'The file has been correctly added.');
                 }
@@ -3580,7 +3580,7 @@ class Admin {
             if (wp_verify_nonce((isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : ''), 'delete-map-' . (int)$mid)) {
                 $res = $this->delete_maps_table(array($mid));
                 if ($res) {
-                    $message = /* translators: %s: name of the map */ __('The map %s has been correctly removed.', 'live-weather-station');
+                    $message = /* translators: %s: name of the map */ __('The map %s has been removed.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . esc_html($map['name']) . '</em>');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, $service, null, null, null, null, null, 'Map removed.');
@@ -4320,7 +4320,7 @@ class Admin {
             }
             if ($nonce_ok) {
                 if ($this->insert_ignore_stations_table($device_id, $station_type)) {
-                    $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                    $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, 'Netatmo', $device_id, $station['station_name'], null, null, null, 'Station added.');
@@ -4382,7 +4382,7 @@ class Admin {
             }
             if ($nonce_ok) {
                 if ($this->insert_ignore_stations_table($device_id, $station_type)) {
-                    $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                    $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                     $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, 'Bloomsky', $device_id, $station['station_name'], null, null, null, 'Station added.');
@@ -4487,11 +4487,11 @@ class Admin {
                         $station_id = $st['station_id'];
                         $station_name = $st['station_name'];
                         if ($update) {
-                            $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                            $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                             $log = 'Station updated.';
                         }
                         else {
-                            $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                            $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                             $log = 'Station added.';
                         }
                         $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -4690,11 +4690,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -4828,11 +4828,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -4958,11 +4958,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -5105,11 +5105,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -5252,11 +5252,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -5391,11 +5391,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -5565,11 +5565,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
@@ -5723,11 +5723,11 @@ class Admin {
                     $station_id = $st['station_id'];
                     $station_name = $st['station_name'];
                     if ($update) {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been updated.', 'live-weather-station');
                         $log = 'Station updated.';
                     }
                     else {
-                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $message = /* translators: %s: name of the station */ __('The station %s has been added.', 'live-weather-station');
                         $log = 'Station added.';
                     }
                     $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');

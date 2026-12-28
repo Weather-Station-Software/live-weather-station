@@ -71,5 +71,5 @@ foreach ($lws_steps as $lws_index => $lws_step) {
             </li>
         <?php } ?>
     </ol>
-    <p class="lws-welcome-foot"><?php esc_html_e('Need help?', 'live-weather-station'); ?> <a href="<?php echo esc_url(Help::url(14)); ?>"><?php esc_html_e('Getting started guide', 'live-weather-station'); ?></a> · <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events')); ?>"><?php esc_html_e('Events log', 'live-weather-station'); ?></a></p>
+    <p class="lws-welcome-foot"><?php esc_html_e('Need help?', 'live-weather-station'); ?> <a href="<?php echo esc_url(Help::url(14)); ?>"><?php esc_html_e('Getting started guide', 'live-weather-station'); ?></a> · <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events')); ?>"><?php esc_html_e('Event log', 'live-weather-station'); ?></a></p>
 </div>

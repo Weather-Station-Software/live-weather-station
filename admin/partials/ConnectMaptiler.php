@@ -60,7 +60,7 @@ $warning = __('All the maps associated with this service will no longer be displ
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Maptiler')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the target attribute is the fixed string chosen at the top of this file (target blank with noopener noreferrer, or empty), never user data ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Maptiler')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the target attribute is the fixed string chosen at the top of this file (target blank with noopener noreferrer, or empty), never user data ?>><?php echo esc_html(live_weather_station_lcfirst(__('See the event log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
                 <tr>

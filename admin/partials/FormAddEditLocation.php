@@ -97,7 +97,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
         </table>
         <?php if ($error == 0 || $error == 3) { ?>
             <?php $message = __('Searching for coordinates, please wait', 'live-weather-station');?>
-            <p><?php esc_html_e('If you know the exact coordinates of this location, enter them here. Otherwise, we will try to find them for you...', 'live-weather-station' );?></p>
+            <p><?php esc_html_e('If you know the exact coordinates of this location, enter them here. Otherwise, we will try to find them for you…', 'live-weather-station' );?></p>
         <?php } ?>
         <?php if ($error == 1) { ?>
             <?php $message = __('Adding this station, please wait', 'live-weather-station');?>

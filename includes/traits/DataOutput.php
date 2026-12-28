@@ -3417,10 +3417,10 @@ trait Output {
         $full_cpt = $cpt;
         if ($cpt == 0) {
             if ($value_params['noned']) {
-                return esc_html__('No Data To Display', 'live-weather-station');
+                return esc_html__('No data to display', 'live-weather-station');
             }
             else {
-                return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+                return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
             }
         }
         if ($cpt < 3) {
@@ -3476,7 +3476,7 @@ trait Output {
         // Queries...
         $values = $this->graph_query($value_params, true);
         if (!$values) {
-            return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         $domain = $this->graph_domain($values, $valuescale);
         $time_format = $this->graph_format($values, $mode, $period_duration);
@@ -3729,7 +3729,7 @@ trait Output {
             if ($fixed_valuescale) {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             $body .= '               .useInteractiveGuideline(true);' . PHP_EOL;
             if ($fixed_timescale && $timescale != 'none') {
                 $body .= '      chart'.$uniq.'.xAxis.tickValues([h00Tick'.$uniq.', h01Tick'.$uniq.', h02Tick'.$uniq.', h03Tick'.$uniq.', h04Tick'.$uniq.']);' . PHP_EOL;
@@ -3899,7 +3899,7 @@ trait Output {
             $body .= '               .y(function(d) {return d[1]})' . PHP_EOL;
             $body .= '               .clipEdge(true)' . PHP_EOL;
             $body .= '               .interpolate("' . self::js_str($interpolation) . '")' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
             $body .= '               .showControls(false);' . PHP_EOL;
             $body .= '      chart'.$uniq.'.xAxis.axisLabel("' . self::js_str($label_txt) . '").showMaxMin(false).tickFormat(function(d) {return d3.time.format("' . $time_format . '")(new Date(d)) });' . PHP_EOL;
@@ -4009,7 +4009,7 @@ trait Output {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
             //$body .= '               .showLegend(true)' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
             $body .= '               .controlLabels({"stacked":"' . self::js_str(__('Stacked', 'live-weather-station')) . '","grouped":"' . self::js_str(__('Grouped', 'live-weather-station')) . '"}).showControls(false);' . PHP_EOL;
             $body .= '      chart'.$uniq.'.xAxis.axisLabel("' . self::js_str($label_txt) . '").showMaxMin(false).tickFormat(function(d) {return d3.time.format("' . $time_format . '")(new Date(d)) });' . PHP_EOL;
@@ -4130,7 +4130,7 @@ trait Output {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
             $body .= '               .showLegend(' . ($type == 'bars'?'true':'false') . ')' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
             if ($type == 'bars') {
                 $body .= '               .controlLabels({"stacked":"' . self::js_str(__('Stacked', 'live-weather-station')) . '","grouped":"' . self::js_str(__('Grouped', 'live-weather-station')) . '"}).showControls(' . ($type_guideline == 'free'?'true':'false') . ');' . PHP_EOL;
@@ -4293,7 +4293,7 @@ trait Output {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             if ($guideline) {
                 $body .= '               .useInteractiveGuideline(true);' . PHP_EOL;
             }
@@ -4504,7 +4504,7 @@ trait Output {
             $body .= '      .yDomain2([' . $domain2['min'] . ',' . $domain2['max'].'])' . PHP_EOL;
             $body .= '               .interpolate("' . self::js_str($interpolation) . '")' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'");' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'");' . PHP_EOL;
             $body .= '      chart'.$uniq.'.xAxis.axisLabel("' . self::js_str($label_txt) . '").showMaxMin(false).tickFormat(function(d) {return d3.time.format("' . $time_format . '")(new Date(d)) });' . PHP_EOL;
             if ($fixed_timescale && $timescale != 'none' && $mode == 'daily') {
                 $body .= '      chart'.$uniq.'.xAxis.tickValues([h00Tick'.$uniq.', h04Tick'.$uniq.', h08Tick'.$uniq.', h12Tick'.$uniq.', h16Tick'.$uniq.', h20Tick'.$uniq.', h24Tick'.$uniq.']);' . PHP_EOL;
@@ -4715,7 +4715,7 @@ trait Output {
             }
             $body .= '      .yDomain([' . $domain2['min'] . ',' . $domain2['max'].'])' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'");' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'");' . PHP_EOL;
             $body .= '      chart'.$uniq.'.xAxis.axisLabel("' . self::js_str($label_txt) . '").showMaxMin(false).tickFormat(function(d) {return d3.time.format("' . $time_format . '")(new Date(d)) });' . PHP_EOL;
             if ($fixed_timescale && $timescale != 'none') {
                 $body .= '      chart'.$uniq.'.xAxis.tickValues([h00Tick'.$uniq.', h01Tick'.$uniq.', h02Tick'.$uniq.', h03Tick'.$uniq.', h04Tick'.$uniq.']);' . PHP_EOL;
@@ -5427,10 +5427,10 @@ trait Output {
         $full_cpt = $cpt;
         if ($cpt == 0) {
             if ($value_params['noned']) {
-                return esc_html__('No Data To Display', 'live-weather-station');
+                return esc_html__('No data to display', 'live-weather-station');
             }
             else {
-                return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+                return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
             }
         }
         if ($cpt < 3) {
@@ -5476,7 +5476,7 @@ trait Output {
         $values = $this->graph_query($value_params, true);
 
         if (!$values) {
-            return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         $domain = $this->graph_domain($values, $valuescale);
         $time_format = $this->graph_format($values, $mode, $period_duration);
@@ -5601,7 +5601,7 @@ trait Output {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
-            $body .= '               .noData("' . self::js_str(__('No Data To Display', 'live-weather-station')) .'")' . PHP_EOL;
+            $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             if ($guideline) {
                 $body .= '               .useInteractiveGuideline(true);' . PHP_EOL;
             }
@@ -5935,10 +5935,10 @@ trait Output {
         $cpt = count($value_params['args']);
         if ($cpt == 0) {
             if ($value_params['noned']) {
-                return esc_html__('No Data To Display', 'live-weather-station');
+                return esc_html__('No data to display', 'live-weather-station');
             }
             else {
-                return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+                return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
             }
         }
 
@@ -5952,7 +5952,7 @@ trait Output {
         $values = $this->graph_query($value_params, true);
 
         if (!$values) {
-            return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
 
         // Domain & unit...
@@ -6205,7 +6205,7 @@ trait Output {
         }
         $fingerprint = md5(wp_json_encode($_fingerprint_attributes));
         // What every early return gives back; a cache miss must not leave it empty.
-        $result = esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+        $result = esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         if ($_attributes['cache'] != 'no_cache') {
             $cached = Cache::get_graph($fingerprint, 'climat');
             if ($cached) {
@@ -6263,11 +6263,11 @@ trait Output {
         }
         // The period must be a valid range of dates (Y-m-d:Y-m-d) and the station must exist.
         if (!self::graph_valid_period($periodvalue) || strpos($periodvalue, ':') === false) {
-            return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         $station = $this->get_station_information_by_station_id($device);
         if (!is_array($station) || !isset($station['loc_timezone']) || count($station) === 0) {
-            return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         $modules = DeviceManager::get_modules_details($device);
         $moduletype = 'NAMain';
@@ -7718,7 +7718,7 @@ trait Output {
                 if (!empty($d) && count($d) === 2) {
                     $station = $this->get_station_information_by_station_id($_attributes['device_id_1']);
                     if (!is_array($station) || !isset($station['loc_timezone'])) {
-                        return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+                        return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
                     }
                     $date = self::get_date_from_mysql_utc(gmdate('Y-m-d', strtotime(sprintf('-%s days', (int)$d[1]))), $station['loc_timezone'], 'Y-m-d') . ' 12:00:00';
                 }
@@ -7727,7 +7727,7 @@ trait Output {
                 $date = str_replace('_', ' ', $_attributes['periodvalue']);
                 break;
             default:
-                return esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+                return esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         $vidurl = self::get_video_by_date($_attributes['device_id_1'], $date, str_replace('video_', '', $_attributes['measurement_1']));
         if (isset($vidurl) and !empty($vidurl)) {
@@ -7827,7 +7827,7 @@ trait Output {
             }
         }
         else {
-            $result =  esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station');
+            $result =  esc_html__('Malformed shortcode. Please check it.', 'live-weather-station');
         }
         return $result;
     }
@@ -9365,7 +9365,7 @@ trait Output {
                         $_result = $this->get_specific_measurements($_attributes);
                 }
         }
-        $err = __('Malformed shortcode. Please verify it!', 'live-weather-station') ;
+        $err = __('Malformed shortcode. Please check it.', 'live-weather-station') ;
         if (empty($_result)) {
             return $err;
         }
@@ -14502,7 +14502,7 @@ trait Output {
                 }
                 break;
             default:
-                $result = '<p>' . esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station') . '</p>';
+                $result = '<p>' . esc_html__('Malformed shortcode. Please check it.', 'live-weather-station') . '</p>';
         }
         wp_enqueue_style('lws-weather-icons');
         wp_enqueue_style('lws-weather-icons-wind');

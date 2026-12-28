@@ -32,7 +32,7 @@ foreach ($fields as $field) {
     $color2 = 154 + $quality;
     $values[$field]['clr'] = 'rgb('.$color1.', '.$color1.', '.$color2.')';
     $values[$field]['txt'] = ucfirst($val[$field]['name']);
-    $values[$field]['txt'] .= ' - ' .  sprintf(/* translators: 1: Number of executions, 2: Average execution time in milliseconds. */ __('tasks executed %1$s times in an average time of %2$s ms.', 'live-weather-station'), $val[$field]['count'], $val[$field]['avr_time']);
+    $values[$field]['txt'] .= ' - ' .  sprintf(/* translators: 1: Number of executions, 2: Average execution time in milliseconds. */ __('tasks run %1$s times, %2$s ms on average.', 'live-weather-station'), $val[$field]['count'], $val[$field]['avr_time']);
 }
 
 $link = sprintf('%s <a href="%s">%s</a>', __('See', 'live-weather-station'), esc_url(live_weather_station_get_admin_page_url('lws-analytics', null, 'task')), __('detailed analytics', 'live-weather-station'));

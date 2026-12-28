@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T11:03:14+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:08:34+00:00\n"
 "Project-Id-Version: Weather Station 4.0.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-station\n"
 "X-Domain: live-weather-station\n"
@@ -667,7 +667,7 @@ msgstr ""
 #: admin/partials/ConnectStadia.php:41
 #: admin/partials/ConnectThunderforest.php:63
 #: admin/partials/ConnectWindy.php:65
-msgid "See events log"
+msgid "See the event log"
 msgstr ""
 
 #. translators: %s: link to the account page of the service
@@ -822,7 +822,7 @@ msgid "Key for the maps"
 msgstr ""
 
 #: admin/partials/ConnectOpenWeatherMap.php:68
-msgid "Optional. The maps send their key to every visitor. Create a second key in your OpenWeatherMap account for the maps, so that the key of the collection stays private. Without it, the maps use the API key."
+msgid "Optional. The maps send their key to every visitor. Create a second key in your OpenWeatherMap account for the maps, so that the key used to collect data stays private. Without it, the maps use the API key."
 msgstr ""
 
 #: admin/partials/ConnectOpenWeatherMap.php:91
@@ -866,7 +866,7 @@ msgstr ""
 #. translators: 1: plugin name, 2: link to the plugin reviews page, labelled "write a review"
 #: admin/partials/DashboardAbout.php:20
 #, php-format
-msgid "Is %1$s helpful? I would be pleased that you %2$s."
+msgid "Do you find %1$s useful? Please %2$s."
 msgstr ""
 
 #. translators: 1: plugin name, 2: link to the plugin reviews page, labelled "write a review"
@@ -883,7 +883,7 @@ msgstr ""
 #. translators: %s: plugin name
 #: admin/partials/DashboardAbout.php:24
 #, php-format
-msgid "Also, many thanks to all the translation editors and contributors for making %s available and maintained in many languages: girls and guys, you're awesome!"
+msgid "Many thanks also to all the translation editors and contributors who make %s available and keep it up to date in many languages."
 msgstr ""
 
 #. translators: %s: comma separated list of company and product names
@@ -1043,7 +1043,7 @@ msgstr ""
 #. translators: 1: Number of executions, 2: Average execution time in milliseconds.
 #: admin/partials/DashboardPerformanceCron.php:35
 #, php-format
-msgid "tasks executed %1$s times in an average time of %2$s ms."
+msgid "tasks run %1$s times, %2$s ms on average."
 msgstr ""
 
 #: admin/partials/DashboardPerformanceEvent.php:20
@@ -1125,7 +1125,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:1738
 #: admin/SystemPluginAdmin.php:2815
 #: includes/system/Data.php:70
-msgid "Events log"
+msgid "Event log"
 msgstr ""
 
 #. translators: 1: name of this plugin, 2: link to the events log
@@ -1157,11 +1157,11 @@ msgid "%1$s can't run: %2$s"
 msgstr ""
 
 #: admin/partials/DashboardSummary.php:66
-msgid "API usage has exceeded quotas!"
+msgid "API usage has exceeded quotas."
 msgstr ""
 
 #: admin/partials/DashboardSummary.php:68
-msgid "API usage will soon exceed quotas!"
+msgid "API usage will soon exceed quotas."
 msgstr ""
 
 #. translators: %s: plugin name
@@ -1177,7 +1177,7 @@ msgid "Automatic updates for %s are disabled by settings"
 msgstr ""
 
 #: admin/partials/DashboardVersions.php:33
-msgid "All automatic updates are deactivated by WordPress configuration"
+msgid "All automatic updates are disabled by the WordPress configuration"
 msgstr ""
 
 #: admin/partials/DashboardVersions.php:53
@@ -1189,7 +1189,7 @@ msgstr ""
 #. translators: %s: plugin name
 #: admin/partials/DashboardVersions.php:53
 #, php-format
-msgid "This version of %s is not production-ready. It is a development preview. Use it at your own risk!"
+msgid "This version of %s is not ready for production. It is a development preview: use it at your own risk."
 msgstr ""
 
 #: admin/partials/DashboardVersions.php:56
@@ -1324,7 +1324,7 @@ msgid "Historical data"
 msgstr ""
 
 #: admin/partials/DetailedHistoryExtended.php:18
-msgid "Depending on the capabilities of the collected stations, historical data - compiled for one operation set per day - are:"
+msgid "Depending on the capabilities of the stations, the following historical data is compiled once a day:"
 msgstr ""
 
 #: admin/partials/DetailedHistoryExtended.php:21
@@ -1367,7 +1367,7 @@ msgid "Daily data"
 msgstr ""
 
 #: admin/partials/DetailedHistoryStandard.php:18
-msgid "Depending on the capabilities of the collected stations, the daily data - compiled at a frequency ranging from 5 to 15 minutes depending on the type of the station - are:"
+msgid "Depending on the capabilities of the stations, the following daily data is compiled every 5 to 15 minutes, depending on the station type:"
 msgstr ""
 
 #: admin/partials/DetailedHistoryStandard.php:21
@@ -1387,11 +1387,11 @@ msgid "The PHP configuration of your server does not meet the minimum requiremen
 msgstr ""
 
 #: admin/partials/DetailedRequirements.php:24
-msgid "PHP version is greater than or equal to 5.6."
+msgid "PHP version is 8.2 or later."
 msgstr ""
 
 #: admin/partials/DetailedRequirements.php:27
-msgid "PHP version is lower than 5.6."
+msgid "PHP version is lower than 8.2."
 msgstr ""
 
 #: admin/partials/DetailedRequirements.php:33
@@ -1866,7 +1866,7 @@ msgid "Searching for coordinates, please wait"
 msgstr ""
 
 #: admin/partials/FormAddEditLocation.php:100
-msgid "If you know the exact coordinates of this location, enter them here. Otherwise, we will try to find them for you..."
+msgid "If you know the exact coordinates of this location, enter them here. Otherwise, we will try to find them for you…"
 msgstr ""
 
 #: admin/partials/FormAddEditLocation.php:104
@@ -2476,7 +2476,7 @@ msgstr ""
 #. translators: %s: plugin name
 #: admin/partials/SettingsGeneral.php:21
 #, php-format
-msgid "%s runs currently in extended mode. If you want to make your life easier, switch to simplified mode."
+msgid "%s is currently running in extended mode. For a simpler interface, switch to simplified mode."
 msgstr ""
 
 #. translators: %s: plugin name
@@ -2639,7 +2639,7 @@ msgid "Invalidate Cache"
 msgstr ""
 
 #: admin/partials/SettingsMaintenance.php:34
-msgid "Purge Events Log"
+msgid "Purge Event Log"
 msgstr ""
 
 #: admin/partials/SettingsMaintenance.php:38
@@ -3127,7 +3127,7 @@ msgid "Display UV (if available)"
 msgstr ""
 
 #: admin/partials/WidgetOutdoorSettings.php:43
-msgid "Display strikes (if available)"
+msgid "Display lightning strikes (if available)"
 msgstr ""
 
 #: admin/partials/WidgetOutdoorSettings.php:49
@@ -3264,7 +3264,7 @@ msgid "This site still uses the Netatmo key provided by the plugin."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:372
-msgid "This method will soon be deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again."
+msgid "This method is deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:373
@@ -3379,7 +3379,7 @@ msgid "API quota policy"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:520
-msgid "Operation performed when the API usage exceeds quotas allowed by the services."
+msgid "What to do when API usage exceeds the quotas allowed by the services."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:523
@@ -3457,7 +3457,7 @@ msgstr ""
 #. translators: %s: name of the plugin
 #: admin/SystemPluginAdmin.php:575
 #, php-format
-msgid "If you check this, %s will override the Healthy Home Coach health index with its own computed value."
+msgid "If you check this, %s will replace the Healthy Home Coach health index with its own computed value."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:577
@@ -3485,7 +3485,7 @@ msgid "Font Awesome"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:591
-msgid "How Font Awesome (used by Weather Station) is enqueued, and which version."
+msgid "How Font Awesome (used by Weather Station) is loaded, and which version."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:593
@@ -3533,7 +3533,7 @@ msgid "Gases"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:635
-msgid "Way to express the concentrations of gases."
+msgid "How gas concentrations are expressed."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:637
@@ -3600,7 +3600,7 @@ msgid "Wind icon"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:667
-msgid "Semantics of the icon representing the wind direction in widgets."
+msgid "Meaning of the wind direction icon in widgets."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:669
@@ -3872,15 +3872,15 @@ msgid "seconds"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:1084
-msgid "I love data analytics"
+msgid "Show analytics"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:1087
-msgid "Check this only if you really love data analytics and visualization."
+msgid "Check this to get access to analytics and data visualization."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:1088
-msgid "I want to be a time sorcerer"
+msgid "Show scheduled tasks"
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:1091
@@ -4000,7 +4000,7 @@ msgstr ""
 #. translators: %s: name of the settings section, for example "General settings"
 #: admin/SystemPluginAdmin.php:1607
 #, php-format
-msgid "%s have been correctly updated."
+msgid "%s have been updated."
 msgstr ""
 
 #. translators: %s: URL of the current settings page
@@ -4019,7 +4019,7 @@ msgstr ""
 #. translators: %s: name of the settings section, for example "General settings"
 #: admin/SystemPluginAdmin.php:1627
 #, php-format
-msgid "%s have been correctly reset to defaults."
+msgid "%s have been reset to defaults."
 msgstr ""
 
 #. translators: %s: name of the settings section, for example "General settings"
@@ -4269,11 +4269,11 @@ msgid "This action is not allowed."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:2919
-msgid "You do not have sufficient permissions to relaunch watchdog."
+msgid "You do not have sufficient permissions to restart the watchdog."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:2930
-msgid "Unable to relaunch watchdog. Security token is missing or invalid."
+msgid "Unable to restart the watchdog. The security token is missing or invalid."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:2937
@@ -4301,7 +4301,7 @@ msgid "You do not have sufficient permissions to save the palette."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3005
-msgid "Custom palette has been correctly updated."
+msgid "Custom palette has been updated."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3009
@@ -4405,7 +4405,7 @@ msgstr ""
 #. translators: %s: name of the station
 #: admin/SystemPluginAdmin.php:3367
 #, php-format
-msgid "The station %s has been correctly removed."
+msgid "The station %s has been removed."
 msgstr ""
 
 #. translators: %s: name of the station
@@ -4428,7 +4428,7 @@ msgid "A station of this configuration reads a local file or a private address: 
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3496
-msgid "The configuration has been correctly imported."
+msgid "The configuration has been imported."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3501
@@ -4446,7 +4446,7 @@ msgid "You do not have sufficient permissions to add files."
 msgstr ""
 
 #: admin/SystemPluginAdmin.php:3536
-msgid "The file has been correctly added."
+msgid "The file has been added."
 msgstr ""
 
 #. translators: %s: reason why the file could not be added
@@ -4467,7 +4467,7 @@ msgstr ""
 #. translators: %s: name of the map
 #: admin/SystemPluginAdmin.php:3583
 #, php-format
-msgid "The map %s has been correctly removed."
+msgid "The map %s has been removed."
 msgstr ""
 
 #. translators: %s: name of the map
@@ -4521,7 +4521,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:5572
 #: admin/SystemPluginAdmin.php:5730
 #, php-format
-msgid "The station %s has been correctly added."
+msgid "The station %s has been added."
 msgstr ""
 
 #. translators: %s: name of the station
@@ -4571,7 +4571,7 @@ msgstr ""
 #: admin/SystemPluginAdmin.php:5726
 #: includes/classes/StationHelper.php:579
 #, php-format
-msgid "The station %s has been correctly updated."
+msgid "The station %s has been updated."
 msgstr ""
 
 #. translators: %s: name of the station
@@ -4736,13 +4736,13 @@ msgstr ""
 #: includes/classes/I18nHelper.php:282
 #: includes/classes/I18nHelper.php:292
 #, php-format
-msgid "This translation is currently %3$d%% complete. We need your help to make it complete and to fix any errors. Please %4$s on how you can help to complete this translation!"
+msgid "This translation is currently %3$d%% complete. We need your help to make it complete and to fix any errors. How you can help: %4$s."
 msgstr ""
 
 #. translators: 1: language name, 2: plugin name, 4: link labelled "see details" to the translation help, 5: number of languages already available
 #: includes/classes/I18nHelper.php:286
 #, php-format
-msgid "You're using WordPress in a language which is not supported yet by %2$s. For now, this plugin is already translated in %5$d languages and we'd love to add %1$s to this list. Please %4$s on how you can help to achieve this goal!"
+msgid "You're using WordPress in a language which is not supported yet by %2$s. For now, this plugin is already translated in %5$d languages and we'd love to add %1$s to this list. Find out how you can help to achieve this goal! %4$s"
 msgstr ""
 
 #. translators: 3: percentage of the plugin translated, 4: link labelled "see details" to the translation help
@@ -5323,7 +5323,7 @@ msgid "No data"
 msgstr ""
 
 #: includes/classes/Module.php:682
-msgid "There is currently no data collected for this station and, for this reason, it is not possible to generate shortcodes. This is normally a temporary condition so, please, retry later or force a resynchronization."
+msgid "No data has been collected for this station yet, so shortcodes cannot be generated. This is usually temporary: try again later or force a resynchronization."
 msgstr ""
 
 #: includes/classes/Module.php:693
@@ -6163,7 +6163,7 @@ msgid "Behavior"
 msgstr ""
 
 #: includes/classes/ModuleYearlyBars.php:101
-msgid "Start"
+msgid "Initial display"
 msgstr ""
 
 #: includes/classes/ModuleYearlyBCLine.php:21
@@ -6250,7 +6250,7 @@ msgstr ""
 #. translators: %s: station name
 #: includes/classes/StationHelper.php:443
 #, php-format
-msgid "Data export for the station %s has been launched. You will be notified by email of the end of treatment."
+msgid "Data export for the station %s has been launched. You will receive an email when it is finished."
 msgstr ""
 
 #. translators: %s: station name
@@ -6262,7 +6262,7 @@ msgstr ""
 #. translators: %s: station name
 #: includes/classes/StationHelper.php:497
 #, php-format
-msgid "Data import for the station %s has been launched. You will be notified by email of the end of treatment."
+msgid "Data import for the station %s has been launched. You will receive an email when it is finished."
 msgstr ""
 
 #. translators: %s: station name
@@ -6322,7 +6322,7 @@ msgstr ""
 #: includes/classes/StationHelper.php:807
 #: includes/traits/DBStorage.php:769
 #, php-format
-msgid "To know the reasons for this, and discover alternative methods to collect weather data with %s, please read the following article:"
+msgid "To find out why, and discover alternative methods to collect weather data with %s, please read the following article:"
 msgstr ""
 
 #: includes/classes/StationHelper.php:823
@@ -7018,7 +7018,7 @@ msgid "This process may take from minutes to days."
 msgstr ""
 
 #: includes/process/Process.php:184
-msgid "It will not interfere with the operation of your server and you will be notified by email of the end of treatment."
+msgid "It will not interfere with the operation of your server, and you will be notified by email when it ends."
 msgstr ""
 
 #. translators: %s: name of the background process
@@ -7034,13 +7034,13 @@ msgid "The background process named <em>%s</em> has NOT completed successfully."
 msgstr ""
 
 #: includes/process/Process.php:300
-msgid "End of the background process:"
+msgid "Background process completed:"
 msgstr ""
 
 #: includes/process/Process.php:301
 #: includes/process/Process.php:352
 #: includes/traits/DBStorage.php:763
-msgid "Hello!"
+msgid "Hello,"
 msgstr ""
 
 #. translators: 1: name of this plugin, 2: name of the background process
@@ -7070,7 +7070,7 @@ msgid "More information:"
 msgstr ""
 
 #: includes/process/Process.php:351
-msgid "Error of the background process:"
+msgid "Background process error:"
 msgstr ""
 
 #. translators: 1: name of this plugin, 2: name of the background process
@@ -7394,7 +7394,7 @@ msgstr ""
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:507
 #, php-format
-msgid "This screen allows you to supervise the tasks execution of %s and act on the execution of these tasks"
+msgid "This screen lets you monitor the scheduled tasks of %s and act on them."
 msgstr ""
 
 #: includes/system/InlineHelp.php:516
@@ -7406,7 +7406,7 @@ msgid "Tasks that collect data, to retrieve weather information from stations an
 msgstr ""
 
 #: includes/system/InlineHelp.php:521
-msgid "Tasks that take part in the historical data compiling and managing."
+msgid "Tasks that compile and manage historical data."
 msgstr ""
 
 #: includes/system/InlineHelp.php:522
@@ -8060,7 +8060,7 @@ msgstr ""
 #: includes/system/InlineHelp.php:1032
 #: includes/system/InlineHelp.php:1064
 #, php-format
-msgid "If you operate your weather station using a software such as %1$s or %2$s, you can ask it to export its data via a  <em>%3$s</em> file. This file must be locally accessible, via a file server or a web server to be read by %4$s."
+msgid "If you operate your weather station with software such as %1$s or %2$s, you can ask it to export its data to a <em>%3$s</em> file. %4$s must be able to read this file locally or through a file server or a web server."
 msgstr ""
 
 #: includes/system/InlineHelp.php:1038
@@ -8835,7 +8835,7 @@ msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1392
 #: includes/traits/DataArraysGenerator.php:1788
-msgid "Contrasted - Dark grey"
+msgid "Contrasted - Dark gray"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1393
@@ -8872,7 +8872,7 @@ msgid "Soft - Dark purple"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1400
-msgid "Soft - Grey"
+msgid "Soft - Gray"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1401
@@ -9411,7 +9411,7 @@ msgid "Thin triangle"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1688
-msgid "Fat Triangle"
+msgid "Fat triangle"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1689
@@ -9736,35 +9736,35 @@ msgid "Fixed day"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1963
-msgid "Compiled measure"
+msgid "Compiled measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1964
-msgid "Average measure"
+msgid "Average measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1965
-msgid "Sum of measures"
+msgid "Sum of measurements"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1966
-msgid "Lowest measure"
+msgid "Lowest measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1967
-msgid "Highest measure"
+msgid "Highest measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1968
-msgid "Date of lowest measure"
+msgid "Date of lowest measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1969
-msgid "Date of highest measure"
+msgid "Date of highest measurement"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1970
-msgid "Normal deviation"
+msgid "Deviation from normal"
 msgstr ""
 
 #: includes/traits/DataArraysGenerator.php:1971
@@ -10951,7 +10951,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:5430
 #: includes/traits/DataOutput.php:5604
 #: includes/traits/DataOutput.php:5938
-msgid "No Data To Display"
+msgid "No data to display"
 msgstr ""
 
 #: includes/traits/DataOutput.php:3423
@@ -10969,7 +10969,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:9368
 #: includes/traits/DataOutput.php:14505
 #: public/SystemPluginFrontend.php:473
-msgid "Malformed shortcode. Please verify it!"
+msgid "Malformed shortcode. Please check it."
 msgstr ""
 
 #. translators: %s: date, shown in a tooltip
@@ -13841,7 +13841,7 @@ msgstr ""
 
 #: includes/traits/DBStorage.php:740
 #: includes/traits/DBStorage.php:748
-msgid "Note: even if you do not update, Weather Station will continue to work, but I can't offer technical support anymore..."
+msgid "Note: Weather Station will keep working if you do not update, but technical support can no longer be provided."
 msgstr ""
 
 #: includes/traits/DBStorage.php:745
@@ -13931,7 +13931,7 @@ msgid "Netatmo rate limit reached. The collection is paused until %s."
 msgstr ""
 
 #: includes/traits/NetatmoPluginBaseClient.php:210
-msgid "The client id, the client secret and the code or the token must be filled in, without spaces."
+msgid "The client ID, the client secret and the code or the token must be filled in, without spaces."
 msgstr ""
 
 #: includes/traits/NetatmoPluginBaseClient.php:213

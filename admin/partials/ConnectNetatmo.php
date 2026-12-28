@@ -76,7 +76,7 @@ $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations a
                     <th class="lws-login" width="35%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>><?php echo esc_html(live_weather_station_lcfirst(__('See the event log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
             <?php if (!(bool)get_option('live_weather_station_netatmo_own_keys')) { ?>

@@ -98,7 +98,7 @@ class Bars extends \WeatherStation\Engine\Module\Maintainer {
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-height-'. $this->station_guid, __('Height', 'live-weather-station'), $this->get_graph_size_js_array(), true, '300px');
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-timescale-'. $this->station_guid, __('Time scale', 'live-weather-station'), $this->get_x_scale_js_array(true), true, 'auto');
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-valuescale-'. $this->station_guid, __('Value scale', 'live-weather-station'), $this->get_y_scale_js_array(true), true, 'auto');
-        $content .= $this->get_key_value_option_select('yearly-bars-measurements-interpolation-'. $this->station_guid, __('Start', 'live-weather-station'), $this->get_stacking_js_array(), true, 'grouped', true, false);
+        $content .= $this->get_key_value_option_select('yearly-bars-measurements-interpolation-'. $this->station_guid, __('Initial display', 'live-weather-station'), $this->get_stacking_js_array(), true, 'grouped', true, false);
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-data-'. $this->station_guid, __('Data', 'live-weather-station'), $this->get_graph_data_js_array(), true, 'inline');
         $content .= '</tbody></table>';
         return $this->get_box('lws-parameter-id', $this->parameter_title, $content);

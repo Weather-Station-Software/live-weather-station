@@ -207,7 +207,7 @@ trait BaseClient {
     public function netatmo_connect_with_own_keys($prefix, $client_id, $client_secret, $grant, $value) {
         $pattern = '/^[\x21-\x7E]{8,512}$/';
         if (!preg_match($pattern, (string)$client_id) || !preg_match($pattern, (string)$client_secret) || !preg_match($pattern, (string)$value)) {
-            return __('The client id, the client secret and the code or the token must be filled in, without spaces.', 'live-weather-station');
+            return __('The client ID, the client secret and the code or the token must be filled in, without spaces.', 'live-weather-station');
         }
         if (!Quota::verify($this->service_name, 'GET')) {
             return __('The Netatmo request quota is reached. Please retry later.', 'live-weather-station');

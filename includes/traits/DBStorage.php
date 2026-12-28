@@ -737,7 +737,7 @@ trait Storage {
                 Notifier::error(__('Your PHP version is deprecated', 'live-weather-station'),
                                'https://www.php.net/supported-versions.php',
                                 __('This version of PHP is no longer supported by the PHP team and no longer receives security fixes. You should seriously consider updating it.', 'live-weather-station') .
-                                '<br/><em>' . __('Note: even if you do not update, Weather Station will continue to work, but I can\'t offer technical support anymore...', 'live-weather-station') . '</em>');
+                                '<br/><em>' . __('Note: Weather Station will keep working if you do not update, but technical support can no longer be provided.', 'live-weather-station') . '</em>');
             }
 
             // OUTDATED WordPress
@@ -745,7 +745,7 @@ trait Storage {
                 Notifier::error(__('Your WordPress version is old', 'live-weather-station'),
                     'https://wordpress.org/download/',
                     __('This version of WordPress is old. You should seriously consider updating it.', 'live-weather-station') .
-                    '<br/><em>' . __('Note: even if you do not update, Weather Station will continue to work, but I can\'t offer technical support anymore...', 'live-weather-station') . '</em>');
+                    '<br/><em>' . __('Note: Weather Station will keep working if you do not update, but technical support can no longer be provided.', 'live-weather-station') . '</em>');
             }
 
             // WUG STATION COLLECTED
@@ -760,13 +760,13 @@ trait Storage {
 
                 $to = get_bloginfo('admin_email');
                 $subject = __('About your Weather Underground stations', 'live-weather-station');
-                $message = __('Hello!', 'live-weather-station') . "\r\n" . "\r\n";
+                $message = __('Hello,', 'live-weather-station') . "\r\n" . "\r\n";
                 $message .= sprintf(/* translators: %s: name of the plugin */ __('%s informs you that Weather Underground closed its API service.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ';
                 $message .= __('As a result, the following stations will no longer be collected:', 'live-weather-station') . "\r\n" ;
                 foreach ($wug as $station) {
                     $message .= '     - ' . $station . "\r\n";
                 }
-                $message .= "\r\n" . sprintf(/* translators: %s: name of the plugin */ __('To know the reasons for this, and discover alternative methods to collect weather data with %s, please read the following article:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ' . $url . ".\r\n" . "\r\n";
+                $message .= "\r\n" . sprintf(/* translators: %s: name of the plugin */ __('To find out why, and discover alternative methods to collect weather data with %s, please read the following article:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ' . $url . ".\r\n" . "\r\n";
                 if (function_exists('wp_mail')) {
                     wp_mail($to, $subject, $message);
                 }

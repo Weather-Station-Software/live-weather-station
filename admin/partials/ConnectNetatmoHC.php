@@ -77,7 +77,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('All Healthy Home Coach
                     <td width="2%"></td>
                     <td align="left">
                         <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See events log', 'live-weather-station'))); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Netatmo')); ?>"<?php echo $target; ?>><?php echo esc_html(live_weather_station_lcfirst(__('See the event log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
             <?php if (!(bool)get_option('live_weather_station_netatmohc_own_keys')) { ?>

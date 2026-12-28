@@ -30,7 +30,7 @@ if ($updatable) {
     }
 }
 else {
-    $autoupdate = __('All automatic updates are deactivated by WordPress configuration', 'live-weather-station');
+    $autoupdate = __('All automatic updates are disabled by the WordPress configuration', 'live-weather-station');
 }
 $lws_str .= '.';
 $autoupdate .= '.';
@@ -50,7 +50,7 @@ $autoupdate .= '.';
             <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#DF0101"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
         <?php } ?>
         <?php if ($dev) { ?>
-            <li><i style="color:#ff4444" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-exclamation-triangle"></i>&nbsp;&nbsp;<strong><?php echo esc_html__('Warning', 'live-weather-station'); ?></strong> &mdash; <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('This version of %s is not production-ready. It is a development preview. Use it at your own risk!', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)); ?></li>
+            <li><i style="color:#ff4444" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-exclamation-triangle"></i>&nbsp;&nbsp;<strong><?php echo esc_html__('Warning', 'live-weather-station'); ?></strong> &mdash; <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('This version of %s is not ready for production. It is a development preview: use it at your own risk.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)); ?></li>
         <?php } ?>
         <?php if ($rc) { ?>
             <li><i style="color:#999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-exclamation-circle"></i>&nbsp;&nbsp;<strong><?php echo esc_html__('Information', 'live-weather-station'); ?></strong> &mdash; <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('This version of %s is a release candidate. Although ready for production, this version is not officially supported in production environments.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)); ?></li>

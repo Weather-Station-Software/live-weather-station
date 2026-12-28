@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <h3 class="hndle"><span><?php esc_html_e('Historical data', 'live-weather-station' );?></span></h3>
         <div class="inside">
             <?php if ((bool)get_option('live_weather_station_build_history')) { ?>
-                <p><strong><?php esc_html_e('Depending on the capabilities of the collected stations, historical data - compiled for one operation set per day - are:', 'live-weather-station');?></strong></p>
+                <p><strong><?php esc_html_e('Depending on the capabilities of the stations, the following historical data is compiled once a day:', 'live-weather-station');?></strong></p>
                 <?php echo do_shortcode('[live-weather-station-historical-capabilities item="yearly" mode="current" style="icon" column="1"]'); ?>
             <?php } else { ?>
                 <p><strong><?php esc_html_e('No data currently collected.', 'live-weather-station');?></strong></p>

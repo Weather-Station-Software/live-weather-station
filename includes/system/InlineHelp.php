@@ -504,7 +504,7 @@ class InlineHelp {
      */
     public static function set_contextual_scheduler() {
         live_weather_station_font_awesome();
-        $s = sprintf(/* translators: %s: Name of the plugin. */ __('This screen allows you to supervise the tasks execution of %s and act on the execution of these tasks', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s = sprintf(/* translators: %s: Name of the plugin. */ __('This screen lets you monitor the scheduled tasks of %s and act on them.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
         $screen = get_current_screen();
         $tabs = array();
         $tabs[] = array(
@@ -518,7 +518,7 @@ class InlineHelp {
             'description' => __('Tasks that collect data, to retrieve weather information from stations and devices.', 'live-weather-station'));
         $pools['history'] = array('name' => __('History', 'live-weather-station'),
             'icon' => '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-history"></i>&nbsp;',
-            'description' => __('Tasks that take part in the historical data compiling and managing.', 'live-weather-station'));
+            'description' => __('Tasks that compile and manage historical data.', 'live-weather-station'));
         $pools['push'] = array('name' => __('Sharing', 'live-weather-station'),
             'icon' => '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-share-alt"></i>&nbsp;',
             'description' => __('Tasks that share information retrieved from stations and devices.', 'live-weather-station'));
@@ -1029,7 +1029,7 @@ class InlineHelp {
             }
             if (isset($service) && $service == 'realtime') {
                 $s1 = __('In this screen, you can add or edit:', 'live-weather-station') . ' ' . __('a station exporting its data via a <em>realtime.txt</em> file (Cumulus, etc.).', 'live-weather-station');
-                $s2 = sprintf(/* translators: 1: Name of a weather station software (Cumulus, ...), 2: Name of another weather station software (WeeWX, ...), 3: File name, 4: Name of the plugin. */ __('If you operate your weather station using a software such as %1$s or %2$s, you can ask it to export its data via a  <em>%3$s</em> file. This file must be locally accessible, via a file server or a web server to be read by %4$s.', 'live-weather-station'), 'Cumulus', 'WeeWX', 'realtime.txt', LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s2 = sprintf(/* translators: 1: Name of a weather station software (Cumulus, ...), 2: Name of another weather station software (WeeWX, ...), 3: File name, 4: Name of the plugin. */ __('If you operate your weather station with software such as %1$s or %2$s, you can ask it to export its data to a <em>%3$s</em> file. %4$s must be able to read this file locally or through a file server or a web server.', 'live-weather-station'), 'Cumulus', 'WeeWX', 'realtime.txt', LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -1061,7 +1061,7 @@ class InlineHelp {
             }
             if (isset($service) && $service == 'clientraw') {
                 $s1 = __('In this screen, you can add or edit:', 'live-weather-station') . ' ' . __('a station exporting its data via a <em>clientraw.txt</em> file (Weather Display, WeeWX, etc.).', 'live-weather-station');
-                $s2 = sprintf(/* translators: 1: Name of a weather station software (Cumulus, ...), 2: Name of another weather station software (WeeWX, ...), 3: File name, 4: Name of the plugin. */ __('If you operate your weather station using a software such as %1$s or %2$s, you can ask it to export its data via a  <em>%3$s</em> file. This file must be locally accessible, via a file server or a web server to be read by %4$s.', 'live-weather-station'), 'Weather Display', 'WeeWX', 'clientraw.txt', LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s2 = sprintf(/* translators: 1: Name of a weather station software (Cumulus, ...), 2: Name of another weather station software (WeeWX, ...), 3: File name, 4: Name of the plugin. */ __('If you operate your weather station with software such as %1$s or %2$s, you can ask it to export its data to a <em>%3$s</em> file. %4$s must be able to read this file locally or through a file server or a web server.', 'live-weather-station'), 'Weather Display', 'WeeWX', 'clientraw.txt', LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',

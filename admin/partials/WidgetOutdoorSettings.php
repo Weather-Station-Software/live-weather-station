@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id('show_wind') ); ?>"><?php esc_html_e( 'Display wind (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_strike') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_strike') ); ?>"<?php checked( $show_strike ); ?> />
-    <label for="<?php echo esc_attr( $this->get_field_id('show_strike') ); ?>"><?php esc_html_e( 'Display strikes (if available)' , 'live-weather-station'); ?></label>
+    <label for="<?php echo esc_attr( $this->get_field_id('show_strike') ); ?>"><?php esc_html_e( 'Display lightning strikes (if available)' , 'live-weather-station'); ?></label>
     <br/>
     <input type="checkbox" class="checkbox" id="<?php echo esc_attr( $this->get_field_id('show_rain') ); ?>" name="<?php echo esc_attr( $this->get_field_name('show_rain') ); ?>"<?php checked( $show_rain ); ?> />
     <label for="<?php echo esc_attr( $this->get_field_id('show_rain') ); ?>"><?php esc_html_e( 'Display rainfall (if available)' , 'live-weather-station'); ?></label>

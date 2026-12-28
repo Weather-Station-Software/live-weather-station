@@ -18,7 +18,7 @@ $i18n = new i18n();
 <?php if ((bool)get_option('live_weather_station_advanced_mode')) { ?>
     <p>&nbsp;</p>
     <p>
-        <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('%s runs currently in extended mode. If you want to make your life easier, switch to simplified mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?><br/>
+        <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('%s is currently running in extended mode. For a simpler interface, switch to simplified mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?><br/>
         <em><?php esc_html_e('Note: if you choose the simplified mode, all settings (like display options, units, etc.) will be automatically set for you.', 'live-weather-station');?></em>
     </p>
     <p><a class="button button-primary" href="<?php echo esc_url(wp_nonce_url( live_weather_station_get_admin_page_url('lws-settings', 'switch-simplified'), 'lwssettingsswitchsimplifiednonce', 'lwssettingsswitchsimplifiednonce')); ?>"><?php esc_html_e('Switch to Simplified Mode', 'live-weather-station');?></a></p>

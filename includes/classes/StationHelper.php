@@ -440,7 +440,7 @@ class Handling {
                                 }
                                 if ($success) {
                                     /* translators: %s: station name */
-                                    $message = __('Data export for the station %s has been launched. You will be notified by email of the end of treatment.', 'live-weather-station');
+                                    $message = __('Data export for the station %s has been launched. You will receive an email when it is finished.', 'live-weather-station');
                                     $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                                     Logger::notice('Export Manager', null, $station['station_id'], $station['station_name'], null, null, null, 'Data export launched.');
@@ -494,7 +494,7 @@ class Handling {
                                 }
                                 if ($success) {
                                     /* translators: %s: station name */
-                                    $message = __('Data import for the station %s has been launched. You will be notified by email of the end of treatment.', 'live-weather-station');
+                                    $message = __('Data import for the station %s has been launched. You will receive an email when it is finished.', 'live-weather-station');
                                     $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                                     Logger::notice('Import Manager', null, $station['station_id'], $station['station_name'], null, null, null, 'Data import launched.');
@@ -576,7 +576,7 @@ class Handling {
                                 if ($this->update_stations_table($station)) {
                                     if ($save || $reset) {
                                         /* translators: %s: station name */
-                                        $message = __('The station %s has been correctly updated.', 'live-weather-station');
+                                        $message = __('The station %s has been updated.', 'live-weather-station');
                                         $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
                                         add_settings_error('lws_nonce_success', 200, $message, 'updated');
                                         Logger::notice($this->service, null, $station['station_id'], $station['station_name'], null, null, null, 'Station updated.');
@@ -804,7 +804,7 @@ class Handling {
         $s = esc_html(sprintf(__('This station is no longer collected by %s because Weather Underground no longer provides the corresponding service.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $l = InlineHelp::get(-34, '%s', 'Weather Underground closes its doors to individual users') . '.';
         /* translators: %s: name of this plugin */
-        $a = esc_html(sprintf(__('To know the reasons for this, and discover alternative methods to collect weather data with %s, please read the following article:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+        $a = esc_html(sprintf(__('To find out why, and discover alternative methods to collect weather data with %s, please read the following article:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         echo sprintf($result, $s . ' ' . $a . ' ' . $l); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s and $a are escaped above, $l is a link built by InlineHelp::get() from a constant URL (it carries the language marker span)
     }
 

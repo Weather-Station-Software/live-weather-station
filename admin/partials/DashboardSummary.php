@@ -41,7 +41,7 @@ if (LIVE_WEATHER_STATION_REQUIREMENTS_OK) {
         $services_str = implode(', ', $services);
     }
     $services_str = __('Connected services:', 'live-weather-station') . ' ' . $services_str . '.';
-    $log_url = '<a href="' . esc_url(LIVE_WEATHER_STATION_ADMIN_PHP_URL . '?page=lws-events&level=error') . '" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>' . live_weather_station_lcfirst(__('Events log', 'live-weather-station')) . '</a>';
+    $log_url = '<a href="' . esc_url(LIVE_WEATHER_STATION_ADMIN_PHP_URL . '?page=lws-events&level=error') . '" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>' . live_weather_station_lcfirst(__('Event log', 'live-weather-station')) . '</a>';
     $a = $stats->get_log();
     if ($a['emergency'] > 0) {
         /* translators: 1: name of this plugin, 2: link to the events log */
@@ -63,9 +63,9 @@ else {
 }
 $quota = get_transient('live_weather_station_quota_alert');
 if ($quota > 0) {
-    $quota_str = __('API usage has exceeded quotas!', 'live-weather-station');
+    $quota_str = __('API usage has exceeded quotas.', 'live-weather-station');
     if ($quota == 1) {
-        $quota_str = __('API usage will soon exceed quotas!', 'live-weather-station');
+        $quota_str = __('API usage will soon exceed quotas.', 'live-weather-station');
     }
 }
 

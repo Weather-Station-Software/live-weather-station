@@ -470,7 +470,7 @@ class Frontend {
             exit;
         }
         else {
-            exit('<p>' . esc_html__('Malformed shortcode. Please verify it!', 'live-weather-station') . '</p>');
+            exit('<p>' . esc_html__('Malformed shortcode. Please check it.', 'live-weather-station') . '</p>');
         }
     }
 
