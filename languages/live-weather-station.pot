@@ -674,7 +674,7 @@ msgstr ""
 #. translators: %s: link to the account page of the service
 #: admin/partials/ConnectAmbient.php:67
 #, php-format
-msgid "This connection uses the shared key shipped with the plugin, which will be removed in version 4.1.0. Before then, disconnect, then connect again with your own application key, created in your account on %s."
+msgid "This connection uses the shared key shipped with the plugin, which will be removed in the near future. Before then, disconnect, then connect again with your own application key, created in your account on %s."
 msgstr ""
 
 #: admin/partials/ConnectAmbient.php:81
@@ -808,7 +808,7 @@ msgstr ""
 #: admin/partials/ConnectNetatmo.php:87
 #: admin/partials/ConnectNetatmoHC.php:88
 #, php-format
-msgid "This connection uses the shared keys shipped with the plugin, which will be removed in version 4.1.0. Before then, change the connection and use your own application, created on %s."
+msgid "This connection uses the shared keys shipped with the plugin, which will be removed in the near future. Before then, change the connection and use your own application, created on %s."
 msgstr ""
 
 #. translators: %s: plugin name
@@ -6412,7 +6412,7 @@ msgstr ""
 #. translators: %s: names of the services
 #: includes/classes/SystemSiteHealth.php:117
 #, php-format
-msgid "These connections use the keys shipped with the plugin, which every site shares: %s. Anyone can read these keys and use up the quota of the shared application, and they will be removed in version 4.1.0. Connect again with the keys of your own application."
+msgid "These connections use the keys shipped with the plugin, which every site shares: %s. Anyone can read these keys and use up the quota of the shared application, and they will be removed in the near future. Connect again with the keys of your own application."
 msgstr ""
 
 #: includes/classes/SystemSiteHealth.php:119

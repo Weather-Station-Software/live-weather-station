@@ -91,7 +91,7 @@ class SiteHealth {
      * Test of Site Health: does a connection still use the keys shared by every site?
      *
      * These keys are public (they are in the code of the plugin): anyone can use them and exhaust the quota of the shared
-     * application, and they will be removed in version 4.1.0.
+     * application, and they will be removed in the near future.
      *
      * @return array The result of the test.
      * @since 4.0.0
@@ -114,7 +114,7 @@ class SiteHealth {
         $result['badge']['color'] = 'orange';
         $result['description'] = '<p>' . esc_html(sprintf(
             /* translators: %s: names of the services */
-            __('These connections use the keys shipped with the plugin, which every site shares: %s. Anyone can read these keys and use up the quota of the shared application, and they will be removed in version 4.1.0. Connect again with the keys of your own application.', 'live-weather-station'),
+            __('These connections use the keys shipped with the plugin, which every site shares: %s. Anyone can read these keys and use up the quota of the shared application, and they will be removed in the near future. Connect again with the keys of your own application.', 'live-weather-station'),
             implode(', ', $services))) . '</p>';
         $result['actions'] = '<p><a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Open the services of Weather Station', 'live-weather-station') . '</a></p>';
         return $result;

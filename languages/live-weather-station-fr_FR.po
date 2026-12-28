@@ -743,11 +743,11 @@ msgstr "Voir le journal des évènements"
 #, php-format
 msgid ""
 "This connection uses the shared key shipped with the plugin, which will be "
-"removed in version 4.1.0. Before then, disconnect, then connect again with "
+"removed in the near future. Before then, disconnect, then connect again with "
 "your own application key, created in your account on %s."
 msgstr ""
 "Cette connexion utilise la clé partagée fournie avec l’extension, qui sera "
-"retirée dans la version 4.1.0. D’ici là, déconnectez-vous, puis reconnectez-"
+"retirée prochainement. D’ici là, déconnectez-vous, puis reconnectez-"
 "vous avec votre propre clé d’application, créée dans votre compte sur %s."
 
 #: admin/partials/ConnectAmbient.php:81 admin/partials/ConnectBloomsky.php:48
@@ -866,11 +866,11 @@ msgstr "Se connecter avec Netatmo"
 #, php-format
 msgid ""
 "This connection uses the shared keys shipped with the plugin, which will be "
-"removed in version 4.1.0. Before then, change the connection and use your "
+"removed in the near future. Before then, change the connection and use your "
 "own application, created on %s."
 msgstr ""
 "Cette connexion utilise les clés partagées fournies avec l’extension, qui "
-"seront retirées dans la version 4.1.0. D’ici là, modifiez la connexion et "
+"seront retirées prochainement. D’ici là, modifiez la connexion et "
 "utilisez votre propre application, créée sur %s."
 
 #. translators: %s: plugin name
@@ -7073,12 +7073,12 @@ msgstr "Weather Station utilise des clés partagées par tous les sites"
 msgid ""
 "These connections use the keys shipped with the plugin, which every site "
 "shares: %s. Anyone can read these keys and use up the quota of the shared "
-"application, and they will be removed in version 4.1.0. Connect again with "
+"application, and they will be removed in the near future. Connect again with "
 "the keys of your own application."
 msgstr ""
 "Ces connexions utilisent les clés fournies avec l’extension, que tous les "
 "sites partagent : %s. N’importe qui peut lire ces clés et épuiser le quota "
-"de l’application partagée, et elles seront supprimées dans la version 4.1.0. "
+"de l’application partagée, et elles seront supprimées prochainement. "
 "Connectez-vous de nouveau avec les clés de votre propre application."
 
 #: includes/classes/SystemSiteHealth.php:119

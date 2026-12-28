@@ -10643,7 +10643,7 @@ trait Output {
                             $icon = 'fa-battery-half';
                             break;
                         case 1:
-                            $icon = 'fa-battery-three-quarter';
+                            $icon = 'fa-battery-three-quarters';
                             break;
                         case 0:
                             $icon = 'fa-battery-full';
