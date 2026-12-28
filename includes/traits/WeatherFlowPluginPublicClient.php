@@ -125,8 +125,8 @@ trait PublicClient {
                                 if (array_key_exists('devices', $data['stations'])) {
                                     foreach ($data['stations']['devices'] as $device) {
                                         if (array_key_exists('serial_number', $device)) {
-                                            if ($device['device_type'] === 'AR' ||
-                                                $device['device_type'] === 'SK') {
+                                            // AR: Air, SK: Sky, ST: Tempest.
+                                            if (in_array($device['device_type'], array('AR', 'SK', 'ST'), true)) {
                                                 if (array_key_exists('device_id', $device)) {
                                                     $device_id = $device['device_id'];
                                                     if (array_key_exists('device_meta', $device) &&
@@ -287,6 +287,18 @@ trait PublicClient {
                     $updates['measure_type'] = 'pressure_sl';
                     $updates['measure_value'] = $observation['sea_level_pressure'];
                     $this->update_data_table($updates, $timezone);
+                }
+                // The Tempest sends the trend of the pressure (falling, steady, rising): without it the trend always read stable.
+                if (array_key_exists('pressure_trend', $observation)) {
+                    $trends = array('falling' => 'down', 'steady' => 'stable', 'rising' => 'up');
+                    $trend = strtolower((string)$observation['pressure_trend']);
+                    if (array_key_exists($trend, $trends)) {
+                        $updates['measure_type'] = 'pressure_trend';
+                        $updates['measure_value'] = $trends[$trend];
+                        $this->update_data_table($updates, $timezone);
+                        $updates['measure_type'] = 'pressure_sl_trend';
+                        $this->update_data_table($updates, $timezone);
+                    }
                 }
                 $station['last_refresh'] = gmdate('Y-m-d H:i:s');
                 $station['last_seen'] = $timestamp;

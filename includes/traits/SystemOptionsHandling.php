@@ -783,7 +783,7 @@ trait Handling {
                                                 'min_alarm' => 0,
                                                 'max_alarm' => 20,
                                                 'min_boundary' => 0,
-                                                'max_boundary' => 50),
+                                                'max_boundary' => 10000),
             'strike_distance' => array (        'min_value' => 0,
                                                 'max_value' => 20000,
                                                 'min_alarm' => 5000,

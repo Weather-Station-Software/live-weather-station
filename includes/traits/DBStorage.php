@@ -751,6 +751,12 @@ trait Storage {
         // in place (viewable and removable) and only the settings of the removed widget are dropped.
         delete_option('widget_Live_Weather_Station_Widget_Pollution');
 
+        // VERSION 4.0.0: a count of lightning strikes above the boundary is not stored, and the former boundary of 50 strikes in
+        // 3 hours froze the counter of the stations during a storm (#109). Idempotent, a boundary set by the user is kept.
+        if ((int)get_option('live_weather_station_strike_count_max_boundary', 0) === 50) {
+            update_option('live_weather_station_strike_count_max_boundary', 10000);
+        }
+
         // VERSION 3.9.0: the visitors only see the stations marked as public. The stations which already exist stay visible, so
         // nothing changes for the current sites; a station added afterwards is private until the box is ticked.
         $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
