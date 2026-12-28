@@ -162,6 +162,9 @@ class NAApiClient
     *   - access_token: (optional) A stored access_token to use
     *   - object_cb : (optionale) An object for which func_cb method will be applied if object_cb exists
     *   - func_cb : (optional) A method called back to store tokens in its context (session for instance)
+    *   - stored_tokens : (optional) A callable which reads the tokens currently stored, as they may have been renewed by another process
+    *   - renew_lock : (optional) The name of the lock held while the tokens are renewed
+    *   - renew_lock_tries : (optional) The number of tries to take this lock, every half second (20 by default)
     */
     public function __construct($config = array())
     {
@@ -459,6 +462,64 @@ class NAApiClient
     }
 
     /**
+    * Renew the tokens, unless another process has just done it.
+    *
+    * Netatmo gives a new refresh token at each renewal and the old one stops working: two renewals at the same time, or
+    * one made with an outdated refresh token, would disconnect the site.
+    *
+    * @param string $refused The access token refused by Netatmo.
+    * @return boolean True if the client holds other tokens than the refused one.
+    * @throws \Exception If Netatmo refuses the renewal.
+    * @since 4.0.0
+    */
+    private function renewTokens($refused)
+    {
+        $lock = $this->getVariable('renew_lock');
+        $stored = $this->getVariable('stored_tokens');
+        if($lock && !$this->waitForLock($lock)) return false;
+        try
+        {
+            if(is_callable($stored))
+            {
+                $tokens = call_user_func($stored);
+                // The service has been disconnected meanwhile.
+                if(empty($tokens['access_token']) || empty($tokens['refresh_token'])) return false;
+                $this->setTokensFromStore($tokens);
+                if($tokens['access_token'] !== $refused) return true;
+            }
+            Quota::record('Netatmo', 'POST');
+            $this->getAccessTokenFromRefreshToken();
+            return true;
+        }
+        finally
+        {
+            if($lock) delete_option($lock);
+        }
+    }
+
+    /**
+    * Take the renewal lock, waiting for a while if another process holds it.
+    *
+    * @param string $lock The name of the lock.
+    * @return boolean True if the lock is held.
+    * @since 4.0.0
+    */
+    private function waitForLock($lock)
+    {
+        $tries = (int)$this->getVariable('renew_lock_tries', 20);
+        for($i = 0; $i < $tries; $i++)
+        {
+            if($i > 0) usleep(500000);
+            // The lock may have been released by another process since it was last read.
+            wp_cache_delete($lock, 'options');
+            wp_cache_delete('notoptions', 'options');
+            // Longer than the longest HTTP timeout of makeRequest().
+            if(live_weather_station_acquire_lock($lock, 180)) return true;
+        }
+        return false;
+    }
+
+    /**
     * Make an OAuth2.0 Request.
     *
     * Automatically append "access_token" in query parameters
@@ -508,16 +569,17 @@ class NAApiClient
                         {
                             try
                             {
-                                // Netatmo counts the renewal and the replayed call too.
-                                Quota::record('Netatmo', 'POST');
-                                $this->getAccessTokenFromRefreshToken();//exception will be thrown otherwise
-                                Quota::record('Netatmo', $method);
+                                $renewed = $this->renewTokens($params["access_token"]);
                             }
                             catch(\Exception $ex2)
                             {
-                                //Invalid refresh token
-                                throw $ex;
+                                // The caller pauses the collection on a rate limit: it must see it, not the expired token.
+                                $limited = in_array((int)$ex2->getCode(), array(NARestErrorCode::MAX_USAGE_REACHED, 429), true);
+                                throw $limited ? $ex2 : $ex;
                             }
+                            if(!$renewed) throw $ex;
+                            // Netatmo counts the replayed call too.
+                            Quota::record('Netatmo', $method);
                         }
                         else throw $ex;
 

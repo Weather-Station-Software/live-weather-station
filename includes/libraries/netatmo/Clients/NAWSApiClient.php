@@ -19,13 +19,15 @@ class NAWSApiClient extends NAApiClient
   /**
    * @type PRIVATE & PARTNER API
    * @param string $device_id
-   * @param bool $get_favorites : used to retrieve (or not) user's favorite public weather stations
+   * @param bool $get_favorites : used to retrieve (or not) user's favorite public weather stations, which are not stations of the user
    * @return array of devices
    * @brief Method used to retrieve data for the given weather station or all weather station linked to the user
    */
-   public function getData($device_id = NULL, $get_favorites = TRUE)
+   public function getData($device_id = NULL, $get_favorites = FALSE)
    {
-       return $this->api('getstationsdata', 'GET', array($device_id, $get_favorites));
+       $params = array('get_favorites' => (bool)$get_favorites);
+       if(!is_null($device_id)) $params['device_id'] = $device_id;
+       return $this->api('getstationsdata', 'GET', $params);
    }
 
     /**
@@ -36,7 +38,7 @@ class NAWSApiClient extends NAApiClient
      */
     public function getHCData($device_id = NULL)
     {
-        return $this->api('gethomecoachsdata', 'GET', array($device_id));
+        return $this->api('gethomecoachsdata', 'GET', is_null($device_id) ? array() : array('device_id' => $device_id));
     }
 
    /**

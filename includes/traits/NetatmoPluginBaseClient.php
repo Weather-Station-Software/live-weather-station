@@ -103,27 +103,37 @@ trait BaseClient {
     }
 
     /**
-     * Save the tokens held by the client when they changed, also when the call made after a renewal failed: Netatmo
-     * gives a new refresh token at each renewal and the old one stops working, so a lost token disconnects the site.
+     * How the Netatmo client reads, renews and saves the tokens of this service.
      *
-     * @return boolean True if a token was saved.
+     * The tokens are saved once, as soon as Netatmo gives them. They must not be saved after each call: a long import would
+     * put back the ones it started with over those renewed meanwhile by the collection, and disconnect the site.
+     *
+     * @param string $prefix Option prefix of the service: 'netatmo' or 'netatmohc'.
+     * @return array The settings to add to the configuration of the client.
      * @since 4.0.0
      */
-    protected function netatmo_save_tokens() {
-        if (!isset($this->netatmo_client) || !method_exists($this->netatmo_client, 'getStoredTokens')) {
-            return false;
-        }
-        $prefix = 'live_weather_station_' . ($this->netatmo_type == LIVE_WEATHER_STATION_NETATMOHC_SID ? 'netatmohc' : 'netatmo');
-        $tokens = $this->netatmo_client->getStoredTokens();
-        $saved = false;
-        foreach (array('refresh_token', 'access_token') as $name) {
-            $value = isset($tokens[$name]) ? (string)$tokens[$name] : '';
-            if ($value !== '' && $value !== (string)get_option($prefix . '_' . $name)) {
-                update_option($prefix . '_' . $name, $value, false);
-                $saved = true;
-            }
-        }
-        return $saved;
+    protected function netatmo_token_store($prefix) {
+        $prefix = 'live_weather_station_' . $prefix;
+        return array(
+            'renew_lock' => $prefix . '_renew_lock',
+            'stored_tokens' => static function () use ($prefix) {
+                $tokens = array();
+                wp_cache_delete('alloptions', 'options');
+                foreach (array('refresh_token', 'access_token') as $name) {
+                    // Another process may have saved them since this one started.
+                    wp_cache_delete($prefix . '_' . $name, 'options');
+                    $tokens[$name] = (string)get_option($prefix . '_' . $name);
+                }
+                return $tokens;
+            },
+            'func_cb' => static function ($tokens) use ($prefix) {
+                foreach (array('refresh_token', 'access_token') as $name) {
+                    if (isset($tokens[$name]) && (string)$tokens[$name] !== '') {
+                        update_option($prefix . '_' . $name, (string)$tokens[$name], false);
+                    }
+                }
+            },
+        );
     }
 
     /**
