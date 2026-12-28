@@ -78,11 +78,11 @@
 * Improvement: when Netatmo answers that the rate limit is reached (error 26 or HTTP 429), collection pauses for the delay Netatmo gives (one hour by default) instead of calling again at every run, and a single warning is logged.
 * Improvement: when a realtime.txt, clientraw.txt or stickertags source is rejected, the station form and the events log now say which check failed (unreachable file with the HTTP status or the path problem, empty file, HTML page, wrong separator, wrong number of fields, invalid value).
 * Bug fix: WeatherLink (Davis) station forms accept the full length of the API token and of the account password (they were cut at 20 characters).
-* Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaced the Met Office WOW closed on 1 December 2025; X
+* Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaces the Met Office WOW; a notice asks you to register your station again and enter its new station ID and authentication key.
 * Bug fix: WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
 * Improvement: the personal access token of a WeatherFlow station is kept secret and is excluded from the exports.
 * Bug fix: BloomSky, stopped in 2022, is no longer offered when adding a station; existing BloomSky stations are marked as no longer available, are no longer requested and keep their stored data.
-* Improvement: PHP 8.2 to 8.5 are supported and checked by the continuous integration (syntax check and compatibility scan); the minimum required version is unchanged.
+* Improvement: PHP 8.2 to 8.5 are supported and checked by the continuous integration (syntax check and compatibility scan).
 * Improvement: sunrise and sunset are computed without the PHP functions deprecated since PHP 8.1, with exactly the same times.
 * Bug fix: an unknown station id in an admin URL now shows a clear message with a link back to the stations list instead of hundreds of PHP warnings.
 * Bug fix: PHP 8.2 to 8.5 deprecations are fixed (implicit nullable parameters, float to int conversions, `(integer)` cast) and translations are no longer loaded before WordPress is ready.
@@ -172,7 +172,7 @@
 * Bug fix: a wind speed or a sunrise or sunset time which is not a number no longer raises a warning (PHP 7) or a fatal error (PHP 8): the value is left empty.
 * Bug fix: about thirty links of the help and of the screens which led to moved or deleted pages are updated (PWS Weather station page, Weather Underground, Windy, Ambient, Mapbox, MapTiler, WOW-BE, CARTO attribution, PHP and WordPress notices), and two links to sites of translators which no longer exist are removed.
 * Improvement: the languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing, and the plugin is 3 MB lighter.
-* New: the limit of requests per minute and per visitor on the public endpoints is now a setting of the system options, for the live controls and charts (120 by default, as before) and for the /get-weather/ feeds (no limit by default); 0 means no limit, and a visitor over the limit receives a 429 answer with a Retry-After header.
+* New: the limit of requests per minute and per visitor on the public endpoints is now a setting of the system options, for the live controls and charts (120 by default, as before) and for the /get-weather/ feeds (60 by default); 0 means no limit, and a visitor over the limit receives a 429 answer with a Retry-After header.
 * Bug fix: a gauge, meter or LCD control set on a measure which has no min and max boundaries (for example the altitude of a station) no longer ends with a fatal error on PHP 8.
 * Bug fix: Ambient stations: the extra temperature and humidity sensors (pool, attic...) no longer replace the outdoor temperature; each one is now stored in its own module (Extra #1 to #9).
 * Bug fix: realtime.txt stations: the time of the lowest and of the highest temperature of the day is now the time written in the file, not the time of the last measure.
@@ -185,13 +185,11 @@
 * Improvement: the windrose no longer loads the d3 v3 library, it only needs d3 v4.
 * Bug fix: the LCD control keeps refreshing when its first request fails, and the Solar widget sunshine padding moves to the stylesheet.
 * Improvement: the readme lists the front-end libraries shipped with the plugin and their versions.
-||||||| 493e71a
 * Improvement: the news box of the dashboard reads the feed of the project only after an administrator agrees, and can be switched off again.
 * Improvement: the newsletter box says that the address is sent to Mailchimp, with a link to its privacy policy.
 * Bug fix: a Mapbox, MapTiler or Thunderforest map without API key now uses OpenStreetMap tiles instead of failing, and tells the administrator why.
 * Bug fix: an Ambient key which could not be tested is refused, a failed data sharing is reported once, and Netatmo failures are logged once.
 * Improvement: removed dead code, plus small admin fixes (page title, link fields, buttons instead of empty links, hidden decorative icons, https help link).
-||||||| 493e71a
 * Improvement: updates are supported from version 3.0.0 again (the upgrade steps of 3.3.2 to 3.8.0 are back, each one run only when the site comes from an older version, and the tables left by 1.x and 2.x are dropped), the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success.
 * Bug fix: the options of the beta versions are cleaned at update, the options are verified only when the version changes instead of at every page load, and the auto-update preference of one site no longer applies to a whole multisite network.
 * Improvement: uninstalling the plugin also deletes its folder in uploads, unless "keep tables" is checked.
@@ -203,7 +201,6 @@
 * Bug fix: importing a configuration is all or nothing for the stations, maps and modules tables (a failed write keeps the former table instead of leaving it empty), the text of the imported rows is cleaned, and a failed column creation is reported as a failure.
 * Bug fix: when a duplicated Netatmo wind or rain module is merged, its history points are moved to the new module even when some of them exist on both (the whole merge used to fail on the first duplicate).
 * Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
-||||||| 493e71a
 * Bug fix: the equilibrium moisture content (wood) is computed with the right formula (it agrees with the Wood Handbook table), and a humidex of 50 or more now lowers the indoor health index instead of giving it the best value.
 * Bug fix: stickertags files on a 12-hour clock (12 am is midnight, 12 pm is noon) and realtime.txt files with a text in the wind fields (they stopped the whole station refresh on PHP 8) are read correctly.
 * Bug fix: long-term textual controls: the malformed shortcode message is shown when the cache is on, the days counted on the amplitude or the middle of the day work, and a meteorological season on a single year of data no longer builds an invalid query.
