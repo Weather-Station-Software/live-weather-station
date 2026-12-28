@@ -31,7 +31,10 @@ Install the tools once with `composer install`, then run before pushing:
 - `composer lint`: PHP syntax of every file.
 - `composer phpcs`: WordPress coding standards and security rules. The code
   base is not clean yet: compare before and after, add no new alert.
-- `composer phpstan`: static analysis, known alerts in `phpstan-baseline.neon`.
+- `composer phpstan`: static analysis in two passes, known alerts in
+  `phpstan-baseline.neon`. The second pass (`phpstan-traits.neon.dist`) reads
+  each trait through one class which uses it. PHPStan checks nothing in a trait
+  given alone: never conclude from `phpstan analyse includes/traits/X.php`.
 - `composer test`: the PHPUnit suite, which needs a WordPress install and an
   empty test database (see `CONTRIBUTING.md`).
 - `composer test:multisite`: the same suite on a network, before a release.
@@ -71,7 +74,17 @@ the branch name. All the work of that version is committed there (no swarm of
 independent PRs; external PRs are folded into it). When everything is ready
 and verified: flip the PR to ready, merge, tag `X.Y.Z` (the `Release` workflow
 creates a draft GitHub release), edit the notes, publish (this triggers the
-wordpress.org deploy). Always check which PR/branch is current before
+wordpress.org deploy).
+
+Issues fixed in a version stay open until its release: never close them by
+hand after a merge into `release/X.Y.Z` (GitHub only closes them from `main`).
+Add `closes Weather-Station-Software/live-weather-station#N` to the text of the
+PR of the version instead, after reading its current text (several sessions
+edit it). An issue goes there only when all of it is done and its milestone is
+this version: otherwise split it, and give the rest its own issue in the right
+milestone.
+
+Always check which PR/branch is current before
 assuming `main` is the most advanced code.
 
 ## Pointers

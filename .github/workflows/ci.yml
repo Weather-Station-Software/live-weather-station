@@ -177,4 +177,6 @@ jobs:
         continue-on-error: true
       - name: PHPStan
         run: vendor/bin/phpstan analyse --memory-limit=2G --no-progress
-        continue-on-error: true
+      - name: PHPStan, traits
+        if: ${{ !cancelled() }}
+        run: vendor/bin/phpstan analyse -c phpstan-traits.neon.dist --memory-limit=2G --no-progress

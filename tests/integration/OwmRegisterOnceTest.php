@@ -25,7 +25,7 @@ class OwmRegisterOnceTest extends WP_UnitTestCase {
 			10,
 			3
 		);
-		$pusher = new Pusher( LIVE_WEATHER_STATION_FULL_NAME, LIVE_WEATHER_STATION_VERSION );
+		$pusher = new Pusher();
 		$method = new ReflectionMethod( $pusher, 'register_station' );
 		$this->assertSame( 'aaaaaaaaaaaaaaaaaaaaaaaa', $method->invoke( $pusher, $station ) );
 		$this->assertSame( 0, $this->posts );
