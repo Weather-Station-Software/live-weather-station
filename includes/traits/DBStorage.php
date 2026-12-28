@@ -128,6 +128,14 @@ trait Storage {
 
     /**
      *
+     * @since 4.0.0
+     */
+    public static function live_weather_station_availability_table() {
+        return 'live_weather_station_availability';
+    }
+
+    /**
+     *
      * @since 3.2.0
      */
     public static function live_weather_station_quota_year_table() {
@@ -512,6 +520,33 @@ trait Storage {
     }
 
     /**
+     * Creates the table of the availability of the remote services (one row by service and by hour).
+     *
+     * @since 4.0.0
+     */
+    private static function create_live_weather_station_availability_table() {
+        global $wpdb;
+        $charset_collate = $wpdb->get_charset_collate();
+        $table_name = $wpdb->prefix . self::live_weather_station_availability_table();
+        $sql = "CREATE TABLE IF NOT EXISTS " . $table_name;
+        $sql .= " (`timestamp` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',";
+        $sql .= " `service` varchar(30) NOT NULL DEFAULT 'N/A',";
+        $sql .= " `calls` int(11) NOT NULL DEFAULT '0',";
+        $sql .= " `failures` int(11) NOT NULL DEFAULT '0',";
+        $sql .= " `failures_remote` int(11) NOT NULL DEFAULT '0',";
+        $sql .= " `failures_config` int(11) NOT NULL DEFAULT '0',";
+        $sql .= " `failures_other` int(11) NOT NULL DEFAULT '0',";
+        $sql .= " `last_success` datetime DEFAULT NULL,";
+        $sql .= " `last_error_time` datetime DEFAULT NULL,";
+        $sql .= " `last_error_code` varchar(20) NOT NULL DEFAULT '',";
+        $sql .= " `last_error_message` varchar(200) NOT NULL DEFAULT '',";
+        $sql .= " UNIQUE KEY availability (timestamp, service)";
+        $sql .= ") $charset_collate;";
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
+        $wpdb->query($sql);
+    }
+
+    /**
      * Creates yearly table for the quota performance analytics and quota manager.
      *
      * @since 3.2.0
@@ -654,6 +689,7 @@ trait Storage {
         self::create_live_weather_station_performance_cron_table();
         self::create_live_weather_station_quota_day_table();
         self::create_live_weather_station_quota_year_table();
+        self::create_live_weather_station_availability_table();
         self::create_live_weather_station_data_year_table();
         self::create_live_weather_station_media_table();
         self::create_live_weather_station_background_process_table();
@@ -751,6 +787,9 @@ trait Storage {
         // in place (viewable and removable) and only the settings of the removed widget are dropped.
         delete_option('widget_Live_Weather_Station_Widget_Pollution');
 
+        // VERSION 4.0.0: availability of the remote services (idempotent, the table is only created if it is missing).
+        self::create_live_weather_station_availability_table();
+
         // VERSION 4.0.0: a count of lightning strikes above the boundary is not stored, and the former boundary of 50 strikes in
         // 3 hours froze the counter of the stations during a storm (#109). Idempotent, a boundary set by the user is kept.
         if ((int)get_option('live_weather_station_strike_count_max_boundary', 0) === 50) {
@@ -821,6 +860,10 @@ trait Storage {
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
         $wpdb->query($sql);
         $table_name = $wpdb->prefix.self::live_weather_station_quota_day_table();
+        $sql = 'DROP TABLE IF EXISTS '.$table_name;
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
+        $wpdb->query($sql);
+        $table_name = $wpdb->prefix.self::live_weather_station_availability_table();
         $sql = 'DROP TABLE IF EXISTS '.$table_name;
         // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table: schema statement (CREATE/ALTER/DROP/TRUNCATE) without any value, the table name is $wpdb->prefix plus a live_weather_station_*_table() constant, nothing to cache
         $wpdb->query($sql);

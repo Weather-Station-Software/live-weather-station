@@ -9,6 +9,7 @@ use WeatherStation\DB\Storage;
 use WeatherStation\System\Schedules\Handling as Schedules;
 use WeatherStation\System\Data\Data;
 use WeatherStation\System\Output\Guard;
+use WeatherStation\System\Availability\Availability;
 
 /**
  * The class to compute and maintain consistency of performance statistics.
@@ -49,6 +50,7 @@ class Performance {
         Cache::rotate();
         Watchdog::rotate();
         Quota::rotate();
+        Availability::rotate();
         Logger::notice($this->facility,null,null,null,null,null,null,'Performance data cleaned.');
         Watchdog::stop_chrono($cron_id);
     }
@@ -63,6 +65,7 @@ class Performance {
             Cache::write_stats();
             Watchdog::write_stats();
             Quota::write_stats();
+            Availability::flush();
         }
     }
 

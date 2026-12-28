@@ -148,6 +148,7 @@ spl_autoload_register(
         case 'WeatherStation\SDK\WeatherUnderground\Plugin\Pusher': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentWeatherUndergroundPusher.php'; break;
         case 'WeatherStation\SDK\PWSWeather\Plugin\Pusher': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentPWSWeatherPusher.php'; break;
         case 'WeatherStation\System\Analytics\Performance': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Performance.php'; break;
+        case 'WeatherStation\System\Availability\Availability': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Availability.php'; break;
         case 'WeatherStation\System\Background\ProcessManager': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/BackgroundProcessManager.php'; break;
         case 'WeatherStation\System\Cache\Cache': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Cache.php'; break;
         case 'WeatherStation\System\Data\Data': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Data.php'; break;

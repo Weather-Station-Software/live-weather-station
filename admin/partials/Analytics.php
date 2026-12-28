@@ -15,7 +15,7 @@ $active_tab = (isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : 'g
 $page = LIVE_WEATHER_STATION_ADMIN_DIR.'partials/Analytics' . ucfirst($active_tab) . '.php';
 $page = str_replace('_short', 'Short', $page);
 $page = str_replace('_long', 'Long', $page);
-if ((!in_array($active_tab, array('general', 'quota_short', 'quota_long', 'cache', 'event', 'task', 'database'), true) || !file_exists($page)) && ($active_tab != 'general')) {
+if ((!in_array($active_tab, array('general', 'quota_short', 'quota_long', 'cache', 'event', 'task', 'database', 'availability'), true) || !file_exists($page)) && ($active_tab != 'general')) {
     $active_tab = 'general';
     $page = LIVE_WEATHER_STATION_ADMIN_DIR.'partials/Analytics' . ucfirst($active_tab) . '.php';
 }
@@ -43,6 +43,7 @@ $show_cache = ((bool)get_option('live_weather_station_frontend_cache') ||
             <a href="?page=lws-analytics&tab=cache" class="nav-tab <?php echo $active_tab == 'cache' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Cache', 'live-weather-station');?></a>
         <?php } ?>
         <a href="?page=lws-analytics&tab=event" class="nav-tab <?php echo $active_tab == 'event' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Events', 'live-weather-station');?></a>
+        <a href="?page=lws-analytics&tab=availability" class="nav-tab <?php echo $active_tab == 'availability' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Services', 'live-weather-station');?></a>
         <a href="?page=lws-analytics&tab=task" class="nav-tab <?php echo $active_tab == 'task' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Tasks', 'live-weather-station');?></a>
         <a href="?page=lws-analytics&tab=database" class="nav-tab <?php echo $active_tab == 'database' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Database', 'live-weather-station');?></a>
     </h2>
