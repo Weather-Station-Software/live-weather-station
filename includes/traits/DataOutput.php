@@ -269,7 +269,7 @@ trait Output {
      *
      * @param array $attributes The raw attributes.
      * @return array The attributes, the existing behavioural ones being validated.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private function graph_sanitize_attributes($attributes) {
         if (!is_array($attributes)) {
@@ -302,7 +302,7 @@ trait Output {
      *
      * @param mixed $value The value.
      * @return string The escaped content.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function js_str($value) {
         return substr(Guard::js((string)$value), 1, -1);
@@ -313,7 +313,7 @@ trait Output {
      *
      * @param mixed $value The value.
      * @return string The escaped content.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function js_html($value) {
         return self::js_str(esc_html((string)$value));
@@ -324,7 +324,7 @@ trait Output {
      *
      * @param string $json The JSON text.
      * @return string The JSON text, safe to inline.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function json_inline($json) {
         return str_replace(array('<', '>', '&'), array('\u003C', '\u003E', '\u0026'), (string)$json);
@@ -335,7 +335,7 @@ trait Output {
      *
      * @param mixed $color The color, as stored in the options (hexadecimal, without #).
      * @return string The JS literal.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function js_palette_color($color) {
         $color = ltrim((string)(is_scalar($color) ? $color : ''), '#');
@@ -359,7 +359,7 @@ trait Output {
      *
      * @param mixed $value The value to quote.
      * @return string The quoted literal, escaped by $wpdb->prepare().
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function sql_literal($value) {
         global $wpdb;

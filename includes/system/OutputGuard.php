@@ -13,7 +13,7 @@ namespace WeatherStation\System\Output;
  * @package Includes\System
  * @author Jason Rouet <https://jasonrouet.com/>.
  * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
- * @since 3.8.15
+ * @since 4.0.0
  */
 class Guard {
 
@@ -23,7 +23,7 @@ class Guard {
      *
      * @param mixed $value The value.
      * @return string The JS literal.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function js($value) {
         $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
@@ -38,7 +38,7 @@ class Guard {
      * @param array $allowed The allowed values.
      * @param mixed $default The value returned if the candidate is not allowed.
      * @return mixed The value or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function enum($value, $allowed, $default = '') {
         return (is_scalar($value) && in_array((string)$value, array_map('strval', $allowed), true)) ? (string)$value : $default;
@@ -51,7 +51,7 @@ class Guard {
      * @param string $default The value returned if the candidate is not acceptable.
      * @param int $max_length The max length.
      * @return string The token or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function token($value, $default = '', $max_length = 128) {
         if (is_scalar($value) && preg_match('/^[A-Za-z0-9_:.\-]{1,' . (int)$max_length . '}$/D', (string)$value)) {
@@ -66,7 +66,7 @@ class Guard {
      * @param mixed $value The candidate.
      * @param int $default The value returned if the candidate is not an integer.
      * @return int The integer or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function int($value, $default = 0) {
         return (is_scalar($value) && preg_match('/^-?\d{1,12}$/D', (string)$value)) ? (int)$value : $default;
@@ -78,7 +78,7 @@ class Guard {
      * @param mixed $value The candidate.
      * @param string $default The value returned if the candidate is not acceptable.
      * @return string The color or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function color($value, $default = '') {
         if (is_scalar($value) && preg_match('/^(#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.%]+\s*(,\s*[0-9.%]+\s*){2,3}\))$/D', (string)$value)) {
@@ -94,7 +94,7 @@ class Guard {
      * @param string $default The value returned if the candidate is not acceptable.
      * @param int $max_length The max length.
      * @return string The value or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function composite($value, $default = '', $max_length = 128) {
         if (is_scalar($value) && preg_match('/^[A-Za-z0-9_:.\-|]{1,' . (int)$max_length . '}$/D', (string)$value)) {
@@ -109,7 +109,7 @@ class Guard {
      * @param mixed $value The candidate.
      * @param string $default The value returned if the candidate is not acceptable.
      * @return string The size or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     public static function css_size($value, $default = '') {
         if (is_scalar($value) && preg_match('/^(auto|\d{1,4}(\.\d{1,2})?(px|%|em|rem|vh|vw|vmin|vmax)?)$/D', (string)$value)) {

@@ -418,7 +418,7 @@ class InlineHelp {
      * @param string $name The name of the parameter.
      * @param string $mode Optional. 'key' (sanitize_key) or 'text' (sanitize_text_field).
      * @return string|null The sanitized value, null if missing.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function request_value($name, $mode='key') {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the value only selects which help tab is shown.

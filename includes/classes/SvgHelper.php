@@ -17,7 +17,7 @@ class Handling {
      *
      * @param string $color The color (#hex, name, rgb() or hsl()).
      * @return string The color if valid, black otherwise.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function safe_color($color) {
         if (is_string($color) && preg_match('/^(#(?:[0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|[A-Za-z]{3,30}|(rgb|hsl)a?\(\s*[0-9.,%\s]+\))$/D', $color)) {

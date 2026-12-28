@@ -57,7 +57,7 @@ class Handling {
      * The capability can't be tested while the plugin is loading (user not yet available): it is deferred to init.
      * is_admin() is also true for unauthenticated admin-ajax.php requests, hence the capability check.
      *
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private function reset_partial_translation() {
         if (!is_admin()) {

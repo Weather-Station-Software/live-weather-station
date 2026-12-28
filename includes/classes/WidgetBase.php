@@ -155,7 +155,7 @@ abstract class Base extends \WP_Widget {
      * @param mixed $value The candidate (#rgb, #rrggbb, with or without #).
      * @param string $default The value returned if the candidate is not acceptable.
      * @return string The color, with a leading #, or the default.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     protected static function sanitize_color($value, $default = '') {
         if (is_scalar($value) && preg_match('/^#?([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/', trim((string)$value), $m)) {
@@ -170,7 +170,7 @@ abstract class Base extends \WP_Widget {
      *
      * @param mixed $value The candidate.
      * @return string The URL or an empty string.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     protected static function sanitize_url($value) {
         if (!is_string($value)) {
@@ -192,7 +192,7 @@ abstract class Base extends \WP_Widget {
      *
      * @param string $url The URL.
      * @return string The CSS declaration, or an empty string if the URL is not acceptable.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     protected static function css_background($url) {
         $url = self::sanitize_url($url);
@@ -207,7 +207,7 @@ abstract class Base extends \WP_Widget {
      *
      * @param array $instance The settings.
      * @return array The sanitized settings.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     protected static function sanitize_instance($instance) {
         $result = array();

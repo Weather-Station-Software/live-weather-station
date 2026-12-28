@@ -473,7 +473,7 @@ function live_weather_station_send_alert_message() {
  * @param mixed $value The raw value.
  * @param int $max_length Optional. The max length in characters.
  * @return string The sanitized value.
- * @since 3.8.15
+ * @since 4.0.0
  */
 function live_weather_station_clean_text($value, $max_length=100) {
     if (!is_scalar($value)) {
@@ -488,7 +488,7 @@ function live_weather_station_clean_text($value, $max_length=100) {
  * @param mixed $value The raw value.
  * @param int|float|null $default Optional. The value returned if the raw value is not numeric (null and '' are returned unchanged).
  * @return int|float|string|null The numeric value.
- * @since 3.8.15
+ * @since 4.0.0
  */
 function live_weather_station_clean_number($value, $default=null) {
     if ($value === null || $value === '') {
@@ -506,7 +506,7 @@ function live_weather_station_clean_number($value, $default=null) {
  *
  * @param mixed $value The raw value.
  * @return string The sanitized URL, empty string if not acceptable.
- * @since 3.8.15
+ * @since 4.0.0
  */
 function live_weather_station_clean_url($value) {
     if (!is_scalar($value)) {
@@ -1022,7 +1022,7 @@ function live_weather_station_attributes_are_public($attributes) {
  * written every few hits (coarse steps), so the options table is not hit on every request.
  *
  * @param string $action The endpoint identifier.
- * @since 3.8.15
+ * @since 4.0.0
  */
 function live_weather_station_public_rate_limit($action) {
     if (current_user_can(live_weather_station_manage_capability()) || current_user_can('edit_posts')) {

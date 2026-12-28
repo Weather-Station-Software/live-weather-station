@@ -1050,7 +1050,7 @@ trait Storage {
      * @param mixed $name The candidate column name.
      * @param array|null $columns The real column names, or null if unknown.
      * @return string|null The real column name, or null if it is not acceptable.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function resolve_column($name, $columns) {
         if (Guard::ident($name) === null) {
@@ -1072,7 +1072,7 @@ trait Storage {
      *
      * @param string $table_name The table name, without prefix.
      * @return array|null The column names, or null if they can't be determined.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function get_table_columns($table_name) {
         static $cache = array();

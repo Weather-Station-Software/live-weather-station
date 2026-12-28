@@ -482,7 +482,7 @@ class Frontend {
      *
      * @param string $key The key of the value.
      * @return string The sanitized value, empty string if missing or not a scalar.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private function lws_post_value($key) {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
@@ -503,7 +503,7 @@ class Frontend {
      *
      * @param mixed $result The result of graph_query().
      * @return string A JSON string (an empty series if the result is unusable).
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private function lws_result_values($result) {
         if (is_array($result) && isset($result['values']) && is_scalar($result['values']) && (string)$result['values'] !== '') {
@@ -516,7 +516,7 @@ class Frontend {
      * Rate limit wrapper (see live_weather_station_public_rate_limit() in functions.php).
      *
      * @param string $action The endpoint identifier.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private function lws_rate_limit($action) {
         live_weather_station_public_rate_limit($action);

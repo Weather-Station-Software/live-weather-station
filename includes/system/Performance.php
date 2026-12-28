@@ -535,7 +535,7 @@ class Performance {
      *
      * @param mixed $label The label.
      * @return string The cleaned label.
-     * @since 3.8.15
+     * @since 4.0.0
      */
     private static function clean_label($label) {
         return preg_replace('/[\$"\\\\<>\'&\x00-\x1f]/', '', (string)$label);

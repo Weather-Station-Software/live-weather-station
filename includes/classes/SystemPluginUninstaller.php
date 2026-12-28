@@ -82,7 +82,7 @@ class Uninstaller {
      * Delete the options of the plugin's own widgets (widget_live_weather_station_widget_*) and the rate-limit
      * transients (lws_rl_*) with their timeouts.
      *
-     * @since 3.8.15
+     * @since 4.0.0
      */
     protected static function delete_widgets_and_transients() {
         global $wpdb;
