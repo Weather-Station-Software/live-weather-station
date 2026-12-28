@@ -36,7 +36,8 @@ class Builder
             'soil_temperature', 'leaf_wetness', 'moisture_content', 'moisture_tension', 'evapotranspiration',
             'windangle', 'gustangle', 'windstrength', 'guststrength', 'rain', 'rain_hour_aggregated', 'visibility',
             'rain_day_aggregated', 'strike_count', 'strike_instant', 'weather', 'dew_point', 'frost_point', 'sunshine',
-            'winddirection', 'gustdirection', 'delta_t', 'steadman', 'summer_simmer', 'alt_pressure', 'alt_density');
+            'winddirection', 'gustdirection', 'delta_t', 'steadman', 'summer_simmer', 'alt_pressure', 'alt_density',
+            'aqi', 'pm25', 'pm10', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'co_conc', 'nh3_conc');
     
     public $standard_measurements = 
         array('health_idx', 'co2', 'humidity', 'cloudiness', 'noise', 'pressure_sl', 'temperature', 'irradiance',

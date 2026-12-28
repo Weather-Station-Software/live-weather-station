@@ -170,6 +170,28 @@ class OpenWeatherAirPollutionTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Fair', $this->textual( 'aqi', 'plain-text' ) );
 	}
 
+	public function test_the_air_quality_is_kept_in_the_history() {
+		global $wpdb;
+		update_option( 'live_weather_station_collect_history', 1 );
+		$wpdb->query( 'DELETE FROM ' . $wpdb->prefix . 'live_weather_station_measurements_day' );
+		$this->add_station();
+		$this->collect();
+		$types = $wpdb->get_col( 'SELECT DISTINCT measure_type FROM ' . $wpdb->prefix . "live_weather_station_measurements_day WHERE module_type = 'NAPollution'" );
+		$this->assertContains( 'aqi', $types );
+		$this->assertContains( 'pm25', $types );
+		$this->assertContains( 'o3_conc', $types );
+	}
+
+	public function test_the_gauges_have_limits_for_the_air_quality() {
+		$options = \WeatherStation\System\Plugin\Activator::get_thresholds_options();
+		$this->assertSame( 25, $options['live_weather_station_pm25_max_alarm'] );
+		$this->assertSame( 5, $options['live_weather_station_aqi_max_value'] );
+		$this->assertSame( 180, $options['live_weather_station_o3_conc_max_alarm'] );
+		foreach ( array( 'aqi', 'pm25', 'pm10', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'co_conc', 'nh3_conc' ) as $type ) {
+			$this->assertArrayHasKey( 'live_weather_station_' . $type . '_max_boundary', $options, $type );
+		}
+	}
+
 	public function test_the_task_is_scheduled_and_named() {
 		wp_clear_scheduled_hook( 'lws_owm_pollution_update' );
 		$this->assertTrue( Watchdog::reschedule_cron( 'lws_owm_pollution_update', 'Watchdog', false, true ) );
