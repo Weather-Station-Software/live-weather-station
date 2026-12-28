@@ -171,6 +171,7 @@
 * Bug fix: the performance statistics date the criticality of each hour correctly, the strike count tooltip of the thunderstorm widget is right, and the Meade brand is spelled correctly in the hardware list.
 * Bug fix: an empty list no longer links to a next or last page.
 * Bug fix: the "see details" link of a notification is always shown (it depended on the setting of the external links).
+* Bug fix: the "View" link of a station, in the stations list, opens its details with the "Sharing data" help tab, like its name does.
 
 #### Updates, multisite, import and export
 * Improvement: updates from 3.0.0 and later are safer: each upgrade step runs only when the site comes from an older version, the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success. A site older than 3.0.0 has to be updated to a 3.x version first.
