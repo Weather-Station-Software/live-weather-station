@@ -64,7 +64,7 @@ $warning = sprintf(/* translators: %s: name of the plugin */ __('All stations as
                     <td colspan="3">
                         <p class="description"><?php
                         /* translators: %s: link to the account page of the service */
-                        $demo = __('This connection uses the shared key shipped with the plugin, which will be removed in version 4.1.0. Before then, disconnect, then connect again with your own application key, created in your account on %s.', 'live-weather-station');
+                        $demo = __('This connection uses the shared key shipped with the plugin, which will be removed in the near future. Before then, disconnect, then connect again with your own application key, created in your account on %s.', 'live-weather-station');
                         echo wp_kses(sprintf($demo, '<a href="' . esc_url('https://ambientweather.net/account') . '" target="_blank" rel="noopener noreferrer">ambientweather.net/account</a>'), array('a' => array('href' => array(), 'target' => array(), 'rel' => array())));
                         ?></p>
                     </td>

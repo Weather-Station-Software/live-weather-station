@@ -3077,7 +3077,7 @@ class Admin {
                     }
                     else {
                         // The application key of the site: a new connection needs one (the shared key shipped with the plugin
-                        // only keeps serving the sites connected with it before 4.0.0, until 4.1.0).
+                        // only keeps serving the sites connected with it before 4.0.0, until it is removed).
                         $application_key = '';
                         if (array_key_exists('application_key', $_POST) && is_string($_POST['application_key'])) {
                             $application_key = sanitize_text_field(wp_unslash($_POST['application_key']));

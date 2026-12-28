@@ -44,6 +44,7 @@
 * Improvement: the textual shortcode accepts decimals="0" to "3" to choose the number of decimals of a computed value.
 
 #### Widgets, charts and controls
+* Bug fix: the battery icon is displayed again when the battery is just below the full level.
 * Improvement: the style of the widgets is chosen in a list, Flat or Gradient; new widgets are flat, saved widgets keep their look.
 * Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.
 * Improvement: the CSS of the widgets, graphs and maps goes through WordPress instead of style blocks in the page (in the head with a block theme).
