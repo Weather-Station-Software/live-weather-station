@@ -1728,7 +1728,8 @@ trait Storage {
                                     }
                                     break;
                                 case 2:
-                                    if (!$trend && isset($val) && is_array($val) && array_key_exists('measure_value', $val[0]) && isset($oldval) && is_array($oldval) && array_key_exists('measure_value', $oldval[0])) {
+                                    // A reading dated before today has a trend of today but no value of today to compare with.
+                                    if (!$trend && isset($val[0]['measure_value']) && isset($oldval[0]['measure_value'])) {
                                         switch ($val[0]['measure_value']) {
                                             case 'up':
                                                 if ($v > $oldval[0]['measure_value'] * 1.02) {

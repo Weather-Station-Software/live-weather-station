@@ -135,6 +135,7 @@
 * Bug fix: Weather indexes keep the age of their underlying measurements: stale values are no longer sent to weather services.
 * Bug fix: stickertags files on a 12-hour clock are read correctly (12 am is midnight, 12 pm is noon), and a realtime.txt file with a text in the wind fields is refused with a clear message instead of stopping the refresh of every station on PHP 8.
 * Bug fix: pictures and videos whose retention is set to unlimited are no longer deleted after one day.
+* Bug fix: a station whose readings are dated before today (clock set back, older file) is collected entirely again: the collection stopped at the pressure.
 
 #### Administration screens and accessibility
 * Improvement: the tables of the plugin (stations, maps, events, scheduled tasks, files, colour schemes) are now those of WordPress, instead of a copy dating from 2015: screen readers announce the sort order, the columns which can be sorted show it, and the number of items is also above the table.
