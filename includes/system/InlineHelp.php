@@ -51,28 +51,6 @@ class InlineHelp {
             'handbook/maps-management/',  //25
             'handbook/maps-management/adding-a-map/',  //26
             ),
-        /*'fr' => array (
-            'documentation/reglages', //0  source: settings - general tab
-            'documentation/reglages/historiques', //1  source: settings - history tab
-            'documentation/reglages/services', //2  source: settings - service tab
-            'documentation/reglages/affichage', //3  source: settings - display tab
-            'documentation/reglages/seuils', //4  source: settings - thresholds tab
-            'documentation/reglages/systeme', //5  source: settings - system tab
-            'documentation/historisation-donnees/', //6  source: settings - history tab
-            'assistance/questions-frequentes', //7  faq section
-            'documentation/tableau-de-bord', //8  dashboard
-            'documentation/gestion-des-stations', //9  stations
-            'documentation/evenements', //10 events
-            'documentation/prerequis-techniques', //11 requirements
-            'assistance/langues-traductions', //12 translation help
-            'journal', //13 Blog
-            'documentation/demarrage-rapide', //14 Starting guide
-            'documentation/reglages/operations-de-maintenance', //15 source: settings - maintenance tab
-            'documentation/specifications-techniques#url', //16 stickertags documentation
-            'documentation', //17 main documentation
-            'assistance', //18 main support page
-            'documentation/controles', //19 controls
-            ),*/
     );
 
     /**
