@@ -1442,6 +1442,38 @@ trait Query {
     }
 
     /**
+     * The SQL condition which removes the medias of the hidden modules for those who may not see them.
+     *
+     * A camera shortcode may name its station only: the visibility check of its attributes cannot see the module of the media.
+     *
+     * @return string The condition, empty for who sees everything.
+     * @since 4.0.0
+     */
+    private static function visible_media_condition() {
+        if (live_weather_station_sees_everything()) {
+            return '';
+        }
+        global $wpdb;
+        return " AND module_id NOT IN (SELECT module_id FROM " . $wpdb->prefix . self::live_weather_station_module_detail_table() . " WHERE hidden=1)";
+    }
+
+    /**
+     * Returns the first media of a query result.
+     *
+     * @param array $rows The rows of the query.
+     * @return array The media, empty if none.
+     * @since 4.0.0
+     */
+    private static function first_media($rows) {
+        if (!is_array($rows) || empty($rows)) {
+            return array();
+        }
+        // The administrator may get the media of a hidden module: this call then keeps the page out of the page caches.
+        live_weather_station_visitor_may_see(array('module_id' => $rows[0]['module_id']));
+        return $rows[0];
+    }
+
+    /**
      * Get a station picture.
      *
      * @param string $device_id The station device id.
@@ -1453,16 +1485,11 @@ trait Query {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND module_type='NAModuleP' ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, max(0, (int)($rank-1)));
+        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND module_type='NAModuleP'" . self::visible_media_condition() . " ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, max(0, (int)($rank-1)));
         try {
             // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
             $query = $wpdb->get_results($sql, ARRAY_A);
-            if (is_array($query) && !empty($query)) {
-                return $query[0];
-            }
-            else {
-                return array();
-            }
+            return self::first_media($query);
         } catch (\Exception $ex) {
             return array();
         }
@@ -1481,21 +1508,16 @@ trait Query {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND module_type='NAModuleV' ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, $type, max(0, (int)($rank-1)));
+        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND module_type='NAModuleV'" . self::visible_media_condition() . " ORDER BY `timestamp` DESC LIMIT %d,1", $device_id, $type, max(0, (int)($rank-1)));
         try {
-            $cache_id = 'get_video_'.$type . '_' . $device_id . '_' . (int)$rank;
+            $cache_id = 'get_video_'.$type . '_' . $device_id . '_' . (int)$rank . (live_weather_station_sees_everything() ? '_all' : '');
             $query = Cache::get_query($cache_id);
             if ($query === false) {
                 // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
                 $query = $wpdb->get_results($sql, ARRAY_A);
                 Cache::set_query($cache_id, $query);
             }
-            if (is_array($query) && !empty($query)) {
-                return $query[0];
-            }
-            else {
-                return array();
-            }
+            return self::first_media($query);
         } catch (\Exception $ex) {
             return array();
         }
@@ -1514,21 +1536,16 @@ trait Query {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_media_table();
         // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
-        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND `timestamp`=%s AND module_type='NAModuleV'", $device_id, $type, $date);
+        $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE device_id=%s AND item_type=%s AND `timestamp`=%s AND module_type='NAModuleV'" . self::visible_media_condition(), $device_id, $type, $date);
         try {
-            $cache_id = 'get_video_by_date_'.$type . '_' . $device_id . '_' . md5((string)$date);
+            $cache_id = 'get_video_by_date_'.$type . '_' . $device_id . '_' . md5((string)$date) . (live_weather_station_sees_everything() ? '_all' : '');
             $query = Cache::get_query($cache_id);
             if ($query === false) {
                 // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table media (name from the internal self::live_weather_station_media_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; result cached by Cache::get_query()/set_query()
                 $query = $wpdb->get_results($sql, ARRAY_A);
                 Cache::set_query($cache_id, $query);
             }
-            if (is_array($query) && !empty($query)) {
-                return $query[0];
-            }
-            else {
-                return array();
-            }
+            return self::first_media($query);
         } catch (\Exception $ex) {
             return array();
         }
