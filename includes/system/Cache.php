@@ -818,7 +818,8 @@ class Cache {
      * @since 4.0.0
      */
     private static function new_query_version() {
-        return str_replace('.', '', (string)microtime(true)) . wp_rand(10, 99);
+        // Not based on the time: two flushes at the same instant could get the same tag, and the old items stay readable.
+        return bin2hex(random_bytes(8));
     }
 
     /**
