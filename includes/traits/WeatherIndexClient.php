@@ -239,6 +239,32 @@ trait Client {
                     }
                 }
             }
+            // Every index is as old as its oldest source measurement, not the time it is computed.
+            $timestamp_sources = array(
+                array(array('temperature'), array('temperature_ref', 'saturation_vapor_pressure')),
+                array(array('humidity'), array('humidity_ref')),
+                array(array('windstrength'), array('wind_ref')),
+                array(array('pressure'), array('pressure_ref', 'alt_pressure')),
+                array(array('temperature', 'humidity'), array('cbi', 'dew_point', 'frost_point', 'heat_index', 'humidex',
+                    'cloud_ceiling', 'wet_bulb', 'delta_t', 'partial_vapor_pressure', 'wood_emc', 'summer_simmer')),
+                array(array('temperature', 'humidity', 'pressure'), array('air_density', 'partial_absolute_humidity',
+                    'specific_enthalpy', 'alt_density')),
+                array(array('temperature', 'pressure'), array('saturation_absolute_humidity', 'potential_temperature',
+                    'equivalent_temperature', 'equivalent_potential_temperature')),
+                array(array('temperature', 'windstrength'), array('wind_chill')),
+                array(array('temperature', 'humidity', 'windstrength'), array('steadman')),
+                array(array('pressure_sl', 'pressure_trend', 'winddirection'), array('zcast_live', 'zcast_best'))
+            );
+            foreach ($timestamp_sources as $group) {
+                $timestamps = array_intersect_key($data['timestamps'], array_flip($group[0]));
+                if (count($timestamps) > 0) {
+                    foreach ($group[1] as $type) {
+                        if (array_key_exists($type, $nm['dashboard_data'])) {
+                            $nm['dashboard_data']['TS_'.$type] = min($timestamps);
+                        }
+                    }
+                }
+            }
             if (count($nm['dashboard_data']) > 0) {
                 $result[] = $nm;
             }

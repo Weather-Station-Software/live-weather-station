@@ -468,6 +468,7 @@ trait Query {
         $result = array();
         foreach ($return as $device_id => $device) {
             $result[$device_id]['name'] = $device['device_name'];
+            $result[$device_id]['timestamps'] = array();
             foreach ($device as $measure_type => $measure) {
                 if (is_array($measure)) {
                     $value = -9999;
@@ -476,30 +477,36 @@ trait Query {
                         if ($measure_type == 'temperature' || $measure_type == 'humidity') {
                             if ($module_type == 'NAModule1') {
                                 $result[$device_id][$measure_type] = $value;
+                                $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                             }
                             if ($module_type == 'NACurrent') {
                                 if (!array_key_exists($measure_type, $result[$device_id])) {
                                     $result[$device_id][$measure_type] = $value;
+                                    $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                                 }
                             }
                         }
                         if ($measure_type == 'windstrength' || $measure_type == 'winddirection') {
                             if ($module_type == 'NAModule2') {
                                 $result[$device_id][$measure_type] = $value;
+                                $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                             }
                             if ($module_type == 'NACurrent') {
                                 if (!array_key_exists($measure_type, $result[$device_id])) {
                                     $result[$device_id][$measure_type] = $value;
+                                    $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                                 }
                             }
                         }
                         if ($measure_type == 'pressure' || $measure_type == 'pressure_trend' || $measure_type == 'pressure_sl') {
                             if ($module_type == 'NAMain') {
                                 $result[$device_id][$measure_type] = $value;
+                                $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                             }
                             if ($module_type == 'NACurrent') {
                                 if (!array_key_exists($measure_type, $result[$device_id])) {
                                     $result[$device_id][$measure_type] = $value;
+                                    $result[$device_id]['timestamps'][$measure_type] = max(0, (int)strtotime($module['timestamp'] . ' UTC'));
                                 }
                             }
                         }
