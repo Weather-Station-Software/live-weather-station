@@ -1,0 +1,15 @@
+{
+  "name": "live-weather-station-vendor-current",
+  "private": true,
+  "description": "Front-end libraries bundled in public/js and public/css, declared so that Dependabot reports their updates and advisories. Nothing is installed from here: see VENDOR.md.",
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "5.7.0",
+    "cal-heatmap": "3.6.2",
+    "d3": "4.13.0",
+    "font-awesome": "4.7.0",
+    "leaflet": "1.9.4",
+    "raphael": "2.1.4",
+    "spin.js": "2.3.2"
+  }
+}

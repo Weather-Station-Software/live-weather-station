@@ -18,3 +18,5 @@ vendor
 tests
 phpunit.xml.dist
 .phpunit.cache
+tools
+VENDOR.md

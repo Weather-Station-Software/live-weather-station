@@ -35,3 +35,26 @@ updates:
         update-types:
           - "minor"
           - "patch"
+  - package-ecosystem: "npm"
+    directory: "/tools/libraries/current"
+    schedule:
+      interval: "monthly"
+      time: "08:00"
+      timezone: "Europe/Paris"
+    open-pull-requests-limit: 5
+    assignees:
+      - "jaz-on"
+    commit-message:
+      prefix: "chore(vendor)"
+  - package-ecosystem: "npm"
+    directory: "/tools/libraries/pinned"
+    schedule:
+      interval: "monthly"
+      time: "08:00"
+      timezone: "Europe/Paris"
+    # Held at these versions on purpose (VENDOR.md): only the security updates are proposed.
+    open-pull-requests-limit: 0
+    assignees:
+      - "jaz-on"
+    commit-message:
+      prefix: "chore(vendor)"
