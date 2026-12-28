@@ -133,7 +133,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <?php } ?>
     </select>
 </p>
-<script>
+<?php ob_start(); ?>
     ( function( $ ){
         function initColorPicker( widget ) {
             widget.find( '.wp-color-picker' ).wpColorPicker( {
@@ -160,5 +160,5 @@ if ( ! defined( 'ABSPATH' ) ) {
             }
         } );
     }( jQuery ) );
-</script>
+<?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 <hr>

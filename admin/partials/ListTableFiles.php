@@ -38,7 +38,7 @@ $file_list_table->prepare_items();
         <?php $file_list_table->display(); ?>
     </form>
 
-    <script type="text/javascript">
+    <?php ob_start(); ?>
         jQuery(document).ready(function($) {
             $(".add-trigger").on("click", function(e) {
                 e.preventDefault();
@@ -47,5 +47,5 @@ $file_list_table->prepare_items();
                 $(".add-text").slideToggle(400);
             });
         });
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 </div>

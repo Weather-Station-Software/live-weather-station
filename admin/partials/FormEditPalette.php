@@ -46,7 +46,7 @@ wp_enqueue_style( 'wp-color-picker' );
         </table>
         <p class="submit"><input type="submit" name="edit-palette" id="edit-palette" class="button button-primary" value="<?php esc_html_e('Save Changes', 'live-weather-station' );?>"  /> &nbsp;&nbsp;&nbsp; <input type="submit" name="donot-edit-palette" id="donot-edit-palette" class="button" value="<?php esc_html_e('Cancel', 'live-weather-station' );?>"  />
     </form>
-    <script>
+    <?php ob_start(); ?>
         ( function( $ ){
             function initColorPicker( widget ) {
                 widget.find( '.wp-color-picker' ).wpColorPicker( {
@@ -73,5 +73,5 @@ wp_enqueue_style( 'wp-color-picker' );
                 }
             } );
         }( jQuery ) );
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 </div>

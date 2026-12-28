@@ -15,13 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
                 wp_nonce_field( 'closedpostboxes', 'closedpostboxesnonce', true );
                 wp_nonce_field( 'meta-box-order', 'meta-box-order-nonce', true );
             ?>
-            <script type="text/javascript">
+            <?php ob_start(); ?>
                 jQuery(document).ready( function($) {
                     jQuery('.if-js-closed').removeClass('if-js-closed').addClass('closed');
                     if(typeof postboxes !== 'undefined')
                         postboxes.add_postbox_toggles( 'lws-requirements' );
                 });
-            </script>
+            <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
             <div class="postbox-container" style="width: 100%;margin-right: 10px;">
                 <?php include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DetailedRequirements.php'); ?>
             </div>

@@ -102,7 +102,7 @@ else {
             <div class="clear"></div>
         </div>
     </div>
-    <script language="javascript" type="text/javascript">
+    <?php ob_start(); ?>
         jQuery(document).ready(function($) {
             $(".actionable").mouseout(function() {
                 $("#tip-text").html("&nbsp;");
@@ -162,5 +162,5 @@ else {
                 window.open(<?php echo Guard::js($owm_l); ?>, <?php echo Guard::js($owm_t); ?>);
             });
         });
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 </div>

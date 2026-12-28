@@ -63,7 +63,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
                 </td>
             </tr>
 
-            <script language="javascript" type="text/javascript">
+            <?php ob_start(); ?>
                 jQuery(document).ready(function($) {
 
                     var js_array_tz_all = <?php echo Guard::js($timezones); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
@@ -86,7 +86,7 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 
                     $("#loc_country_code").change();
                 });
-            </script>
+            <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 
 
 

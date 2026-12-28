@@ -91,7 +91,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <?php } ?>
 <?php } ?>
 
-<script language="javascript" type="text/javascript">
+<?php ob_start(); ?>
     jQuery(document).ready(function($) {
 
         $("#lws-format").change(function() {
@@ -122,4 +122,4 @@ if ( ! defined( 'ABSPATH' ) ) {
         $("#lws-ndjson").change();
 
     });
-</script>
+<?php wp_print_inline_script_tag((string)ob_get_clean()); ?>

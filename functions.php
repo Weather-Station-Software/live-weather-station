@@ -219,10 +219,16 @@ function live_weather_station_lcd_font_face() {
 /**
  * Registers (but don't enqueues) a script asset of the plugin, always served from the plugin directory.
  *
+ * @param boolean $defer Optional. Load the script without blocking the page.
  * @since 3.5.0
  */
-function live_weather_station_register_script($handle, $source, $file, $deps = array()) {
-    wp_register_script($handle, $source . $file, $deps, LIVE_WEATHER_STATION_VERSION, (bool)get_option('live_weather_station_footer_scripts', false));
+function live_weather_station_register_script($handle, $source, $file, $deps = array(), $defer = false) {
+    $args = (bool)get_option('live_weather_station_footer_scripts', false);
+    if ($defer) {
+        // Before WordPress 6.3 this argument is a boolean: an array counts as true and the script goes to the footer.
+        $args = array('strategy' => 'defer', 'in_footer' => $args);
+    }
+    wp_register_script($handle, $source . $file, $deps, LIVE_WEATHER_STATION_VERSION, $args);
 }
 
 
@@ -443,6 +449,39 @@ function live_weather_station_inline_style($css) {
 }
 
 /**
+ * Get what WordPress prints before and after an inline script, for the scripts which are built in several steps.
+ *
+ * The attributes added to the tag by a security plugin (the nonce of a content security policy) are kept.
+ *
+ * @return array The beginning and the end of the script tag.
+ * @since 4.0.0
+ */
+function live_weather_station_inline_script_parts() {
+    $marker = '/*lws*/';
+    $parts = explode($marker, wp_get_inline_script_tag($marker), 2);
+    return (count($parts) === 2 ? $parts : array('<script>', '</script>'));
+}
+
+/**
+ * Give the script tags of a cached HTML the attributes of the current request.
+ *
+ * @param mixed $html The value read in the cache.
+ * @return mixed The value, ready to print.
+ * @since 4.0.0
+ */
+function live_weather_station_refresh_script_tags($html) {
+    // Without a filter the attributes are always the same: nothing to refresh.
+    if (!is_string($html) || !has_filter('wp_inline_script_attributes')) {
+        return $html;
+    }
+    $parts = live_weather_station_inline_script_parts();
+    $tag = substr($parts[0], 0, strpos($parts[0], '>') + 1);
+    return preg_replace_callback('/<script\b(?![^>]*\ssrc=)[^>]*>/i', static function () use ($tag) {
+        return $tag;
+    }, $html);
+}
+
+/**
  * Print the beginning of the script tag.
  *
  * @param string $jsInitId Optional. The uid of the init function.
@@ -451,7 +490,7 @@ function live_weather_station_inline_style($css) {
  */
 function live_weather_station_print_begin_script($jsInitId='') {
     $jsInitId = preg_replace('/[^A-Za-z0-9_]/', '', (string)$jsInitId);
-    $result = '<script language="javascript" type="text/javascript">';
+    $result = live_weather_station_inline_script_parts()[0];
     $result .= live_weather_station_ready_helper();
     if ((bool)get_option('live_weather_station_wait_for_dom', 1) && !is_admin()) {
         if ($jsInitId == '') {
@@ -483,7 +522,7 @@ function live_weather_station_print_end_script($jsInitId='') {
             $result .= '}';
         }
     }
-    $result .= '</script>';
+    $result .= live_weather_station_inline_script_parts()[1];
     return $result;
 }
 

@@ -122,7 +122,7 @@ $thsp_t = '_self';
             <div class="clear"></div>
         </div>
     </div>
-    <script language="javascript" type="text/javascript">
+    <?php ob_start(); ?>
         jQuery(document).ready(function($) {
             $(".actionable").mouseout(function() {
                 $("#tip-text").html("&nbsp;");
@@ -200,5 +200,5 @@ $thsp_t = '_self';
                 window.open(<?php echo Guard::js($thsp_l); ?>, <?php echo Guard::js($thsp_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>);
             });
         });
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 </div>

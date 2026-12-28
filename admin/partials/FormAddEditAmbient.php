@@ -106,7 +106,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
                     </td>
                 </tr>
 
-                <script language="javascript" type="text/javascript">
+                <?php ob_start(); ?>
                     jQuery(document).ready(function($) {
 
                         var js_array_tz_all = <?php echo Guard::js($timezones); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>;
@@ -129,7 +129,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
 
                         $("#loc_country_code").change();
                     });
-                </script>
+                <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
                 <tr class="form-field form-required">
                     <th scope="row"><label for="loc_altitude"><?php esc_html_e('Altitude (in meters)', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(required)', 'live-weather-station' );?></span></label></th>
                     <td><input required name="loc_altitude" type="text" id="loc_altitude" value="<?php echo esc_attr($station['loc_altitude']) ?>" maxlength="20" style="width:25em;" /></td>

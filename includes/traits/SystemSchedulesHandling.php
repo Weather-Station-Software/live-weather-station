@@ -3,7 +3,6 @@
 namespace WeatherStation\System\Schedules;
 
 use WeatherStation\System\Background\ProcessManager;
-use WeatherStation\System\Cache\Cache;
 use WeatherStation\System\Data\Data;
 use WeatherStation\System\Analytics\Performance;
 use WeatherStation\System\Logs\Logger;
@@ -48,12 +47,11 @@ trait Handling {
     public static $log_rotate_name = 'lws_log_rotate';
     public static $notif_rotate_name = 'lws_notif_rotate';
     public static $file_rotate_name = 'lws_file_rotate';
-    public static $cache_flush_name = 'lws_cache_flush';
     public static $stats_clean_name = 'lws_stats_clean';
     public static $integrity_check_name = 'lws_integrity_check';
     public static $device_management_name = 'lws_device_management';
     public static $background_process_name = 'lws_background_process';
-    public static $cron_system = array('lws_watchdog', 'lws_log_rotate', 'lws_cache_flush',
+    public static $cron_system = array('lws_watchdog', 'lws_log_rotate',
                                         'lws_stats_clean', 'lws_integrity_check', 'lws_device_management',
                                         'lws_background_process', 'lws_notif_rotate', 'lws_file_rotate');
 
@@ -92,11 +90,11 @@ trait Handling {
         ? array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push', 'lws_wug_current_push')
         : array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push');
 
-    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics, partial translations).
+    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics, partial translations), and flush of the expired transients, which WordPress does every day.
     // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
     public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
                                     'lws_owm_station_update', 'lws_wug_station_update',
-                                    'lws_plugin_stat', 'lws_translation_update', 'lws_wug_current_push');
+                                    'lws_plugin_stat', 'lws_translation_update', 'lws_cache_flush', 'lws_wug_current_push');
 
 
     /**
@@ -263,7 +261,6 @@ trait Handling {
             'lws_history_build'        => array(HistoryBuilder::class, 'cron'),
             'lws_device_management'    => array(DeviceManager::class, 'cron'),
             'lws_history_clean'        => array(HistoryCleaner::class, 'cron'),
-            'lws_cache_flush'          => array(Cache::class, 'flush'),
             'lws_stats_clean'          => array(Performance::class, 'rotate'),
             'lws_integrity_check'      => array(Data::class, 'full_check'),
             'lws_wow_current_push'     => array(Wow_Pusher::class, 'cron_run'),
@@ -477,9 +474,6 @@ trait Handling {
                 break;
             case 'lws_file_rotate':
                 return __('Obsolete files deletion', 'live-weather-station');
-                break;
-            case 'lws_cache_flush':
-                return __('Cache flushing', 'live-weather-station');
                 break;
             case 'lws_background_process':
                 return __('Background processing', 'live-weather-station');
@@ -897,21 +891,6 @@ trait Handling {
         if (!wp_next_scheduled(self::$history_clean_name)) {
             wp_schedule_event(time() + $timeshift, 'daily', self::$history_clean_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$history_clean_name).'" (re)scheduled.');
-        }
-    }
-
-    /**
-     * Launch the cache flushing cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.1.0
-     */
-    protected static function launch_cache_flush_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$cache_flush_name)) {
-            wp_schedule_event(time() + $timeshift, 'twicedaily', self::$cache_flush_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$cache_flush_name).'" (re)scheduled.');
         }
     }
 

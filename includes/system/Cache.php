@@ -4,7 +4,6 @@ namespace WeatherStation\System\Cache;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\System\SQL\Guard;
 use WeatherStation\DB\Storage;
-use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\Environment\Manager as Env;
 
 /**
@@ -71,7 +70,6 @@ class Cache {
      *
      */
     private static function _flush($pref='lws_', $expired=true) {
-    	$cron_id = Watchdog::init_chrono(Watchdog::$cache_flush_name);
         global $wpdb;
         $result = 0;
         if (wp_using_ext_object_cache()) {
@@ -81,7 +79,6 @@ class Cache {
             if (!$expired && function_exists('wp_cache_supports') && wp_cache_supports('flush_group') && function_exists('wp_cache_flush_group')) {
                 wp_cache_flush_group('transient');
             }
-            Watchdog::stop_chrono($cron_id);
             return 0;
         }
         if ($expired) {
@@ -102,7 +99,6 @@ class Cache {
                 delete_option($transient);
             }
         }
-        Watchdog::stop_chrono($cron_id);
         return $result;
     }
 
@@ -275,7 +271,7 @@ class Cache {
             if ($r = live_weather_station_meta_uncache(self::$frontend.'_'.$cache_id, self::$frontend_expiry)) {
                 self::_stop_chrono(self::$frontend.'_'.$cache_id);
             }
-            return $r;
+            return live_weather_station_refresh_script_tags($r);
         }
     }
 
@@ -606,7 +602,7 @@ class Cache {
             if ($r = live_weather_station_meta_uncache(self::$widget.'_'.$cache_id, self::$widget_expiry)) {
                 self::_stop_chrono(self::$widget.'_'.$cache_id);
             }
-            return $r;
+            return live_weather_station_refresh_script_tags($r);
         }
     }
 
