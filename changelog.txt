@@ -1,4 +1,7 @@
 #4.0.0 / not released yet
+* Bug fix: the new Netatmo and Healthy Home Coach tokens are kept when the call made after their renewal fails, so the site is no longer disconnected.
+* Bug fix: every field of the connection forms, the links of a station, the names of the modules and the file upload have a label for screen readers.
+* Improvement: with no file to import, the import form links to the Files screen, or to the settings that show it.
 * Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
 * Improvement: Site Health warns when a connection still uses the keys shared by every site.
 * Bug fix: the hidden modules of a public station stay hidden in every control, and hiding a module empties the caches.
