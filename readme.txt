@@ -34,12 +34,14 @@ Weather Station supports:
 * the Netatmo station (all modules)
 * the Netatmo *Healthy Home Coach*
 * the Pioupiou wind stations (V1 & V2)
-* the WeatherFlow station (Sky & Air modules)
+* the WeatherFlow stations (Tempest, Sky & Air)
 * all stations published on Ambient Weather Network
 * all stations published on WeatherLink Network
+* ThingSpeak channels, public or private (you choose the measurement carried by each field)
 * all stations supported by software like Cumulus, Weather Display, WeeWX, etc. (so, yes, stations from Davis, La Crosse, Oregon Scientific, RainWise, etc. are supported)
 * all stations supported by software like WeatherLink, WsWin32, MeteoBridge (with stickertags export)
 * all geolocation from OpenWeatherMap
+* air quality (index, fine particles and gases) from OpenWeatherMap, for the stations which have coordinates
 
 If you want, Weather Station can send outdoor data to the following services:
 
@@ -66,7 +68,7 @@ This plugin is free and provided without warranty of any kind. Use it at your ow
 = Bundled libraries =
 Weather Station ships these front-end libraries, all free software, loaded only on the pages that need them:
 - Leaflet 1.9.4 (maps), and Leaflet 1.4.0 only on the pages which show a Windy map, because the Windy API requires this version (on such a page, the other maps use Leaflet 1.4.0 too). Map popups only show text escaped by Weather Station.
-- d3 3.5.17 and d3 4.13.0, NVD3 1.8.5, Cal-Heatmap 3.6.2, colorbrewer (charts)
+- d3 3.5.17 and d3 4.13.0, NVD3 1.8.5, Cal-Heatmap 3.6.2, colorbrewer, d3-scale-radial (charts)
 - SteelSeries 0.14.16, Tween.js, Raphaël 2.1.4 and JustGage (gauges)
 - spin.js 2.3.2 (loading indicator)
 - Font Awesome 4.7.0 and Font Awesome Free 5.7.0 (icons, fonts in woff2 and woff formats), Weather Icons 2.99
@@ -130,11 +132,13 @@ WeatherFlow Tempest (swd.weatherflow.com): reads your station. Your server sends
 
 WeatherLink by Davis Instruments (api.weatherlink.com): reads your station. Your server sends the identifier of the device, the owner password and the API token (version 1 of the API only accepts them in the address) at each collection. [Service agreement](https://www.davisinstruments.com/pages/service-agreement), [privacy policy](https://www.davisinstruments.com/policies/privacy-policy).
 
+ThingSpeak by MathWorks (api.thingspeak.com): reads the last entry of the channel you add as a station. Your server sends the channel id, with its read API key when the channel is private, at each collection, and when you add or edit the station. [Terms](https://www.mathworks.com/company/aboutus/policies_statements/online-services-agreement.html), [privacy policy](https://thingspeak.mathworks.com/pages/privacy).
+
 Ambient Weather (api.ambientweather.net): reads your station. Your server sends your application key and your API key at each collection (sites connected before 4.0.0 keep the shared key of the plugin until 4.1.0). [Terms](https://ambientweather.com/terms), [privacy policy](https://privacy.nkhome.com/privacy-policy).
 
 Pioupiou / OpenWindMap (api.pioupiou.fr): reads the public data of a station. Your server sends the id of the station at each collection (no account, no key). The service publishes no terms or privacy page.
 
-OpenWeatherMap (api.openweathermap.org): reads the current weather of a place. Your server sends your API key and the place (identifier or coordinates) at each collection. The data of the maps layers is requested by the browser of your visitors (see below). [Terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
+OpenWeatherMap (api.openweathermap.org): reads the current weather of a place, and the air quality at each of your stations which has coordinates. Your server sends your API key and the place (identifier or coordinates) at each collection, and your API key and the coordinates of these stations once an hour for the air quality. The data of the maps layers is requested by the browser of your visitors (see below). [Terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
 
 BloomSky stopped its service in 2022: the plugin does not contact it anymore.
 
@@ -160,7 +164,7 @@ A map loads its tiles or its script from the provider you choose. It is the brow
 * Mapbox: [terms](https://www.mapbox.com/legal/tos), [privacy policy](https://www.mapbox.com/legal/privacy).
 * MapTiler: [terms](https://www.maptiler.com/terms/), [privacy policy](https://www.maptiler.com/privacy-policy/).
 * Thunderforest: [terms](https://www.thunderforest.com/terms/), [privacy policy](https://www.thunderforest.com/privacy/).
-* OpenWeatherMap weather layers (tile.openweathermap.org, with your OpenWeatherMap key): [terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
+* OpenWeatherMap weather layers (tile.openweathermap.org, with your key for the maps, or your OpenWeatherMap API key if you did not set one): [terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
 * Stadia Maps (Stamen maps): [terms](https://stadiamaps.com/terms-of-service/), [privacy policy](https://stadiamaps.com/privacy/privacy-policy/).
 * Windy (script api.windy.com, only on a page with a Windy map, with your Windy key): [terms](https://account.windy.com/agreements/windy-terms-of-use), [privacy policy](https://account.windy.com/agreements/windy-privacy-policy).
 
@@ -209,10 +213,10 @@ To keep the keys of the services out of the database, define them in `wp-config.
 
 `define( 'LIVE_WEATHER_STATION_OWM_APIKEY', 'your-key' );`
 
-Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMO_CLIENT_SECRET`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET`, `LIVE_WEATHER_STATION_AMBIENT_KEY`, `LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY`, `LIVE_WEATHER_STATION_OWM_APIKEY`, `LIVE_WEATHER_STATION_WINDY_APIKEY`, `LIVE_WEATHER_STATION_THUNDERFOREST_APIKEY`, `LIVE_WEATHER_STATION_MAPBOX_APIKEY`, `LIVE_WEATHER_STATION_MAPTILER_APIKEY`, `LIVE_WEATHER_STATION_STADIA_APIKEY`. A value defined there always wins: the settings show it as defined in `wp-config.php`, the copy stored in the database is deleted, and it is never exported. If you remove the constant later, enter the key again in the settings. The Netatmo tokens and the credentials of each station (sharing with Weather Underground, PWS Weather or WOW, WeatherFlow token) stay in the database.
+Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMO_CLIENT_SECRET`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET`, `LIVE_WEATHER_STATION_AMBIENT_KEY`, `LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY`, `LIVE_WEATHER_STATION_OWM_APIKEY`, `LIVE_WEATHER_STATION_OWM_TILES_APIKEY` (OpenWeatherMap key for the maps), `LIVE_WEATHER_STATION_WINDY_APIKEY`, `LIVE_WEATHER_STATION_THUNDERFOREST_APIKEY`, `LIVE_WEATHER_STATION_MAPBOX_APIKEY`, `LIVE_WEATHER_STATION_MAPTILER_APIKEY`, `LIVE_WEATHER_STATION_STADIA_APIKEY`. A value defined there always wins: the settings show it as defined in `wp-config.php`, the copy stored in the database is deleted, and it is never exported. If you remove the constant later, enter the key again in the settings. The Netatmo tokens and the credentials of each station (sharing with Weather Underground, PWS Weather or WOW, WeatherFlow token) stay in the database.
 
 = Is the API key of my maps visible on my site? =
-Yes. The maps are drawn by the browser of your visitors, which downloads the tiles directly from the map service (Mapbox, Maptiler, Thunderforest, OpenWeatherMap, Windy, Stadia) with your key in the address, so anyone can read it in the code of the page. It is the same for every map plugin. Use a key restricted to your domain name, as these services let you do in their dashboard: the key then only works on your site.
+Yes. The maps are drawn by the browser of your visitors, which downloads the tiles directly from the map service (Mapbox, Maptiler, Thunderforest, OpenWeatherMap, Windy, Stadia) with your key in the address, so anyone can read it in the code of the page. It is the same for every map plugin. Use a key restricted to your domain name, as these services let you do in their dashboard: the key then only works on your site. For OpenWeatherMap, you can also set a second key for the maps only (Settings, Services), so that the key used to collect your data is not sent to your visitors.
 
 = How do I connect Netatmo to my site? =
 Netatmo no longer accepts a login with a password from a plugin, so each site uses its own Netatmo application. Create one on [dev.netatmo.com/apps](https://dev.netatmo.com/apps) (free, with your Netatmo account), then in Weather Station, Settings, Services, Netatmo:
