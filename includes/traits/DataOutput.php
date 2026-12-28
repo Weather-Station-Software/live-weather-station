@@ -9312,10 +9312,13 @@ trait Output {
         if (!live_weather_station_visitor_may_see($attributes)) {
             return '';
         }
-        $_attributes = shortcode_atts( array('device_id' => '','module_id' => '','measure_type' => '','element' => '','format' => ''), $attributes );
+        $_attributes = shortcode_atts( array('device_id' => '','module_id' => '','measure_type' => '','element' => '','format' => '','decimals' => ''), $attributes );
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
+        // Number of decimals of a computed value (#7): from 0 to 3, empty for the default of the measurement.
+        $_decimals = trim((string)$_attributes['decimals']);
+        $_attributes['decimals'] = (ctype_digit($_decimals) && (int)$_decimals <= 3) ? (int)$_decimals : '';
         if ($_attributes['device_id'] === '') {
             return '';
         }
@@ -9644,6 +9647,9 @@ trait Output {
                 if ($test == '') {
                     $unit = ($_attributes['format']=='computed-unit');
                     $result = $this->output_value( $result, $_attributes['measure_type'], $unit, false, $module_type);
+                    if ($_attributes['decimals'] !== '') {
+                        $result = $this->with_decimals($result, $_attributes['decimals']);
+                    }
                 }
                 else {
                     $result = $test;
@@ -9855,6 +9861,22 @@ trait Output {
                 $result = true;
         }
         return $result;
+    }
+
+    /**
+     * Round the number that starts a computed value (the value converted in the unit of the site, followed or not by
+     * its unit) to a number of decimals.
+     *
+     * @param string $value The computed value, like "8.4" or "8.4&nbsp;°C".
+     * @param integer $decimals The number of decimals, from 0 to 3.
+     * @return string The value with this number of decimals, unchanged when it does not start with a number.
+     * @since 4.0.0
+     */
+    protected function with_decimals($value, $decimals) {
+        return preg_replace_callback('/^-?\d+(?:\.\d+)?/', function ($number) use ($decimals) {
+            $rounded = sprintf('%.' . (int)$decimals . 'F', round((float)$number[0], (int)$decimals));
+            return ($rounded === '-0' || preg_match('/^-0\.0+$/', $rounded)) ? substr($rounded, 1) : $rounded;
+        }, (string)$value, 1);
     }
 
     /**

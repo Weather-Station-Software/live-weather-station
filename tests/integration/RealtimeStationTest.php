@@ -63,6 +63,33 @@ class RealtimeStationTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( 11.6, (float) $rain, 0.01 );
 	}
 
+	private function textual_temperature_with( $decimals ) {
+		global $wpdb;
+		$module_id = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT module_id FROM ' . $wpdb->prefix . "live_weather_station_measurements WHERE device_id = %s AND module_type = 'NAModule1' LIMIT 1",
+				$this->station_id
+			)
+		);
+		do_action( 'init' );
+		return do_shortcode( '[live-weather-station-textual device_id="' . $this->station_id . '" module_id="' . $module_id . '" measure_type="temperature" element="measure_value" format="computed-unit" decimals="' . $decimals . '"]' );
+	}
+
+	public static function decimals() {
+		return array(
+			'none'    => array( '0', '8&nbsp;' ),
+			'two'     => array( '2', '8.40&nbsp;' ),
+			'invalid' => array( 'abc', '8.4&nbsp;' ),
+			'too big' => array( '9', '8.4&nbsp;' ),
+		);
+	}
+
+	#[PHPUnit\Framework\Attributes\DataProvider( 'decimals' )]
+	public function test_the_number_of_decimals_can_be_chosen( $decimals, $expected ) {
+		// #7: decimals="0" shows 8 instead of 8.4.
+		$this->assertStringStartsWith( $expected, $this->textual_temperature_with( $decimals ) );
+	}
+
 	private function textual_temperature() {
 		global $wpdb;
 		$module_id = $wpdb->get_var(
