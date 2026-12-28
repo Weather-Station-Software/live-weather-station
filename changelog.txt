@@ -86,6 +86,7 @@
 * Bug fix: long-term line charts of durations (like the day length) show hours and minutes on their axis instead of seconds.
 * Bug fix: charts with two series compute the range of their axes correctly for the middle of the day.
 * Bug fix: the long-term textual shortcode gives the date of the lowest and highest Finnish cooling degree-days.
+* Bug fix: the outdoor and thunderstorm widgets give the time of the last strike in the time zone of the station (it was in UTC on some stations).
 
 #### Maps
 * Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
@@ -102,6 +103,7 @@
 * Bug fix: the list limits of the admin tables are bounded, a rain value is no longer carried over from one station to the next on the maps, and saving a map checks that its type matches the screen.
 * Bug fix: an OpenWeatherMap map saved with an unknown background (from an older version) is displayed without background instead of not being displayed at all.
 * Bug fix: a Mapbox, MapTiler or Thunderforest map without API key now uses OpenStreetMap tiles instead of failing, and tells the administrator why.
+* Bug fix: Windy maps are displayed when a cache extension puts the scripts of the page on one line.
 
 #### Stations, services and feeds
 * Improvement: when Netatmo answers that the rate limit is reached (error 26 or HTTP 429), collection pauses for the delay Netatmo gives (one hour by default) instead of calling again at every run, and a single warning is logged.
@@ -173,6 +175,7 @@
 * Bug fix: an empty list no longer links to a next or last page.
 * Bug fix: the "see details" link of a notification is always shown (it depended on the setting of the external links).
 * Bug fix: the "View" link of a station, in the stations list, opens its details with the "Sharing data" help tab, like its name does.
+* Bug fix: on the shortcode screens, the preview of a battery or signal icon is the one of the module.
 
 #### Updates, multisite, import and export
 * Improvement: updates from 3.0.0 and later are safer: each upgrade step runs only when the site comes from an older version, the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success. A site older than 3.0.0 has to be updated to a 3.x version first.

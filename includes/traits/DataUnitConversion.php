@@ -1243,7 +1243,7 @@ trait Conversion {
      * @access   protected
      */
     protected function get_battery_level($value, $type) {
-        switch (strtolower($type)) {
+        switch (strtolower((string)$type)) {
             case 'namain':
                 $result = -1;
                 break;

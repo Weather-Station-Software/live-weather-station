@@ -411,6 +411,7 @@ class Outdoor extends Base {
         $measurements = array();
         $current = array();
         if (array_key_exists('modules', $modules)) {
+            $tz = $this->get_station_timezone($modules);
             foreach ($modules['modules'] as $module) {
                 switch ($module['type']) {
                     case 'NAMain':

@@ -293,4 +293,20 @@ abstract class Base extends \WP_Widget {
         }
         return (string)$widget->widget_content($args, $instance);
     }
+
+    /**
+     * Get the time zone of the station, before its modules are read: they come in no fixed order.
+     *
+     * @param array $modules The widget data.
+     * @return string The time zone, empty if it is unknown.
+     * @since 4.0.0
+     */
+    protected function get_station_timezone($modules) {
+        foreach ($modules['modules'] as $module) {
+            if ($module['type'] == 'NAMain' && isset($module['measurements']['loc_timezone']['value'])) {
+                return $module['measurements']['loc_timezone']['value'];
+            }
+        }
+        return '';
+    }
 }

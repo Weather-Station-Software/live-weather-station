@@ -109,6 +109,32 @@ class WeatherFlowTempestTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( 63, (float) $this->measure( 'NAModule7', 'strike_count' ), 0.01 );
 	}
 
+	public function test_the_thunderstorm_widget_shows_the_strikes() {
+		global $wpdb;
+		$this->collect();
+		$stations = $wpdb->prefix . 'live_weather_station_stations';
+		$wpdb->query( "UPDATE $stations SET public_access = 1" );
+		$id     = $wpdb->get_var( "SELECT station_id FROM $stations" );
+		$widget = new WeatherStation\UI\Widget\Thunderstorm();
+		$html   = $widget->widget_content(
+			array( 'before_widget' => '', 'after_widget' => '' ),
+			array( 'station' => $id, 'title' => 'Storm', 'show_strikecount' => 1, 'show_strikedistance' => 1, 'show_current' => 1 )
+		);
+		$text   = preg_replace( '/\s+/', ' ', wp_strip_all_tags( $html ) );
+		$this->assertStringContainsString( '63', $text );
+		$this->assertStringContainsString( '/ 3 hr', $text );
+		$this->assertMatchesRegularExpression( '/12 ?km/', $text );
+		// The time of the last strike is in the time zone of the station, not in UTC.
+		$last = new DateTime( '@' . strtotime( $this->strike_time() . ' UTC' ) );
+		$last->setTimezone( new DateTimeZone( 'Europe/Paris' ) );
+		$this->assertStringContainsString( $last->format( get_option( 'time_format' ) ), $text );
+	}
+
+	private function strike_time() {
+		global $wpdb;
+		return $wpdb->get_var( 'SELECT measure_timestamp FROM ' . $wpdb->prefix . "live_weather_station_measurements WHERE module_type = 'NAModule7' AND measure_type = 'strike_distance'" );
+	}
+
 	public static function trends() {
 		return array(
 			'falling' => array( 'falling', 'down' ),

@@ -23,6 +23,14 @@ class BatteryIconTest extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '/\.' . $icon[0] . '[,{]/', $css );
 	}
 
+	public function test_the_shortcode_screen_previews_the_battery_of_the_module() {
+		$icons  = ( new ReflectionClass( WeatherStation\Engine\Module\Current\Icon::class ) )->newInstanceWithoutConstructor();
+		$method = new ReflectionMethod( $icons, 'subiconize_measure_array' );
+		$line   = array( '', '', array( array( '', '', 6000 ) ) );
+		$this->assertStringContainsString( 'fa-battery-full', $method->invoke( $icons, $line, 'battery', true, false, 'NAModule1' )[2][0][2] );
+		$this->assertStringContainsString( 'fa-plug', $method->invoke( $icons, $line, 'battery', true, false )[2][0][2] );
+	}
+
 	public static function levels() {
 		return array( array( 0 ), array( 1 ), array( 2 ), array( 3 ), array( 4 ) );
 	}
