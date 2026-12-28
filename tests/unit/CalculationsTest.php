@@ -36,6 +36,8 @@ class CalculationsTest extends WP_UnitTestCase {
 			}
 		};
 		$now = lws_calculations_run( $calc );
-		$this->assertEqualsWithDelta( $golden[ $fn ], $now[ $fn ], 1e-6, "$fn differs from 3.8.13" );
+		// Before PHP 8.4, round() takes 15.149999999999999 for 15.15 and gives 15.2 instead of 15.1: the reference values come from a later PHP.
+		$delta = ( PHP_VERSION_ID < 80400 && 'compute_steadman' === $fn ) ? 0.1 + 1e-6 : 1e-6;
+		$this->assertEqualsWithDelta( $golden[ $fn ], $now[ $fn ], $delta, "$fn differs from 3.8.13" );
 	}
 }
