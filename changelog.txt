@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: the help for sharing a station with Weather Underground asks for the Station Key shown in My Devices, and the help links to closed pages and to stations that no longer report are removed.
 * New: a ThingSpeak channel can be added as a station, its fields mapped to the measurements of the plugin.
 * New: air quality (index, particles and gases) is collected again for the located stations with the OpenWeather Air Pollution API.
 * New: an Analytics tab shows, for each remote service, the calls, failures and last error of the last 24 hours and 7 days.

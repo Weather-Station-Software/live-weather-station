@@ -172,9 +172,6 @@ class InlineHelp {
         if ($number == -1) {
             $result = sprintf($message, '<a href="https://weather.station.software/' . '"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
-        if ($number == -2) {
-            $result = sprintf($message, '<a href="https://wordpress.org/support/plugin/live-weather-station"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
         if ($number == -3) {
             $result = sprintf($message, '<a href="https://openweathermap.org/price"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
@@ -199,17 +196,11 @@ class InlineHelp {
         if ($number == -10) {
             $result = sprintf($message, '<a href="https://weather.station.software/languages-translation/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
-        if ($number == -11) {
-            $result = sprintf($message, '<a href="https://www.wunderground.com/login?action=member-apikeys"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
         if ($number == -12) {
             $result = sprintf($message, '<a href="https://wow.meteo.be/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -13) {
             $result = sprintf($message, '<a href="https://wow.meteo.be/en/join/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -14) {
-            $result = sprintf($message, '<a href="https://wow.meteo.be/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -15) {
             $result = sprintf($message, '<a href="https://www.pwsweather.com/register/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
@@ -217,32 +208,17 @@ class InlineHelp {
         if ($number == -16) {
             $result = sprintf($message, '<a href="https://www.pwsweather.com/station/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
-        if ($number == -17) {
-            $result = sprintf($message, '<a href="https://www.pwsweather.com/station/pws/MOUVAUX"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
         if ($number == -18) {
             $result = sprintf($message, '<a href="https://www.wunderground.com/member/devices/new"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -19) {
             $result = sprintf($message, '<a href="https://www.wunderground.com/member/devices/new"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
-        if ($number == -20) {
-            $result = sprintf($message, '<a href="https://www.wunderground.com/dashboard/pws/INORDPAS92"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -21) {
-            $result = sprintf($message, '<a href="https://www.wunderground.com/signup"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -22) {
-            $result = sprintf($message, '<a href="https://www.wunderground.com/login?action=member-apikeys"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
         if ($number == -23) {
             $result = sprintf($message, '<a href="https://home.openweathermap.org/users/sign_up"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -24) {
             $result = sprintf($message, '<a href="https://home.openweathermap.org/api_keys"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -25) {
-            $result = sprintf($message, '<a href="https://wordpress.org/support/topic/howto-translate-this-plugin-in-your-own-language/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -26) {
             $result = '<a href="https://developers.pioupiou.fr/data-licensing/"' . $target . '>Open Data</a>'. Intl::get_language_markup(array('en'));
@@ -255,9 +231,6 @@ class InlineHelp {
         }
         if ($number == -29) {
             $result = sprintf($message, '<a href="https://dashboard.bloomsky.com/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
-        }
-        if ($number == -30) {
-            $result = sprintf($message, '<a href="https://dashboard.bloomsky.com/user#api"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -31) {
             $result = sprintf($message, '<a href="https://weather.station.software/community/general-questions/weather-underground-free-api-keys/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
@@ -822,32 +795,29 @@ class InlineHelp {
                 $s2 = self::get(-12, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on WOW-BE.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
                 $s3 = self::get(-13, /* translators: %s: Link text, translated separately (join WOW-BE). */ __('Register your station again: %s. You will receive the station ID (short or long) by e-mail and choose an authentication key.', 'live-weather-station'), __('join WOW-BE', 'live-weather-station'));
                 $s4 = __('Then, copy and paste the <em>Station ID</em> and the <em>Authentication key</em> in the corresponding fields of the "WOW-BE" box, and click on the "connect" button.', 'live-weather-station');
-                $s5 = self::get(-14, /* translators: %s: Link text, translated separately (like this!). */ __('After a few hours you\'ll get something %s', 'live-weather-station'), __('like this!', 'live-weather-station'));
                 $tabs[] = array(
                     'title'    => 'WOW-BE',
                     'id'       => 'lws-contextual-station-sharing-wow',
-                    'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
+                    'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
 
                 $s1 = __('To obtain Station ID from PWS please, follow these steps:', 'live-weather-station' );
                 $s2 = self::get(-15, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the PWS website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
                 $s3 = self::get(-16, /* translators: %s: Link text, translated separately (add a new station). */ __('After registration, log in and %s.', 'live-weather-station'), __('add a new station', 'live-weather-station'));
                 $s4 = __('Then, copy and paste <em>Station ID</em> in the corresponding fields of the "PWS Weather" box, set your password and click on the "connect" button.', 'live-weather-station');
-                $s5 = self::get(-17, /* translators: %s: Link text, translated separately (like this!). */ __('After a few hours you\'ll get something %s', 'live-weather-station'), __('like this!', 'live-weather-station'));
                 $tabs[] = array(
                     'title'    => 'PWS Weather',
                     'id'       => 'lws-contextual-station-sharing-pws',
-                    'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
+                    'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
 
                 $s1 = __('To obtain Station ID from Weather Underground please, follow these steps:', 'live-weather-station' );
                 $s2 = self::get(-18, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Weather Underground website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
                 $s3 = self::get(-19, /* translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form). */ __('After registration, log in and %s.', 'live-weather-station'), __('add a new station by following the 4 steps registration form', 'live-weather-station'));
-                $s4 = __('Then, copy and paste <em>Station ID</em> in the corresponding fields of the "Weather Underground" box, set your password and click on the "connect" button.', 'live-weather-station');
-                $s5 = self::get(-20, /* translators: %s: Link text, translated separately (like this!). */ __('After a few hours you\'ll get something %s', 'live-weather-station'), __('like this!', 'live-weather-station'));
+                $s4 = __('Then, copy and paste <em>Station ID</em> in the corresponding fields of the "Weather Underground" box, paste the <em>Station Key</em> shown in My Devices as the password and click on the "connect" button.', 'live-weather-station');
                 if (LIVE_WEATHER_STATION_WU_ACTIVE) {
                     $tabs[] = array(
                         'title' => 'Weather Underground',
                         'id' => 'lws-contextual-station-sharing-wug',
-                        'content' => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 . '</p>');
+                        'content' => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
                 }
 
             }
