@@ -169,6 +169,7 @@ class Core {
         $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Solar', 'widget_registering' );
         $this->loader->add_action('wp_ajax_update_lws_welcome_panel', 'WeatherStation\UI\Dashboard\Handling', 'update_lws_welcome_panel_callback' );
         $this->loader->add_action('wp_ajax_delete_notification', 'WeatherStation\UI\Dashboard\Handling', 'delete_notification_callback' );
+        $this->loader->add_action('wp_ajax_lws_news_feed', 'WeatherStation\UI\Dashboard\Handling', 'news_feed_callback' );
         $this->loader->add_action('shutdown', '\WeatherStation\System\Analytics\Performance', 'store' );
         $this->loader->add_action('http_api_debug', '\WeatherStation\System\Availability\Availability', 'record', 10, 5);
         $this->loader->add_action('admin_notices', $plugin_admin, 'plugin_notices');

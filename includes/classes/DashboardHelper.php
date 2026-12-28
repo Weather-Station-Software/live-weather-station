@@ -395,11 +395,81 @@ class Handling {
             }
             else {
                 delete_option('live_weather_station_news_consent');
+                delete_option('live_weather_station_news_last');
             }
         }
         $consent = (bool)get_option('live_weather_station_news_consent', 0);
-        $url = $consent ? RSS::get(-4) : '';
+        // The feed is read by an Ajax call once the page is displayed, so a slow or unreachable site never delays the dashboard.
+        $deferred = true;
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNews.php');
+    }
+
+    /**
+     * Ajax handler which returns the list of the news.
+     *
+     * @since 4.0.0
+     */
+    public static function news_feed_callback() {
+        if (!current_user_can(live_weather_station_manage_capability())) {
+            wp_die(-1);
+        }
+        check_ajax_referer('lws-news-feed', 'nonce');
+        if (!get_option('live_weather_station_news_consent', 0)) {
+            wp_die('');
+        }
+        $news = self::news_items(RSS::get(-4));
+        $consent = true;
+        $feed_only = true;
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNews.php');
+        wp_die();
+    }
+
+    /**
+     * Reads the news feed of the project, or the last news received when the site does not answer.
+     *
+     * @param string $url The address of the feed.
+     * @return array The news ('items': title, link, date and, for the first one, summary; 'stale': true if they come from the last copy).
+     * @since 4.0.0
+     */
+    public static function news_items($url) {
+        $lifetime = function ($seconds, $feed_url = '') use ($url) {
+            return $feed_url === $url ? DAY_IN_SECONDS : $seconds;
+        };
+        $timeout = function ($feed, $feed_url = '') use ($url) {
+            if ($feed_url === $url) {
+                $feed->set_timeout(3);
+            }
+        };
+        add_filter('wp_feed_cache_transient_lifetime', $lifetime, 10, 2);
+        add_action('wp_feed_options', $timeout, 10, 2);
+        try {
+            $rss = $url !== '' ? fetch_feed($url) : null;
+        } catch (\Exception $ex) {
+            $rss = null;
+        }
+        remove_filter('wp_feed_cache_transient_lifetime', $lifetime, 10);
+        remove_action('wp_feed_options', $timeout, 10);
+        $items = array();
+        if (isset($rss) && !is_wp_error($rss)) {
+            foreach ($rss->get_items(0, $rss->get_item_quantity(4)) as $item) {
+                $news = array('title' => (string)$item->get_title(), 'link' => (string)$item->get_permalink(), 'date' => (int)$item->get_date('U'));
+                if (count($items) === 0) {
+                    $description = (string)$item->get_description(true);
+                    $pos = strpos($description, '</p>');
+                    if ($pos > 0) {
+                        $description = substr($description, 0, $pos);
+                    }
+                    $news['summary'] = wp_trim_words(wp_strip_all_tags($description), 33);
+                }
+                $items[] = $news;
+            }
+        }
+        if (count($items) > 0) {
+            update_option('live_weather_station_news_last', $items, false);
+            return array('items' => $items, 'stale' => false);
+        }
+        $last = get_option('live_weather_station_news_last', array());
+        return array('items' => is_array($last) ? $last : array(), 'stale' => true);
     }
 
     /**

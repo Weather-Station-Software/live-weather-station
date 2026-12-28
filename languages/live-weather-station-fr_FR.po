@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Weather Station 4.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/live-weather-"
 "station\n"
-"POT-Creation-Date: 2026-12-28T11:29:27+00:00\n"
+"POT-Creation-Date: 2026-12-28T11:35:03+00:00\n"
 "PO-Revision-Date: 2026-10-02 22:00+0200\n"
 "Last-Translator: Jason Rouet <https://jasonrouet.com/>\n"
 "Language-Team: French (France)\n"
@@ -1057,7 +1057,7 @@ msgstr ""
 "Toutes les marques, icônes et illustrations graphiques sont des marques "
 "déposées par leurs propriétaires respectifs."
 
-#: admin/partials/DashboardNews.php:46
+#: admin/partials/DashboardNews.php:17
 msgid ""
 "The news of the project are read from its public feed, on "
 "weather.station.software. Nothing is requested until you agree."
@@ -1066,19 +1066,30 @@ msgstr ""
 "weather.station.software. Rien n’est demandé tant que vous n’avez pas donné "
 "votre accord."
 
-#: admin/partials/DashboardNews.php:48
+#: admin/partials/DashboardNews.php:19
 msgid "Show the project news"
 msgstr "Afficher les actualités du projet"
 
-#: admin/partials/DashboardNews.php:50
+#: admin/partials/DashboardNews.php:21
 msgid "An administrator of the site can allow it."
 msgstr "Un administrateur du site peut l’autoriser."
 
-#: admin/partials/DashboardNews.php:60
+#: admin/partials/DashboardNews.php:30
+msgid "Loading the news…"
+msgstr "Chargement des actualités…"
+
+#: admin/partials/DashboardNews.php:36
 msgid "No news available"
 msgstr "Aucune actualité disponible"
 
-#: admin/partials/DashboardNews.php:94
+#: admin/partials/DashboardNews.php:58
+msgid ""
+"weather.station.software does not answer: these are the last news received."
+msgstr ""
+"weather.station.software ne répond pas : voici les dernières actualités "
+"reçues."
+
+#: admin/partials/DashboardNews.php:70
 msgid "Stop reading the news feed"
 msgstr "Ne plus lire le flux d’actualités"
 

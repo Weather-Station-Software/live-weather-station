@@ -919,6 +919,8 @@ trait Handling {
         delete_option('live_weather_station_wait_for_dom');
         delete_option('live_weather_station_fa_mode');
         delete_option('live_weather_station_partial_translation');
+        delete_option('live_weather_station_news_consent');
+        delete_option('live_weather_station_news_last');
         delete_option('live_weather_station_version');
         delete_option('live_weather_station_last_update');
         delete_option('live_weather_station_rewrite_flushed');

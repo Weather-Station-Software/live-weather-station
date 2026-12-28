@@ -632,6 +632,16 @@ jQuery(document).ready( function($) {
         }
     });
 
+    // News: the feed is read once the page is displayed, so a slow site never delays the dashboard.
+    var loadNews = function() {
+        $('#lws-news .lws-news-feed').each(function() {
+            var box = $(this);
+            $.post(ajaxurl, {action: 'lws_news_feed', nonce: box.data('nonce')})
+                .done(function(html) { box.html(html); });
+        });
+    };
+    loadNews();
+
     // News consent: the choice is sent in the background and only the News box is replaced, not the whole page.
     if (window.fetch && window.DOMParser && window.FormData) {
         document.addEventListener('submit', function(e) {
@@ -648,6 +658,7 @@ jQuery(document).ready( function($) {
                     var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('#lws-news .inside');
                     if (fresh) {
                         inside.html(fresh.innerHTML);
+                        loadNews();
                     } else {
                         form.submit();
                     }

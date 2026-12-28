@@ -11,6 +11,7 @@ class DashboardNewsConsentTest extends WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 		delete_option( 'live_weather_station_news_consent' );
+		delete_option( 'live_weather_station_news_last' );
 		$this->requests = 0;
 		add_filter(
 			'pre_http_request',
@@ -39,11 +40,25 @@ class DashboardNewsConsentTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'name="lws-news-consent" value="allow"', $html );
 	}
 
-	public function test_feed_is_read_after_consent() {
+	public function test_page_does_not_wait_for_the_feed() {
 		update_option( 'live_weather_station_news_consent', 1 );
 		$html = $this->render();
-		$this->assertGreaterThan( 0, $this->requests );
+		$this->assertSame( 0, $this->requests );
+		$this->assertStringContainsString( 'class="lws-news-feed"', $html );
 		$this->assertStringContainsString( 'name="lws-news-consent" value="withdraw"', $html );
+	}
+
+	public function test_feed_is_read_by_the_ajax_call() {
+		Handling::news_items( 'https://weather.station.software/feed/' );
+		$this->assertGreaterThan( 0, $this->requests );
+	}
+
+	public function test_last_news_are_shown_when_the_site_does_not_answer() {
+		$last = array( array( 'title' => 'Last news', 'link' => 'https://weather.station.software/a/', 'date' => 1700000000, 'summary' => 'Text' ) );
+		update_option( 'live_weather_station_news_last', $last );
+		$news = Handling::news_items( 'https://weather.station.software/feed/' );
+		$this->assertTrue( $news['stale'] );
+		$this->assertSame( $last, $news['items'] );
 	}
 
 	public function test_consent_can_be_given_and_withdrawn() {

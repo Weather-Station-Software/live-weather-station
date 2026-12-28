@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Improvement: the News box of the dashboard is filled once the page is displayed, so a slow or unreachable weather.station.software never delays the dashboard; the feed is read at most once a day, with a 3-second limit, and the last news received stay shown when the site does not answer.
 * Bug fix: the buttons of the News and Subscribe boxes of the dashboard send their own form again, instead of the whole page (the dashboard was wrapped in a form); the news choice is sent without reloading the page, and the News box has its margins back and a primary button.
 * Improvement: the About box says who created and who maintains the plugin, and links to the reviews and to the GitHub issues; the Licenses and Disclaimer boxes become one Licenses and trademarks box, with an up-to-date list of brands.
 * Improvement: the "Your PHP version is deprecated" and "Your WordPress version is old" notifications are no longer added at each update.

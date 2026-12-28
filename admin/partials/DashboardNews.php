@@ -9,35 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
-$rss = null;
-// Nothing is requested before the administrator agrees (the feed is read from weather.station.software).
-if (!empty($consent) && $url !== '') {
-    try {
-        $rss = fetch_feed($url);
-    } catch (\Exception $ex) {
-        $rss = null;
-    }
-}
-$maxitems = 0;
-if (isset($rss) && !is_wp_error($rss)) {
-    $maxitems = $rss->get_item_quantity(4);
-    if (isset($maxitems)) {
-        if ($maxitems > 0) {
-            $rss_items = $rss->get_items(0, $maxitems);
-            $description = $rss_items[0]->get_description(true);
-            $pos = strpos($description, '</p>');
-            if ($pos > 0) {
-                $description = str_replace('<p>', '', substr($description, 0, $pos));
-            }
-            $description = wp_trim_words(wp_strip_all_tags($description), 33);
-            $id = $rss_items[0]->get_id();
-        }
-    }
-    else {
-        $maxitems = 0;
-    }
-}
-
 $form_url = live_weather_station_get_admin_page_url();
 if (empty($consent)) { ?>
 <form method="post" action="<?php echo esc_url($form_url); ?>">
@@ -54,39 +25,44 @@ if (empty($consent)) { ?>
     return;
 }
 ?>
-<div class="rss-widget">
-    <ul>
-    <?php if ($maxitems == 0) { ?>
-        <li><?php esc_html_e( 'No news available', 'live-weather-station'); ?></li>
-    <?php } else { ?>
-        <?php foreach ($rss_items as $item) { ?>
-            <li>
-                <?php if ($item->get_id() == $id) { ?>
-                <a class="rsswidget" href="<?php echo esc_url($item->get_permalink()); ?>"<?php echo ((bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer" ' : ''); ?>><?php echo esc_html($item->get_title()); ?></a><?php echo Intl::get_language_markup(array('en')) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed <span> built by I18nHelper::get_language_markup() from a literal language code ?>
-                <span class="rss-date"><?php echo esc_html(wp_date(get_option('date_format'), (int) $item->get_date('U'))); ?></span>
-                <div class="rssSummary">
-                    <?php echo esc_html($description); ?>
-                </div>
-                <?php } ?>
-            </li>
-        <?php } ?>
-    <?php } ?>
-    </ul>
+<?php if (!empty($deferred)) { ?>
+<div class="lws-news-feed" data-nonce="<?php echo esc_attr(wp_create_nonce('lws-news-feed')); ?>">
+    <div class="rss-widget"><p><?php esc_html_e('Loading the news…', 'live-weather-station'); ?></p></div>
 </div>
+<?php } else {
+    $items = isset($news['items']) ? $news['items'] : array();
+    $link_target = (bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer"' : '';
+    if (count($items) === 0) { ?>
+<div class="rss-widget"><p><?php esc_html_e('No news available', 'live-weather-station'); ?></p></div>
+    <?php } else {
+        // The first news with its summary, then the others as a list.
+        foreach (array(array_slice($items, 0, 1), array_slice($items, 1)) as $group) {
+            if (count($group) === 0) {
+                continue;
+            } ?>
 <div class="rss-widget">
     <ul>
-        <?php if ($maxitems > 1) { ?>
-            <?php foreach ($rss_items as $item) { ?>
-                <?php if ($item->get_id() != $id) { ?>
-                <li>
-                    <a class="rsswidget" href="<?php echo esc_url($item->get_permalink()); ?>"<?php echo ((bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer" ' : ''); ?>><?php echo esc_html($item->get_title()); ?></a><?php echo Intl::get_language_markup(array('en')) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed <span> built by I18nHelper::get_language_markup() from a literal language code ?>
-                    <span class="rss-date"><?php echo esc_html(wp_date(get_option('date_format'), (int) $item->get_date('U'))); ?></span>
-                </li>
-                <?php } ?>
+        <?php foreach ($group as $item) { ?>
+        <li>
+            <a class="rsswidget" href="<?php echo esc_url($item['link']); ?>"<?php echo $link_target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attributes. ?>><?php echo esc_html($item['title']); ?></a><?php echo Intl::get_language_markup(array('en')) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed <span> built by I18nHelper::get_language_markup() from a literal language code ?>
+            <span class="rss-date"><?php echo esc_html(wp_date(get_option('date_format'), (int)$item['date'])); ?></span>
+            <?php if (isset($item['summary'])) { ?>
+            <div class="rssSummary"><?php echo esc_html($item['summary']); ?></div>
             <?php } ?>
+        </li>
         <?php } ?>
     </ul>
 </div>
+        <?php }
+        if (!empty($news['stale'])) { ?>
+<div class="rss-widget"><p class="description"><?php esc_html_e('weather.station.software does not answer: these are the last news received.', 'live-weather-station'); ?></p></div>
+        <?php }
+    }
+}
+if (!empty($feed_only)) {
+    return;
+}
+?>
 <?php if (!empty($can_manage)) { ?>
 <form method="post" action="<?php echo esc_url($form_url); ?>">
     <?php wp_nonce_field('lws-news-consent', '_wpnonce', false); ?>
