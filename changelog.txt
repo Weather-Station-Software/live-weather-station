@@ -22,7 +22,7 @@
 * Changed: a station file is read up to 2 MB.
 * Changed: the internal statistics shortcode (live-weather-station-admin-analytics) and the Weather Station widget of the WordPress dashboard are only displayed to the users who can manage the plugin.
 * Improvement: global functions, constants and hooks now carry the unique prefix `live_weather_station_` (wordpress.org naming rules). The filter `lws_manage_options_capability` is renamed `live_weather_station_manage_options_capability`; the old name is still honoured.
-* Improvement: the languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing, and the plugin is 3 MB lighter.
+* Improvement: the languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing.
 * Changed: the changelog shortcode (live-weather-station-changelog) is removed: it only served the plugin website, which now shows the changelog itself; the Changelog screen of the plugin does not need it.
 * Improvement: the public CDN option (jsDelivr) is removed: scripts and styles are always served by the plugin itself.
 * Improvement: the plugin no longer forces its own automatic update. Sites that relied on it (the default) are moved to the automatic update setting of WordPress, visible and changeable on the Plugins screen. On a multisite this setting is the one of the whole network, and the network administrator can change it at any time.
@@ -206,12 +206,11 @@
 * Improvement: the public pages load far fewer files of the plugin: the administration screens are only loaded in the administration, and the client of a weather service is only loaded when its task runs.
 * Changed: only the tasks of the services used by your stations are scheduled, instead of those of every service on every site. The scheduled tasks screen lists these tasks and the internal ones; the task of a new service appears within a few minutes.
 * Improvement: the maximum number of new entries written per hour in the caches of your pages (6000 for widgets, controls and charts, 300 for the textual climate shortcode) can be changed, or removed with 0, in the system settings.
-* Improvement: the number of entries that public pages can add to the cache each hour is a setting of the system options ("Cache entries limit").
 * Improvement: when a station becomes public or private, the caches of Weather Station and the usual page cache plugins are emptied.
 * Improvement: the watchdog no longer writes two rows in the options table for every task at each run (every three minutes) when the task is already scheduled, and the generic lock retries once when it cannot be taken back.
 * Improvement: with an external object cache the hourly write budget of the public caches no longer writes in the database, without it the counter is written once every 20 items, and the purge of the cache leaves no orphan timeout row.
 * Improvement: the count of modules of a station is written only when it changed, instead of once per station at every collection.
-* Improvement: fonts are shipped as woff2 and woff only (the eot, svg, ttf and otf copies are gone), which makes the plugin about 3.6 MB lighter.
+* Improvement: fonts are shipped as woff2 and woff only (the eot, svg, ttf and otf copies are gone).
 * Improvement: the windrose no longer loads the d3 v3 library, it only needs d3 v4.
 * Bug fix: clearing the cache (cache reset, update of the plugin, deactivation, station removal) really deletes the cached data again, which was no longer the case since the removal of the cache warm-up.
 * Bug fix: the query cache is really flushed when the data change (it was never emptied), without emptying the whole object cache of the site.

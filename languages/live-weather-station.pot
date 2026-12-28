@@ -7661,7 +7661,7 @@ msgstr ""
 #. translators: %s: Link text, translated separately (account settings).
 #: includes/system/InlineHelp.php:629
 #, php-format
-msgid "In your %s, at the bottom of the page, click on \"Create API Key\"."
+msgid "In your %s, at the bottom of the page, create an application key and an API key."
 msgstr ""
 
 #. translators: %s: Link text, translated separately (account settings).
@@ -7671,13 +7671,7 @@ msgstr ""
 
 #. translators: %s: Link text, translated separately (account settings).
 #: includes/system/InlineHelp.php:630
-msgid "Then, copy and paste your API key in the single field of the \"Ambient Weather Network\" box and click on the \"connect\" button."
-msgstr ""
-
-#. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:631
-#, php-format
-msgid "Note: the Ambient Weather Network dashboard allows you to create two sorts of keys: an <em>Application API key</em> or an <em>API key</em>. %s doesn't need an <em>Application API key</em>, just a simple <em>API key</em>."
+msgid "Then, copy and paste both keys in the \"Ambient Weather Network\" box and click on the \"connect\" button."
 msgstr ""
 
 #: includes/system/InlineHelp.php:637

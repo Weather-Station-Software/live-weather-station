@@ -8461,8 +8461,8 @@ msgstr "votre tableau de bord Ambient"
 #. translators: %s: Link text, translated separately (account settings).
 #: includes/system/InlineHelp.php:629
 #, php-format
-msgid "In your %s, at the bottom of the page, click on \"Create API Key\"."
-msgstr "Dans votre %s, au bas de la page, cliquez sur « Create API Key »."
+msgid "In your %s, at the bottom of the page, create an application key and an API key."
+msgstr "Dans les %s, en bas de la page, créez une clé d’application et une clé d’API."
 
 #. translators: %s: Link text, translated separately (account settings).
 #: includes/system/InlineHelp.php:629
@@ -8471,25 +8471,8 @@ msgstr "paramètres du compte"
 
 #. translators: %s: Link text, translated separately (account settings).
 #: includes/system/InlineHelp.php:630
-msgid ""
-"Then, copy and paste your API key in the single field of the \"Ambient "
-"Weather Network\" box and click on the \"connect\" button."
-msgstr ""
-"Puis, copiez et collez votre clé d’API dans le champ unique du bloc "
-"« Ambient Weather Network » et cliquez sur le bouton « Connecter »."
-
-#. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:631
-#, php-format
-msgid ""
-"Note: the Ambient Weather Network dashboard allows you to create two sorts "
-"of keys: an <em>Application API key</em> or an <em>API key</em>. %s doesn't "
-"need an <em>Application API key</em>, just a simple <em>API key</em>."
-msgstr ""
-"Remarque : le tableau de bord Ambient Weather Network vous permet de créer "
-"deux types de clés : une <em>clé d’API pour application</em> ou une <em>clé "
-"d’API</em>. %s n’a pas besoin d’une <em>clé d’API pour application</em>, "
-"juste d’une simple <em>clé d’API</em>."
+msgid "Then, copy and paste both keys in the \"Ambient Weather Network\" box and click on the \"connect\" button."
+msgstr "Puis, copiez et collez les deux clés dans le bloc « Ambient Weather Network » et cliquez sur le bouton « Connecter »."
 
 #: includes/system/InlineHelp.php:637
 msgid "To obtain your BloomSky API key, please follow these steps:"
