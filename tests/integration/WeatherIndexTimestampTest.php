@@ -100,4 +100,38 @@ class WeatherIndexTimestampTest extends WP_UnitTestCase {
 		$this->assertSame( gmdate( 'Y-m-d H:i:s', $now - 90 ), $this->stored( 'dew_point' ) );
 		$this->assertArrayHasKey( 'dew_point', $this->pushed( $computer ) );
 	}
+
+	private function displayed( $computer ) {
+		$method = new ReflectionMethod( $computer, 'get_all_measurements' );
+		return array_column( $method->invoke( $computer, self::DEVICE, true ), 'measure_type' );
+	}
+
+	public function test_an_index_is_displayed_as_long_as_its_current_conditions() {
+		update_option( 'live_weather_station_obsolescence', 1 );
+		$old = time() - 45 * MINUTE_IN_SECONDS;
+		$this->measurement( 'temperature', 20, 'NACurrent', $old );
+		$this->measurement( 'humidity', 60, 'NACurrent', $old );
+
+		$computer = new Computer();
+		$computer->compute();
+
+		$this->assertContains( 'temperature', $this->displayed( $computer ) );
+		$this->assertContains( 'dew_point', $this->displayed( $computer ) );
+		$this->assertArrayNotHasKey( 'dew_point', $this->pushed( $computer ) );
+	}
+
+	public function test_an_index_of_an_old_sensor_is_not_displayed() {
+		$old = time() - 45 * MINUTE_IN_SECONDS;
+		$this->measurement( 'temperature', 20, 'NAModule1', $old );
+		$this->measurement( 'humidity', 60, 'NAModule1', $old );
+		// Fresh current conditions on the same station do not extend an index computed from the sensors.
+		$this->measurement( 'pressure', 1000, 'NACurrent', time() - 60 );
+
+		$computer = new Computer();
+		$computer->compute();
+		update_option( 'live_weather_station_obsolescence', 1 );
+
+		$this->assertNotContains( 'temperature', $this->displayed( $computer ) );
+		$this->assertNotContains( 'dew_point', $this->displayed( $computer ) );
+	}
 }
