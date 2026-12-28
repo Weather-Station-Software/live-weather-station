@@ -225,7 +225,7 @@ class FileGetContentsFetcher implements FetcherInterface
      *
      * @param string $url The url, with a scheme.
      * @return string The host, without the brackets of an IPv6 address.
-     * @throws \Exception If the url has no host or an ambiguous authority.
+     * @throws \Exception If the url has no host, an ambiguous authority or a name the transports would rewrite.
      */
     public static function host_of($url){
         if (!preg_match('#^[a-z][a-z0-9+.\-]*://([^/]*)#i', (string)$url, $m)) {
@@ -245,7 +245,11 @@ class FileGetContentsFetcher implements FetcherInterface
         if (!preg_match('#^([^:\[\]]+)(:\d{1,5})?$#', $authority, $m) || $m[1] === '') {
             throw new \Exception('Invalid resource', 12);
         }
-        return strtolower($m[1]);
+        $host = strtolower($m[1]);
+        if (!preg_match('#^[a-z0-9._][a-z0-9._\-]*$#D', $host) || preg_match('#(^|\.)(\d+|0x[0-9a-f]*)\.$#D', $host)) {
+            throw new \Exception('Invalid resource', 12);
+        }
+        return $host;
     }
 
     /**

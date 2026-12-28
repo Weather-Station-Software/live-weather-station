@@ -8,6 +8,11 @@ use WeatherStation\SDK\Generic\FileClient;
 
 class FileConnectorLimitsTest extends WP_UnitTestCase {
 
+	public static function set_up_before_class() {
+		parent::set_up_before_class();
+		class_exists( FileClient::class ); // Registers the autoloader of the fetchers, so this file runs alone.
+	}
+
 	public function test_local_path_outside_the_allowed_folders_is_refused() {
 		$this->expectExceptionMessage( 'the file must be in the WordPress folder' );
 		FileGetContentsFetcher::validate( '/etc/hostname' );
@@ -40,6 +45,43 @@ class FileConnectorLimitsTest extends WP_UnitTestCase {
 			'mapped lan'            => array( '::ffff:192.168.1.20', false ),
 			'public ipv6'           => array( '2001:db8::1', false ),
 		);
+	}
+
+	#[PHPUnit\Framework\Attributes\DataProvider( 'rewritten_hosts' )]
+	public function test_a_host_the_transports_would_rewrite_is_refused( $url ) {
+		$this->expectExceptionMessage( 'Invalid resource' );
+		FileGetContentsFetcher::validate( $url );
+	}
+
+	public static function rewritten_hosts() {
+		return array(
+			'percent-encoded digit'      => array( 'http://127.0.0.%31/realtime.txt' ),
+			'percent-encoded letter'     => array( 'http://local%68ost/realtime.txt' ),
+			'percent-encoded metadata'   => array( 'http://169.254.169.25%34/latest/meta-data/' ),
+			'percent-encoded subdomain'  => array( 'https://10.0.0.%31.example.invalid/realtime.txt' ),
+			'percent-encoded over ftp'   => array( 'ftp://127.0.0.%31/realtime.txt' ),
+			'percent-encoded over ftps'  => array( 'ftps://local%68ost/realtime.txt' ),
+			'non-ascii name'             => array( "http://ex\u{e4}mple.invalid/realtime.txt" ),
+			'fullwidth digits'           => array( "http://\u{ff11}\u{ff12}\u{ff17}.0.0.1/realtime.txt" ),
+			'ideographic full stops'     => array( "ftp://127\u{3002}0\u{3002}0\u{3002}1/realtime.txt" ),
+			'number with a final dot'    => array( 'http://127.0.0.1./realtime.txt' ),
+			'leading hyphen'             => array( 'http://-station.example.invalid/realtime.txt' ),
+		);
+	}
+
+	public function test_usual_host_names_are_kept() {
+		$this->assertSame( 'my_station.example.org', FileGetContentsFetcher::host_of( 'http://My_Station.Example.ORG:8080/a' ) );
+		$this->assertSame( 'xn--exmple-cua.org.', FileGetContentsFetcher::host_of( 'ftp://user:p%40ss@xn--exmple-cua.org./a' ) );
+	}
+
+	public function test_site_administrator_does_not_reach_the_shared_address_space() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'The rule applies to the sites of a network.' );
+		}
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertSame( 'http', FileGetContentsFetcher::validate( 'http://8.8.8.8:8081/realtime.txt' ) );
+		$this->expectExceptionMessage( 'can only be set by the network administrator' );
+		FileGetContentsFetcher::validate( 'http://100.64.0.1/realtime.txt' );
 	}
 
 	public function test_mapped_metadata_url_is_refused() {
