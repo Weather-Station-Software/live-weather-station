@@ -18,6 +18,7 @@ if (!class_exists('WP_List_Table')) {
  */
 class Tasks extends \WP_List_Table {
 
+    use RowActions;
     use Schedule;
 
     private $schedules_description = array();
@@ -197,5 +198,6 @@ class Tasks extends \WP_List_Table {
         }
         usort($data, array($this, 'usort_reorder'));
         $this->items = $data;
+        $this->set_pagination_args(array('total_items' => count($this->items), 'per_page' => max(1, count($this->items))));
     }
 }

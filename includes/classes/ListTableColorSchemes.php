@@ -69,5 +69,6 @@ class ColorSchemes extends \WP_List_Table {
             $data[] = $a;
         }
         $this->items = $data;
+        $this->set_pagination_args(array('total_items' => count($this->items), 'per_page' => max(1, count($this->items))));
     }
 }

@@ -18,6 +18,7 @@ if (!class_exists('WP_List_Table')) {
  */
 class Stations extends \WP_List_Table {
 
+    use RowActions;
     use Output, Generator {
         Output::get_service_name insteadof Generator;
         Output::get_comparable_dimensions insteadof Generator;

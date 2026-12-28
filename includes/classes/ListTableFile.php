@@ -20,6 +20,7 @@ if (!class_exists('WP_List_Table')) {
  */
 class File extends \WP_List_Table {
 
+    use RowActions;
     use Output;
 
     private $limit = 25;
