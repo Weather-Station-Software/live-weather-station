@@ -132,4 +132,13 @@ class GraphTypesTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $errors );
 		$this->assertStringNotContainsString( 'lws-module-chart', $html );
 	}
+
+	public function test_radial_of_a_station_without_history_has_no_data() {
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->prefix}live_weather_station_measurements_year" );
+		$html = $this->render( '[live-weather-station-radial mode="yearly" type="radial" data="inline" cache="no_cache" device_id="' . self::STATION . '" periodtype="fixed-year" period="2025-01-01:2025-12-31"]', $errors );
+		$this->assertSame( 'No data to display', $html );
+		$html = $this->render( '[live-weather-station-radial mode="yearly" type="radial" data="inline" cache="no_cache" device_id="00:00:00:00:00:00" periodtype="fixed-year" period="2025-01-01:2025-12-31"]', $errors );
+		$this->assertStringContainsString( 'Malformed shortcode', $html );
+	}
 }

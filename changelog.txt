@@ -48,6 +48,7 @@
 
 #### Widgets, charts and controls
 * Bug fix: the live displays refresh in the language of the page, even when the visitor is logged in with another language in their profile.
+* Bug fix: the radial chart of a station without yearly history yet says there is no data to display, instead of "malformed shortcode".
 * Bug fix: the battery icon is displayed again when the battery is just below the full level.
 * Improvement: the style of the widgets is chosen in a list, Flat or Gradient; new widgets are flat, saved widgets keep their look.
 * Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.

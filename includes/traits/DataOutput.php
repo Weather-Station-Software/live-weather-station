@@ -5777,6 +5777,11 @@ trait Output {
         if (count($rain) != 0) {
             $items[] = $rain;
         }
+        // A known station without yearly history yet has no data, its shortcode is not malformed.
+        if (count($items) === 0 && 'none' !== $attributes['device_id']) {
+            $station = $this->get_station_information_by_station_id($attributes['device_id']);
+            $noned = is_array($station) && count($station) > 0;
+        }
         $value_params = array();
         if (array_key_exists('mode', $attributes)) {
             $value_params['mode'] = $attributes['mode'];
