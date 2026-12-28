@@ -238,7 +238,7 @@ class InlineHelp {
             $result = sprintf($message, '<a href="https://manage.thunderforest.com/dashboard"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -42) {
-            $result = sprintf($message, '<a href="https://smartweather.weatherflow.com/map/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
+            $result = sprintf($message, '<a href="https://tempestwx.com/map/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -43) {
             $result = sprintf($message, '<a href="https://www.thunderforest.com/pricing/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
