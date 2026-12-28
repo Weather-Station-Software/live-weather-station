@@ -143,12 +143,25 @@ class Core {
 	 * @since 1.0.0
 	 */
 	private function define_admin_hooks() {
-		$plugin_admin = new Admin($this->get_Live_Weather_Station(), $this->get_version() );
+        // Site Health also runs these tests from its weekly scheduled event and through the REST API, outside the admin.
+        $this->loader->add_filter('debug_information', '\WeatherStation\System\Plugin\SiteHealth', 'add_section');
+        $this->loader->add_filter('site_status_tests', '\WeatherStation\System\Plugin\SiteHealth', 'add_test');
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Outdoor', 'widget_registering');
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Psychrometry', 'widget_registering' );
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Ephemeris', 'widget_registering' );
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Indoor', 'widget_registering' );
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Fire', 'widget_registering' );
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Thunderstorm', 'widget_registering' );
+        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Solar', 'widget_registering' );
+        $this->loader->add_action('shutdown', '\WeatherStation\System\Analytics\Performance', 'store' );
+        $this->loader->add_action('http_api_debug', '\WeatherStation\System\Availability\Availability', 'record', 10, 5);
+        if (!is_admin()) {
+            return;
+        }
+        $plugin_admin = new Admin($this->get_Live_Weather_Station(), $this->get_version() );
         $this->loader->add_action('wp_dashboard_setup', 'WeatherStation\UI\Dashboard\Handling', 'add_wp_dashboard_widget');
         $this->loader->add_action('dashboard_glance_items', 'WeatherStation\UI\Dashboard\Handling', 'add_wp_glance_items');
         $this->loader->add_action('admin_init', $plugin_admin, 'init_settings' );
-        $this->loader->add_filter('debug_information', '\WeatherStation\System\Plugin\SiteHealth', 'add_section');
-        $this->loader->add_filter('site_status_tests', '\WeatherStation\System\Plugin\SiteHealth', 'add_test');
         $this->loader->add_action('admin_post_live_weather_station_netatmo_start', $plugin_admin, 'netatmo_oauth_start');
         $this->loader->add_action('admin_post_live_weather_station_netatmo_callback', $plugin_admin, 'netatmo_oauth_callback');
         $this->loader->add_action('admin_post_live_weather_station_netatmo_token', $plugin_admin, 'netatmo_token_connect');
@@ -160,25 +173,15 @@ class Core {
         $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
         $this->loader->add_action('script_loader_tag', $plugin_admin, 'modify_scripts', 10, 2);
         $this->loader->add_action('admin_menu', $plugin_admin, 'lws_admin_menu' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Outdoor', 'widget_registering');
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Psychrometry', 'widget_registering' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Ephemeris', 'widget_registering' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Indoor', 'widget_registering' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Fire', 'widget_registering' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Thunderstorm', 'widget_registering' );
-        $this->loader->add_action('widgets_init', '\WeatherStation\UI\Widget\Solar', 'widget_registering' );
         $this->loader->add_action('wp_ajax_update_lws_welcome_panel', 'WeatherStation\UI\Dashboard\Handling', 'update_lws_welcome_panel_callback' );
         $this->loader->add_action('wp_ajax_delete_notification', 'WeatherStation\UI\Dashboard\Handling', 'delete_notification_callback' );
         $this->loader->add_action('wp_ajax_lws_news_feed', 'WeatherStation\UI\Dashboard\Handling', 'news_feed_callback' );
-        $this->loader->add_action('shutdown', '\WeatherStation\System\Analytics\Performance', 'store' );
-        $this->loader->add_action('http_api_debug', '\WeatherStation\System\Availability\Availability', 'record', 10, 5);
         $this->loader->add_action('admin_notices', $plugin_admin, 'plugin_notices');
         $this->loader->add_action('admin_footer', $plugin_admin, 'print_deferred_notices');
         $this->loader->add_action('wp_ajax_hide_lws_wow_be_notice', $plugin_admin, 'hide_lws_wow_be_notice_callback');
         if (((bool)get_option('live_weather_station_show_update', 1))) {
             $this->loader->add_action('wp_ajax_hide_lws_whatsnew', $plugin_admin, 'hide_lws_whatsnew_callback' );
         }
-
     }
 
 	/**
