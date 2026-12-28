@@ -7,13 +7,17 @@ namespace WeatherStation\UI\ListTable;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\Data\Output;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Events log list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 2.8.0
  */
-class Log extends Base {
+class Log extends \WP_List_Table {
 
     use Output;
 

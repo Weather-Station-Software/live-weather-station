@@ -6,13 +6,17 @@ use WeatherStation\Data\Output;
 use WeatherStation\System\Schedules\Handling as Schedule;
 use WeatherStation\System\Analytics\Performance;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Scheduled tasks list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 3.2.0
  */
-class Tasks extends Base {
+class Tasks extends \WP_List_Table {
 
     use Schedule;
 

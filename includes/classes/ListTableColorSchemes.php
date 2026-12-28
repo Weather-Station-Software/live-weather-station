@@ -4,13 +4,17 @@ namespace WeatherStation\UI\ListTable;
 
 use WeatherStation\System\Plugin\Core as Options;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Color schemes list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 3.6.0
  */
-class ColorSchemes extends Base {
+class ColorSchemes extends \WP_List_Table {
 
     public function __construct(){
         parent::__construct(array('singular' => 'palette', 'plural' => 'palettes', 'ajax' => true));

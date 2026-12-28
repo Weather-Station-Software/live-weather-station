@@ -7,12 +7,6 @@ parameters:
 			path: admin/SystemPluginAdmin.php
 
 		-
-			message: '#^Method WeatherStation\\UI\\ListTable\\Base\:\:__isset\(\) should return bool but return statement is missing\.$#'
-			identifier: return.missing
-			count: 1
-			path: includes/classes/ListTable.php
-
-		-
 			message: '#^Method WeatherStation\\UI\\Map\\BaseHandling\:\:color\(\) should return string but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1

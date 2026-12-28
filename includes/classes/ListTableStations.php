@@ -6,13 +6,17 @@ use WeatherStation\Data\Output;
 use WeatherStation\UI\SVG\Handling as SVG;
 use WeatherStation\Data\Arrays\Generator;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Stations list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 3.0.0
  */
-class Stations extends Base {
+class Stations extends \WP_List_Table {
 
     use Output, Generator {
         Output::get_service_name insteadof Generator;
