@@ -17,14 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div style="margin-bottom: 10px;">
             <table cellspacing="0" class="lws-settings" style="margin-top:8px;">
                 <tr>
-                    <th class="lws-login" width="23%" align="left" scope="row"><?php esc_html_e('From', 'live-weather-station' );?>&hellip;</th>
+                    <th class="lws-login" width="23%" align="left" scope="row"><label for="lws-date-start"><?php esc_html_e('From', 'live-weather-station' );?>&hellip;</label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input class="regular-text" id="lws-date-start" name="lws-date-start" type="date" required pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" value="<?php echo esc_attr($station['oldest_data']) ?>" min="<?php echo esc_attr($station['oldest_data']) ?>" max="<?php echo esc_attr($station['newest_data']) ?>" /></span>
                     </td>
                 </tr>
                 <tr>
-                    <th class="lws-login" width="23%" align="left" scope="row"><?php esc_html_e('To', 'live-weather-station' );?>&hellip;</th>
+                    <th class="lws-login" width="23%" align="left" scope="row"><label for="lws-date-end"><?php esc_html_e('To', 'live-weather-station' );?>&hellip;</label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input class="regular-text" id="lws-date-end" name="lws-date-end" type="date" required pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" value="<?php echo esc_attr($station['newest_data']) ?>" min="<?php echo esc_attr($station['oldest_data']) ?>" max="<?php echo esc_attr($station['newest_data']) ?>" /></span>
@@ -41,14 +41,14 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div style="margin-bottom: 10px;">
             <table cellspacing="0" class="lws-settings" style="margin-top:8px;">
                 <tr>
-                    <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('From', 'live-weather-station' );?>&hellip;</th>
+                    <th class="lws-login" width="38%" align="left" scope="row"><label for="lws-date-start"><?php esc_html_e('From', 'live-weather-station' );?>&hellip;</label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input class="regular-text" id="lws-date-start" name="lws-date-start" type="date" required pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" value="<?php echo esc_attr($station['newest_data']) ?>" /></span>
                     </td>
                 </tr>
                 <tr>
-                    <th class="lws-login" width="38%" align="left" scope="row"><?php esc_html_e('To', 'live-weather-station' );?>&hellip;</th>
+                    <th class="lws-login" width="38%" align="left" scope="row"><label for="lws-date-end"><?php esc_html_e('To', 'live-weather-station' );?>&hellip;</label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="login"><input class="regular-text" id="lws-date-end" name="lws-date-end" type="date" required pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" value="<?php echo esc_attr($station['newest_data']) ?>" /></span>

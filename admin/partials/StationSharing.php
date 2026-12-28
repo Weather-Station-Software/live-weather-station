@@ -30,17 +30,17 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
             <table cellspacing="0" class="lws-settings">
                 <tbody>
                     <tr>
-                        <th class="lws-login" width="38%" align="left" scope="row"><?php echo esc_html($f1);?></th>
+                        <th class="lws-login" width="38%" align="left" scope="row"><label for="<?php echo esc_attr($service); ?>-user"><?php echo esc_html($f1);?></label></th>
                         <td width="2%"></td>
                         <td align="left">
-                            <span class="login"><input required id="user" name="user" type="text" size="40" value="<?php echo esc_attr($user);?>" class="regular-text"></span>
+                            <span class="login"><input required id="<?php echo esc_attr($service); ?>-user" name="user" type="text" size="40" value="<?php echo esc_attr($user);?>" class="regular-text"></span>
                         </td>
                     </tr>
                     <tr>
-                        <th class="lws-password" width="38%" align="left" scope="row"><?php echo esc_html($f2);?></th>
+                        <th class="lws-password" width="38%" align="left" scope="row"><label for="<?php echo esc_attr($service); ?>-password"><?php echo esc_html($f2);?></label></th>
                         <td width="2%"></td>
                         <td align="left">
-                            <span class="password"><input required id="password" name="password" type="password" size="40" value="" autocomplete="new-password" class="regular-text"></span>
+                            <span class="password"><input required id="<?php echo esc_attr($service); ?>-password" name="password" type="password" size="40" value="" autocomplete="new-password" class="regular-text"></span>
                         </td>
                     </tr>
                 </tbody>

@@ -42,6 +42,6 @@ $title = '<i ' . $color . ' class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw ' . es
         <br />
         <strong><?php echo esc_html(sprintf(/* translators: %s: name of a field, followed by its value; keep the colon (French puts a no-break space before it) */ __('%s:', 'live-weather-station'), __('Full message', 'live-weather-station'))); ?></strong>&nbsp;
         <br />
-        <textarea readonly cols="80" rows="8" style="font-family:Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;"><?php echo esc_textarea($log['message']);?></textarea>
+        <textarea readonly aria-label="<?php esc_attr_e('Message', 'live-weather-station'); ?>" cols="80" rows="8" style="font-family:Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;"><?php echo esc_textarea($log['message']);?></textarea>
     </p>
 </div>
