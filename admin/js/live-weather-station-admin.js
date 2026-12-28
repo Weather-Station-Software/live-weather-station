@@ -180,6 +180,27 @@ jQuery(document).ready( function($) {
             $('#span-sync').show();
         }
     });
+    $('#add-edit-thsp').click( function() {
+        var form_data=$('#add-edit-thsp-form').serializeArray();
+        var error_free=true;
+        for (var input in form_data){
+            if (form_data[input]['name'] == 'loc_city') {
+                if (form_data[input]['value'] == '') {
+                    error_free=false;
+                }
+            }
+            if (form_data[input]['name'] == 'service_id') {
+                if (form_data[input]['value'] == '') {
+                    error_free=false;
+                }
+            }
+        }
+        if (error_free) {
+            $('.button').removeClass('button-primary').addClass('button-disabled');
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
+            $('#span-sync').show();
+        }
+    });
 
 
 
