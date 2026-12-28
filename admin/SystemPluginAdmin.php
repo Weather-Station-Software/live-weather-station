@@ -1561,7 +1561,7 @@ class Admin {
             return false;
         }
         
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- the posted section and action are read first to know which nonce to verify; the nonce of the posted section is verified with wp_verify_nonce() below, before anything is saved or reset.
+        // The posted section and action are read first to know which nonce to verify; it is verified below, before anything is saved or reset.
         if (empty($_POST)) {
             return false;
         }
@@ -1591,7 +1591,6 @@ class Admin {
         if ($section != 'unknown' && array_key_exists('_wpnonce', $_POST) && is_string($_POST['_wpnonce'])) {
             $sec = wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), $section . '-options');
         }
-        // phpcs:enable WordPress.Security.NonceVerification.Missing
         switch ($section) {
             case 'general' : $settings_string = __('General settings', 'live-weather-station'); break;
             case 'services' : $settings_string = __('Services settings', 'live-weather-station'); break;
@@ -4066,14 +4065,14 @@ class Admin {
         if ($result['error'] === '') {
             $message = /* translators: 1: name of the plugin, 2: name of the service */ __('%1$s is now connected to %2$s.', 'live-weather-station');
             $message = sprintf($message, LIVE_WEATHER_STATION_PLUGIN_NAME, '<em>' . esc_html($result['service']) . '</em>');
-            echo '<div class="notice notice-success is-dismissible"><p>' . wp_kses($message, array('em' => array())) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses() above.
+            echo '<div class="notice notice-success is-dismissible"><p>' . wp_kses($message, array('em' => array())) . '</p></div>';
         }
         else {
             $message = /* translators: 1: name of the plugin, 2: name of the service */ __('Unable to connect %1$s to %2$s. Please try again.', 'live-weather-station');
             $message = sprintf($message, LIVE_WEATHER_STATION_PLUGIN_NAME, '<em>' . esc_html($result['service']) . '</em>');
             $message .= '<br/>' . /* translators: %s: error message returned by the service */ __('The error message is "%s".', 'live-weather-station');
             $message = sprintf($message, '<em>' . esc_html($result['error']) . '</em>');
-            echo '<div class="notice notice-error is-dismissible"><p>' . wp_kses($message, array('em' => array(), 'br' => array())) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by wp_kses() above.
+            echo '<div class="notice notice-error is-dismissible"><p>' . wp_kses($message, array('em' => array(), 'br' => array())) . '</p></div>';
         }
     }
 

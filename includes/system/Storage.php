@@ -278,7 +278,6 @@ class Manager {
         if ($file !== basename(str_replace('\\', '/', $file)) || preg_match('/[\x00-\x1f\x7f\/\\\\]/', $file) === 1 || strlen($file) > 255) {
             $file = '';
         }
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- this line only reads the nonce, wp_verify_nonce() checks it on the next statement
         $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash((string)$_GET['_wpnonce'])) : '';
         if (!current_user_can(live_weather_station_manage_capability()) || $file === '' || !wp_verify_nonce($nonce, 'lws-download-' . $file)) {
             // One row per minute and per user at most: a logged-in user without the right must not be able to fill the log.

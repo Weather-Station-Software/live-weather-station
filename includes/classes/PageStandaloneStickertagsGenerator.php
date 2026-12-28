@@ -44,12 +44,11 @@ class Stickertags extends TXTGenerator {
              }
              else {
                  // A feed which is not enabled, or of a station which is not public, answers like an unknown station: the status does not reveal which stations exist.
-                 // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- constant message; LoggableException builds the response through the framework.
                  throw new LoggableException('error', 'Stickertags Renderer', null, null, null, null, null , 400, 'Not a valid station ID.');
              }
          }
          else {
-             throw new LoggableException('error', 'Stickertags Renderer', null, null, null, null, null , 400, 'Not a valid station ID.'); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- constant message, the exception is only logged (Logger::exception) and the client gets the HTTP status text from PageStandaloneFramework::error()
+             throw new LoggableException('error', 'Stickertags Renderer', null, null, null, null, null , 400, 'Not a valid station ID.');
          }
          return $result;
      }

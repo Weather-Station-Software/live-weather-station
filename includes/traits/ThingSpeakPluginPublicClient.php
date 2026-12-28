@@ -358,7 +358,7 @@ trait PublicClient {
                 if (Quota::verify($this->service_name, 'GET')) {
                     list($code, $body) = $this->thsp_fetch($setting[0], $setting[1], 'feeds/last.json');
                     if ($code != 200) {
-                        throw new \Exception($this->thsp_error($code), (int)$code); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- the message is one of the fixed texts of thsp_error(), the exception is only caught and logged below
+                        throw new \Exception($this->thsp_error($code), (int)$code);
                     }
                     $this->format_and_store($body, $station, $setting);
                     Logger::notice($this->facility, $this->service_name, $device_id, $device_name, null, null, 0, 'Data retrieved.');

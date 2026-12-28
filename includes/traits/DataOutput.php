@@ -5809,8 +5809,8 @@ trait Output {
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_histo_yearly_table();
         $sql = "SELECT DISTINCT module_id, module_type FROM " . $table_name . " WHERE device_id = " . self::sql_literal($attributes['device_id']) . "";
-        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
         // The radial chart names no module: the hidden modules must not be chosen for a visitor.
+        // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values escaped by sql_literal().
         $rows = live_weather_station_filter_hidden_modules($wpdb->get_results($sql, ARRAY_A));
         $temp = array();
         $rain = array();

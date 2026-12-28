@@ -64,7 +64,7 @@ $warning = sprintf(/* translators: %s: plugin name */ __('%s will stop sending d
                 <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
                     <span id="<?php echo esc_attr($service); ?>-span-sync" style="display: none;"><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php esc_html_e('Deactivating data sharing, please wait', 'live-weather-station');?>&hellip;</strong></span>
                 </div>
-                <input type="submit" name="<?php echo esc_attr($service); ?>-unshare" id="<?php echo esc_attr($service); ?>-unshare" class="button button-primary" onclick="lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+                <input type="submit" name="<?php echo esc_attr($service); ?>-unshare" id="<?php echo esc_attr($service); ?>-unshare" class="button button-primary" onclick="lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_<?php echo esc_attr(preg_replace('/[^A-Za-z0-9_]/', '_', (string)$service)); ?>_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
             </div>
             <div class="clear"></div>
         </div>

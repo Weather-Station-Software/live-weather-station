@@ -96,7 +96,7 @@ $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations a
     <div class="lws-service-actions">
         <div class="lws-service-actions-buttons">
             <input type="submit" name="reconnect" id="netatmo-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-            <input type="submit" name="disconnect" id="netatmo-disconnect" class="button" onclick="lws_netatmo_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>); return lws_netatmo_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+            <input type="submit" name="disconnect" id="netatmo-disconnect" class="button" onclick="lws_netatmo_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_netatmo_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
         </div>
     </div>
 </form>

@@ -200,8 +200,8 @@ trait Storage {
         $result = false;
         if ($do_action) {
             try {
-                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, no external value.
                 // wpdb does not throw: a failed ALTER returns false, and only a real change is reported.
+                // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, no external value.
                 $result = ($wpdb->query($alter) !== false);
             }
             catch (\Exception $ex) {

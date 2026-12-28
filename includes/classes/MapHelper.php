@@ -104,11 +104,9 @@ class Handling {
         // A map is created only with a valid nonce (bound to the map service) and never on a plain navigation.
         $creation_nonce = '';
         if (isset($_POST['_wpnonce']) && is_string($_POST['_wpnonce'])) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- This reads the nonce itself, it is verified by wp_verify_nonce() a few lines below.
             $creation_nonce = sanitize_text_field(wp_unslash($_POST['_wpnonce']));
         }
         elseif (isset($_GET['_wpnonce']) && is_string($_GET['_wpnonce'])) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- This reads the nonce itself, it is verified by wp_verify_nonce() a few lines below.
             $creation_nonce = sanitize_text_field(wp_unslash($_GET['_wpnonce']));
         }
         if ($this->map_id === 0 && $this->arg_action === 'form' && $this->arg_tab === 'add-edit' && $this->map_type != 0 && isset($this->aux_handler) && wp_verify_nonce($creation_nonce, 'lws-new-map-' . $this->arg_service)) {

@@ -46,7 +46,6 @@ class Yowindow extends TXTGenerator {
             }
             else {
                 // A feed which is not enabled, or of a station which is not public, answers like an unknown station: the status does not reveal which stations exist.
-                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- constant message; LoggableException builds the response through the framework.
                 throw new LoggableException('error', 'YoWindow XML Renderer', null, null, null, null, null , 400, 'Not a valid station ID.');
             }
         }
