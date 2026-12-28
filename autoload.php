@@ -195,6 +195,7 @@ spl_autoload_register(
         case 'WeatherStation\UI\ListTable\ColorSchemes': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableColorSchemes.php'; break;
         case 'WeatherStation\UI\ListTable\Maps': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableMaps.php'; break;
         case 'WeatherStation\UI\ListTable\Stations': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableStations.php'; break;
+        case 'WeatherStation\UI\ListTable\RowActions': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/ListTableRowActions.php'; break;
         case 'WeatherStation\UI\ListTable\Tasks': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableTasks.php'; break;
         case 'WeatherStation\UI\Map\BaseHandling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/MapBaseHelper.php'; break;
         case 'WeatherStation\UI\Map\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/MapHelper.php'; break;

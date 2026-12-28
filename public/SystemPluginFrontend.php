@@ -585,7 +585,7 @@ class Frontend {
         live_weather_station_use_page_locale($request['lws_locale']);
         $result = $answer();
         if ($result === null || $result === false) {
-            return new \WP_Error('live_weather_station_not_found', __('No data to display.', 'live-weather-station'), array('status' => 404));
+            return new \WP_Error('live_weather_station_not_found', __('No data to display', 'live-weather-station'), array('status' => 404));
         }
         $response = new \WP_REST_Response($result);
         if ($max_age > 0 && !is_user_logged_in()) {
