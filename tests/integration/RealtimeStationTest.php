@@ -51,6 +51,16 @@ class RealtimeStationTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( 8.4, (float) $temperature, 0.01 );
 	}
 
+	/** A clock set back or an older file: the trends are of today, the new reading is not. */
+	public function test_a_reading_older_than_the_trends_of_today_is_stored() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'live_weather_station_measurements';
+		$wpdb->query( "UPDATE $table SET measure_timestamp = UTC_TIMESTAMP() + INTERVAL 1 MINUTE WHERE measure_type LIKE '%\_trend'" );
+		$wpdb->query( "DELETE FROM $table WHERE measure_type = 'temperature'" );
+		( new StationUpdater( 'live-weather-station', LIVE_WEATHER_STATION_VERSION ) )->get_and_store_data();
+		$this->test_measurements_are_stored();
+	}
+
 	public function test_yesterday_rain_is_stored() {
 		// Field 21 of realtime.txt (#38): the fixture holds 11.6 mm.
 		global $wpdb;

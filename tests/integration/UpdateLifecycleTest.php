@@ -57,6 +57,23 @@ class UpdateLifecycleTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( 'live_weather_station_plugin_stat' ) );
 	}
 
+	/** The update runs while WordPress loads its plugins, before its locale switcher exists. */
+	public function test_update_from_3_8_with_a_stamen_map_before_wordpress_is_ready() {
+		global $wpdb;
+		delete_option( 'live_weather_station_stadia_apikey' );
+		$wpdb->insert( $wpdb->prefix . 'live_weather_station_maps', array( 'type' => 2, 'name' => 'Old Stamen map', 'params' => '' ) );
+		$switcher = $GLOBALS['wp_locale_switcher'];
+		unset( $GLOBALS['wp_locale_switcher'] );
+		try {
+			$this->assertTrue( Updater::update( '3.8.13' ) );
+			$this->assertNotSame( '', live_weather_station_get_display_locale() );
+		} finally {
+			$GLOBALS['wp_locale_switcher'] = $switcher;
+		}
+		$notices = $wpdb->get_col( 'SELECT name FROM ' . $wpdb->prefix . 'live_weather_station_notifications' );
+		$this->assertContains( 'Stamen maps need a Stadia Maps API key', $notices );
+	}
+
 	public function test_uploads_folder_is_removed() {
 		$upload = wp_upload_dir( null, false );
 		$dir    = trailingslashit( $upload['basedir'] ) . LIVE_WEATHER_STATION_PLUGIN_SLUG;

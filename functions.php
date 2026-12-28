@@ -112,7 +112,7 @@ function live_weather_station_get_display_locale($user_id = 0) {
         }
     }
     // The live displays ask for the language of their page: see live_weather_station_use_page_locale().
-    if (is_locale_switched()) {
+    if (live_weather_station_is_locale_switched()) {
         return get_locale();
     }
     if (function_exists('get_user_locale') && (is_admin() || is_blog_admin())) {
@@ -121,6 +121,19 @@ function live_weather_station_get_display_locale($user_id = 0) {
     else {
         return get_locale();
     }
+}
+
+/**
+ * Is the language of the request switched?
+ *
+ * The update of the plugin runs while WordPress loads its plugins: is_locale_switched() is a fatal error at this
+ * moment, because WordPress creates its locale switcher later.
+ *
+ * @return boolean True if the language is switched, false otherwise.
+ * @since 4.0.0
+ */
+function live_weather_station_is_locale_switched() {
+    return isset($GLOBALS['wp_locale_switcher']) && is_locale_switched();
 }
 
 /**

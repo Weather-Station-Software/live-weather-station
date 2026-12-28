@@ -924,7 +924,7 @@ class Manager {
      */
     public static function get_cache_prefix() {
         // The multilingual plugins do not know the language a live display asks for.
-        $locale = is_locale_switched() ? strtolower(get_locale()) . '_' : '';
+        $locale = live_weather_station_is_locale_switched() ? strtolower(get_locale()) . '_' : '';
         return self::get_multilang_language_id() . '_' . $locale;
     }
 
