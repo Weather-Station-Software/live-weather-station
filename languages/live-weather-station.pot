@@ -14335,3 +14335,15 @@ msgstr ""
 #: public/SystemPluginFrontend.php:445
 msgid "File is accessible and its format seems good."
 msgstr ""
+
+#: admin/SystemPluginAdmin.php
+msgid "Netatmo history import"
+msgstr ""
+
+#: admin/SystemPluginAdmin.php
+msgid "Maximum number of calls to Netatmo per hour while the history of a station is imported (from 40 to 400, the default is 50). All the calls of this site are counted. When the limit is reached the import waits, then resumes by itself; the collection of current data is never held back. Lower values leave more room for your other applications which use the same Netatmo account."
+msgstr ""
+
+#: admin/SystemPluginAdmin.php
+msgid "calls per hour"
+msgstr ""

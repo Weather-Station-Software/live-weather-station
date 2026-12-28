@@ -1,4 +1,6 @@
 #4.0.0 / not released yet
+* New: the import of the Netatmo history is limited to 50 calls per hour, a limit you can change in the system settings; it waits when the limit is reached, then resumes by itself, and the collection of current data is never held back.
+* Bug fix: a Netatmo history import interrupted by a limit no longer counts the same days twice.
 * Improvement: the News box of the dashboard is filled once the page is displayed, so a slow or unreachable weather.station.software never delays the dashboard; the feed is read at most once a day, with a 3-second limit, and the last news received stay shown when the site does not answer.
 * Bug fix: the button of the Subscribe box of the dashboard sends its own form instead of the whole page.
 * Improvement: the About box says who created and who maintains the plugin, and links to the reviews and to the GitHub issues; the Licenses and Disclaimer boxes become one Licenses and trademarks box, with an up-to-date list of brands.
