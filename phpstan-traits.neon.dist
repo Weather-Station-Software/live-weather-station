@@ -5,6 +5,10 @@ includes:
 
 parameters:
 	level: 0
+	# The supported versions, whatever the PHP which runs PHPStan.
+	phpVersion:
+		min: 80200
+		max: 80500
 	paths:
 		- includes/traits
 		- admin/SystemPluginAdmin.php

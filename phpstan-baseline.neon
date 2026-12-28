@@ -37,12 +37,6 @@ parameters:
 			path: includes/classes/WidgetThunderstorm.php
 
 		-
-			message: '#^Cannot unset property WeatherStation\\Process\\NetatmoImporter\:\:\$netatmo_measurements because it might have hooks in a subclass\.$#'
-			identifier: unset.possiblyHookedProperty
-			count: 6
-			path: includes/process/NetatmoImporter.php
-
-		-
 			message: '#^Access to an undefined property WeatherStation\\Process\\WeatherFlowImporter\:\:\$available_types\.$#'
 			identifier: property.notFound
 			count: 7
