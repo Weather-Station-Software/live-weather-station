@@ -227,53 +227,17 @@ function live_weather_station_register_script($handle, $source, $file, $deps = a
 
 
 /**
- * Enqueues the right scripts and/or stylesheets regarding the selected version of Font Awesome
+ * Enqueues the right scripts and/or stylesheets regarding the way Font Awesome is loaded.
  *
+ * The modes 0 and 3 (Font Awesome 4) were removed in 4.0.0: a site which still has one of them gets the default mode.
+ *
+ * @param boolean $all Optional. Load the brands too (JS+SVG only).
  * @since 3.5.3
  */
 function live_weather_station_font_awesome($all=false) {
-    $mode = get_option('live_weather_station_fa_mode');
-    if (is_admin()) {
-        $mode = 1;
-    }
+    $mode = is_admin() ? 1 : (int)get_option('live_weather_station_fa_mode');
     switch ($mode) {
-        case 0:                                             // Font Awesome 4 outputted by Weather Station
-            wp_enqueue_style('lws-font-awesome-4');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', false);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', false);
-            }
-            break;
-        case 1:                                             // Font Awesome 5 outputted by Weather Station as CSS
-            wp_enqueue_style('lws-font-awesome-5');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'far');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fab');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fas');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', true);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', false);
-            }
-            break;
-        case 2:                                             // Font Awesome 5 outputted by Weather Station as JS+SVG
+        case 2:                                             // Font Awesome 7 outputted by Weather Station as JS+SVG
             if ($all) {
                 wp_enqueue_script('lws-fa-all');
             }
@@ -281,114 +245,30 @@ function live_weather_station_font_awesome($all=false) {
                 wp_enqueue_script('lws-fa-regular');
                 wp_enqueue_script('lws-fa-solid');
             }
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'far');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fab');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fas');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', true);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', true);
-            }
             break;
-        case 3:                                             // Font Awesome 4 outputted by theme or other plugin
-            wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
-            wp_dequeue_script('lws-fa-all');
-            wp_dequeue_script('lws-fa-brands');
-            wp_dequeue_script('lws-fa-regular');
-            wp_dequeue_script('lws-fa-solid');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fa');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', false);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', false);
-            }
-            break;
-        case 4:                                             // Font Awesome 5 outputted by theme or other plugin as CSS
-            wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
-            wp_dequeue_script('lws-fa-all');
-            wp_dequeue_script('lws-fa-brands');
-            wp_dequeue_script('lws-fa-regular');
-            wp_dequeue_script('lws-fa-solid');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'far');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fab');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fas');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', true);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', false);
-            }
-            break;
-        case 5:                                             // Font Awesome 5 outputted by theme or other plugin as JS+SVG
-            wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
-            wp_dequeue_script('lws-fa-all');
-            wp_dequeue_script('lws-fa-brands');
-            wp_dequeue_script('lws-fa-regular');
-            wp_dequeue_script('lws-fa-solid');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'far');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fab');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fas');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', true);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', true);
-            }
-            break;
+        case 4:                                             // Font Awesome 5 or later outputted by theme or other plugin as CSS
+        case 5:                                             // Font Awesome 5 or later outputted by theme or other plugin as JS+SVG
         case 6:                                             // Font Awesome official plugin
-            wp_dequeue_style('lws-font-awesome-4');
-            wp_dequeue_style('lws-font-awesome-5');
+            wp_dequeue_style('lws-font-awesome-7');
             wp_dequeue_script('lws-fa-all');
             wp_dequeue_script('lws-fa-brands');
             wp_dequeue_script('lws-fa-regular');
             wp_dequeue_script('lws-fa-solid');
-            if (!defined('LIVE_WEATHER_STATION_FAR')) {
-                define('LIVE_WEATHER_STATION_FAR', 'far');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAB')) {
-                define('LIVE_WEATHER_STATION_FAB', 'fab');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FAS')) {
-                define('LIVE_WEATHER_STATION_FAS', 'fas');
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA5')) {
-                define('LIVE_WEATHER_STATION_FA5', true);
-            }
-            if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
-                define('LIVE_WEATHER_STATION_FA_SVG', true);
-            }
             break;
+        default:                                            // Font Awesome 7 outputted by Weather Station as CSS
+            wp_enqueue_style('lws-font-awesome-7');
+    }
+    if (!defined('LIVE_WEATHER_STATION_FAR')) {
+        define('LIVE_WEATHER_STATION_FAR', 'far');
+    }
+    if (!defined('LIVE_WEATHER_STATION_FAB')) {
+        define('LIVE_WEATHER_STATION_FAB', 'fab');
+    }
+    if (!defined('LIVE_WEATHER_STATION_FAS')) {
+        define('LIVE_WEATHER_STATION_FAS', 'fas');
+    }
+    if (!defined('LIVE_WEATHER_STATION_FA_SVG')) {
+        define('LIVE_WEATHER_STATION_FA_SVG', in_array($mode, array(2, 5, 6), true));
     }
 }
 

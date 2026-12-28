@@ -32,7 +32,7 @@ trait Handling {
 
     private static $live_weather_station_footer_scripts = true;
     private static $live_weather_station_wait_for_dom = false;
-    private static $live_weather_station_fa_mode = 0;
+    private static $live_weather_station_fa_mode = 1;
     private static $live_weather_station_advanced_mode = false;
     private static $live_weather_station_txt_cache_bypass = false;
     private static $live_weather_station_backend_cache = true;

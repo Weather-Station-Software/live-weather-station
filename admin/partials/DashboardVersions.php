@@ -42,12 +42,12 @@ $autoupdate .= '.';
         <li><img alt="" style="width:18px;float:left;padding-right: 6px;padding-left: 2px;" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_menu_icon($color1='#666', $color2='#ffde3a'))); ?>" />&nbsp;<?php echo esc_html($lws_str); ?></li>
         <?php if ($updatable) { ?>
             <?php if ($autoupdatable) { ?>
-                <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-spin fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#3ADF00"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
+                <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-spin fa-circle-notch" style="color:#3ADF00"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
             <?php } else {?>
-                <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#999"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
+                <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-circle-notch" style="color:#999"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
             <?php } ?>
         <?php } else {?>
-            <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'circle-notch' : 'circle-o-notch');?>" style="color:#DF0101"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
+            <li><i class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-circle-notch" style="color:#DF0101"></i>&nbsp;&nbsp;<?php echo esc_html($autoupdate); ?></li>
         <?php } ?>
         <?php if ($dev) { ?>
             <li><i style="color:#ff4444" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-lg fa-fw fa-exclamation-triangle"></i>&nbsp;&nbsp;<strong><?php echo esc_html__('Warning', 'live-weather-station'); ?></strong> &mdash; <?php echo esc_html(sprintf(/* translators: %s: plugin name */ __('This version of %s is not ready for production. It is a development preview: use it at your own risk.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)); ?></li>

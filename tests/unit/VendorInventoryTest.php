@@ -41,7 +41,6 @@ class VendorInventoryTest extends WP_UnitTestCase {
 			'Cal-Heatmap'       => 'cal-heatmap',
 			'Raphaël'           => 'raphael',
 			'spin.js'           => 'spin.js',
-			'Font Awesome'      => 'font-awesome',
 			'Font Awesome Free' => '@fortawesome/fontawesome-free',
 		);
 		$declared = 0;
@@ -54,6 +53,6 @@ class VendorInventoryTest extends WP_UnitTestCase {
 			$this->assertSame( $row['version'], $manifest['dependencies'][ $packages[ $row['name'] ] ] ?? null, $row['name'] . ' ' . $row['version'] . ' is not declared in tools/libraries/' . $row['tracked'] );
 			++$declared;
 		}
-		$this->assertSame( 10, $declared );
+		$this->assertSame( 9, $declared );
 	}
 }

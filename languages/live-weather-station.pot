@@ -10353,14 +10353,6 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
-#. translators: 1: plugin name, 2: Font Awesome major version number
-#. translators: 1: theme name, 2: Font Awesome major version number
-#: includes/traits/DataArraysGenerator.php:2777
-#: includes/traits/DataArraysGenerator.php:2780
-#, php-format
-msgid "%1$s outputs Font Awesome %2$s"
-msgstr ""
-
 #. translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (CSS)
 #. translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (JS+SVG)
 #. translators: 1: theme name, 2: Font Awesome major version number, 3: output technology (CSS)

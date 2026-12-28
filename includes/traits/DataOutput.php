@@ -10405,12 +10405,12 @@ trait Output {
             $type = 'sunset_trend';
         }
         $marker = array('none' => '',
-                        'min' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-long-arrow-alt-down':'fa-long-arrow-down'),
-                        'max' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-long-arrow-alt-up':'fa-long-arrow-up'),
-                        'day_min' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-long-arrow-alt-down':'fa-long-arrow-down'),
-                        'day_max' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-long-arrow-alt-up':'fa-long-arrow-up'),
-                        'trend' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-arrows-alt-v':'fa-arrows-v'),
-                        'ppressure' => LIVE_WEATHER_STATION_FAS . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-ellipsis-v ico-size-0':'fa-ellipsis-v ico-size-1'),
+                        'min' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-long-arrow-alt-down',
+                        'max' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-long-arrow-alt-up',
+                        'day_min' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-long-arrow-alt-down',
+                        'day_max' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-long-arrow-alt-up',
+                        'trend' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-arrows-alt-v',
+                        'ppressure' => LIVE_WEATHER_STATION_FAS . ' ' . 'fa-ellipsis-v ico-size-0',
                         'degrees' => 'wi wi-degrees');
         $markerstyle = array('none' => 'inherit',
                         'min' => 'text-top',
@@ -10418,12 +10418,12 @@ trait Output {
                         'day_min' => 'text-top',
                         'day_max' => 'text-top',
                         'trend' => 'text-top',
-                        'ppressure' => (LIVE_WEATHER_STATION_FA5?'baseline':'baseline'),
+                        'ppressure' => 'baseline',
                         'degrees' => 'text-top',);
         $icons = array( 'absolute_humidity' => 'wi-raindrop',
                         'air_density' => 'fa-adjust',
-                        'alt_pressure' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'arrow-circle-o-up'),
-                        'alt_density' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'arrow-alt-circle-up':'arrow-circle-up'),
+                        'alt_pressure' => 'fa-arrow-alt-circle-up',
+                        'alt_density' => 'fa-arrow-alt-circle-up',
                         'altitude' => 'fa-rotate-315 fa-location-arrow',
                         'cbi' => 'wi-fire',
                         'city' => 'fa-globe',
@@ -10441,7 +10441,7 @@ trait Output {
                         'equivalent_temperature' => 'wi-thermometer-exterior',
                         'evapotranspiration' => 'wi-flood',
                         'export' => 'fa-upload',
-                        'external_link' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'external-link-alt':'external-link'),
+                        'external_link' => 'fa-external-link-alt',
                         'firmware' => 'fa-cog',
                         'first_setup' => 'fa-wrench',
                         'frost_point' => 'wi-stars',
@@ -10453,19 +10453,19 @@ trait Output {
                         'humint' => 'wi-humidity',
                         'humext' => 'wi-humidity',
                         'humidity_ref' => 'wi-humidity',
-                        'illuminance' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'long-arrow-alt-down':'long-arrow-down'),
+                        'illuminance' => 'fa-long-arrow-alt-down',
                         'import' => 'fa-download',
-                        'irradiance' => 'fa-rotate-90 fa-' . (LIVE_WEATHER_STATION_FA5?'sign-in-alt':'sign-in'),
-                        'last_refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt':'refresh'),
+                        'irradiance' => 'fa-rotate-90 fa-sign-in-alt',
+                        'last_refresh' => 'fa-sync-alt',
                         'last_upgrade' => 'fa-cog',
                         'last_seen' => 'fa-eye',
                         'last_setup' => 'fa-wrench',
-                        'leaf_wetness' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'leaf':'envira'),
+                        'leaf_wetness' => 'fa-leaf',
                         'loc_altitude' => 'fa-rotate-315 fa-location-arrow',
-                        'loc_timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock':'clock-o'),
-                        'loc_latitude' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
-                        'loc_longitude' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
-                        'location' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'map-marker-alt':'map-marker'),
+                        'loc_timezone' => 'fa-clock',
+                        'loc_latitude' => 'fa-map-marker-alt',
+                        'loc_longitude' => 'fa-map-marker-alt',
+                        'location' => 'fa-map-marker-alt',
                         'map' => 'fa-map',
                         'module' => 'fa-database',
                         'moisture_content' => 'wi-humidity',
@@ -10482,14 +10482,14 @@ trait Output {
                         'pressure_sl' => 'wi-barometer',
                         'pressure_trend' => 'wi-barometer',
                         'pressure_ref' => 'wi-barometer',
-                        'o3' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'circle-notch':'circle-o-notch'),
+                        'o3' => 'fa-circle-notch',
                         'aqi' => 'wi-smog',
                         'pm25' => 'wi-smoke',
                         'pm10' => 'wi-smoke',
                         'co_conc' => 'wi-smoke',
                         'no_conc' => 'wi-smoke',
                         'no2_conc' => 'wi-smoke',
-                        'o3_conc' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'circle-notch':'circle-o-notch'),
+                        'o3_conc' => 'fa-circle-notch',
                         'so2_conc' => 'wi-smoke',
                         'nh3_conc' => 'wi-smoke',
                         'o3_distance' => 'fa-crosshairs',
@@ -10502,7 +10502,7 @@ trait Output {
                         'rain_season_aggregated' => 'wi-umbrella',
                         'rain_year_aggregated' => 'wi-umbrella',
                         'rain_yesterday_aggregated' => 'wi-umbrella',
-                        'refresh' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'sync-alt':'refresh'),
+                        'refresh' => 'fa-sync-alt',
                         'saturation_absolute_humidity' => 'wi-raindrop',
                         'so2' => 'wi-smoke',
                         'snow' => 'wi-snowflake-cold',
@@ -10519,12 +10519,12 @@ trait Output {
                         'sun' => 'wi-day-sunny',
                         'sunrise' => 'wi-sunrise',
                         'sunset' => 'wi-sunset',
-                        'sunshine' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'umbrella-beach':'sun-o'),
+                        'sunshine' => 'fa-umbrella-beach',
                         'temperature' => 'wi-thermometer',
                         'tempint' => 'wi-thermometer',
                         'tempext' => 'wi-thermometer',
                         'temperature_ref' => 'wi-thermometer',
-                        'timezone' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'clock':'clock-o'),
+                        'timezone' => 'fa-clock',
                         'uv_index' => 'wi-horizon-alt',
                         'video' => 'fa-film',
                         'video_imperial' => 'fa-film',
@@ -10823,14 +10823,14 @@ trait Output {
             case 'csv':
             case 'dsv':
             case 'tsv':
-                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-file-excel':'fa-file-excel-o') . ' %2$s" aria-hidden="true"></i>';
+                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' fa-file-excel %2$s" aria-hidden="true"></i>';
                 break;
             case 'ndjson':
             case 'wsconf.json':
-                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-file-code':'fa-file-code-o') . ' %2$s" aria-hidden="true"></i>';
+                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' fa-file-code %2$s" aria-hidden="true"></i>';
                 break;
             default:
-                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' ' . (LIVE_WEATHER_STATION_FA5?'fa-file':'fa-file-o') . ' %2$s" aria-hidden="true"></i>';
+                $result = '<i %1$s class="' . LIVE_WEATHER_STATION_FAR . ' fa-file %2$s" aria-hidden="true"></i>';
         }
         // $style is a trusted inline attribute (style="..."): anything else is dropped.
         if (preg_match('/^style="[^"<>]*"$/D', (string)$style) !== 1) {

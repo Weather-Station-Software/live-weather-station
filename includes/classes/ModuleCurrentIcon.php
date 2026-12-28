@@ -36,7 +36,7 @@ class Icon extends \WeatherStation\Engine\Module\Maintainer {
         $this->module_type = 'icon';
         $this->module_name = ucfirst(__('icon data', 'live-weather-station'));
         $this->module_hint = __('Display current data as an icon.', 'live-weather-station');
-        $this->module_icon = LIVE_WEATHER_STATION_FAS . (LIVE_WEATHER_STATION_FA5?' fa-thumbtack':' fa-thumb-tack') . ' fa-fw';
+        $this->module_icon = LIVE_WEATHER_STATION_FAS . ' fa-thumbtack fa-fw';
         $this->layout = '12-3-4';
         parent::__construct($station_information);
     }

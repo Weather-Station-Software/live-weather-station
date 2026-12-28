@@ -2774,10 +2774,8 @@ trait Generator {
     protected function get_fa_mode_js_array() {
         $theme = wp_get_theme();
         $result = array();
-        $result[] = array(0, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number */ __('%1$s outputs Font Awesome %2$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 4));
-        $result[] = array(1, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (CSS) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 5, 'CSS'));
-        $result[] = array(2, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (JS+SVG) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 5, 'JS+SVG'));
-        $result[] = array(3, sprintf(/* translators: 1: theme name, 2: Font Awesome major version number */ __('%1$s outputs Font Awesome %2$s', 'live-weather-station'), $theme->name, 4));
+        $result[] = array(1, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (CSS) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 7, 'CSS'));
+        $result[] = array(2, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (JS+SVG) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 7, 'JS+SVG'));
         $result[] = array(4, sprintf(/* translators: 1: theme name, 2: Font Awesome major version number, 3: output technology (CSS) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'CSS'));
         $result[] = array(5, sprintf(/* translators: 1: theme name, 2: Font Awesome major version number, 3: output technology (JS+SVG) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'JS+SVG'));
         return $result;

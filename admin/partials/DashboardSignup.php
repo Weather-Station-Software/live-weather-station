@@ -17,7 +17,7 @@ $email = get_option('admin_email');
     <input type="hidden" name="action" value="subscribe" />
     <?php wp_nonce_field('subscribe', '_wpnonce', false ); ?>
     <p>
-        <i style="color:#999;" class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAR );?> fa-<?php echo LIVE_WEATHER_STATION_FA5?'envelope':'envelope-o';?>"></i>&nbsp;&nbsp;
+        <i style="color:#999;" class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAR );?> fa-envelope"></i>&nbsp;&nbsp;
         <?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Receive the latest news and updates from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) );?>&nbsp;&nbsp;
     </p>
     <p>
