@@ -1,6 +1,7 @@
 #4.0.0 / not released yet
 
 #### Before you update
+* Changed: the icons come from Font Awesome 7.3.1 only. Font Awesome 4 is no longer shipped nor supported: a site set to it, which was the default, moves to version 7 on its own. If your theme or your content uses the Font Awesome 4 icons loaded by the plugin (class "fa"), load them from your theme.
 * Improvement: Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.5).
 * Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in the near future.
 * Improvement: the keys built in the plugin are only used by the Netatmo connections made before this version, which should be made again with your own application: Netatmo may refuse these keys at any time, and they will be removed in the near future.
@@ -109,6 +110,9 @@
 * Improvement: the file connector checks every redirection of a web address.
 * Bug fix: the lightning counter of a WeatherFlow station no longer freezes above 50 strikes in 3 hours.
 * Bug fix: the new Netatmo and Healthy Home Coach tokens are kept when the call made after their renewal fails, so the site is no longer disconnected.
+* Bug fix: two tasks (for example the collection and a long history import) no longer renew the Netatmo tokens at the same time or from outdated tokens, which could disconnect the site.
+* Bug fix: the normal renewal of the Netatmo tokens is no longer reported as a warning in the events log.
+* Bug fix: the requests for the Netatmo stations and Healthy Home Coaches have properly named parameters.
 * Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
 * Bug fix: the errors of the public feeds are logged within their hourly limit.
 * Bug fix: the files read by FTP are fetched from the server of the station only, and the public feeds are no longer kept by page caches.
@@ -238,7 +242,6 @@
 * Improvement: the JavaScript of the controls and charts is hardened (tooltips escaped, no implicit global variables, protected object merging, bounded timers) and its minified files are rebuilt from the sources.
 
 #### Under the hood
-* Improvement: Font Awesome 5 is updated from 5.7.0 to 7.3.1; the names of the icons do not change.
 * Improvement: PHP 8.2 to 8.5 are supported and checked by the continuous integration (syntax check and compatibility scan).
 * Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.
 * Improvement: removed unused code from the bundled API clients and fixed a PHP 8.1 deprecation in the Netatmo client.

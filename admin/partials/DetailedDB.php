@@ -33,7 +33,7 @@ if ( ! current_user_can( live_weather_station_manage_capability() ) ) {
                     <td><?php echo esc_html(EnvManager::mysql_user_text()); ?></td>
                 </tr>
                 <tr>
-                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-<?php echo LIVE_WEATHER_STATION_FA5?'arrows-alt':'arrows';?>"></i></td>
+                    <td width="10%"/><td width="20px"><i style="color:#999999" class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-arrows-alt"></i></td>
                     <td><?php echo esc_html(EnvManager::mysql_total_size_text() . ' (' . __('total', 'live-weather-station') . ')'); ?> / <?php echo esc_html(EnvManager::mysql_lws_size_text() . ' (' . LIVE_WEATHER_STATION_PLUGIN_NAME . ')'); ?></td>
                 </tr>
                 </tbody>

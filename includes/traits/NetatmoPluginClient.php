@@ -66,14 +66,12 @@ trait Client {
                 $config['scope'] = $this->netatmo_scope;
                 $config['refresh_token'] = $refresh_token;
                 $config['access_token'] = $access_token;
-                $this->netatmo_client = new NAWSApiClient($config);
+                $this->netatmo_client = new NAWSApiClient($config + $this->netatmo_token_store('netatmo'));
             }
             try {
                 if (Quota::verify($this->service_name, 'GET', 1, true)) {
                     $this->netatmo_measurements = $this->netatmo_client->getMeasure($device_id, $module_id, $scale, implode(',', $type), $start, $end, $limit, $optimize, $realtime);
                     $this->normalize_netatmo_historical_measurements($type);
-                    update_option('live_weather_station_netatmo_refresh_token', $this->netatmo_client->getRefreshToken(), false);
-                    update_option('live_weather_station_netatmo_access_token', $this->netatmo_client->getAccessToken()['access_token'], false);
                     update_option('live_weather_station_netatmo_connected', 1);
                     $this->netatmo_backoff_clear();
                     if (isset($config)) {
@@ -94,7 +92,6 @@ trait Client {
                 }
             }
             catch (\Throwable $ex) {
-                $this->netatmo_save_tokens();
                 if ($this->netatmo_is_rate_limited($ex)) {
                     $this->netatmo_backoff_start($ex);
                     return false;
@@ -163,7 +160,7 @@ trait Client {
                 $config['scope'] = $this->netatmo_scope;
                 $config['refresh_token'] = $refresh_token;
                 $config['access_token'] = $access_token;
-                $this->netatmo_client = new NAWSApiClient($config);
+                $this->netatmo_client = new NAWSApiClient($config + $this->netatmo_token_store('netatmo'));
             }
             try {
                 if (Quota::verify($this->service_name, 'GET')) {
@@ -172,8 +169,6 @@ trait Client {
                     if ($store) {
                         $this->store_netatmo_measurements($this->get_all_netatmo_stations());
                     }
-                    update_option('live_weather_station_netatmo_refresh_token', $this->netatmo_client->getRefreshToken(), false);
-                    update_option('live_weather_station_netatmo_access_token', $this->netatmo_client->getAccessToken()['access_token'], false);
                     update_option('live_weather_station_netatmo_connected', 1);
                     $this->netatmo_backoff_clear();
                     if (isset($config)) {
@@ -197,7 +192,6 @@ trait Client {
                 }
             }
             catch (\Throwable $ex) {
-                $this->netatmo_save_tokens();
                 if ($this->netatmo_is_rate_limited($ex)) {
                     $this->netatmo_backoff_start($ex);
                     return array();

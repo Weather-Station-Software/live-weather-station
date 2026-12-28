@@ -311,7 +311,7 @@ class InlineHelp {
             default:
                 return '';
         }
-        return '&nbsp;<a href="'. $url . '"' . $target . ' aria-label="' . esc_attr__('Read the related article', 'live-weather-station') . '"><i class="fa fa-question-circle" aria-hidden="true"></i></a>';
+        return '&nbsp;<a href="'. $url . '"' . $target . ' aria-label="' . esc_attr__('Read the related article', 'live-weather-station') . '"><i class="fas fa-question-circle" aria-hidden="true"></i></a>';
     }
 
     /**
@@ -500,7 +500,7 @@ class InlineHelp {
 
         $pools = array ();
         $pools['pull'] = array('name' => __('Collection', 'live-weather-station'),
-            'icon' => '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-' . (LIVE_WEATHER_STATION_FA5?'cloud-download-alt':'cloud-download') . '"></i>&nbsp;',
+            'icon' => '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-cloud-download-alt"></i>&nbsp;',
             'description' => __('Tasks that collect data, to retrieve weather information from stations and devices.', 'live-weather-station'));
         $pools['history'] = array('name' => __('History', 'live-weather-station'),
             'icon' => '<i style="color:#999" class="' . LIVE_WEATHER_STATION_FAS . ' fa-lg fa-fw fa-history"></i>&nbsp;',
@@ -1154,7 +1154,7 @@ class InlineHelp {
                 'unknown' => __('The event has no type, which should not happen.', 'live-weather-station')
             );
             foreach ($event_types as $key => $event_type) {
-                $s .= '<p><i style="color:' . Logger::get_color($key) . '" class="fa fa-fw fa-lg ' . Logger::get_icon($key) . '"></i>&nbsp;';
+                $s .= '<p><i style="color:' . Logger::get_color($key) . '" class="fas fa-fw fa-lg ' . Logger::get_icon($key) . '"></i>&nbsp;';
                 $s .= '<strong>' . Logger::get_name($key) . '</strong> &mdash; ' . $event_type . '</p>';
             }
             $tabs[] = array(

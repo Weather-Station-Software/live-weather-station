@@ -41,11 +41,7 @@ foreach ($modules as $module) {
                     .actionable-selected {border-radius:6px !important;background: <?php echo esc_attr($colors['background']); ?> !important;border:1px solid <?php echo esc_attr($colors['border']); ?> !important;}
                     .actionable-selected:hover {border-radius:6px;cursor:pointer; -moz-transition: all .2s ease-in; -o-transition: all .2s ease-in; -webkit-transition: all .2s ease-in; transition: all .2s ease-in; opacity: 0.6 !important;}
                     .actionable:hover {border-radius:6px;cursor:pointer; -moz-transition: all .2s ease-in; -o-transition: all .2s ease-in; -webkit-transition: all .2s ease-in; transition: all .2s ease-in; background: #f5f5f5;border:1px solid #e0e0e0;}
-                    <?php if (!LIVE_WEATHER_STATION_FA5) { ?>
-                        #yearly-astream, #daily-astream, #current-snapshot {margin-top: 12px !important;}
-                    <?php } else {?>
-                        #current-snapshot {margin-top: 16px !important;}
-                    <?php }?>
+                    #current-snapshot {margin-top: 16px !important;}
                 </style>
                 <?php foreach ($modules as $module) { ?>
                     <div id="<?php echo esc_attr($module->get_id()); ?>" class="container-actionable"><button type="button" class="actionable<?php echo $module->is_selected()?' actionable-selected':''; ?>" aria-label="<?php echo esc_attr(wp_strip_all_tags($module->get_name())); ?>"<?php echo $module->is_selected()?' aria-current="true"':''; ?>><span aria-hidden="true" style="color:<?php echo esc_attr($module->is_selected()?$colors['text']:$module->get_icon_color()); ?>;" class="<?php echo esc_attr($module->get_icon()); ?>"><?php echo $module->get_icon_index() != '' ? '<span style="font-size:12px;">' . esc_html($module->get_icon_index()) . '</span>':''; ?></span></button></div>

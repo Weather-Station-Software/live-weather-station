@@ -753,9 +753,9 @@ abstract class BaseHandling {
                             break;
                         case 'station':
                             $content .= '<div class="subsubtitle">' . esc_html($station['station_model']) . '</div>';
-                            $content .= '<div class="values">' . $lat . '&nbsp;<i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw ' . (LIVE_WEATHER_STATION_FA5?'fa-map-marker-alt':'fa-map-marker') . '"></i>&nbsp;' . $lon . '</div>';
+                            $content .= '<div class="values">' . $lat . '&nbsp;<i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw fa-map-marker-alt"></i>&nbsp;' . $lon . '</div>';
                             $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw fa-rotate-315 fa-location-arrow"></i>&nbsp;' . $alt . '</div>';
-                            $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAR . ' fa-fw ' . (LIVE_WEATHER_STATION_FA5?'fa-clock ':'fa-clock-o') . '"></i>&nbsp;' . esc_html($timezone) . '</div>';
+                            $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAR . ' fa-fw fa-clock"></i>&nbsp;' . esc_html($timezone) . '</div>';
                             break;
                     }
 
@@ -774,9 +774,9 @@ abstract class BaseHandling {
                             $content .= '<div class="values">' . $moonrise . '&nbsp;<i class="wi fa-fw wi-night-clear" style="font-size: 16px;"></i>&nbsp;' . $moonset . '</div>';
                             break;
                         case 'station':
-                            $content .= '<div class="values">' . $lat . '&nbsp;<i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw ' . (LIVE_WEATHER_STATION_FA5?'fa-map-marker-alt':'fa-map-marker') . '"></i>&nbsp;' . $lon . '</div>';
+                            $content .= '<div class="values">' . $lat . '&nbsp;<i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw fa-map-marker-alt"></i>&nbsp;' . $lon . '</div>';
                             $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAS . ' fa-fw fa-rotate-315 fa-location-arrow"></i>&nbsp;' . $alt . '</div>';
-                            $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAR . ' fa-fw ' . (LIVE_WEATHER_STATION_FA5?'fa-clock ':'fa-clock-o') . '"></i>&nbsp;' . esc_html($timezone) . '</div>';
+                            $content .= '<div class="values"><i style="font-size: 14px;" class="' . LIVE_WEATHER_STATION_FAR . ' fa-fw fa-clock"></i>&nbsp;' . esc_html($timezone) . '</div>';
                             break;
                     }
                     break;

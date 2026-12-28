@@ -29,7 +29,7 @@ if ( ! current_user_can( live_weather_station_manage_capability() ) ) {
                     <td><?php echo esc_html(sprintf(/* translators: 1: web protocol (for instance HTTPS), 2: port number */ __('%1$s on port %2$s', 'live-weather-station'), Env::webserver_protocol(), Env::webserver_port())); ?></td>
                 </tr>
                 <tr>
-                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-<?php echo esc_attr(LIVE_WEATHER_STATION_FA5 ? 'hdd' : 'hdd-o');?>"></i></td>
+                    <td width="10%"></td><td width="20px"><i style="color:#999999" class="<?php echo esc_attr(LIVE_WEATHER_STATION_FAS);?> fa-hdd"></i></td>
                     <td><?php echo esc_html__('Document root', 'live-weather-station').' <code>'.esc_html(Env::webserver_document_root()).'</code>'; ?></td>
                 </tr>
                 </tbody>

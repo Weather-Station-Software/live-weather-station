@@ -19,10 +19,8 @@ class BatteryIconTest extends WP_UnitTestCase {
 			}
 		};
 		$this->assertSame( 1, preg_match( '/fa-battery-[a-z-]+/', $probe->output_iconic_value( 50, 'battery', 'NAModule1', true ), $icon ) );
-		foreach ( array( 4, 7 ) as $version ) {
-			$css = file_get_contents( LIVE_WEATHER_STATION_PLUGIN_DIR . 'public/css/fontawesome-' . $version . '.min.css' );
-			$this->assertMatchesRegularExpression( '/\.' . $icon[0] . '(:{1,2}before|[,{])/', $css );
-		}
+		$css = file_get_contents( LIVE_WEATHER_STATION_PLUGIN_DIR . 'public/css/fontawesome-7.min.css' );
+		$this->assertMatchesRegularExpression( '/\.' . $icon[0] . '[,{]/', $css );
 	}
 
 	public static function levels() {

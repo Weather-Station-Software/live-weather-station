@@ -19,8 +19,7 @@ A Dependabot pull request only changes the manifest. To apply it, replace the bu
 | [Cal-Heatmap](https://cal-heatmap.com/) | 3.6.2 | `public/js/cal-heatmap.min.js`, `public/css/cal-heatmap.min.css` | current | MIT | |
 | [Raphaël](https://dmitrybaranovskiy.github.io/raphael/) | 2.1.4 | `public/js/raphael.min.js` | current | MIT | Used by JustGage. |
 | [spin.js](https://spin.js.org/) | 2.3.2 | `public/js/spin.min.js` | current | MIT | |
-| [Font Awesome](https://fontawesome.com/v4/) | 4.7.0 | `public/css/fontawesome-4.min.css`, `public/font/fontawesome-webfont.*` | current | SIL OFL 1.1 (font), MIT (code) | |
-| [Font Awesome Free](https://fontawesome.com/) | 7.3.1 | `public/css/fontawesome-7.min.css`, `public/js/fa-*.min.js`, `public/js/fontawesome*.min.js`, `public/font/fa-*` | current | CC BY 4.0 (icons), SIL OFL 1.1 (fonts), MIT (code) | The styles are the official file without its `FontAwesome` font faces, which would replace the icons of a theme using version 4. |
+| [Font Awesome Free](https://fontawesome.com/) | 7.3.1 | `public/css/fontawesome-7.min.css`, `public/js/fa-*.min.js`, `public/js/fontawesome*.min.js`, `public/font/fa-*` | current | CC BY 4.0 (icons), SIL OFL 1.1 (fonts), MIT (code) | The styles are the official file without its `FontAwesome` font faces and its `.fa` class: both belong to version 4 and would change the icons of a theme using it. |
 | [JustGage](https://github.com/toorshia/justgage) | unknown, 1.x | `public/js/justgage.js`, `public/js/justgage.min.js` | not tracked | MIT | The bundled copy matches no published version and carries local changes. |
 | [SteelSeries](https://github.com/HanSolo/SteelSeries-Canvas) | 0.14.16 | `public/js/steelseries.js`, `public/js/steelseries.min.js` | not tracked | MIT | This version was never published on npm. |
 | Tween (easing equations by Robert Penner) | unknown | `public/js/tween.js`, `public/js/tween.min.js` | not tracked | BSD | Used by SteelSeries. |
