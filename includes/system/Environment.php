@@ -923,7 +923,9 @@ class Manager {
      * @since 3.4.1
      */
     public static function get_cache_prefix() {
-        return self::get_multilang_language_id() . '_';
+        // The multilingual plugins do not know the language a live display asks for.
+        $locale = is_locale_switched() ? strtolower(get_locale()) . '_' : '';
+        return self::get_multilang_language_id() . '_' . $locale;
     }
 
 }

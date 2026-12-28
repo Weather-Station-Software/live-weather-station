@@ -69,6 +69,12 @@ not a gap to mass-fix.
 
 ## Design constraints to preserve
 
+- **The live displays use two addresses.** `window.lwsQuery()` (printed by
+  `live_weather_station_query_helper()`) calls the REST routes
+  `live-weather-station/v1/live/…`, then the public AJAX actions when REST does
+  not answer. Both go through `Frontend::live_answer()`: same visibility rules
+  and same rate limit counters. A new live display needs both.
+
 - No Composer/PSR-4 autoloader by design (Composer only installs the
   development tools) — `autoload.php` is a hand-rolled
   `spl_autoload_register`. Don't introduce a `composer.json` autoloader

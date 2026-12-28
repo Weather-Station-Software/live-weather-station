@@ -194,6 +194,8 @@ class Core {
         $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'register_styles', 1);
         $this->loader->add_filter('pre_do_shortcode_tag', $plugin_public, 'enqueue_shortcode_style', 10, 2);
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
+        $this->loader->add_action('rest_api_init', $plugin_public, 'register_live_routes');
+        // The live displays use the REST API. The public AJAX actions stay for the pages kept in a cache, and for the sites which close the REST API to visitors.
 		$this->loader->add_action( 'wp_ajax_lws_query_lcd_measurements', $plugin_public, 'lws_query_lcd_measurements_callback');
 		$this->loader->add_action( 'wp_ajax_nopriv_lws_query_lcd_measurements', $plugin_public, 'lws_query_lcd_measurements_callback');
 		$this->loader->add_action( 'wp_ajax_lws_query_justgage_config', $plugin_public, 'lws_query_justgage_config_callback');
@@ -215,7 +217,7 @@ class Core {
         $this->loader->add_action( 'wp_ajax_lws_query_lttextual_code', $plugin_public, 'lws_lttextual_code_callback');
         $this->loader->add_action( 'wp_ajax_lws_shortcode', $plugin_public, 'lws_shortcode_callback');
         $this->loader->add_action( 'wp_ajax_nopriv_lws_shortcode', $plugin_public, 'lws_shortcode_callback');
-        foreach (array('ephemeris', 'fire', 'indoor', 'outdoor', 'psychrometry', 'solar', 'thunderstorm') as $widget) {
+        foreach (live_weather_station_widget_names() as $widget) {
             $this->loader->add_action( 'wp_ajax_lws_w_' . $widget, '\WeatherStation\UI\Widget\\' . ucfirst($widget), 'lws_widget_callback');
             $this->loader->add_action( 'wp_ajax_nopriv_lws_w_' . $widget, '\WeatherStation\UI\Widget\\' . ucfirst($widget), 'lws_widget_callback');
         }

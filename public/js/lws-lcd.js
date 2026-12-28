@@ -109,6 +109,7 @@ var lws_lcd = (function() {
     var cycleInterval;
     var refreshInterval;
     var currentRequest = null;
+    var lastQuery = 0;
     var currentTween = null;
 
 
@@ -1241,12 +1242,34 @@ var lws_lcd = (function() {
       decimals = 0;
     };
 
+    function useDatas(answer) {
+      odatas = answer;
+      if ( typeof odatas != 'undefined' && odatas instanceof Array ) {
+        maxCycleCounter = odatas.length-1;
+        refreshDatas();
+      }
+      else {
+        maxCycleCounter = -1;
+      }
+    };
+
     function getDatas() {
       if (qDevice!='') {
         // The periodic refresh is armed once, before the first request, so a failed first request does not stop it for good
         if (autoRefresh && !refreshInterval) {
           refreshInterval = setInterval(getDatas, refreshSpeed);
         }
+        if (window.lwsQuery) {
+          // Only the answer to the last request is displayed.
+          var number = ++lastQuery;
+          window.lwsQuery('lcd', postAction, {device_id: qDevice, module_id: qModule, measure_type: qMeasure}, false, function (answer) {
+            if (number === lastQuery) {
+              useDatas(answer);
+            }
+          });
+          return;
+        }
+        // The admin preview, and the pages kept in a cache since a version without lwsQuery().
         if (currentRequest !== null) {
           currentRequest.abort();
         }
@@ -1267,13 +1290,7 @@ var lws_lcd = (function() {
               // Malformed response: keep the current display
               return;
             }
-            if ( typeof odatas != 'undefined' && odatas instanceof Array ) {
-              maxCycleCounter = odatas.length-1;
-              refreshDatas();
-            }
-            else {
-              maxCycleCounter = -1;
-            }
+            useDatas(odatas);
           }
         }
         http.send(params);

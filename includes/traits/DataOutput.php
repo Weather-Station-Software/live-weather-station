@@ -5042,6 +5042,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
@@ -5061,7 +5062,6 @@ trait Output {
             $result .= '    var ' . $spinner . ' = new Spinner(opts).spin(target);' . PHP_EOL;
             $result .= '    var observer' . $uniq . ' = null;' . PHP_EOL;
             $args = array();
-            $args[] = 'action:"lws_query_graph_measurements"';
             foreach ($this->graph_allowed_parameter as $param) {
                 if (array_key_exists($param, $_attributes)) {
                     $args[] = $param . ':' . Guard::js($_attributes[$param]);
@@ -5079,16 +5079,16 @@ trait Output {
 
             $arg = '{' . implode (', ', $args) . '}';
             $result .= 'setTimeout(function() {';
-            $result .= '$.post( "' . LIVE_WEATHER_STATION_AJAX_URL . '", ' . $arg . ').done(function(data) {';
-            $result .= '    var data'.$uniq.' = JSON.parse(data);' . PHP_EOL;
+            $result .= 'lwsQuery("graph", "lws_query_graph_measurements", ' . $arg . ', false, function(data) {';
+            $result .= '    var data'.$uniq.' = data;' . PHP_EOL;
             $result .= $body;
             $result .= '    ' . $spinner . '.stop();' . PHP_EOL;
             $result .= '});' . PHP_EOL;
             if ($data == 'ajax_refresh') {
                 $result .= '    var ' . $inter . ' = setInterval(function() {';
                 $result .= '    ' . $spinner . '.spin(target);' . PHP_EOL;
-                $result .= '$.post( "' . LIVE_WEATHER_STATION_AJAX_URL . '", ' . $arg . ').done(function(data) {';
-                $result .= '    data'.$uniq.' = JSON.parse(data);' . PHP_EOL;
+                $result .= 'lwsQuery("graph", "lws_query_graph_measurements", ' . $arg . ', false, function(data) {';
+                $result .= '    data'.$uniq.' = data;' . PHP_EOL;
                 if ($type == 'distributionrc' || $type == 'valuerc') {
                     $result .= '        chart' . $uniq . '.data(data' . $uniq . ').duration(500).update();' . PHP_EOL;
                 }
@@ -5630,6 +5630,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
@@ -5649,7 +5650,6 @@ trait Output {
             $result .= '    var ' . $spinner . ' = new Spinner(opts).spin(target);' . PHP_EOL;
             $result .= '    var observer' . $uniq . ' = null;' . PHP_EOL;
             $args = array();
-            $args[] = 'action:"lws_query_ltgraph_measurements"';
             foreach ($this->ltgraph_allowed_parameter as $param) {
                 if (array_key_exists($param, $_attributes)) {
                     $args[] = $param . ':' . Guard::js($_attributes[$param]);
@@ -5664,8 +5664,8 @@ trait Output {
             }
             $arg = '{' . implode (', ', $args) . '}';
             $result .= 'setTimeout(function() {';
-            $result .= '$.post( "' . LIVE_WEATHER_STATION_AJAX_URL . '", ' . $arg . ').done(function(data) {';
-            $result .= '    var data'.$uniq.' = JSON.parse(data);' . PHP_EOL;
+            $result .= 'lwsQuery("ltgraph", "lws_query_ltgraph_measurements", ' . $arg . ', false, function(data) {';
+            $result .= '    var data'.$uniq.' = data;' . PHP_EOL;
             $result .= $body;
             $result .= '    ' . $spinner . '.stop();' . PHP_EOL;
             $result .= '});' . PHP_EOL;
@@ -6066,6 +6066,7 @@ trait Output {
         $result .= '</div>' . PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var chart'.$uniq.' = null;' . PHP_EOL;
         if ($data == 'inline') {
@@ -6084,7 +6085,6 @@ trait Output {
             $result .= '    var ' . $spinner . ' = new Spinner(opts).spin(target);' . PHP_EOL;
             $result .= '    var observer' . $uniq . ' = null;' . PHP_EOL;
             $args = array();
-            $args[] = 'action:"lws_query_radial_measurements"';
             foreach ($this->radial_allowed_parameter as $param) {
                 if (array_key_exists($param, $_attributes)) {
                     $args[] = $param . ':' . Guard::js($_attributes[$param]);
@@ -6092,8 +6092,8 @@ trait Output {
             }
             $arg = '{' . implode (', ', $args) . '}';
             $result .= 'setTimeout(function() {';
-            $result .= '$.post( "' . LIVE_WEATHER_STATION_AJAX_URL . '", ' . $arg . ').done(function(data) {';
-            $result .= '    var data'.$uniq.' = JSON.parse(data);' . PHP_EOL;
+            $result .= 'lwsQuery("radial", "lws_query_radial_measurements", ' . $arg . ', false, function(data) {';
+            $result .= '    var data'.$uniq.' = data;' . PHP_EOL;
             $result .= $body;
             $result .= '    ' . $spinner . '.stop();' . PHP_EOL;
             $result .= '});' . PHP_EOL;
@@ -7792,6 +7792,7 @@ trait Output {
         $result = $this->snapshot_shortcodes($_attributes);
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ((string)$_attributes['size']) {
             case 'micro': $scale = '0.2'; break;
@@ -7806,7 +7807,7 @@ trait Output {
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
                 $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
                 break;
             case 'spin':
                 wp_enqueue_script('jquery-color');
@@ -7816,13 +7817,13 @@ trait Output {
                 $result .= '  var opts = {lines: 15, length: 28, width: 8, radius: 42, scale: ' . $scale . ', corners: 1, color: "#ffffff", opacity: 0.2, rotate: 0, direction: 1, speed: 1, trail: 60, fps: 20, zIndex: 2e9, className: "c_' . $spinner .'", top: "50%", left: "50%", shadow: false, hwaccel: false, position: "relative"};' . PHP_EOL;
                 $result .= '  var target = document.getElementById("' . $uniq . '");' . PHP_EOL;
                 $result .= '  var ' . $spinner . ' = new Spinner(opts);' . PHP_EOL;
-                $result .= '  setInterval(function() {' . $spinner . '.spin(target); $.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {' . $spinner . '.spin(target); lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
                 break;
             default:
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
                 $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;
@@ -7860,6 +7861,7 @@ trait Output {
         $result  = '<div id="'.$uniq.'"></div>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var c'.$uniq.' = new lws_lcd.LCDPanel({'.PHP_EOL;
         $result .= '                    id              : "id'.$uniq.'",'.PHP_EOL;
@@ -8507,25 +8509,15 @@ trait Output {
         $result  = '<div id="'.$uniq.'" style="'.$style.'"></div>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var g'.$uniq.' = new JustGage('.$values.');'.PHP_EOL;
         $result .= '  setInterval(function() {'.PHP_EOL;
-        $result .= '    var http = new XMLHttpRequest();'.PHP_EOL;
-        $result .= '    var params = "action=lws_query_justgage_measurements";'.PHP_EOL;
-        $result .= '    params = params+"&device_id="+encodeURIComponent('.Guard::js($sc_device).');'.PHP_EOL;
-        $result .= '    params = params+"&module_id="+encodeURIComponent('.Guard::js($sc_module).');'.PHP_EOL;
-        $result .= '    params = params+"&measure_type="+encodeURIComponent('.Guard::js($sc_measurement).');'.PHP_EOL;
-        $result .= '    http.open("POST", '.Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
-        $result .= '    http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");'.PHP_EOL;
-        $result .= '    http.onreadystatechange = function () {'.PHP_EOL;
-        $result .= '      if (http.readyState == 4 && http.status == 200) {'.PHP_EOL;
-        $result .= '        var odatas = JSON.parse(http.responseText);'.PHP_EOL;
+        $result .= '    lwsQuery("justgage", "lws_query_justgage_measurements", {device_id:'.Guard::js($sc_device).', module_id:'.Guard::js($sc_module).', measure_type:'.Guard::js($sc_measurement).'}, false, function(odatas) {'.PHP_EOL;
         $result .= '        if ( typeof odatas != "undefined") {'.PHP_EOL;
         $result .= '          g'.$uniq.'.refresh(odatas.value, odatas.max);'.PHP_EOL;
         $result .= '        }'.PHP_EOL;
-        $result .= '      }'.PHP_EOL;
-        $result .= '    }'.PHP_EOL;
-        $result .= '    http.send(params);'.PHP_EOL;
+        $result .= '    });'.PHP_EOL;
         $result .= '  }, '.$time.');'.PHP_EOL;
         $result .= '});'.PHP_EOL;
         $result .= live_weather_station_print_end_script($jsInitId);
@@ -9156,6 +9148,7 @@ trait Output {
         $result  = '<canvas id="'.$uniq.'" style="'.$style.'"></canvas>'.PHP_EOL;
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         $result .= '    var g'.$uniq.' = new steelseries.'.$control.'('.$uniq.', '.$params.');'.PHP_EOL;
         if ($aux) {
@@ -9182,16 +9175,7 @@ trait Output {
             $result .= '        g'.$uniq.'.setTrend(steelseries.TrendState.'.Guard::enum(strtoupper($value['value_trend']), array('UP', 'DOWN', 'STEADY'), 'STEADY').');'.PHP_EOL;
         }
         $result .= '        setInterval(function() {'.PHP_EOL;
-        $result .= '          var http = new XMLHttpRequest();'.PHP_EOL;
-        $result .= '          var params = "action=lws_query_steelmeter_measurements";'.PHP_EOL;
-        $result .= '          params = params+"&device_id="+encodeURIComponent('.Guard::js($sc_device).');'.PHP_EOL;
-        $result .= '          params = params+"&module_id="+encodeURIComponent('.Guard::js($sc_module).');'.PHP_EOL;
-        $result .= '          params = params+"&measure_type="+encodeURIComponent('.Guard::js($sc_measurement).');'.PHP_EOL;
-        $result .= '          http.open("POST", '.Guard::js(LIVE_WEATHER_STATION_AJAX_URL).', true);'.PHP_EOL;
-        $result .= '          http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");'.PHP_EOL;
-        $result .= '          http.onreadystatechange = function () {'.PHP_EOL;
-        $result .= '            if (http.readyState == 4 && http.status == 200) {'.PHP_EOL;
-        $result .= '              var odatas = JSON.parse(http.responseText);'.PHP_EOL;
+        $result .= '          lwsQuery("steelmeter", "lws_query_steelmeter_measurements", {device_id:'.Guard::js($sc_device).', module_id:'.Guard::js($sc_module).', measure_type:'.Guard::js($sc_measurement).'}, false, function(odatas) {'.PHP_EOL;
         $result .= '              if ( typeof odatas != "undefined") {'.PHP_EOL;
         if ($aux) {
             $result .= '                g'.$uniq.'.setValueAnimatedLatest(odatas.value);'.PHP_EOL;
@@ -9209,9 +9193,7 @@ trait Output {
             $result .= '                if (odatas.value_trend == "steady") {g'.$uniq.'.setTrend(steelseries.TrendState.STEADY);}'.PHP_EOL;
         }
         $result .= '              }'.PHP_EOL;
-        $result .= '            }'.PHP_EOL;
-        $result .= '          }'.PHP_EOL;
-        $result .= '          http.send(params);'.PHP_EOL;
+        $result .= '          });'.PHP_EOL;
         $result .= '        }, '.$time.');'.PHP_EOL;
         if (!$aux) {
             $result .= '      });'.PHP_EOL;
@@ -9645,22 +9627,23 @@ trait Output {
         $result = '<span id="' . $uniq . '" class="lws-livetextual lws-measurement-type-' . esc_attr(str_replace('_', '-', $_attributes['measure_type'])) . '">' . do_shortcode('[' . $shortcode . ']') . '</span>';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'glow':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'blink':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
                 break;
             default:
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;
@@ -9733,22 +9716,23 @@ trait Output {
         $result = '<span id="' . $uniq . '" class="lws-liveicon-value lws-measurement-type-' . esc_attr(str_replace('_', '-', $_attributes['measure_type'])) . '">' . do_shortcode('[' . $shortcode . ']') . '</span>';
         $jsInitId = md5(random_bytes(18));
         $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
+        $result .= '  ' . live_weather_station_query_helper() . PHP_EOL;
         $result .= '  lwsReady(function($) {'.PHP_EOL;
         switch ($_attributes['fx']) {
             case 'fade-to-initial':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, 0 );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'glow':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");$("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed . ' );});}, '.$time.');});'.PHP_EOL;
                 break;
             case 'blink':
                 wp_enqueue_script('jquery-color');
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);var old_color=$("#' . $uniq . '").css("color");for (i=0; i<4; i++) { $("#' . $uniq . '").animate({color: ' . Guard::js($_attributes['color']) . '}, ' . $speed/4 . ' );$("#' . $uniq . '").animate({color: old_color}, ' . $speed/4 . ' );}});}, '.$time.');});'.PHP_EOL;
                 break;
             default:
-                $result .= '  setInterval(function() {$.post( ' . Guard::js(LIVE_WEATHER_STATION_AJAX_URL) . ', {action: "lws_shortcode", sc:' . Guard::js($shortcode) . '}).done(function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
+                $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {$("#' . $uniq . '").html(data);});}, '.$time.');});'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
         return $result;

@@ -127,32 +127,13 @@ class Frontend {
 	 */
 	public function lws_graph_data_callback() {
         $this->lws_rate_limit('lws_graph_data_callback');
-        $attributes = array();
-        foreach ($this->graph_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
-        for ($i = 1; $i <= 8; $i++) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists('device_id_'.$i, $_POST)) {
-                $attributes['device_id_'.$i] = $this->lws_post_value('device_id_'.$i);
-                foreach ($this->graph_allowed_series as $param) {
-                    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-                    if (array_key_exists($param.'_'.$i, $_POST)) {
-                        $attributes[$param.'_'.$i] = $this->lws_post_value($param.'_'.$i);
-                    }
-                }
-            }
-        }
-        $result = !live_weather_station_visitor_may_see($attributes) ? array() : $this->graph_query($this->graph_prepare($attributes), true);
+        $answer = $this->live_answer('graph', $this->lws_posted_values());
         // The script reads this answer with JSON.parse(): plain text, so a browser never renders it as a page (application/json would be decoded by jQuery before, and break the script).
         if (!headers_sent()) {
             header('Content-Type: text/plain; charset=' . get_option('blog_charset'));
         }
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: lws_result_values() returns the JSON series built by DataOutput (wp_json_encode) or '[]'
-        echo $this->lws_result_values($result);
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: live_answer() returns the JSON series built by DataOutput (wp_json_encode)
+        echo is_string($answer) ? $answer : '[]';
         exit;
     }
 
@@ -163,28 +144,13 @@ class Frontend {
      */
     public function lws_ltgraph_data_callback() {
         $this->lws_rate_limit('lws_ltgraph_data_callback');
-        $attributes = array();
-        foreach ($this->ltgraph_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
-        for ($i = 1; $i <= 8; $i++) {
-            foreach ($this->ltgraph_allowed_series as $param) {
-                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-                if (array_key_exists($param.'_'.$i, $_POST)) {
-                    $attributes[$param.'_'.$i] = $this->lws_post_value($param.'_'.$i);
-                }
-            }
-        }
-        $result = !live_weather_station_visitor_may_see($attributes) ? array() : $this->graph_query($this->ltgraph_prepare($attributes), true);
+        $answer = $this->live_answer('ltgraph', $this->lws_posted_values());
         // The script reads this answer with JSON.parse(): plain text, so a browser never renders it as a page (application/json would be decoded by jQuery before, and break the script).
         if (!headers_sent()) {
             header('Content-Type: text/plain; charset=' . get_option('blog_charset'));
         }
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: lws_result_values() returns the JSON series built by DataOutput (wp_json_encode) or '[]'
-        echo $this->lws_result_values($result);
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: live_answer() returns the JSON series built by DataOutput (wp_json_encode)
+        echo is_string($answer) ? $answer : '[]';
         exit;
     }
 
@@ -195,20 +161,13 @@ class Frontend {
      */
     public function lws_radial_data_callback() {
         $this->lws_rate_limit('lws_radial_data_callback');
-        $attributes = array();
-        foreach ($this->radial_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
-        $result = !live_weather_station_visitor_may_see($attributes) ? array() : $this->graph_query($this->radial_prepare($attributes), true);
+        $answer = $this->live_answer('radial', $this->lws_posted_values());
         // The script reads this answer with JSON.parse(): plain text, so a browser never renders it as a page (application/json would be decoded by jQuery before, and break the script).
         if (!headers_sent()) {
             header('Content-Type: text/plain; charset=' . get_option('blog_charset'));
         }
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: lws_result_values() returns the JSON series built by DataOutput (wp_json_encode) or '[]'
-        echo $this->lws_result_values($result);
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- AJAX response read as JSON by the script: live_answer() returns the JSON series built by DataOutput (wp_json_encode)
+        echo is_string($answer) ? $answer : '[]';
         exit;
     }
 
@@ -219,27 +178,8 @@ class Frontend {
      */
     public function lws_graph_code_callback() {
         $this->lws_rate_limit('lws_graph_code_callback');
-        $attributes = array();
-        foreach ($this->graph_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
-        for ($i = 1; $i <= 8; $i++) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists('device_id_'.$i, $_POST)) {
-                $attributes['device_id_'.$i] = $this->lws_post_value('device_id_'.$i);
-                foreach ($this->graph_allowed_series as $param) {
-                    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-                    if (array_key_exists($param.'_'.$i, $_POST)) {
-                        $attributes[$param.'_'.$i] = $this->lws_post_value($param.'_'.$i);
-                    }
-                }
-            }
-        }
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
-        echo $this->graph_shortcodes($attributes);
+        echo $this->graph_shortcodes($this->live_attributes('graph', $this->lws_posted_values()));
         exit;
     }
 
@@ -250,23 +190,8 @@ class Frontend {
      */
     public function lws_ltgraph_code_callback() {
         $this->lws_rate_limit('lws_ltgraph_code_callback');
-        $attributes = array();
-        foreach ($this->ltgraph_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
-        for ($i = 1; $i <= 8; $i++) {
-            foreach ($this->ltgraph_allowed_series as $param) {
-                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-                if (array_key_exists($param.'_'.$i, $_POST)) {
-                    $attributes[$param.'_'.$i] = $this->lws_post_value($param.'_'.$i);
-                }
-            }
-        }
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
-        echo $this->ltgraph_shortcodes($attributes);
+        echo $this->ltgraph_shortcodes($this->live_attributes('ltgraph', $this->lws_posted_values()));
         exit;
     }
 
@@ -296,15 +221,8 @@ class Frontend {
      */
     public function lws_radial_code_callback() {
         $this->lws_rate_limit('lws_radial_code_callback');
-        $attributes = array();
-        foreach ($this->radial_allowed_parameter as $param) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-            if (array_key_exists($param, $_POST)) {
-                $attributes[$param] = $this->lws_post_value($param);
-            }
-        }
         // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal.
-        echo $this->radial_shortcodes($attributes);
+        echo $this->radial_shortcodes($this->live_attributes('radial', $this->lws_posted_values()));
         exit;
     }
 
@@ -315,12 +233,8 @@ class Frontend {
      */
     public function lws_query_lcd_measurements_callback() {
         $this->lws_rate_limit('lws_query_lcd_measurements_callback');
-        $_attributes = array();
-        $_attributes['device_id'] = $this->lws_post_value('device_id');
-        $_attributes['module_id'] = $this->lws_post_value('module_id');
-        $_attributes['measure_type'] = $this->lws_post_value('measure_type');
-        $response = $this->lcd_value($_attributes);
-        wp_send_json($response);
+        $answer = $this->live_answer('lcd', $this->lws_posted_values());
+        wp_send_json(is_array($answer) ? $answer : array());
     }
 
     /**
@@ -357,12 +271,8 @@ class Frontend {
      */
     public function lws_query_justgage_measurements_callback() {
         $this->lws_rate_limit('lws_query_justgage_measurements_callback');
-        $_attributes = array();
-        $_attributes['device_id'] = $this->lws_post_value('device_id');
-        $_attributes['module_id'] = $this->lws_post_value('module_id');
-        $_attributes['measure_type'] = $this->lws_post_value('measure_type');
-        $response = $this->justgage_value($_attributes);
-        wp_send_json($response);
+        $answer = $this->live_answer('justgage', $this->lws_posted_values());
+        wp_send_json(is_array($answer) ? $answer : array());
     }
 
     /**
@@ -404,12 +314,8 @@ class Frontend {
      */
     public function lws_query_steelmeter_measurements_callback() {
         $this->lws_rate_limit('lws_query_steelmeter_measurements_callback');
-        $_attributes = array();
-        $_attributes['device_id'] = $this->lws_post_value('device_id');
-        $_attributes['module_id'] = $this->lws_post_value('module_id');
-        $_attributes['measure_type'] = $this->lws_post_value('measure_type');
-        $response = $this->steelmeter_value($_attributes);
-        wp_send_json($response);
+        $answer = $this->live_answer('steelmeter', $this->lws_posted_values());
+        wp_send_json(is_array($answer) ? $answer : array());
     }
 
     /**
@@ -444,23 +350,29 @@ class Frontend {
      */
     public function lws_shortcode_callback() {
         $this->lws_rate_limit('lws_shortcode_callback');
-        $shortcode = $this->lws_post_value('sc');
         // Magic quotes add backslashes before quotes: remove them so the shortcode parser works. Values are never trusted by the SQL layer.
-        $shortcode = wp_unslash($shortcode);
-        if (strpos($shortcode, '[') === false) {
-            $shortcode = '[' . $shortcode . ']';
-        }
-        $allowed = false;
-        if (substr_count($shortcode, '[') === 1 && preg_match('/^\[([a-z0-9_-]+)\b/i', $shortcode, $tag_match)) {
-            $allowed = in_array($tag_match[1], $this->allowed_shortcodes, true);
-        }
-        if ($allowed) {
-            echo do_shortcode($shortcode);
-            exit;
-        }
-        else {
+        $answer = $this->live_answer('shortcode', wp_unslash($this->lws_posted_values()));
+        if ($answer === false) {
             exit('<p>' . esc_html__('Malformed shortcode. Please check it.', 'live-weather-station') . '</p>');
         }
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of the shortcodes of this plugin (allowed_shortcodes), which escape their own values.
+        echo is_string($answer) ? $answer : '';
+        exit;
+    }
+
+    /**
+     * Get the values sent by a live display through admin-ajax.php.
+     *
+     * @return array The values, as received: live_value() sanitizes them.
+     * @since 4.0.0
+     */
+    private function lws_posted_values() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
+        $values = $_POST;
+        if (isset($values['lws_locale'])) {
+            live_weather_station_use_page_locale($values['lws_locale']);
+        }
+        return $values;
     }
 
     /**
@@ -471,17 +383,215 @@ class Frontend {
      * @since 4.0.0
      */
     private function lws_post_value($key) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching
-        if (isset($_POST[$key]) && is_scalar($_POST[$key])) {
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching; unslash: kept as received on purpose, callers that need unslashed text (lws_shortcode_callback) unslash it themselves, so unslashing here would unslash twice
-            $value = wp_kses($_POST[$key], array());
-            // Anonymous visitors must not bypass the cache: only administrators may force a fresh computation.
-            if ($key === 'cache' && $value === 'no_cache' && !current_user_can(live_weather_station_manage_capability())) {
-                return 'cache';
-            }
-            return $value;
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public read-only AJAX endpoint (wp_ajax_nopriv): it only reads published weather data for anonymous visitors, changes no state, and a nonce would break full page caching; the callers which change something check their own nonce
+        return $this->live_value($_POST, $key);
+    }
+
+    /**
+     * Get a sanitized value sent by a live display.
+     *
+     * @param array $values The values received.
+     * @param string $key The key of the value.
+     * @return string The sanitized value, empty string if missing or not a scalar.
+     * @since 4.0.0
+     */
+    private function live_value($values, $key) {
+        if (!isset($values[$key]) || !is_scalar($values[$key])) {
+            return '';
         }
-        return '';
+        $value = wp_kses((string)$values[$key], array());
+        // Anonymous visitors must not bypass the cache: only administrators may force a fresh computation.
+        if ($key === 'cache' && $value === 'no_cache' && !current_user_can(live_weather_station_manage_capability())) {
+            return 'cache';
+        }
+        return $value;
+    }
+
+    /**
+     * Get the names of the values a live display may send.
+     *
+     * @param string $display The display.
+     * @return array The names.
+     * @since 4.0.0
+     */
+    private function live_parameters($display) {
+        $series = array();
+        switch ($display) {
+            case 'graph':
+                $names = $this->graph_allowed_parameter;
+                $series = $this->graph_allowed_series;
+                break;
+            case 'ltgraph':
+                $names = $this->ltgraph_allowed_parameter;
+                $series = $this->ltgraph_allowed_series;
+                break;
+            case 'radial':
+                $names = $this->radial_allowed_parameter;
+                break;
+            case 'shortcode':
+                $names = array('sc');
+                break;
+            default:
+                $names = array('device_id', 'module_id', 'measure_type');
+        }
+        for ($i = 1; $i <= 8; $i++) {
+            foreach ($series as $name) {
+                $names[] = $name . '_' . $i;
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * Get the attributes of a graph from the values sent by its script.
+     *
+     * @param string $display The display.
+     * @param array $values The values received.
+     * @return array The sanitized attributes.
+     * @since 4.0.0
+     */
+    private function live_attributes($display, $values) {
+        $attributes = array();
+        foreach ($this->live_parameters($display) as $name) {
+            // The values of a series without station are ignored.
+            if ($display === 'graph' && preg_match('/_([1-8])$/', $name, $number) && !array_key_exists('device_id_' . $number[1], $values)) {
+                continue;
+            }
+            if (array_key_exists($name, $values)) {
+                $attributes[$name] = $this->live_value($values, $name);
+            }
+        }
+        return $attributes;
+    }
+
+    /**
+     * Get the answer to a live display, for the REST API as for admin-ajax.php.
+     *
+     * @param string $display The display.
+     * @param array $values The values received.
+     * @return array|string|false|null The measurements (JSON for a graph, HTML for a shortcode), null if the visitor may
+     *                                 not see the station, false if the request makes no sense.
+     * @since 4.0.0
+     */
+    private function live_answer($display, $values) {
+        if ($display === 'shortcode') {
+            $shortcode = trim($this->live_value($values, 'sc'));
+            if (strpos($shortcode, '[') === false) {
+                $shortcode = '[' . $shortcode . ']';
+            }
+            if (substr_count($shortcode, '[') !== 1 || !preg_match('/^\[([a-z0-9_-]+)\b([^\]]*)\]/i', $shortcode, $parts) || !in_array($parts[1], $this->allowed_shortcodes, true)) {
+                return false;
+            }
+            $attributes = shortcode_parse_atts($parts[2]);
+            if (is_array($attributes) && !live_weather_station_visitor_may_see($attributes)) {
+                return null;
+            }
+            return do_shortcode($shortcode);
+        }
+        $attributes = $this->live_attributes($display, $values);
+        if (!live_weather_station_visitor_may_see($attributes)) {
+            return null;
+        }
+        switch ($display) {
+            case 'graph':
+                return $this->lws_result_values($this->graph_query($this->graph_prepare($attributes), true));
+            case 'ltgraph':
+                return $this->lws_result_values($this->graph_query($this->ltgraph_prepare($attributes), true));
+            case 'radial':
+                return $this->lws_result_values($this->graph_query($this->radial_prepare($attributes), true));
+        }
+        $attributes = array_merge(array('device_id' => '', 'module_id' => '', 'measure_type' => ''), $attributes);
+        switch ($display) {
+            case 'lcd':
+                return $this->lcd_value($attributes);
+            case 'justgage':
+                return $this->justgage_value($attributes);
+            case 'steelmeter':
+                return $this->steelmeter_value($attributes);
+        }
+        return false;
+    }
+
+    /**
+     * Register the REST routes of the live displays and of the widgets.
+     *
+     * They are public and read-only: the rate limit and the visibility of the station are checked by each answer.
+     *
+     * @since 4.0.0
+     */
+    public function register_live_routes() {
+        // The rate limit counts the requests of a display together, whatever the address it calls.
+        $displays = array(
+            'graph' => 'lws_graph_data_callback',
+            'ltgraph' => 'lws_ltgraph_data_callback',
+            'radial' => 'lws_radial_data_callback',
+            'lcd' => 'lws_query_lcd_measurements_callback',
+            'justgage' => 'lws_query_justgage_measurements_callback',
+            'steelmeter' => 'lws_query_steelmeter_measurements_callback',
+            'shortcode' => 'lws_shortcode_callback',
+        );
+        foreach ($displays as $display => $counter) {
+            register_rest_route('live-weather-station/v1', '/live/' . $display, array(
+                'methods' => \WP_REST_Server::READABLE,
+                'permission_callback' => '__return_true',
+                'args' => array_fill_keys(array_merge($this->live_parameters($display), array('lws_locale')), array('type' => 'string')),
+                'callback' => function ($request) use ($display, $counter) {
+                    return $this->live_rest_answer($request, $counter, function () use ($display, $request) {
+                        $answer = $this->live_answer($display, $request->get_query_params());
+                        if (is_string($answer) && in_array($display, array('graph', 'ltgraph', 'radial'), true)) {
+                            $answer = json_decode($answer);
+                            return $answer === null ? array() : $answer;
+                        }
+                        return $answer;
+                    }, MINUTE_IN_SECONDS);
+                },
+            ));
+        }
+        foreach (live_weather_station_widget_names() as $widget) {
+            $class = '\\WeatherStation\\UI\\Widget\\' . ucfirst($widget);
+            register_rest_route('live-weather-station/v1', '/live/widget/' . $widget, array(
+                'methods' => \WP_REST_Server::READABLE,
+                'permission_callback' => '__return_true',
+                'args' => array(
+                    'wnum' => array('type' => 'integer', 'minimum' => 1, 'required' => true),
+                    'lws_locale' => array('type' => 'string'),
+                ),
+                'callback' => function ($request) use ($class) {
+                    return $this->live_rest_answer($request, 'lws_widget_' . ltrim($class, '\\'), static function () use ($class, $request) {
+                        return $class::saved_widget_content((int)$request['wnum']);
+                    });
+                },
+            ));
+        }
+    }
+
+    /**
+     * Build the REST answer to a live display.
+     *
+     * @param \WP_REST_Request $request The request.
+     * @param string $counter The counter of the rate limit.
+     * @param callable $answer Gives the answer: null if the visitor may not see the station, false if there is none.
+     * @param int $max_age Optional. How long a browser or a CDN may keep the answer given to a visitor.
+     * @return \WP_REST_Response|\WP_Error The answer.
+     * @since 4.0.0
+     */
+    private function live_rest_answer($request, $counter, $answer, $max_age = 0) {
+        $wait = live_weather_station_public_rate_exceeded($counter);
+        if ($wait > 0) {
+            $response = new \WP_REST_Response(array('error' => 'too_many_requests'), 429);
+            $response->header('Retry-After', (string)$wait);
+            return $response;
+        }
+        live_weather_station_use_page_locale($request['lws_locale']);
+        $result = $answer();
+        if ($result === null || $result === false) {
+            return new \WP_Error('live_weather_station_not_found', __('No data to display.', 'live-weather-station'), array('status' => 404));
+        }
+        $response = new \WP_REST_Response($result);
+        if ($max_age > 0 && !is_user_logged_in()) {
+            $response->header('Cache-Control', 'public, max-age=' . $max_age);
+        }
+        return $response;
     }
 
     /**
