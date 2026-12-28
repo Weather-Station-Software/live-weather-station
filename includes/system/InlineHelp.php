@@ -359,21 +359,12 @@ class InlineHelp {
             case 5 :
                 $url = 'https://weather.station.software/blog/wind-chill/';
                 break;
-            // todo 6 : cloud ceiling
-            // todo 7 : health index + description + aggravating factor
             case 8 :
                 $url = 'https://weather.station.software/blog/dawn-dusk-story-angles/';
                 break;
-            // todo 9 : CBI + others
             case 10 :
                 $url = 'https://weather.station.software/blog/scheduled-task-interface/';
                 break;
-            // todo 11 : analytics
-            // todo 12 : humidity relative or absolute
-            // todo 13 : temperatures + wet bulb
-            // todo 14 : vapor pressure, density, enthalpy
-            // todo 15 : emc
-            // todo 16 : atmospheric pressure
 
             default:
                 return '';

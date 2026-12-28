@@ -111,9 +111,7 @@ function live_weather_station_get_display_locale($user_id = 0) {
             $user_id = $current_user->ID;
         }
     }
-    /*
-    * @fixme how to manage ajax calls made from frontend?
-    */
+    // is_admin() is also true for the AJAX calls of the public pages: they get the language of the user (#228).
     if (function_exists('get_user_locale') && (is_admin() || is_blog_admin())) {
         return get_user_locale($user_id);
     }

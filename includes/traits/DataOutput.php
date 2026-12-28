@@ -14101,9 +14101,7 @@ trait Output {
                 if ((!$full && in_array($data['measure_type'], $this->showable_measurements)) ||
                     ($full && in_array($data['measure_type'], array_merge($this->showable_measurements, $this->not_showable_measurements)))) {
                     $val = array();
-                    /*
-                     * @fixme how the hell Netatmo windgauge have temperature max/min attributes?
-                     */
+                    // Netatmo wind gauges come with temperature minimum and maximum attributes, which mean nothing: skipped.
                     if ((strpos($data['measure_type'], 'perature') > 0) && ($data['module_type'] == 'NAModule2')) {
                         continue;
                     }
