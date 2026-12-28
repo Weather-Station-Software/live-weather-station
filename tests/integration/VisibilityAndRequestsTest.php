@@ -198,6 +198,20 @@ class VisibilityAndRequestsTest extends WP_UnitTestCase {
 		$this->assertNull( $wpdb->get_var( "SELECT station_id FROM $table WHERE station_id='zz:00:00:00:00:06'" ) );
 	}
 
+	public function test_stations_of_a_3x_configuration_stay_public() {
+		global $wpdb;
+		$table = $wpdb->prefix . 'live_weather_station_stations';
+		$wpdb->query( "DELETE FROM $table" );
+		$wpdb->insert( $table, array( 'station_id' => 'zz:00:00:00:00:07', 'station_name' => 'Private here', 'public_access' => 0 ) );
+		$rows = array(
+			array( 'station_id' => 'zz:00:00:00:00:07', 'station_name' => 'Private here' ),
+			array( 'station_id' => 'zz:00:00:00:00:08', 'station_name' => 'From 3.x' ),
+			array( 'station_id' => 'zz:00:00:00:00:09', 'station_name' => 'From 4.x', 'public_access' => 0 ),
+		);
+		$this->assertTrue( LwsVisibilityTestDb::set_stations_table( $rows ) );
+		$this->assertSame( array( '0', '1', '0' ), $wpdb->get_col( "SELECT public_access FROM $table ORDER BY station_id" ) );
+	}
+
 	public function test_new_counters_of_the_request_limiter_are_capped() {
 		delete_transient( 'lws_rl_counters' );
 		$cap = function () {
