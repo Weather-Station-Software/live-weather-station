@@ -105,15 +105,27 @@ class WindyHandling extends BaseHandling {
         // Two versions on a page break each other (the last one replaces L and its plugins): the shared handle gets the files
         // of 1.4.0, so every map of the page uses them, whatever the order of the maps.
         if (!wp_script_is('lws-leaflet', 'done')) {
-            foreach (array(wp_scripts(), wp_styles()) as $assets) {
-                // Nothing is registered yet when a page is rendered outside the front end (REST API).
-                if (isset($assets->registered['lws-leaflet'], $assets->registered['lws-leaflet-140'])) {
-                    $assets->registered['lws-leaflet']->src = $assets->registered['lws-leaflet-140']->src;
-                }
+            self::share_leaflet_140();
+            if (!wp_script_is('lws-leaflet', 'registered')) {
+                // A block theme renders the content before wp_head: the files are registered later, by wp_enqueue_scripts (priority 1).
+                add_action('wp_enqueue_scripts', array(__CLASS__, 'share_leaflet_140'), 2);
             }
             return 'lws-leaflet';
         }
         return 'lws-leaflet-140';
+    }
+
+    /**
+     * Give the files of Leaflet 1.4.0 to the handle every map of the page uses.
+     *
+     * @since 4.0.0
+     */
+    public static function share_leaflet_140() {
+        foreach (array(wp_scripts(), wp_styles()) as $assets) {
+            if (isset($assets->registered['lws-leaflet'], $assets->registered['lws-leaflet-140'])) {
+                $assets->registered['lws-leaflet']->src = $assets->registered['lws-leaflet-140']->src;
+            }
+        }
     }
 
     /**
