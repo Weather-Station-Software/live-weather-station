@@ -718,8 +718,6 @@ class Builder
     }
 
     /**
-     * Performs a median computation.
-     *
      * @param string $device_id The station to aggregate.
      * @param string $module_id The module to aggregate.
      * @param string $module_type The type of module to aggregate.
@@ -793,8 +791,6 @@ class Builder
     }
 
     /**
-     * Delete remaining daily values.
-     *
      * @param string $device_id The station.
      * @param string $tz The timezone.
      * @return int|false The number of rows deleted, false on error.

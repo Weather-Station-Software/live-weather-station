@@ -207,8 +207,6 @@ class Handling {
     }
 
     /**
-     * Add options.
-     *
      * @since 3.7.0
      */
     public function map_add_options() {
@@ -239,8 +237,6 @@ class Handling {
     }
 
     /**
-     * Get a box.
-     *
      * @param string $id The box id.
      * @param string $title The box title.
      * @param string $content The box content.

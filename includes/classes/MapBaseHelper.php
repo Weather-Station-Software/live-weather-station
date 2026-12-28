@@ -260,8 +260,6 @@ abstract class BaseHandling {
     }
 
     /**
-     * Output the resources.
-     *
      * @return string The output of the resources, ready to print.
      * @since 3.7.0
      */
@@ -317,8 +315,6 @@ abstract class BaseHandling {
     }
 
     /**
-     * Output the styles.
-     *
      * @return string The output of the styles, ready to print.
      * @since 3.7.0
      */
@@ -454,8 +450,6 @@ abstract class BaseHandling {
     abstract protected function specific_container();
 
     /**
-     * Output the container.
-     *
      * @return string The output of the container, ready to print.
      * @since 3.7.0
      */
@@ -477,8 +471,6 @@ abstract class BaseHandling {
     abstract protected function specific_script();
 
     /**
-     * Output the script.
-     *
      * @return string The output of the script, ready to print.
      * @since 3.7.0
      */
@@ -493,8 +485,6 @@ abstract class BaseHandling {
     }
 
     /**
-     * Output markers.
-     *
      * @return string The output of the script, ready to print.
      * @since 3.7.0
      */
@@ -1093,8 +1083,6 @@ abstract class BaseHandling {
     abstract public function output_control();
 
     /**
-     * Get the post values.
-     *
      * @return array The specific parameters.
      * @since 3.7.0
      */

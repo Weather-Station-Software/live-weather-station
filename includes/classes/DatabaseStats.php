@@ -18,8 +18,6 @@ class Stats
     use Query;
 
     /**
-     * Count operational stations.
-     *
      * @return integer The number of stations.
      * @since 3.0.0
      */
@@ -32,8 +30,6 @@ class Stats
     }
 
     /**
-     * Count operational modules.
-     *
      * @return integer The number of modules.
      * @since 3.0.0
      */
@@ -46,8 +42,6 @@ class Stats
     }
 
     /**
-     * Count operational measures.
-     *
      * @return integer The number of measures.
      * @since 3.0.0
      */

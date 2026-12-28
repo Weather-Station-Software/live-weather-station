@@ -86,8 +86,6 @@ trait Output {
 
 
     /**
-     * Get a map.
-     *
      * @param array $attributes The type of map queryed by the shortcode.
      * @return string The output of the shortcode.
      * @since 3.7.0
@@ -142,8 +140,6 @@ trait Output {
     }
 
     /**
-     * Get the changelog.
-     *
      * @param string $attributes The type of analytics queryed by the shortcode.
      * @return string The output of the shortcode.
      * @since 3.3.0
@@ -2640,8 +2636,6 @@ trait Output {
     }
 
     /**
-     * Get the title.
-     *
      * @param array $values The values.
      * @param string $type The type of graph.
      * @param string $label The mode of label.
@@ -3351,8 +3345,6 @@ trait Output {
     }
 
     /**
-     * Get a graph.
-     *
      * @param array $attributes The type of graph queried by the shortcode.
      * @return string The graph ready to print.
      * @since 3.4.0
@@ -7955,8 +7947,6 @@ trait Output {
     }
 
     /**
-     * Get value for lcd.
-     *
      * @return array $attributes The value queryed.
      * @since 1.0.0
      */
@@ -12613,8 +12603,6 @@ trait Output {
     }
 
     /**
-     * Get the trend in numeral text.
-     *
      * @param integer $value The value of the trend.
      * @return string The trend level in standard readable text.
      * @since 3.3.0
@@ -14349,8 +14337,6 @@ trait Output {
     }
 
     /**
-     * Get the historical capabilities.
-     *
      * @return string $attributes The type of capabilities queryed by the shortcode.
      * @since 3.4.0
      */
@@ -14528,8 +14514,6 @@ trait Output {
     }
 
     /**
-     * Get the translations.
-     *
      * @return string $attributes The type of analytics queryed by the shortcode.
      * @since 3.4.0
      */
@@ -14552,8 +14536,6 @@ trait Output {
         return '';
     }
     /**
-     * Get the cbi color.
-     *
      * @param integer $cbi Chandler Burning index.
      * @return string The css value of the color.
      * @since 3.7.5
@@ -14576,8 +14558,6 @@ trait Output {
     }
 
     /**
-     * Get the health_idx color.
-     *
      * @param integer $health_idx Health index from 0%(poor) to 100%(good).
      * @return string The css value of the color.
      * @since 3.7.5
@@ -14600,8 +14580,6 @@ trait Output {
     }
 
     /**
-     * Get month names.
-     *
      * @return array An array containing month names.
      * @since 3.7.9
      */
@@ -14619,8 +14597,6 @@ trait Output {
     }
 
     /**
-     * Get day names.
-     *
      * @return array An array containing day names.
      * @since 3.7.9
      */

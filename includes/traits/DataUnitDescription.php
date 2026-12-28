@@ -1231,8 +1231,6 @@ trait Description {
     }
 
     /**
-     * Get temperatures unit names.
-     *
      * @return  array   An array containing the available temperature units names.
      * @since    1.0.0
      * @access   protected
@@ -1246,8 +1244,6 @@ trait Description {
     }
 
     /**
-     * Get pressures unit names.
-     *
      * @return  array   An array containing the available pressures units names.
      * @since    1.0.0
      * @access   protected
@@ -1276,8 +1272,6 @@ trait Description {
     }
 
     /**
-     * Get altitude unit names.
-     *
      * @return  array   An array containing the available altitude units names.
      * @since    1.2.0
      * @access   protected
@@ -1291,8 +1285,6 @@ trait Description {
     }
 
     /**
-     * Get density unit names.
-     *
      * @return array An array containing the available density units names.
      * @since 3.3.0
      */
@@ -1305,8 +1297,6 @@ trait Description {
     }
 
     /**
-     * Get distance unit names.
-     *
      * @return  array   An array containing the available distance units names.
      * @since    2.0.0
      * @access   protected

@@ -86,8 +86,6 @@ abstract class Process {
     }
 
     /**
-     * Generates a v4 UUID.
-     *
      * @return string A v4 UUID.
      * @since 3.7.0
      */
@@ -177,8 +175,6 @@ abstract class Process {
     }
 
     /**
-     * Set the notification for init.
-     *
      * @since 3.6.0
      */
     protected function init_notification() {
@@ -190,8 +186,6 @@ abstract class Process {
     }
 
     /**
-     * Set the notification for end.
-     *
      * @since 3.6.0
      */
     protected function end_notification() {
@@ -201,8 +195,6 @@ abstract class Process {
     }
 
     /**
-     * Set the notification on error.
-     *
      * @since 3.7.0
      */
     protected function error_notification() {

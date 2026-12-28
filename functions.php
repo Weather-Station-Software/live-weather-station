@@ -610,8 +610,6 @@ function live_weather_station_print_end_script($jsInitId='') {
 }
 
 /**
- * Sanitize width.
- *
  * @param string $s The size element.
  * @param array $u Optional. The accepted units
  * @return string The sanitized size.
@@ -643,8 +641,6 @@ function live_weather_station_sanitize_width_height_field($s, $u=array('px')) {
 }
 
 /**
- * Sanitize width.
- *
  * @param string $w The width.
  * @return string The sanitized width.
  * @since 3.7.0

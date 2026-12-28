@@ -216,8 +216,6 @@ trait Handling {
     }
 
     /**
-     * Define a cron.
-     *
      * @param string $cron_id The cron task identifier.
      * @return boolean True if the cron has been rescheduled, false otherwise.
      *
@@ -251,8 +249,6 @@ trait Handling {
     }
 
     /**
-     * Delete schedules.
-     *
      * @since 1.0.0
      */
     protected static function delete_schedules() {
@@ -262,8 +258,6 @@ trait Handling {
     }
 
     /**
-     * Init schedules.
-     *
      * @since 2.0.0
      */
     protected static function init_schedules() {
@@ -323,8 +317,6 @@ trait Handling {
     }
 
     /**
-     * Get pool name.
-     *
      * @param string $pool The pool.
      * @return string The pool name.
      *
@@ -350,8 +342,6 @@ trait Handling {
     }
 
     /**
-     * Get cron name.
-     *
      * @param string $cron_id The cron.
      * @return string The cron name.
      *

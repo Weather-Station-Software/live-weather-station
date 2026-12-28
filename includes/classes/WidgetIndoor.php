@@ -17,8 +17,6 @@ class Indoor extends Base {
     use Output, ID;
 
     /**
-     * Register the widget.
-     *
      * @since 3.1.0
      */
     public static function widget_registering() {

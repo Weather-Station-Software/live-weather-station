@@ -118,8 +118,6 @@ abstract class Maintainer {
     protected abstract function enqueue_resources();
 
     /**
-     * Register the module.
-     *
      * @param string $type The type of the module.
      * @since 3.4.0
      */
@@ -233,8 +231,6 @@ abstract class Maintainer {
     }
 
     /**
-     * Get the module type.
-     *
      * @return string The module type.
      * @since 3.4.0
      */
@@ -586,8 +582,6 @@ abstract class Maintainer {
     }
 
     /**
-     * Get a box.
-     *
      * @param string $id The box id.
      * @param string $title The box title.
      * @param string $content The box content.

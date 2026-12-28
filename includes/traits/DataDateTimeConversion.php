@@ -201,8 +201,6 @@ trait Conversion {
     }
 
     /**
-     * Add months to a date.
-     *
      * @param \DateTime $date The date.
      * @param integer $months The number of months to add (may be positive or negative).
      * @return \DateTime The modified date.
@@ -436,8 +434,6 @@ trait Conversion {
     }
 
     /**
-     * Verify a MySql date.
-     *
      * @param string $date The MySql date to verify.
      * @return boolean True if it's a valid date. False otherwise..
      * @since 3.7.0

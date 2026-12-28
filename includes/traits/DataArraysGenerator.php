@@ -321,8 +321,6 @@ trait Generator {
     }
 
     /**
-     * Get iconized measure.
-     *
      * @param array $measure An array containing sample data.
      * @param string $type The type of the measure.
      * @param boolean $is_day Optional. Is it day or night ?
@@ -346,8 +344,6 @@ trait Generator {
     }
 
     /**
-     * Get subiconized measure.
-     *
      * @param array $measure An array containing sample data.
      * @param string $type The type of the measure.
      * @param boolean $is_day Optional. Is it day or night ?
@@ -1891,8 +1887,6 @@ trait Generator {
 
 
     /**
-     * Get period types array.
-     *
      * @param boolean $rolling Optional. The array must contains rolling periods.
      * @param boolean $climat Optional. The array must contains only climat periods.
      * @param boolean $aggregated Optional. The array must contains only aggregated climat periods.
@@ -1948,8 +1942,6 @@ trait Generator {
     }
 
     /**
-     * Get timelapse period types array.
-     *
      * @return array An array containing the period types ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -1999,8 +1991,6 @@ trait Generator {
     }
 
     /**
-     * Get period values array.
-     *
      * @param array $station The station information.
      * @param boolean $rolling Optional. The array must contains rolling periods.
      * @param boolean $noned Optional. The array must contains the "none" period.
@@ -2012,8 +2002,6 @@ trait Generator {
     }
 
     /**
-     * Get timelapse period values array.
-     *
      * @param array $station The station information.
      * @return array An array containing the period values ready to convert to a JS array.
      * @since 3.4.0
@@ -2045,8 +2033,6 @@ trait Generator {
     }
 
     /**
-     * Get comparable dimensions array.
-     *
      * @return array An array containing the comparable dimensions ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2060,8 +2046,6 @@ trait Generator {
     }
 
     /**
-     * Get guideline array.
-     *
      * @return array An array containing the guideline ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2086,8 +2070,6 @@ trait Generator {
     }
 
     /**
-     * Get bar group array.
-     *
      * @return array An array containing the groups ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2113,8 +2095,6 @@ trait Generator {
     }
 
     /**
-     * Get legend array.
-     *
      * @return array An array containing the groups ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2152,8 +2132,6 @@ trait Generator {
     }
 
     /**
-     * Get video behavior array.
-     *
      * @return array An array containing the behavior ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2165,8 +2143,6 @@ trait Generator {
     }
 
     /**
-     * Get video mode array.
-     *
      * @return array An array containing the mode ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2178,8 +2154,6 @@ trait Generator {
     }
 
     /**
-     * Get  array.
-     *
      * @return array An array containing the  ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2193,8 +2167,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2212,8 +2184,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2228,8 +2198,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2305,8 +2273,6 @@ trait Generator {
     }
 
     /**
-     * Get windrose scale array.
-     *
      * @return array An array containing the windrose scale options ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2318,8 +2284,6 @@ trait Generator {
     }
 
     /**
-     * Get stream resolution array.
-     *
      * @return array An array containing the stream resolution ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2333,8 +2297,6 @@ trait Generator {
     }
 
     /**
-     * Get dot style array.
-     *
      * @return array An array containing the dot style ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2349,8 +2311,6 @@ trait Generator {
     }
 
     /**
-     * Get line style array.
-     *
      * @return array An array containing the line style ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2363,8 +2323,6 @@ trait Generator {
     }
 
     /**
-     * Get line mode array.
-     *
      * @return array An array containing the line mode ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2378,8 +2336,6 @@ trait Generator {
     }
 
     /**
-     * Get stackable mode array.
-     *
      * @return array An array containing the stackable mode ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2391,8 +2347,6 @@ trait Generator {
     }
 
     /**
-     * Get allotment  array.
-     *
      * @return array An array containing the allotment ready to convert to a JS array.
      * @param int $level Optional. The count of sectors.
      * @since 3.5.0
@@ -2409,8 +2363,6 @@ trait Generator {
     }
 
     /**
-     * Get line size array.
-     *
      * @return array An array containing the line size ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2423,8 +2375,6 @@ trait Generator {
     }
 
     /**
-     * Get graph size array.
-     *
      * @param boolean Optional. Add autoscale ability.
      * @return array An array containing the line size ready to convert to a JS array.
      * @since 3.4.0
@@ -2451,8 +2401,6 @@ trait Generator {
     }
 
     /**
-     * Get graph data array.
-     *
      * @param boolean $with_refresh Optional. Add auto refresh ability.
      * @param boolean $with_preload Optional. Add preload ability.
      * @return array An array containing the line size ready to convert to a JS array.
@@ -2471,8 +2419,6 @@ trait Generator {
     }
 
     /**
-     * Get textual animation array.
-     *
      * @return array An array containing the textual animations ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2486,8 +2432,6 @@ trait Generator {
     }
 
     /**
-     * Get picture animation array.
-     *
      * @return array An array containing the picture animations ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2500,8 +2444,6 @@ trait Generator {
     }
 
     /**
-     * Get graph template array.
-     *
      * @return array An array containing the graph templates ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2524,8 +2466,6 @@ trait Generator {
     }
 
     /**
-     * Get radial values array.
-     *
      * @return array An array containing the graph templates ready to convert to a JS array.
      * @since 3.8.0
      */
@@ -2578,8 +2518,6 @@ trait Generator {
     }
 
     /**
-     * Get color thresholds array.
-     *
      * @return array An array containing the interpotaion methods ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -3110,8 +3048,6 @@ trait Generator {
     }
 
     /**
-     * Get server types.
-     *
      * @return array An array containing the available server types (0=direct API access).
      * @since 3.0.0
      */
@@ -3139,8 +3075,6 @@ trait Generator {
     }
 
     /**
-     * Get export formats.
-     *
      * @return array An array containing the available export formats.
      * @since 3.7.0
      */
@@ -3155,8 +3089,6 @@ trait Generator {
     }
 
     /**
-     * Get export formats.
-     *
      * @return array An array containing the available export formats.
      * @since 3.7.0
      */
@@ -3165,8 +3097,6 @@ trait Generator {
     }
 
     /**
-     * Get import formats.
-     *
      * @param string $service Optional. The service for which to generate the array. May be 'none', 'all' or a service name like 'netatmo' or 'weatherflow'.
      * @return array An array containing the available import formats.
      * @since 3.7.0
@@ -3184,8 +3114,6 @@ trait Generator {
     }
 
     /**
-     * Get import formats.
-     *
      * @param string $service Optional. The service for which to generate the array. May be 'none', 'all' or a service name like 'netatmo' or 'weatherflow'.
      * @return array An array containing the available import formats.
      * @since 3.7.0
@@ -3331,8 +3259,6 @@ trait Generator {
     }
 
     /**
-     * Get contrast array for maps.
-     *
      * @return array An array containing marker style to convert to a JS array.
      * @since 3.7.0
      */
@@ -3345,8 +3271,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow array for maps.
-     *
      * @return array An array containing marker shadow to convert to a JS array.
      * @since 3.7.0
      */
@@ -3359,8 +3283,6 @@ trait Generator {
     }
 
     /**
-     * Get page array for maps.
-     *
      * @return array An array containing marker shadow to convert to a JS array.
      * @since 3.7.0
      */
@@ -3471,8 +3393,6 @@ trait Generator {
     }
 
     /**
-     * Get the basemaps.
-     *
      * @return array An array containing basemaps ready to convert to a JS array.
      * @since 3.7.0
      */
@@ -3506,8 +3426,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow position.
-     *
      * @return array An array containing shadow position ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3526,8 +3444,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow length.
-     *
      * @return array An array containing shadow length ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3541,8 +3457,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow diffusion.
-     *
      * @return array An array containing shadow diffusion ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3555,8 +3469,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow obscurity.
-     *
      * @return array An array containing shadow obscurity ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3569,8 +3481,6 @@ trait Generator {
     }
 
     /**
-     * Get radius.
-     *
      * @return array An array containing radius ready to convert to a JS array.
      * @since 3.7.5
      */

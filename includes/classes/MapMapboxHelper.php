@@ -87,8 +87,6 @@ class MapboxHandling extends BaseHandling {
     }
 
     /**
-     * Get the post values.
-     *
      * @return array The specific parameters.
      * @since 3.7.0
      */

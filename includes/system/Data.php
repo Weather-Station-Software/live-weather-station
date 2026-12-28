@@ -34,8 +34,6 @@ class Data {
     }
 
     /**
-     * Get table name.
-     *
      * @since 3.5.0
      */
     public function get_table_name($table){

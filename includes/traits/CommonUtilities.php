@@ -190,8 +190,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the vapor pressure.
-     *
      * @param float $t Temperature in celsius.
      * @param float $h Humidity in percent.
      * @return float The computed partial vapor pressure (in Pascal).
@@ -203,8 +201,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the saturation vapor pressure.
-     *
      * @param float $t Temperature in celsius.
      * @return float The computed saturation vapor pressure (in Pascal).
      * @since 3.3.0
@@ -223,8 +219,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the absolute humidity.
-     *
      * @param float $t Temperature in celsius.
      * @param float $p Pressure in pascal.
      * @param float $h Humidity in percent.
@@ -240,8 +234,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the saturation absolute humidity.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @return float The computed saturation absolute humidity (in kg/kg).
@@ -256,8 +248,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the specific enthalpy.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @param integer $h Humidity in percent.
@@ -270,8 +260,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the air density.
-     *
      * @param float $t Temperature in celsius.
      * @param float $p Pressure in pascal.
      * @param float $h Humidity in percent.
@@ -332,8 +320,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the delta-t.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $h Humidity in percent.
      * @return float The computed delta-t (in celsius).
@@ -344,8 +330,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the potential temperature.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @return float The computed potential temperature (in celsius).
@@ -359,8 +343,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the equivalent temperature.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @return float The computed equivalent temperature (in celsius).
@@ -373,8 +355,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the equivalent potential temperature.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @return float The computed equivalent potential temperature (in celsius).
@@ -390,8 +370,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the density altitude.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $p Pressure in pascal.
      * @param integer $h Humidity in percent.
@@ -419,8 +397,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the pressure altitude.
-     *
      * @param integer $p Pressure in pascal.
      * @return integer The computed pressure altitude (in meters).
      * @since 3.8.0
@@ -443,8 +419,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the dew point.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $h Humidity in percent.
      * @return float The computed dew point.
@@ -455,8 +429,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the frost point.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $dew Dew point temperature in celsius.
      * @return float The computed frost point.
@@ -477,8 +449,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the heat index.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $h Humidity in percent.
      * @return integer The heat index.
@@ -523,8 +493,6 @@ trait Utilities {
     }
 
     /**
-     * Computes the wind chill.
-     *
      * @param integer $t Temperature in celsius.
      * @param integer $w Windspeed in km/h.
      * @return float The computed wind chill.

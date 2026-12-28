@@ -18,8 +18,6 @@ class Ephemeris extends Base {
     use Output;
 
     /**
-     * Register the widget.
-     *
      * @since    2.0.0
      */
     public static function widget_registering() {

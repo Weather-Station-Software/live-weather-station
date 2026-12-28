@@ -610,8 +610,6 @@ class Handling {
     }
 
     /**
-     * Add options.
-     *
      * @since 3.0.0
      */
     public function station_add_options() {

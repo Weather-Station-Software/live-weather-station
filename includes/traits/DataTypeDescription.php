@@ -1135,7 +1135,6 @@ trait Description {
     }
 
     /**
-     * Get the comparable dimensions.
      * @return array The comparable dimensions.
      * @since 3.4.0
      */

@@ -154,8 +154,6 @@ class WidgetHelper {
     }
 
     /**
-     * Get the text shadow.
-     *
      * @return string The shadow string, ready to be inserted in css declaration.
      * @since 3.7.5
      */
@@ -192,8 +190,6 @@ class WidgetHelper {
     }
 
     /**
-     * Get the box shadow.
-     *
      * @return string The shadow string, ready to be inserted in css declaration.
      * @since 3.7.5
      */
@@ -211,8 +207,6 @@ class WidgetHelper {
     }
 
     /**
-     * Get the box radius.
-     *
      * @return string The border radius string, ready to be inserted in css declaration.
      * @since 3.7.5
      */

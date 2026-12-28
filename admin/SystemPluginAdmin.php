@@ -2559,8 +2559,6 @@ class Admin {
     }
 
     /**
-     * Switch to partial translation.
-     *
      * @since 3.0.0
      */
     private function switch_partial_translation() {
@@ -2782,8 +2780,6 @@ class Admin {
     }
 
     /**
-     * Reset cache.
-     *
      * @since 3.2.0
      */
     private function reset_cache() {
@@ -2939,8 +2935,6 @@ class Admin {
     }
 
     /**
-     * Relaunch the watchdog.
-     *
      * @since 3.2.0
      */
     private function relaunch_watchdog() {
@@ -3553,8 +3547,6 @@ class Admin {
     }
 
     /**
-     * Add a file.
-     *
      * @since 3.8.0
      */
     protected function add_file() {
@@ -3598,8 +3590,6 @@ class Admin {
     }
 
     /**
-     * Delete a map.
-     *
      * @param integer $mid The id of the map.
      * @since 3.7.0
      */

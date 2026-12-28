@@ -108,8 +108,6 @@ class Cache {
     }
 
     /**
-     * Init a chrono.
-     *
      * @param string $cache_id The cached element slug.
      * @since 3.1.0
      *
@@ -119,8 +117,6 @@ class Cache {
     }
 
     /**
-     * Stop a chrono.
-     *
      * @param string $cache_id The cached element slug.
      * @param boolean $hit Optional. True if it was in cache, false otherwise.
      * @since 3.1.0

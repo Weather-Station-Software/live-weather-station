@@ -19,16 +19,12 @@ abstract class Pusher {
     public $facility = 'Weather Pusher';
 
     /**
-     * Get the service Name.
-     *
      * @return  string   The service name.
      * @since   3.0.0
      */
     abstract protected function get_service_name();
 
     /**
-     * Completes data to be pushed.
-     *
      * @param   array   $device      The actual device.
      * @param   array   $station      Station details.
      * @return  array   The completed device.
@@ -46,8 +42,6 @@ abstract class Pusher {
     abstract protected function ready_for_push($station);
 
     /**
-     * Get the post url.
-     *
      * @return  string   The url where to post data.
      * @since   2.5.0
      */

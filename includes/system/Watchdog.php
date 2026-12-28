@@ -122,8 +122,6 @@ class Watchdog {
     }
 
     /**
-     * Init a chrono.
-     *
      * @param string $cron_id The cron slug.
      * @return string The unique id for this $cron_id.
      * @since 3.2.0
@@ -137,8 +135,6 @@ class Watchdog {
     }
 
     /**
-     * Stop a chrono.
-     *
      * @param string $cron_id The cron slug.
      * @since 3.2.0
      *

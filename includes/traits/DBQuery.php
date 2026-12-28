@@ -191,8 +191,6 @@ trait Query {
     }
 
     /**
-     * Get stations list.
-     *
      * @return array An array containing the available stations.
      * @since 1.0.0
      */
@@ -216,8 +214,6 @@ trait Query {
     }
 
     /**
-     * Get indoor stations list.
-     *
      * @return array An array containing the available stations.
      * @since 3.1.0
      */
@@ -252,8 +248,6 @@ trait Query {
     }
 
     /**
-     * Get thunderstorm stations list.
-     *
      * @return array An array containing the available stations.
      * @since 3.3.0
      */
@@ -277,8 +271,6 @@ trait Query {
     }
 
     /**
-     * Get solar stations list.
-     *
      * @return array An array containing the available stations.
      * @since 3.3.0
      */
@@ -576,8 +568,6 @@ trait Query {
     }
 
     /**
-     * Get the name of a station.
-     *
      * @param string $device_id The device ID.
      * @return string The name of the station.
      * @since 1.0.0
@@ -632,8 +622,6 @@ trait Query {
     }
 
     /**
-     * Get outdoor measurements.
-     *
      * @param   string      $device_id                  The device ID.
      * @param   boolean     $obsolescence_filtering     Don't return obsolete data.
      * @param   boolean     $strict_filtering           Don't return not necessary data.
@@ -718,8 +706,6 @@ trait Query {
     }
 
     /**
-     * Get indoor measurements.
-     *
      * @param string $_id The module ID.
      * @param boolean $obsolescence_filtering Don't return obsolete data.
      * @return array An array containing the indoor measurements.
@@ -735,8 +721,6 @@ trait Query {
     }
 
     /**
-     * Get pollution measurements.
-     *
      * @param   string      $device_id                  The device ID.
      * @param   boolean     $obsolescence_filtering     Don't return obsolete data.
      * @return  array   An array containing the pollution measurements.
@@ -764,8 +748,6 @@ trait Query {
     }
 
     /**
-     * Get computed measurements.
-     *
      * @param string $device_id The device ID.
      * @param boolean $obsolescence_filtering Don't return obsolete data.
      * @return array An array containing the pollution measurements.
@@ -792,8 +774,6 @@ trait Query {
     }
 
     /**
-     * Get ephemeris measurements.
-     *
      * @param   string  $device_id  The device ID.
      * @return  array   An array containing the ephemeris measurements.
      * @since    1.0.0
@@ -1119,8 +1099,6 @@ trait Query {
     }
 
     /**
-     * Get station information.
-     *
      * @param string $station_id The station id.
      * @return array An array containing the station information.
      * @since 2.3.0
@@ -1150,8 +1128,6 @@ trait Query {
     }
 
     /**
-     * Get extended station information.
-     *
      * @param integer $station_id The station id.
      * @return array An array containing the extended station information.
      * @since 3.4.0
@@ -1174,8 +1150,6 @@ trait Query {
     }
 
     /**
-     * Get station guid.
-     *
      * @param integer $station_id The station id.
      * @return integer The guid value.
      */
@@ -1223,8 +1197,6 @@ trait Query {
     }
 
     /**
-     * Add a new map.
-     *
      * @param integer $type The map type.
      * @param string $name The map name.
      * @param array $params The map parameters.
@@ -1266,8 +1238,6 @@ trait Query {
     }
 
     /**
-     * Get the detail of a map.
-     *
      * @param integer $id The map id.
      * @return array The map details.
      * @since 3.7.0
@@ -1627,8 +1597,6 @@ trait Query {
     }
 
     /**
-     * Get station information.
-     *
      * @param integer $guid The station guid.
      * @return array An array containing the station information.
      * @since  3.0.0
@@ -1638,8 +1606,6 @@ trait Query {
     }
 
     /**
-     * Get stations information.
-     *
      * @return array An array containing the stations information.
      * @since 2.3.0
      */
@@ -2664,8 +2630,6 @@ trait Query {
     }
 
     /**
-     * Get maps count.
-     *
      * @return integer The number of maps.
      * @since 3.8.0
      */
@@ -2674,8 +2638,6 @@ trait Query {
     }
 
     /**
-     * Get stations count.
-     *
      * @return integer The number of stations.
      * @since 3.8.0
      */

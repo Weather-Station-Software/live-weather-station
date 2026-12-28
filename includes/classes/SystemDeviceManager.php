@@ -206,8 +206,6 @@ class Manager
     }
 
     /**
-     * Reset modules.
-     *
      * @param string $device_id Device id of the station.
      * @return boolean True if operation was successful, false otherwise.
      * @since 3.8.0

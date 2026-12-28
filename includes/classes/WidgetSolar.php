@@ -17,8 +17,6 @@ class Solar extends Base {
     use Output, ID;
 
     /**
-     * Register the widget.
-     *
      * @since 3.3.0
      */
     public static function widget_registering() {

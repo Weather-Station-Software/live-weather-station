@@ -55,8 +55,6 @@ trait Handling {
     }
 
     /**
-     * Get the site timezone.
-     *
      * @return string The site timezone.
      * @since 3.8.0
      */

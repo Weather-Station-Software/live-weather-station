@@ -13,8 +13,6 @@ abstract class TXTGenerator {
     protected $timestamp = 0;
 
     /**
-     * Send headers.
-     *
      * @param mixed $filename The filename to generate as attachment.
      * @since 3.0.0
      */
@@ -36,8 +34,6 @@ abstract class TXTGenerator {
     }
 
     /**
-     * Send content.
-     *
      * @param   string   $content      The content to send.
      * @since   3.0.0
      */

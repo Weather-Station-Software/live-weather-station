@@ -307,8 +307,6 @@ class Manager {
     }
 
     /**
-     * Get the file name.
-     *
      * @param string $station_name The name of the station.
      * @param string $start The start date of the export/import.
      * @param string $end The end date of the export/import.
@@ -362,8 +360,6 @@ class Manager {
     }
 
     /**
-     * Get the root name.
-     *
      * @return string The file name.
      * @since 3.7.0
      */
@@ -443,8 +439,6 @@ class Manager {
     }
 
     /**
-     * Write a line in a file.
-     *
      * @param string $filename The full name of the file.
      * @param string $line The line to write.
      * @since 3.7.0
@@ -701,8 +695,6 @@ class Manager {
     }
 
     /**
-     * Change the upload dir.
-     *
      * @return array The file manager directory.
      * @since 3.8.0
      */

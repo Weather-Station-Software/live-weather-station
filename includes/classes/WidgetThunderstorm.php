@@ -17,8 +17,6 @@ class Thunderstorm extends Base {
     use Output, ID;
 
     /**
-     * Register the widget.
-     *
      * @since 1.0.0
      */
     public static function widget_registering() {

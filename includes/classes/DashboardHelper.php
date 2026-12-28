@@ -47,8 +47,6 @@ class Handling {
     }
 
     /**
-     * Add options.
-     *
      * @since 3.0.0
      */
     public function dashboard_add_options() {

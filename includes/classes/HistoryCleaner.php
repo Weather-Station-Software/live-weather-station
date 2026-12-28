@@ -73,8 +73,6 @@ class Cleaner
     }
 
     /**
-     * Delete old medias.
-     *
      * @return bool True if operation was fully done, false otherwise.
      * @since 3.6.0
      */
@@ -101,8 +99,6 @@ class Cleaner
     }
 
     /**
-     * Delete old daily values.
-     *
      * @return bool True if some rows were deleted, false otherwise.
      * @since 3.4.0
      */
@@ -121,8 +117,6 @@ class Cleaner
     }
 
     /**
-     * Delete old yearly values.
-     *
      * @param string $device_id The station.
      * @param string $tz The timezone.
      * @return bool True if some rows were deleted, false otherwise.

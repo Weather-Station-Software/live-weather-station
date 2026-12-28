@@ -14,8 +14,6 @@ use WeatherStation\System\Logs\Logger;
 class Pusher extends Abstract_Pusher {
 
     /**
-     * Get the service Name.
-     *
      * @return  string   The service name.
      * @since   3.0.0
      */
@@ -64,8 +62,6 @@ class Pusher extends Abstract_Pusher {
     }
 
     /**
-     * Completes data to be pushed.
-     *
      * @param   array   $device      The actual device.
      * @param   array   $station      Station details.
      * @return  array   The completed device.
@@ -92,8 +88,6 @@ class Pusher extends Abstract_Pusher {
     }
 
     /**
-     * Get the post url.
-     *
      * @return  string   The url where to post data.
      * @since   2.5.0
      */

@@ -17,8 +17,6 @@ class Psychrometry extends Base {
     use Output, ID;
 
     /**
-     * Register the widget.
-     *
      * @since 3.3.0
      * @static
      */

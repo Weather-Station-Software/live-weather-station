@@ -129,8 +129,6 @@ class Manager {
     }
 
     /**
-     * Get the OS of the server.
-     *
      * @since 3.1.0
      */
     public static function server_os() {
@@ -438,8 +436,6 @@ class Manager {
     }
 
     /**
-     * Get the PHP version.
-     *
      * @since 3.0.0
      */
     public static function php_version() {
@@ -469,8 +465,6 @@ class Manager {
     }
 
     /**
-     * Get the MYSQL version.
-     *
      * @since 3.0.0
      */
     public static function mysql_version() {
@@ -583,8 +577,6 @@ class Manager {
     }
 
     /**
-     * Get the WordPress version.
-     *
      * @since 3.0.0
      */
     public static function wordpress_version_id() {
@@ -774,8 +766,6 @@ class Manager {
     }
 
     /**
-     * Get the installed cache name.
-     *
      * @since 3.4.0
      */
     public static function get_installed_cache_name() {
@@ -799,8 +789,6 @@ class Manager {
     }
 
     /**
-     * Get the WordPress cache text.
-     *
      * @since 3.4.1
      */
     public static function wordpress_cache_text() {
@@ -932,8 +920,6 @@ class Manager {
     }
 
     /**
-     * Get the cache prefix.
-     *
      * @since 3.4.1
      */
     public static function get_cache_prefix() {

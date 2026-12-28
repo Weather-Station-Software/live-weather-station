@@ -89,8 +89,6 @@ class Handling {
     }
 
     /**
-     * Get the url for the mo file.
-     *
      * @param string $branch The branch in which retrieve the file. Accepted values: "stable" or "dev".
      * @return bool|string The URL if it has a translation, false otherwise.
      * @since 3.0.0

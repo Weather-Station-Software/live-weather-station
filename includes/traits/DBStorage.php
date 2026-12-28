@@ -949,8 +949,6 @@ trait Storage {
     }
 
     /**
-     * Get the stats of a table.
-     *
      * @param string $table_name The table to get the stats.
      * @return array The stats of the table.
      * @since 3.5.0
@@ -1232,8 +1230,6 @@ trait Storage {
     }
 
     /**
-     * Get the measurement boundary.
-     *
      * @param string $type The type of the value.
      * @param string $module_type The type of the module.
      * @param string $opt The specific type of option.
@@ -1429,8 +1425,6 @@ trait Storage {
     }
 
     /**
-     * Get trend.
-     *
      * @param array $attributes An array representing the query.
      * @param string $tz The timezone of the station.
      * @return string The trend.
