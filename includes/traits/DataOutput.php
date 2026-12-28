@@ -7811,14 +7811,14 @@ trait Output {
             case 'fade-from-to':
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
-                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
+                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");};'.PHP_EOL;
                 $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
                 break;
             case 'spin':
                 wp_enqueue_script('jquery-color');
                 wp_enqueue_script('lws-spin');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
-                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");' . $spinner . '.stop();}'.PHP_EOL;
+                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");' . $spinner . '.stop();};'.PHP_EOL;
                 $result .= '  var opts = {lines: 15, length: 28, width: 8, radius: 42, scale: ' . $scale . ', corners: 1, color: "#ffffff", opacity: 0.2, rotate: 0, direction: 1, speed: 1, trail: 60, fps: 20, zIndex: 2e9, className: "c_' . $spinner .'", top: "50%", left: "50%", shadow: false, hwaccel: false, position: "relative"};' . PHP_EOL;
                 $result .= '  var target = document.getElementById("' . $uniq . '");' . PHP_EOL;
                 $result .= '  var ' . $spinner . ' = new Spinner(opts);' . PHP_EOL;
@@ -7827,7 +7827,7 @@ trait Output {
             default:
                 wp_enqueue_script('jquery-color');
                 $result .= '  var ' . $image .' = new Image();'.PHP_EOL;
-                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");}'.PHP_EOL;
+                $result .= '  ' . $image .'.onload = function() {$("#' . $uniq . '").css("background-image", "url(" + ' . $image .'.src + ")");};'.PHP_EOL;
                 $result .= '  setInterval(function() {lwsQuery("shortcode", "lws_shortcode", {sc:' . Guard::js($shortcode) . '}, true, function(data) {' . $image .'.src = data;});}, '.(int)$time.');})'.PHP_EOL;
         }
         $result .= live_weather_station_print_end_script($jsInitId);
@@ -10566,7 +10566,7 @@ trait Output {
                 }
                 break;
             case 'signal':
-                if (strtolower($module_type) == 'namain') {
+                if (strtolower((string)$module_type) == 'namain') {
                     $icon = 'fa-wifi';
                     $class = LIVE_WEATHER_STATION_FAS . ' ';
                 }
