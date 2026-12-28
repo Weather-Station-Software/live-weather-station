@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T20:07:10+00:00\n"
+"POT-Creation-Date: 2026-12-28T20:38:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: live-weather-station\n"
@@ -451,8 +451,8 @@ msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: admin/partials/ChooseStationType.php:16
-#: includes/system/InlineHelp.php:856
-#: includes/system/InlineHelp.php:1061
+#: includes/system/InlineHelp.php:857
+#: includes/system/InlineHelp.php:1062
 msgid "a Netatmo station to which you have access."
 msgstr ""
 
@@ -464,14 +464,14 @@ msgid "To add a station of this type, you need to connect %s to your Netatmo acc
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:27
-#: includes/system/InlineHelp.php:869
-#: includes/system/InlineHelp.php:1062
+#: includes/system/InlineHelp.php:870
+#: includes/system/InlineHelp.php:1063
 msgid "a Netatmo \"Healthy Home Coach\" device to which you have access."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:38
-#: includes/system/InlineHelp.php:956
-#: includes/system/InlineHelp.php:1068
+#: includes/system/InlineHelp.php:957
+#: includes/system/InlineHelp.php:1069
 msgid "a \"virtual\" weather station where only the coordinates or the city are known."
 msgstr ""
 
@@ -480,38 +480,38 @@ msgid "To add a station of this type, you need to set an OpenWeatherMap API key.
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:48
-#: includes/system/InlineHelp.php:987
-#: includes/system/InlineHelp.php:1070
+#: includes/system/InlineHelp.php:988
+#: includes/system/InlineHelp.php:1071
 msgid "a station exporting its data via a <em>realtime.txt</em> file (Cumulus, etc.)."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:52
-#: includes/system/InlineHelp.php:1009
-#: includes/system/InlineHelp.php:1071
+#: includes/system/InlineHelp.php:1010
+#: includes/system/InlineHelp.php:1072
 msgid "a station exporting its data via a <em>clientraw.txt</em> file (Weather Display, WeeWX, etc.)."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:56
-#: includes/system/InlineHelp.php:1031
-#: includes/system/InlineHelp.php:1072
+#: includes/system/InlineHelp.php:1032
+#: includes/system/InlineHelp.php:1073
 msgid "a station exporting its data via a stickertags file (WeatherLink, WsWin32, MeteoBridge, etc.)."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:60
-#: includes/system/InlineHelp.php:882
-#: includes/system/InlineHelp.php:1063
+#: includes/system/InlineHelp.php:883
+#: includes/system/InlineHelp.php:1064
 msgid "your own WeatherFlow station (personal access token)."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:64
-#: includes/system/InlineHelp.php:942
-#: includes/system/InlineHelp.php:1065
+#: includes/system/InlineHelp.php:943
+#: includes/system/InlineHelp.php:1066
 msgid "a Pioupiou sensor as a station."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:72
-#: includes/system/InlineHelp.php:973
-#: includes/system/InlineHelp.php:1069
+#: includes/system/InlineHelp.php:974
+#: includes/system/InlineHelp.php:1070
 msgid "a personal weather station published on Ambient Weather Network."
 msgstr ""
 
@@ -522,13 +522,13 @@ msgid "To add a station of this type, you need to connect %s to your Ambient acc
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:82
-#: includes/system/InlineHelp.php:1066
+#: includes/system/InlineHelp.php:1067
 msgid "a personal weather station connected to WeatherLink 2."
 msgstr ""
 
 #: admin/partials/ChooseStationType.php:86
-#: includes/system/InlineHelp.php:913
-#: includes/system/InlineHelp.php:1067
+#: includes/system/InlineHelp.php:914
+#: includes/system/InlineHelp.php:1068
 msgid "a ThingSpeak channel (public, or private with its read API key)."
 msgstr ""
 
@@ -1684,11 +1684,11 @@ msgstr ""
 #: admin/partials/FormAddEditPioupiou.php:45
 #: admin/partials/FormAddEditRealtime.php:50
 #: admin/partials/FormAddEditStickertags.php:50
-#: includes/system/InlineHelp.php:948
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:949
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataArraysGenerator.php:406
 msgid "Station model"
 msgstr ""
@@ -1702,14 +1702,14 @@ msgstr ""
 #: admin/partials/FormAddEditStickertags.php:60
 #: admin/partials/FormAddEditThingspeak.php:52
 #: admin/partials/FormAddEditWeatherflow.php:44
-#: includes/system/InlineHelp.php:888
-#: includes/system/InlineHelp.php:919
-#: includes/system/InlineHelp.php:948
-#: includes/system/InlineHelp.php:963
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:889
+#: includes/system/InlineHelp.php:920
+#: includes/system/InlineHelp.php:949
+#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 msgid "City"
 msgstr ""
 
@@ -1723,15 +1723,15 @@ msgstr ""
 #: admin/partials/FormAddEditThingspeak.php:56
 #: admin/partials/FormAddEditWeatherflow.php:48
 #: admin/partials/FormAddEditWeatherlink.php:59
-#: includes/system/InlineHelp.php:888
-#: includes/system/InlineHelp.php:903
-#: includes/system/InlineHelp.php:919
-#: includes/system/InlineHelp.php:948
-#: includes/system/InlineHelp.php:963
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:889
+#: includes/system/InlineHelp.php:904
+#: includes/system/InlineHelp.php:920
+#: includes/system/InlineHelp.php:949
+#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 msgid "Country"
 msgstr ""
 
@@ -1742,12 +1742,12 @@ msgstr ""
 #: admin/partials/FormAddEditPioupiou.php:69
 #: admin/partials/FormAddEditRealtime.php:74
 #: admin/partials/FormAddEditStickertags.php:74
-#: includes/system/InlineHelp.php:948
-#: includes/system/InlineHelp.php:963
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:949
+#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataTypeDescription.php:658
 msgid "Time zone"
 msgstr ""
@@ -1766,10 +1766,10 @@ msgstr ""
 #: admin/partials/FormAddEditLocation.php:117
 #: admin/partials/FormAddEditRealtime.php:110
 #: admin/partials/FormAddEditStickertags.php:110
-#: includes/system/InlineHelp.php:964
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:965
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataTypeDescription.php:648
 msgid "Latitude"
 msgstr ""
@@ -1779,10 +1779,10 @@ msgstr ""
 #: admin/partials/FormAddEditLocation.php:121
 #: admin/partials/FormAddEditRealtime.php:114
 #: admin/partials/FormAddEditStickertags.php:114
-#: includes/system/InlineHelp.php:964
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:965
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataTypeDescription.php:653
 msgid "Longitude"
 msgstr ""
@@ -1840,11 +1840,11 @@ msgstr ""
 #: admin/partials/FormAddEditLocation.php:41
 #: admin/partials/FormAddEditRealtime.php:46
 #: admin/partials/FormAddEditStickertags.php:46
-#: includes/system/InlineHelp.php:963
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataArraysGenerator.php:405
 #: includes/traits/DataArraysGenerator.php:1542
 #: includes/traits/DataArraysGenerator.php:1548
@@ -1855,9 +1855,9 @@ msgstr ""
 #: admin/partials/FormAddEditClientraw.php:111
 #: admin/partials/FormAddEditRealtime.php:118
 #: admin/partials/FormAddEditStickertags.php:118
-#: includes/system/InlineHelp.php:995
-#: includes/system/InlineHelp.php:1017
-#: includes/system/InlineHelp.php:1038
+#: includes/system/InlineHelp.php:996
+#: includes/system/InlineHelp.php:1018
+#: includes/system/InlineHelp.php:1039
 msgid "Source type"
 msgstr ""
 
@@ -1867,24 +1867,24 @@ msgstr ""
 #: admin/partials/FormAddEditClientraw.php:121
 #: admin/partials/FormAddEditRealtime.php:128
 #: admin/partials/FormAddEditStickertags.php:128
-#: includes/system/InlineHelp.php:995
 #: includes/system/InlineHelp.php:996
-#: includes/system/InlineHelp.php:998
-#: includes/system/InlineHelp.php:1000
-#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:997
+#: includes/system/InlineHelp.php:999
+#: includes/system/InlineHelp.php:1001
 #: includes/system/InlineHelp.php:1018
-#: includes/system/InlineHelp.php:1020
-#: includes/system/InlineHelp.php:1022
-#: includes/system/InlineHelp.php:1038
+#: includes/system/InlineHelp.php:1019
+#: includes/system/InlineHelp.php:1021
+#: includes/system/InlineHelp.php:1023
 #: includes/system/InlineHelp.php:1039
-#: includes/system/InlineHelp.php:1041
-#: includes/system/InlineHelp.php:1043
+#: includes/system/InlineHelp.php:1040
+#: includes/system/InlineHelp.php:1042
+#: includes/system/InlineHelp.php:1044
 msgid "Source name"
 msgstr ""
 
 #: admin/partials/FormAddEditLocation.php:12
 #: includes/classes/ListTableStations.php:163
-#: includes/system/InlineHelp.php:1083
+#: includes/system/InlineHelp.php:1084
 msgid "Verify on a map"
 msgstr ""
 
@@ -1962,8 +1962,8 @@ msgstr ""
 #: includes/classes/StationHelper.php:973
 #: includes/classes/StationHelper.php:978
 #: includes/classes/StationHelper.php:989
-#: includes/system/InlineHelp.php:888
-#: includes/system/InlineHelp.php:948
+#: includes/system/InlineHelp.php:889
+#: includes/system/InlineHelp.php:949
 #: includes/traits/DataArraysGenerator.php:404
 msgid "Station ID"
 msgstr ""
@@ -2005,7 +2005,7 @@ msgstr ""
 
 #. translators: %s: List of the names of the fields.
 #: admin/partials/FormAddEditThingspeak.php:66
-#: includes/system/InlineHelp.php:919
+#: includes/system/InlineHelp.php:920
 msgid "Channel ID"
 msgstr ""
 
@@ -2098,14 +2098,14 @@ msgstr ""
 #. translators: %s: List of the names of the fields.
 #: admin/partials/FormAddEditWeatherlink.php:69
 #: includes/libraries/wlink/WLINKApiClient.php:63
-#: includes/system/InlineHelp.php:903
+#: includes/system/InlineHelp.php:904
 msgid "Device ID"
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
 #: admin/partials/FormAddEditWeatherlink.php:73
 #: includes/libraries/wlink/WLINKApiClient.php:64
-#: includes/system/InlineHelp.php:903
+#: includes/system/InlineHelp.php:904
 msgid "API Token"
 msgstr ""
 
@@ -2118,7 +2118,7 @@ msgstr ""
 #: admin/partials/FormAddEditWeatherlink.php:77
 #: includes/classes/StationHelper.php:979
 #: includes/libraries/wlink/WLINKApiClient.php:65
-#: includes/system/InlineHelp.php:903
+#: includes/system/InlineHelp.php:904
 msgid "Password"
 msgstr ""
 
@@ -2262,18 +2262,18 @@ msgstr ""
 #: admin/partials/Settings.php:30
 #: admin/partials/Settings.php:34
 #: admin/SystemPluginAdmin.php:1717
-#: includes/system/InlineHelp.php:864
-#: includes/system/InlineHelp.php:877
-#: includes/system/InlineHelp.php:891
-#: includes/system/InlineHelp.php:907
-#: includes/system/InlineHelp.php:923
-#: includes/system/InlineHelp.php:937
-#: includes/system/InlineHelp.php:951
-#: includes/system/InlineHelp.php:968
-#: includes/system/InlineHelp.php:982
-#: includes/system/InlineHelp.php:1004
-#: includes/system/InlineHelp.php:1026
-#: includes/system/InlineHelp.php:1047
+#: includes/system/InlineHelp.php:865
+#: includes/system/InlineHelp.php:878
+#: includes/system/InlineHelp.php:892
+#: includes/system/InlineHelp.php:908
+#: includes/system/InlineHelp.php:924
+#: includes/system/InlineHelp.php:938
+#: includes/system/InlineHelp.php:952
+#: includes/system/InlineHelp.php:969
+#: includes/system/InlineHelp.php:983
+#: includes/system/InlineHelp.php:1005
+#: includes/system/InlineHelp.php:1027
+#: includes/system/InlineHelp.php:1048
 msgid "Settings"
 msgstr ""
 
@@ -2342,7 +2342,7 @@ msgstr ""
 #: admin/partials/FormManageModules.php:20
 #: includes/classes/ListTableStations.php:211
 #: includes/classes/StationHelper.php:906
-#: includes/system/InlineHelp.php:1084
+#: includes/system/InlineHelp.php:1085
 msgid "Manage modules"
 msgstr ""
 
@@ -4735,7 +4735,7 @@ msgstr ""
 #: includes/classes/ListTableStations.php:148
 #: includes/classes/ListTableStations.php:152
 #: includes/system/InlineHelp.php:412
-#: includes/system/InlineHelp.php:1080
+#: includes/system/InlineHelp.php:1081
 msgid "Modify"
 msgstr ""
 
@@ -4857,7 +4857,7 @@ msgstr ""
 #: includes/classes/ListTableMaps.php:66
 #: includes/classes/ListTableStations.php:96
 #: includes/system/InlineHelp.php:411
-#: includes/system/InlineHelp.php:1079
+#: includes/system/InlineHelp.php:1080
 msgid "View"
 msgstr ""
 
@@ -4875,7 +4875,7 @@ msgstr ""
 #: includes/classes/ListTableStations.php:149
 #: includes/classes/ListTableStations.php:153
 #: includes/system/InlineHelp.php:413
-#: includes/system/InlineHelp.php:1081
+#: includes/system/InlineHelp.php:1082
 msgid "Remove"
 msgstr ""
 
@@ -4931,18 +4931,18 @@ msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/classes/ListTableStations.php:157
-#: includes/system/InlineHelp.php:1082
+#: includes/system/InlineHelp.php:1083
 msgid "Browse events"
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
 #: includes/classes/ListTableStations.php:165
-#: includes/system/InlineHelp.php:948
-#: includes/system/InlineHelp.php:963
-#: includes/system/InlineHelp.php:979
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
+#: includes/system/InlineHelp.php:949
+#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:980
+#: includes/system/InlineHelp.php:995
+#: includes/system/InlineHelp.php:1017
+#: includes/system/InlineHelp.php:1038
 #: includes/traits/DataTypeDescription.php:643
 msgid "Altitude"
 msgstr ""
@@ -5000,9 +5000,9 @@ msgid "Composition"
 msgstr ""
 
 #: includes/classes/ListTableStations.php:264
-#: includes/system/InlineHelp.php:749
-#: includes/system/InlineHelp.php:1085
-#: includes/system/InlineHelp.php:1099
+#: includes/system/InlineHelp.php:750
+#: includes/system/InlineHelp.php:1086
+#: includes/system/InlineHelp.php:1100
 msgid "Shortcodes"
 msgstr ""
 
@@ -5037,7 +5037,7 @@ msgstr ""
 #: includes/classes/ModuleYearlyTimelapse.php:96
 #: includes/classes/ModuleYearlyValueRC.php:101
 #: includes/classes/ModuleYearlyWindrose.php:107
-#: includes/system/InlineHelp.php:1086
+#: includes/system/InlineHelp.php:1087
 msgid "Data"
 msgstr ""
 
@@ -5214,7 +5214,7 @@ msgstr ""
 #: includes/system/InlineHelp.php:415
 #: includes/system/InlineHelp.php:474
 #: includes/system/InlineHelp.php:531
-#: includes/system/InlineHelp.php:1088
+#: includes/system/InlineHelp.php:1089
 msgid "Features"
 msgstr ""
 
@@ -7236,26 +7236,26 @@ msgstr ""
 #: includes/system/InlineHelp.php:500
 #: includes/system/InlineHelp.php:558
 #: includes/system/InlineHelp.php:609
-#: includes/system/InlineHelp.php:742
-#: includes/system/InlineHelp.php:761
-#: includes/system/InlineHelp.php:816
-#: includes/system/InlineHelp.php:825
-#: includes/system/InlineHelp.php:842
-#: includes/system/InlineHelp.php:858
-#: includes/system/InlineHelp.php:871
-#: includes/system/InlineHelp.php:884
-#: includes/system/InlineHelp.php:899
-#: includes/system/InlineHelp.php:915
-#: includes/system/InlineHelp.php:931
-#: includes/system/InlineHelp.php:944
-#: includes/system/InlineHelp.php:959
-#: includes/system/InlineHelp.php:975
-#: includes/system/InlineHelp.php:990
-#: includes/system/InlineHelp.php:1012
-#: includes/system/InlineHelp.php:1033
-#: includes/system/InlineHelp.php:1057
-#: includes/system/InlineHelp.php:1142
-#: includes/system/InlineHelp.php:1187
+#: includes/system/InlineHelp.php:743
+#: includes/system/InlineHelp.php:762
+#: includes/system/InlineHelp.php:817
+#: includes/system/InlineHelp.php:826
+#: includes/system/InlineHelp.php:843
+#: includes/system/InlineHelp.php:859
+#: includes/system/InlineHelp.php:872
+#: includes/system/InlineHelp.php:885
+#: includes/system/InlineHelp.php:900
+#: includes/system/InlineHelp.php:916
+#: includes/system/InlineHelp.php:932
+#: includes/system/InlineHelp.php:945
+#: includes/system/InlineHelp.php:960
+#: includes/system/InlineHelp.php:976
+#: includes/system/InlineHelp.php:991
+#: includes/system/InlineHelp.php:1013
+#: includes/system/InlineHelp.php:1034
+#: includes/system/InlineHelp.php:1058
+#: includes/system/InlineHelp.php:1143
+#: includes/system/InlineHelp.php:1188
 msgid "Overview"
 msgstr ""
 
@@ -7282,7 +7282,7 @@ msgid "To modify or update the properties of the map."
 msgstr ""
 
 #: includes/system/InlineHelp.php:412
-#: includes/system/InlineHelp.php:1079
+#: includes/system/InlineHelp.php:1080
 msgid "default action"
 msgstr ""
 
@@ -7303,32 +7303,32 @@ msgstr ""
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:427
 #: includes/system/InlineHelp.php:564
-#: includes/system/InlineHelp.php:766
+#: includes/system/InlineHelp.php:767
 msgid "Drag and Drop"
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:427
 #: includes/system/InlineHelp.php:564
-#: includes/system/InlineHelp.php:766
+#: includes/system/InlineHelp.php:767
 msgid "To rearrange the boxes, drag and drop by clicking on the title bar of the selected box and releasing when you see a gray dotted-line rectangle appear in the location you want to place the box."
 msgstr ""
 
 #: includes/system/InlineHelp.php:428
 #: includes/system/InlineHelp.php:565
-#: includes/system/InlineHelp.php:767
+#: includes/system/InlineHelp.php:768
 msgid "Box Controls"
 msgstr ""
 
 #: includes/system/InlineHelp.php:428
 #: includes/system/InlineHelp.php:565
-#: includes/system/InlineHelp.php:767
+#: includes/system/InlineHelp.php:768
 msgid "Click the title bar of the box to expand or collapse it."
 msgstr ""
 
 #: includes/system/InlineHelp.php:430
 #: includes/system/InlineHelp.php:567
-#: includes/system/InlineHelp.php:769
+#: includes/system/InlineHelp.php:770
 msgid "Layout"
 msgstr ""
 
@@ -7338,13 +7338,13 @@ msgstr ""
 #: includes/system/InlineHelp.php:539
 #: includes/system/InlineHelp.php:592
 #: includes/system/InlineHelp.php:700
-#: includes/system/InlineHelp.php:1098
-#: includes/system/InlineHelp.php:1104
-#: includes/system/InlineHelp.php:1110
-#: includes/system/InlineHelp.php:1116
-#: includes/system/InlineHelp.php:1122
-#: includes/system/InlineHelp.php:1170
-#: includes/system/InlineHelp.php:1194
+#: includes/system/InlineHelp.php:1099
+#: includes/system/InlineHelp.php:1105
+#: includes/system/InlineHelp.php:1111
+#: includes/system/InlineHelp.php:1117
+#: includes/system/InlineHelp.php:1123
+#: includes/system/InlineHelp.php:1171
+#: includes/system/InlineHelp.php:1195
 msgid "For more information:"
 msgstr ""
 
@@ -7441,7 +7441,7 @@ msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:563
-#: includes/system/InlineHelp.php:765
+#: includes/system/InlineHelp.php:766
 msgid "Screen Options"
 msgstr ""
 
@@ -7625,9 +7625,9 @@ msgstr ""
 #: includes/system/InlineHelp.php:670
 #: includes/system/InlineHelp.php:679
 #: includes/system/InlineHelp.php:687
-#: includes/system/InlineHelp.php:782
-#: includes/system/InlineHelp.php:791
-#: includes/system/InlineHelp.php:800
+#: includes/system/InlineHelp.php:783
+#: includes/system/InlineHelp.php:792
+#: includes/system/InlineHelp.php:801
 msgid "Create an account"
 msgstr ""
 
@@ -7759,8 +7759,8 @@ msgstr ""
 #. translators: %s: Link text, translated separately (add a new station).
 #. translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form).
 #: includes/system/InlineHelp.php:688
-#: includes/system/InlineHelp.php:792
-#: includes/system/InlineHelp.php:801
+#: includes/system/InlineHelp.php:793
+#: includes/system/InlineHelp.php:802
 #, php-format
 msgid "After registration, log in and %s."
 msgstr ""
@@ -7798,177 +7798,181 @@ msgstr ""
 msgid "To configure a shortcode, just click on its icon then set its parameters and copy/paste it in a page or a post."
 msgstr ""
 
+#: includes/system/InlineHelp.php:741
+msgid "With the block editor, paste it in a \"Shortcode\" block. With a block theme, this block can also go in the header, the footer or a template of your site. To show the same control in several places, put this block in a synced pattern: you will only have one shortcode to change."
+msgstr ""
+
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:746
+#: includes/system/InlineHelp.php:747
 #, php-format
 msgid "In this version of %s and depending on your settings, you can use the following shortcodes:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:757
+#: includes/system/InlineHelp.php:758
 msgid "This \"station view\" shows you the details of a station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:758
+#: includes/system/InlineHelp.php:759
 msgid "The left-hand column displays static information on the station as well as sharing and publishing format options."
 msgstr ""
 
-#: includes/system/InlineHelp.php:759
+#: includes/system/InlineHelp.php:760
 msgid "The right-hand column displays all modules (main base, outdoor, indoor and virtual modules) attached to the station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:764
+#: includes/system/InlineHelp.php:765
 msgid "You can use the following controls to arrange this station view to suit your workflow:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:765
+#: includes/system/InlineHelp.php:766
 msgid "Use the Screen Options tab to choose which boxes and modules to show."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:773
+#: includes/system/InlineHelp.php:774
 #, php-format
 msgid "You can participate in the dissemination and sharing of data collected by your personal weather station by enabling %s to send, every 10 minutes, outdoor data like temperature, pressure, humidity, dew point, wind and rain to online services. To obtain help for a specific service, please read the corresponding help tab."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:774
+#: includes/system/InlineHelp.php:775
 msgid "Note that no data from inside your home (noise, temperature, CO₂ ...) are transmitted to these services."
 msgstr ""
 
-#: includes/system/InlineHelp.php:776
+#: includes/system/InlineHelp.php:777
 msgid "Sharing data"
 msgstr ""
 
-#: includes/system/InlineHelp.php:781
+#: includes/system/InlineHelp.php:782
 msgid "WOW Met Office will be discontinued at the end of 2026 and is replaced by WOW-BE, run by the Royal Meteorological Institute of Belgium. Even if your station was on WOW Met Office, you must register it again on WOW-BE: your old site ID and PIN do not work there, and the history of your station cannot be transferred. The registration gives you the new station ID and lets you choose an authentication key. Please follow these steps:"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (Create an account).
-#: includes/system/InlineHelp.php:782
+#: includes/system/InlineHelp.php:783
 #, php-format
 msgid "%s on WOW-BE."
 msgstr ""
 
 #. translators: %s: Link text, translated separately (join WOW-BE).
-#: includes/system/InlineHelp.php:783
+#: includes/system/InlineHelp.php:784
 #, php-format
 msgid "Register your station again: %s. You will receive the station ID (short or long) by e-mail and choose an authentication key."
 msgstr ""
 
 #. translators: %s: Link text, translated separately (join WOW-BE).
-#: includes/system/InlineHelp.php:783
+#: includes/system/InlineHelp.php:784
 msgid "join WOW-BE"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (join WOW-BE).
-#: includes/system/InlineHelp.php:784
+#: includes/system/InlineHelp.php:785
 msgid "Then, copy and paste the <em>Station ID</em> and the <em>Authentication key</em> in the corresponding fields of the \"WOW-BE\" box, and click on the \"connect\" button."
 msgstr ""
 
-#: includes/system/InlineHelp.php:790
+#: includes/system/InlineHelp.php:791
 msgid "To obtain a station ID from PWS, please follow these steps:"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (Create an account).
-#: includes/system/InlineHelp.php:791
+#: includes/system/InlineHelp.php:792
 #, php-format
 msgid "%s on the PWS website."
 msgstr ""
 
 #. translators: %s: Link text, translated separately (add a new station).
-#: includes/system/InlineHelp.php:792
+#: includes/system/InlineHelp.php:793
 msgid "add a new station"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (add a new station).
-#: includes/system/InlineHelp.php:793
+#: includes/system/InlineHelp.php:794
 msgid "Then, copy and paste the <em>Station ID</em> in the corresponding fields of the \"PWS Weather\" box, set your password and click on the \"connect\" button."
 msgstr ""
 
-#: includes/system/InlineHelp.php:799
+#: includes/system/InlineHelp.php:800
 msgid "To obtain a station ID from Weather Underground, please follow these steps:"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (Create an account).
-#: includes/system/InlineHelp.php:800
+#: includes/system/InlineHelp.php:801
 #, php-format
 msgid "%s on the Weather Underground website."
 msgstr ""
 
 #. translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form).
-#: includes/system/InlineHelp.php:801
+#: includes/system/InlineHelp.php:802
 msgid "add a new station by following the 4-step registration form"
 msgstr ""
 
 #. translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form).
-#: includes/system/InlineHelp.php:802
+#: includes/system/InlineHelp.php:803
 msgid "Then, copy and paste the <em>Station ID</em> in the corresponding fields of the \"Weather Underground\" box, paste the <em>Station Key</em> shown in My Devices as the password and click on the \"connect\" button."
 msgstr ""
 
-#: includes/system/InlineHelp.php:814
+#: includes/system/InlineHelp.php:815
 msgid "In this screen, you can set a displayed name for each module of the station. You can also choose to hide some modules."
 msgstr ""
 
-#: includes/system/InlineHelp.php:822
+#: includes/system/InlineHelp.php:823
 msgid "This page allows you to obtain a file containing historical data of the station for a given period, and in a specific format."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:823
+#: includes/system/InlineHelp.php:824
 #, php-format
 msgid "Note: if %s has no historical data for the station and/or for the given period, the file will be empty."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:828
+#: includes/system/InlineHelp.php:829
 #, php-format
 msgid "%s supports the following export formats:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:834
-#: includes/system/InlineHelp.php:851
+#: includes/system/InlineHelp.php:835
+#: includes/system/InlineHelp.php:852
 msgid "Formats"
 msgstr ""
 
-#: includes/system/InlineHelp.php:840
+#: includes/system/InlineHelp.php:841
 msgid "This page allows you to import historical data in the station."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:845
+#: includes/system/InlineHelp.php:846
 #, php-format
 msgid "%s supports the following import services and formats:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:856
-#: includes/system/InlineHelp.php:869
-#: includes/system/InlineHelp.php:929
+#: includes/system/InlineHelp.php:857
+#: includes/system/InlineHelp.php:870
+#: includes/system/InlineHelp.php:930
 msgid "In this screen, you can add:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:862
-#: includes/system/InlineHelp.php:875
-#: includes/system/InlineHelp.php:935
+#: includes/system/InlineHelp.php:863
+#: includes/system/InlineHelp.php:876
+#: includes/system/InlineHelp.php:936
 msgid "To add a station of this type, just select it in the dropdown list."
 msgstr ""
 
-#: includes/system/InlineHelp.php:882
-#: includes/system/InlineHelp.php:897
-#: includes/system/InlineHelp.php:913
-#: includes/system/InlineHelp.php:942
-#: includes/system/InlineHelp.php:956
-#: includes/system/InlineHelp.php:973
-#: includes/system/InlineHelp.php:987
-#: includes/system/InlineHelp.php:1009
-#: includes/system/InlineHelp.php:1031
+#: includes/system/InlineHelp.php:883
+#: includes/system/InlineHelp.php:898
+#: includes/system/InlineHelp.php:914
+#: includes/system/InlineHelp.php:943
+#: includes/system/InlineHelp.php:957
+#: includes/system/InlineHelp.php:974
+#: includes/system/InlineHelp.php:988
+#: includes/system/InlineHelp.php:1010
+#: includes/system/InlineHelp.php:1032
 msgid "In this screen, you can add or edit:"
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:888
-#: includes/system/InlineHelp.php:903
-#: includes/system/InlineHelp.php:919
-#: includes/system/InlineHelp.php:948
+#: includes/system/InlineHelp.php:889
+#: includes/system/InlineHelp.php:904
+#: includes/system/InlineHelp.php:920
+#: includes/system/InlineHelp.php:949
 #, php-format
 msgid "To add a station of this type, fill in these fields: %s."
 msgstr ""
@@ -7977,86 +7981,78 @@ msgstr ""
 #. translators: %s: Link to a video, translated separately (this video).
 #. translators: %s: Name of the plugin.
 #. translators: 1: Example of a file server address without credentials, 2: Example of a file server address with user name and password.
-#: includes/system/InlineHelp.php:889
-#: includes/system/InlineHelp.php:905
-#: includes/system/InlineHelp.php:921
-#: includes/system/InlineHelp.php:949
-#: includes/system/InlineHelp.php:966
-#: includes/system/InlineHelp.php:980
-#: includes/system/InlineHelp.php:1002
-#: includes/system/InlineHelp.php:1024
-#: includes/system/InlineHelp.php:1045
+#: includes/system/InlineHelp.php:890
+#: includes/system/InlineHelp.php:906
+#: includes/system/InlineHelp.php:922
+#: includes/system/InlineHelp.php:950
+#: includes/system/InlineHelp.php:967
+#: includes/system/InlineHelp.php:981
+#: includes/system/InlineHelp.php:1003
+#: includes/system/InlineHelp.php:1025
+#: includes/system/InlineHelp.php:1046
 msgid "Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible."
 msgstr ""
 
-#: includes/system/InlineHelp.php:897
+#: includes/system/InlineHelp.php:898
 msgid "a station connected to WeatherLink."
 msgstr ""
 
 #. translators: %s: Link to a video, translated separately (this video).
-#: includes/system/InlineHelp.php:904
+#: includes/system/InlineHelp.php:905
 #, php-format
 msgid "You can learn how to obtain your API key in %s."
 msgstr ""
 
 #. translators: %s: Link to a video, translated separately (this video).
-#: includes/system/InlineHelp.php:904
+#: includes/system/InlineHelp.php:905
 msgid "this video"
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:920
+#: includes/system/InlineHelp.php:921
 msgid "Then choose the measurement carried by each field of the channel and the units of the channel."
 msgstr ""
 
-#: includes/system/InlineHelp.php:929
-#: includes/system/InlineHelp.php:1064
+#: includes/system/InlineHelp.php:930
+#: includes/system/InlineHelp.php:1065
 msgid "a BloomSky station to which you have access."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:957
+#: includes/system/InlineHelp.php:958
 #, php-format
 msgid "A \"virtual\" weather station is not a real, hardware station. This is in fact an assembly of meteorological measurements collected and updated by the OpenWeatherMap service for specific coordinates; these measurements are presented by %s as those from a real station."
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:963
+#: includes/system/InlineHelp.php:964
 #, php-format
 msgid "To add a \"virtual\" weather station, first fill in these fields: %s."
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:964
+#: includes/system/InlineHelp.php:965
 #, php-format
 msgid "If you know the precise coordinates of the location, also fill in these fields: %s."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:965
+#: includes/system/InlineHelp.php:966
 #, php-format
 msgid "If you don't know these coordinates, leave the corresponding fields blank; %s will try to find them based on the city and country."
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:979
+#: includes/system/InlineHelp.php:980
 #, php-format
 msgid "To add a station of this type, first select the station in the dropdown list, then fill in these fields: %s."
 msgstr ""
 
 #. translators: 1: Name of a weather station software (Cumulus, ...), 2: Name of another weather station software (WeeWX, ...), 3: File name, 4: Name of the plugin.
-#: includes/system/InlineHelp.php:988
-#: includes/system/InlineHelp.php:1010
+#: includes/system/InlineHelp.php:989
+#: includes/system/InlineHelp.php:1011
 #, php-format
 msgid "If you operate your weather station with software such as %1$s or %2$s, you can ask it to export its data to a <em>%3$s</em> file. %4$s must be able to read this file locally or through a file server or a web server."
-msgstr ""
-
-#. translators: %s: List of the names of the fields.
-#: includes/system/InlineHelp.php:994
-#: includes/system/InlineHelp.php:1016
-#: includes/system/InlineHelp.php:1037
-#, php-format
-msgid "To add a station of this type, first fill in these fields: %s."
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
@@ -8064,13 +8060,21 @@ msgstr ""
 #: includes/system/InlineHelp.php:1017
 #: includes/system/InlineHelp.php:1038
 #, php-format
-msgid "Then, fill in %s as follows:"
+msgid "To add a station of this type, first fill in these fields: %s."
 msgstr ""
 
 #. translators: %s: List of the names of the fields.
 #: includes/system/InlineHelp.php:996
 #: includes/system/InlineHelp.php:1018
 #: includes/system/InlineHelp.php:1039
+#, php-format
+msgid "Then, fill in %s as follows:"
+msgstr ""
+
+#. translators: %s: List of the names of the fields.
+#: includes/system/InlineHelp.php:997
+#: includes/system/InlineHelp.php:1019
+#: includes/system/InlineHelp.php:1040
 #: includes/traits/DataArraysGenerator.php:3056
 msgid "Local file"
 msgstr ""
@@ -8078,231 +8082,231 @@ msgstr ""
 #. translators: %s: List of the names of the fields.
 #. translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path.
 #. translators: %1$s: Example of a web address (URL) of the file.
-#: includes/system/InlineHelp.php:996
-#: includes/system/InlineHelp.php:998
-#: includes/system/InlineHelp.php:1000
-#: includes/system/InlineHelp.php:1018
-#: includes/system/InlineHelp.php:1020
-#: includes/system/InlineHelp.php:1022
-#: includes/system/InlineHelp.php:1039
-#: includes/system/InlineHelp.php:1041
-#: includes/system/InlineHelp.php:1043
+#: includes/system/InlineHelp.php:997
+#: includes/system/InlineHelp.php:999
+#: includes/system/InlineHelp.php:1001
+#: includes/system/InlineHelp.php:1019
+#: includes/system/InlineHelp.php:1021
+#: includes/system/InlineHelp.php:1023
+#: includes/system/InlineHelp.php:1040
+#: includes/system/InlineHelp.php:1042
+#: includes/system/InlineHelp.php:1044
 msgid "for the field"
 msgstr ""
 
 #. translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path.
-#: includes/system/InlineHelp.php:997
-#: includes/system/InlineHelp.php:1019
-#: includes/system/InlineHelp.php:1040
+#: includes/system/InlineHelp.php:998
+#: includes/system/InlineHelp.php:1020
+#: includes/system/InlineHelp.php:1041
 #, php-format
 msgid "you can specify the full path of the file like %1$s or %2$s or %3$s."
 msgstr ""
 
 #. translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path.
-#: includes/system/InlineHelp.php:998
-#: includes/system/InlineHelp.php:1020
-#: includes/system/InlineHelp.php:1041
-msgid "Web server"
-msgstr ""
-
-#. translators: %1$s: Example of a web address (URL) of the file.
 #: includes/system/InlineHelp.php:999
 #: includes/system/InlineHelp.php:1021
 #: includes/system/InlineHelp.php:1042
-#, php-format
-msgid "you can specify the resource like %1$s."
+msgid "Web server"
 msgstr ""
 
 #. translators: %1$s: Example of a web address (URL) of the file.
 #: includes/system/InlineHelp.php:1000
 #: includes/system/InlineHelp.php:1022
 #: includes/system/InlineHelp.php:1043
+#, php-format
+msgid "you can specify the resource like %1$s."
+msgstr ""
+
+#. translators: %1$s: Example of a web address (URL) of the file.
+#: includes/system/InlineHelp.php:1001
+#: includes/system/InlineHelp.php:1023
+#: includes/system/InlineHelp.php:1044
 msgid "File server"
 msgstr ""
 
 #. translators: 1: Example of a file server address without credentials, 2: Example of a file server address with user name and password.
-#: includes/system/InlineHelp.php:1001
-#: includes/system/InlineHelp.php:1023
-#: includes/system/InlineHelp.php:1044
+#: includes/system/InlineHelp.php:1002
+#: includes/system/InlineHelp.php:1024
+#: includes/system/InlineHelp.php:1045
 #, php-format
 msgid "you can specify the resource like %1$s (anonymous file server) or %2$s (authenticated file server)."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1053
+#: includes/system/InlineHelp.php:1054
 #, php-format
 msgid "This screen displays all stations collected by %s."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1054
+#: includes/system/InlineHelp.php:1055
 #, php-format
 msgid "To add a new weather station (to have its data collected by %s), just click on the \"add\" button after the title of this screen, then choose the type of the station."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1055
+#: includes/system/InlineHelp.php:1056
 msgid "If you mouse over the line of an existing station, some of the station management features will appear. To display the full station view, just click on its name."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1060
+#: includes/system/InlineHelp.php:1061
 #, php-format
 msgid "In this version of %s and depending on the API keys you have set, you can add the following types of stations:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1068
+#: includes/system/InlineHelp.php:1069
 msgid "Virtual"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1070
+#: includes/system/InlineHelp.php:1071
 msgid "Realtime File"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1071
+#: includes/system/InlineHelp.php:1072
 msgid "Clientraw File"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1072
+#: includes/system/InlineHelp.php:1073
 msgid "Stickertags File"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1074
+#: includes/system/InlineHelp.php:1075
 msgid "Station types"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1078
+#: includes/system/InlineHelp.php:1079
 msgid "Depending on the type of the station, you can access these features:"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1079
+#: includes/system/InlineHelp.php:1080
 msgid "To display the full detailed view of the station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1080
+#: includes/system/InlineHelp.php:1081
 msgid "To modify or update the properties of the station (city, country, coordinates, etc.)."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1081
+#: includes/system/InlineHelp.php:1082
 #, php-format
 msgid "To remove the station from the %s collection process."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1082
+#: includes/system/InlineHelp.php:1083
 msgid "To see events associated with the station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1083
+#: includes/system/InlineHelp.php:1084
 msgid "To verify, visually, the coordinates of the station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1084
+#: includes/system/InlineHelp.php:1085
 msgid "To rename or hide some modules of the station."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1085
+#: includes/system/InlineHelp.php:1086
 msgid "To get direct access to the right shortcode tab."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1086
+#: includes/system/InlineHelp.php:1087
 msgid "To get the direct URL where the station shares its data."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1105
+#: includes/system/InlineHelp.php:1106
 msgid "Modules management"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1111
+#: includes/system/InlineHelp.php:1112
 msgid "Data export"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1117
+#: includes/system/InlineHelp.php:1118
 msgid "Data import"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1123
+#: includes/system/InlineHelp.php:1124
 msgid "Stations management"
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1137
+#: includes/system/InlineHelp.php:1138
 #, php-format
 msgid "This screen displays all events generated by %s during its operation. These events can help you to detect or understand issues or troubles when collecting weather data."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1138
+#: includes/system/InlineHelp.php:1139
 msgid "To view the details of an event, just click on its name."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1146
+#: includes/system/InlineHelp.php:1147
 msgid "Events have the following types:"
-msgstr ""
-
-#. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1148
-#, php-format
-msgid "A major error. %s doesn't run anymore or can't start."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:1149
 #, php-format
-msgid "An error that undoubtedly affects the %s system operations."
+msgid "A major error. %s doesn't run anymore or can't start."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:1150
 #, php-format
-msgid "An error that undoubtedly affects the %s current operations."
+msgid "An error that undoubtedly affects the %s system operations."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:1151
 #, php-format
-msgid "An error that may affect the %s operations."
+msgid "An error that undoubtedly affects the %s current operations."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:1152
 #, php-format
-msgid "A warning related to a temporary condition. Does not usually affect the %s operations."
+msgid "An error that may affect the %s operations."
 msgstr ""
 
 #. translators: %s: Name of the plugin.
 #: includes/system/InlineHelp.php:1153
+#, php-format
+msgid "A warning related to a temporary condition. Does not usually affect the %s operations."
+msgstr ""
+
+#. translators: %s: Name of the plugin.
+#: includes/system/InlineHelp.php:1154
 msgid "Important information."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1154
+#: includes/system/InlineHelp.php:1155
 msgid "Standard information."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1155
+#: includes/system/InlineHelp.php:1156
 msgid "Information for developers and testers."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1156
+#: includes/system/InlineHelp.php:1157
 msgid "The event has no type, which should not happen."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1163
+#: includes/system/InlineHelp.php:1164
 msgid "Event types"
 msgstr ""
 
-#: includes/system/InlineHelp.php:1171
+#: includes/system/InlineHelp.php:1172
 msgid "Events log description"
 msgstr ""
 
 #. translators: %s: Name of the plugin.
-#: includes/system/InlineHelp.php:1183
+#: includes/system/InlineHelp.php:1184
 #, php-format
 msgid "Your installation of WordPress does not meet the minimum requirements needed for %s to run. The items to be corrected are shown on this screen."
 msgstr ""
 
-#: includes/system/InlineHelp.php:1195
+#: includes/system/InlineHelp.php:1196
 msgid "Plugin requirements"
 msgstr ""
 
@@ -10937,7 +10941,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:5373
 #: includes/traits/DataOutput.php:5547
 #: includes/traits/DataOutput.php:5886
-#: public/SystemPluginFrontend.php:588
+#: public/SystemPluginFrontend.php:609
 msgid "No data to display"
 msgstr ""
 
@@ -10955,7 +10959,7 @@ msgstr ""
 #: includes/traits/DataOutput.php:7768
 #: includes/traits/DataOutput.php:9288
 #: includes/traits/DataOutput.php:14415
-#: public/SystemPluginFrontend.php:356
+#: public/SystemPluginFrontend.php:377
 msgid "Malformed shortcode. Please check it."
 msgstr ""
 
@@ -14273,10 +14277,10 @@ msgstr ""
 msgid "Last strike distance"
 msgstr ""
 
-#: public/SystemPluginFrontend.php:331
+#: public/SystemPluginFrontend.php:352
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: public/SystemPluginFrontend.php:340
+#: public/SystemPluginFrontend.php:361
 msgid "File is accessible and its format seems good."
 msgstr ""

@@ -738,10 +738,11 @@ class InlineHelp {
                 $s1 = __('This section shows you the available shortcode types for long-term data.', 'live-weather-station');
             }
             $s2 = __('To configure a shortcode, just click on its icon then set its parameters and copy/paste it in a page or a post.', 'live-weather-station');
+            $s3 = __('With the block editor, paste it in a "Shortcode" block. With a block theme, this block can also go in the header, the footer or a template of your site. To show the same control in several places, put this block in a synced pattern: you will only have one shortcode to change.', 'live-weather-station');
             $tabs[] = array(
                 'title' => __('Overview', 'live-weather-station'),
                 'id' => 'lws-contextual-station-' . $tab,
-                'content' => '<p>' . $s1 . '</p><p>' . $s2 . '</p>');
+                'content' => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p>');
             if (isset(self::$station_instance)) {
                 $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending on your settings, you can use the following shortcodes:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $s2 = self::$station_instance->get_help_modules($tab);
