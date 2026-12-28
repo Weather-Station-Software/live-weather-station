@@ -469,7 +469,6 @@ trait Conversion {
     public static function get_js_date_from_mysql_utc($ts, $tz, $factor=1000) {
         $ts .= ' 12:00:00';
         $utc_tz = new \DateTimeZone('UTC');
-        //$target_tz = self::safe_timezone($tz);
         try {
             $utc_date = new \DateTime($ts, $utc_tz);
         }

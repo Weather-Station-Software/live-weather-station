@@ -191,10 +191,8 @@ class WindyHandling extends BaseHandling {
         $result .= "  overlays.wind.setMetric(" . Guard::js($this->get_wind_speed_unit(get_option('live_weather_station_unit_wind_strength'))) . ")" . PHP_EOL;
         $result .= "  overlays.temp.setMetric(" . Guard::js($this->get_temperature_unit(get_option('live_weather_station_unit_temperature'))) . ")" . PHP_EOL;
         $result .= "  overlays.rain.setMetric(" . Guard::js($this->get_rain_unit(get_option('live_weather_station_unit_rain_snow'))) . ")" . PHP_EOL;
-        //$result .= "  overlays.snow.setMetric(" . Guard::js($this->get_snow_unit(get_option('live_weather_station_unit_rain_snow'))) . ")" . PHP_EOL;
         $result .= "  overlays.waves.setMetric(" . Guard::js($this->get_altitude_unit(get_option('live_weather_station_unit_altitude'))) . ")" . PHP_EOL;
         $result .= "  overlays.pressure.setMetric(" . Guard::js($this->get_pressure_unit(get_option('live_weather_station_unit_pressure'))) . ")" . PHP_EOL;
-        //$result .= "  overlays.altitude.setMetric(" . Guard::js($this->get_altitude_unit(get_option('live_weather_station_unit_altitude'))) . ")" . PHP_EOL;
         if (!$this->map_params['specific']['controls']['zoom']) {
             $result .= "  map.scrollWheelZoom.disable()" . PHP_EOL;
         }

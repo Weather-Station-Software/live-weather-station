@@ -989,7 +989,6 @@ abstract class Maintainer {
             if (self::$module_mode == 'yearly' || self::$module_mode == 'climat') {
                 if ($this->module_type === 'timelapse') {
                     $content .= 'var sc_set_' . $i . ' = "none";';
-                    //$content .= 'sc_measurement_' . $i . ' = sc_measurement_' . $i . ';';
                 }
                 else {
                     $content .= 'var sc_set_' . $i . ' = $("#' . $name . '-measurements-set-' . $i . '-' . $this->station_guid . '").val();';

@@ -11317,7 +11317,6 @@ trait Output {
                 }
                 $result['unit'] = $this->get_density_unit($ref) ;
                 $result['long'] = $this->get_density_unit_full($ref) ;
-                //$result['comp'] = __('air', 'live-weather-station') ;
                 $result['dimension'] = 'density';
                 break;
             case 'wood_emc':
@@ -11616,14 +11615,6 @@ trait Output {
                     $result = 1 ;
                 }
                 break;
-            /*case 'co':
-                $ref = get_option('live_weather_station_unit_co');
-                switch ($ref) {
-                    case 0 : $result = 6 ; break;
-                    case 1 : $result = 4 ; break;
-                    case 2 : $result = 5 ; break;
-                }
-                break;*/
             case 'windstrength':
             case 'guststrength':
             case 'windstrength_max':
@@ -13652,9 +13643,6 @@ trait Output {
         if ($strike) {
             $values .= '  <thunderstorm value="yes"/>' . PHP_EOL;
         }
-        //$values .= '  <auto_update>' . PHP_EOL;
-        //$values .= '   <interval value="300" />' . PHP_EOL;
-        //$values .= '  </auto_update>' . PHP_EOL;
         $values .= ' </current_weather>' . PHP_EOL;
         $values .= '</response>' . PHP_EOL;
 
