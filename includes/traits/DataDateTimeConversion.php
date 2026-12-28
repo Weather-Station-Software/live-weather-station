@@ -57,17 +57,6 @@ trait Conversion {
         }
         $result[] = array('sliding-mseason',  $period);
 
-        // Sliding astronomical season
-        $period = array();
-        for ($i=0; $i<=4; $i++) {
-            $s = '';
-            if ($i != 0) {
-                $s = ' - ' . $i;
-            }
-            $period[] = array( 'aseason-'.$i, __('Current astronomical season', 'live-weather-station') . $s);
-        }
-        $result[] = array('sliding-aseason',  $period);
-
         // Sliding year
         $period = array();
         for ($i=0; $i<=10; $i++) {
@@ -138,9 +127,6 @@ trait Conversion {
         // Fixed meteorological season
         $result[] = array('fixed-mseason', $noned?array_merge(array(array('0', __('None', 'live-weather-station'))), Calculator::matchingMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0)):Calculator::matchingMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
 
-        // Fixed astronomical season
-        //$result[] = array('fixed-aseason', Season::matchingAstronomicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
-
         // Aggregated year & month
         $aggregated_month = array();
         for ($m=1; $m<13; $m++) {
@@ -170,9 +156,6 @@ trait Conversion {
 
         // Aggregated meteorological season
         $result[] = array('aggregated-mseason', $noned?array_merge(array(array('0', __('None', 'live-weather-station'))), Calculator::matchingClimatologicalMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0)):Calculator::matchingClimatologicalMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
-
-        // Aggregated astronomical season
-        //$result[] = array('aggregated-aseason', Season::matchingAstronomicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
 
         // Rotating year
         $result[] = array('rotating-year', array(array($current->format('Y-m-d') . ':' . $util->format('Y-m-d'), sprintf('%s ⇥ %s', $current->format('Y'), $util->format('Y')))));
