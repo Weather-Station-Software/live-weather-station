@@ -101,8 +101,18 @@ class WindyHandling extends BaseHandling {
      */
     protected function leaflet_handle() {
         // The Windy map API refuses any Leaflet but 1.4.x (it checks L.version when it boots, https://api.windy.com/map-forecast/docs).
-        // Do not fake the version: Windy may change without notice. Other maps keep Leaflet 1.9.4; on a page which also shows
-        // a Windy map, the last Leaflet loaded (1.4.0) is the one every map of the page uses.
+        // Do not fake the version: Windy may change without notice.
+        // Two versions on a page break each other (the last one replaces L and its plugins): the shared handle gets the files
+        // of 1.4.0, so every map of the page uses them, whatever the order of the maps.
+        if (!wp_script_is('lws-leaflet', 'done')) {
+            foreach (array(wp_scripts(), wp_styles()) as $assets) {
+                // Nothing is registered yet when a page is rendered outside the front end (REST API).
+                if (isset($assets->registered['lws-leaflet'], $assets->registered['lws-leaflet-140'])) {
+                    $assets->registered['lws-leaflet']->src = $assets->registered['lws-leaflet-140']->src;
+                }
+            }
+            return 'lws-leaflet';
+        }
         return 'lws-leaflet-140';
     }
 

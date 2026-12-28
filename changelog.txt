@@ -122,6 +122,7 @@
 * Bug fix: realtime.txt stations: the time of the lowest and of the highest temperature of the day is now the time written in the file, not the time of the last measure.
 * Bug fix: an Ambient key which could not be tested is refused, a failed data sharing is reported once, and Netatmo failures are logged once.
 * Bug fix: when a duplicated Netatmo wind or rain module is merged, its history points are moved to the new module even when some of them exist on both (the whole merge used to fail on the first duplicate).
+* Bug fix: Weather indexes keep the age of their underlying measurements: stale values are no longer sent to weather services.
 * Bug fix: stickertags files on a 12-hour clock are read correctly (12 am is midnight, 12 pm is noon), and a realtime.txt file with a text in the wind fields is refused with a clear message instead of stopping the refresh of every station on PHP 8.
 * Bug fix: pictures and videos whose retention is set to unlimited are no longer deleted after one day.
 
