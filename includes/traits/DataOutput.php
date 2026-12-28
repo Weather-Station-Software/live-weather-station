@@ -442,13 +442,26 @@ trait Output {
         if (isset($attributes['periodvalue']) && !self::graph_valid_period($attributes['periodvalue'])) {
             return false;
         }
-        // Fixed and aggregated periods are ranges of dates.
-        if (isset($attributes['periodtype']) && isset($attributes['periodvalue']) && (strpos($attributes['periodtype'], 'ixed-') > 0 || strpos($attributes['periodtype'], 'ggregated-') > 0) && !preg_match('/^\d{4}-\d{2}-\d{2}:\d{4}-\d{2}-\d{2}$/', (string)$attributes['periodvalue'])) {
-            return false;
-        }
         foreach ($args as $arg) {
             if (isset($arg['period']) && !self::graph_valid_period($arg['period'])) {
                 return false;
+            }
+        }
+        // Fixed and aggregated periods are ranges of dates. The climate charts read one period per series, the others share a single period.
+        if (isset($attributes['periodtype']) && (strpos($attributes['periodtype'], 'ixed-') > 0 || strpos($attributes['periodtype'], 'ggregated-') > 0)) {
+            if ($mode == 'climat' && $type != 'ccstick' && $type != 'calendarhm') {
+                $periods = array();
+                foreach ($args as $arg) {
+                    $periods[] = $arg['period'] ?? '';
+                }
+            }
+            else {
+                $periods = array($attributes['periodvalue'] ?? '');
+            }
+            foreach ($periods as $period) {
+                if (!preg_match('/^\d{4}-\d{2}-\d{2}:\d{4}-\d{2}-\d{2}$/D', (string)$period)) {
+                    return false;
+                }
             }
         }
         $fingerprint = md5(wp_json_encode($attributes));
