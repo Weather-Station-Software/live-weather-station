@@ -632,4 +632,28 @@ jQuery(document).ready( function($) {
         }
     });
 
+    // News consent: the choice is sent in the background and only the News box is replaced, not the whole page.
+    if (window.fetch && window.DOMParser && window.FormData) {
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (!form.closest || !form.closest('#lws-news')) {
+                return;
+            }
+            e.preventDefault();
+            var inside = $(form).closest('.inside');
+            $(form).find('button').prop('disabled', true);
+            fetch(form.action, {method: 'POST', body: new FormData(form), credentials: 'same-origin'})
+                .then(function(response) { return response.text(); })
+                .then(function(html) {
+                    var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('#lws-news .inside');
+                    if (fresh) {
+                        inside.html(fresh.innerHTML);
+                    } else {
+                        form.submit();
+                    }
+                })
+                .catch(function() { form.submit(); });
+        });
+    }
+
 } );

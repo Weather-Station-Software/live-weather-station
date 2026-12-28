@@ -62,4 +62,14 @@ class DashboardNewsConsentTest extends WP_UnitTestCase {
 		$this->assertFalse( (bool) get_option( 'live_weather_station_news_consent' ) );
 		unset( $_POST['lws-news-consent'], $_POST['_wpnonce'] );
 	}
+
+	public function test_boxes_are_not_wrapped_in_a_form() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$dashboard = new Handling( 'live-weather-station', '4.0.0', 'lws-dashboard' );
+		ob_start();
+		$dashboard->get();
+		$html = ob_get_clean();
+		$this->assertStringNotContainsString( '<form name="lws_dashboard"', $html );
+		$this->assertStringContainsString( 'id="dashboard-widgets"', $html );
+	}
 }

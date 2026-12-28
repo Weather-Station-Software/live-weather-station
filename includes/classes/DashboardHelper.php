@@ -207,7 +207,8 @@ class Handling {
         echo '<h1>' . esc_html(sprintf(/* translators: %s: plugin name */ __('%s Dashboard', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)) . '</h1>';
         live_weather_station_admin_header_end();
         settings_errors();
-        echo '<form name="lws_dashboard" method="post">';
+        // No form around the boxes: the News and Subscribe boxes have their own forms, which cannot be nested.
+        echo '<div class="lws-dashboard">';
         $this->welcome_panel();
         echo '<div id="dashboard-widgets-wrap">';
         wp_nonce_field('closedpostboxes', 'closedpostboxesnonce', false);
@@ -227,7 +228,7 @@ class Handling {
         echo '        </div>';
         echo '    </div>';
         echo '</div>';
-        echo '</form>';
+        echo '</div>';
         echo '</div>';
     }
 

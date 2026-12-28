@@ -1,4 +1,5 @@
 #4.0.0 / not released yet
+* Bug fix: the buttons of the News and Subscribe boxes of the dashboard send their own form again, instead of the whole page (the dashboard was wrapped in a form); the news choice is sent without reloading the page, and the News box has its margins back.
 * Improvement: the About box says who created and who maintains the plugin, and links to the reviews and to the GitHub issues; the Licenses and Disclaimer boxes become one Licenses and trademarks box, with an up-to-date list of brands.
 * Improvement: the "Your PHP version is deprecated" and "Your WordPress version is old" notifications are no longer added at each update.
 * Improvement: the help for sharing a station with Weather Underground asks for the Station Key shown in My Devices, and the help links to closed pages and to stations that no longer report are removed.
