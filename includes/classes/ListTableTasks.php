@@ -167,7 +167,7 @@ class Tasks extends Base {
         $sortable = $this->get_sortable_columns();
         $this->_column_headers = array($columns, $hidden, $sortable);
         $data = array();
-        foreach (array_merge(self::$cron_system, self::$cron_pull, self::$cron_push, self::$cron_history) as $cron) {
+        foreach (self::get_active_crons() as $cron) {
             $a = array();
             $a['hook'] = $cron;
             $a['task'] = self::get_cron_name($cron);

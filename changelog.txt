@@ -195,6 +195,8 @@
 * Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
 
 #### Performance and caches
+* Improvement: the public pages load far fewer files of the plugin: the administration screens are only loaded in the administration, and the client of a weather service is only loaded when its task runs.
+* Changed: only the tasks of the services used by your stations are scheduled, instead of those of every service on every site. The scheduled tasks screen lists these tasks and the internal ones; the task of a new service appears within a few minutes.
 * Improvement: the maximum number of new entries written per hour in the caches of your pages (6000 for widgets, controls and charts, 300 for the textual climate shortcode) can be changed, or removed with 0, in the system settings.
 * Improvement: the number of entries that public pages can add to the cache each hour is a setting of the system options ("Cache entries limit").
 * Improvement: when a station becomes public or private, the caches of Weather Station and the usual page cache plugins are emptied.

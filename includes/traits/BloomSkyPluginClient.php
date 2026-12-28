@@ -30,7 +30,7 @@ trait Client {
      * @return boolean True if the collection must run.
      * @since 4.0.0
      */
-    protected static function bloomsky_enabled() {
+    public static function bloomsky_enabled() {
         return (bool)apply_filters('live_weather_station_bloomsky_enabled', false);
     }
 
