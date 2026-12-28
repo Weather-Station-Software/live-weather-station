@@ -210,7 +210,9 @@ class FileGetContentsFetcher implements FetcherInterface
                 throw new \Exception('Invalid resource', 12);
             }
             // The network of the server belongs to the network administrator: a site administrator reaches public addresses only.
-            if ($restricted && !filter_var(trim($ip, '[]'), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            // For IPv4, the list of WordPress is applied too: it also has the shared address space (100.64.0.0/10) and multicast.
+            if ($restricted && (!filter_var(trim($ip, '[]'), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)
+                || (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) && !wp_http_validate_url('http://' . $ip . '/')))) {
                 throw new \Exception('Unable to access file (a local or private address can only be set by the network administrator)', 12);
             }
         }
