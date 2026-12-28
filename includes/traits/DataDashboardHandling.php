@@ -678,34 +678,6 @@ trait Handling {
         $updates['measure_value'] = (is_numeric($firmware) ? $firmware : live_weather_station_clean_text($firmware, 60));
         $this->update_data_table($updates, $timezone);
 
-        // Additional measurements about temperature
-        // TODO: remove after validation
-        /*if (array_key_exists('date_max_temp', $measurements) &&
-            array_key_exists('date_min_temp', $measurements) &&
-            array_key_exists('min_temp', $measurements) &&
-            array_key_exists('max_temp', $measurements)) {
-            $updates = array();
-            $updates['device_id'] = $device_id;
-            $updates['device_name'] = $device_name;
-            $updates['module_id'] = $module_id;
-            $updates['module_type'] = $module_type;
-            $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['date_min_temp']);
-            $updates['measure_type'] = 'temperature_min';
-            $updates['measure_value'] = $measurements['min_temp'] ;
-            $this->update_data_table($updates, $timezone);
-            $updates = array();
-            $updates['device_id'] = $device_id;
-            $updates['device_name'] = $device_name;
-            $updates['module_id'] = $module_id;
-            $updates['module_type'] = $module_type;
-            $updates['module_name'] = $module_name;
-            $updates['measure_timestamp'] = $this->safe_gmdate($measurements['date_max_temp']);
-            $updates['measure_type'] = 'temperature_max';
-            $updates['measure_value'] = $measurements['max_temp'] ;
-            $this->update_data_table($updates, $timezone);
-        }*/
-
         // Additional measurements about temperature trend
         if (array_key_exists('temp_trend', $measurements)) {
             $updates = array();
