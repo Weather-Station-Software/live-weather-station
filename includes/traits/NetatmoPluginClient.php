@@ -69,7 +69,7 @@ trait Client {
                 $this->netatmo_client = new NAWSApiClient($config);
             }
             try {
-                if (Quota::verify($this->service_name, 'GET', true)) {
+                if (Quota::verify($this->service_name, 'GET', 1, true)) {
                     $this->netatmo_measurements = $this->netatmo_client->getMeasure($device_id, $module_id, $scale, implode(',', $type), $start, $end, $limit, $optimize, $realtime);
                     $this->normalize_netatmo_historical_measurements($type);
                     update_option('live_weather_station_netatmo_refresh_token', $this->netatmo_client->getRefreshToken(), false);

@@ -135,7 +135,7 @@ WeatherLink by Davis Instruments (api.weatherlink.com): reads your station. Your
 
 ThingSpeak by MathWorks (api.thingspeak.com): reads the last entry of the channel you add as a station. Your server sends the channel id, with its read API key when the channel is private, at each collection, and when you add or edit the station. [Terms](https://www.mathworks.com/company/aboutus/policies_statements/online-services-agreement.html), [privacy policy](https://thingspeak.mathworks.com/pages/privacy).
 
-Ambient Weather (api.ambientweather.net): reads your station. Your server sends your application key and your API key at each collection (sites connected before 4.0.0 keep the shared key of the plugin until 4.1.0). [Terms](https://ambientweather.com/terms), [privacy policy](https://privacy.nkhome.com/privacy-policy).
+Ambient Weather (api.ambientweather.net): reads your station. Your server sends your application key and your API key at each collection (sites connected before 4.0.0 keep the shared key of the plugin for now). [Terms](https://ambientweather.com/terms), [privacy policy](https://privacy.nkhome.com/privacy-policy).
 
 Pioupiou / OpenWindMap (api.pioupiou.fr): reads the public data of a station. Your server sends the id of the station at each collection (no account, no key). The service publishes no terms or privacy page.
 
@@ -218,13 +218,24 @@ Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STA
 = Is the API key of my maps visible on my site? =
 Yes. The maps are drawn by the browser of your visitors, which downloads the tiles directly from the map service (Mapbox, Maptiler, Thunderforest, OpenWeatherMap, Windy, Stadia) with your key in the address, so anyone can read it in the code of the page. It is the same for every map plugin. Use a key restricted to your domain name, as these services let you do in their dashboard: the key then only works on your site. For OpenWeatherMap, you can also set a second key for the maps only (Settings, Services), so that the key used to collect your data is not sent to your visitors.
 
+= What do I have to do after updating to 4.0.0? =
+It depends on the services you use:
+
+* Netatmo and Healthy Home Coach (Settings, Services): connect again with your own application, as described in the next question. The keys provided by the plugin will be removed in the near future.
+* Ambient Weather (Settings, Services): disconnect, then connect again with your own application key. The shared key will be removed in the near future.
+* WOW: the Met Office service is replaced by WOW-BE. Register your station again on [wow.meteo.be](https://wow.meteo.be/), then enter its new station ID and authentication key in the sharing settings of your station.
+* WeatherFlow: edit each station saved without a personal access token and enter yours. Only the stations of your own account can be read.
+* Stamen maps (Settings, Services): enter a Stadia Maps key.
+
+The stations you already have stay public. A station added after the update is private until you tick its "Public" box.
+
 = How do I connect Netatmo to my site? =
 Netatmo no longer accepts a login with a password from a plugin, so each site uses its own Netatmo application. Create one on [dev.netatmo.com/apps](https://dev.netatmo.com/apps) (free, with your Netatmo account), then in Weather Station, Settings, Services, Netatmo:
 1. Copy the "Redirect URI" shown by the plugin and paste it in the settings of your Netatmo application.
 2. Paste the Client id and the Client secret of your application in the plugin.
 3. Click "Connect with Netatmo", sign in on the Netatmo page and accept: you come back to your site, connected.
 
-If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This method will soon be deprecated: it may already have stopped working, or may stop working at any time. Follow the steps above to connect again with your own application.
+If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This key will be removed in the near future, and Netatmo may refuse it before. Follow the steps above to connect again with your own application.
 
 = What is the admin analytics shortcode? =
 The Analytics screens of the plugin (API quotas, events, cache, database, scheduled tasks) are drawn by the shortcode `[live-weather-station-admin-analytics item="quota" metric="service_short"]` (and its variants). It shows internal statistics of your site, so it only displays something to an administrator: for any other visitor it returns nothing. You can put it in a page to see these charts on the front of your site, but do not publish it on a page that is served to visitors through a full-page cache (cache plugin, host cache, CDN page cache): if the page is cached while an administrator is logged in, the charts would be kept in the cache and shown to everyone. Exclude that page from the cache, or keep these statistics in the Analytics screens of the dashboard.
@@ -253,6 +264,10 @@ The Site Health screen of WordPress (Tools, Site Health) tells you if the folder
 = Can a station be on my local network? =
 Yes. The stations which are read from a file or a feed (Clientraw, Realtime, Stickertags) can be at an address of your local network (192.168.x.x, 10.x.x.x, a name of your LAN), because many personal stations live there. For this reason the plugin does not block private addresses when it reads a station: only an administrator can add a station, so only enter addresses you trust.
 
+On a network of sites (multisite), only the network administrator can set such a station or a file of the server, and only the main site collects it; the filter `live_weather_station_sites_reach_server_network` lets the other sites collect theirs.
+
+A file of the server must be in the WordPress folder; the filter `live_weather_station_file_allowed_folders` adds other folders.
+
 = My site is behind a CDN or a reverse proxy: do the request limits still work? =
 The plugin limits the number of requests per minute that a visitor can make to its live controls, charts and feeds (see "Public requests limit" in the system settings: 120 per minute on the controls and charts, 60 on the feeds by default, 0 removes a limit). A visitor is identified by the address the server sees. Behind a CDN or a reverse proxy (Cloudflare, a load balancer...) this address is the one of the proxy, so all your visitors would share the same counter. In that case give the plugin the real address of the visitor, with a few lines in a small plugin or in the functions.php of your child theme. Example for Cloudflare:
 
@@ -272,6 +287,8 @@ See [full changelog](https://weather.station.software/handbook/changelog/).
 
 = 4.0.0 =
 Weather Station now requires PHP 8.2 and WordPress 6.0. On an older PHP or WordPress, keep 3.8.x until your host upgrades.
+
+After updating: connect Netatmo again with your own application, register your station again on WOW-BE, enter your WeatherFlow token, add a Stadia Maps key for the Stamen maps. A station added from now on is private by default. Details in the FAQ.
 
 Please, see [full changelog](https://weather.station.software/handbook/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).
 

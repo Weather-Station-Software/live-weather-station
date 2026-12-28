@@ -520,6 +520,10 @@ class Admin {
             array(__('What to do when API usage exceeds the quotas allowed by the services.', 'live-weather-station'), 'label_for' => 'lws_system_quota'));
         register_setting('lws_system', 'lws_system_quota', array('sanitize_callback' => 'sanitize_text_field'));
 
+        add_settings_field('lws_system_netatmo_import_rate', __('Netatmo history import', 'live-weather-station'),
+            array($this, 'lws_system_netatmo_import_rate_callback'), 'lws_system', 'lws_system_section',
+            array(__('Maximum number of calls to Netatmo per hour while the history of a station is imported (from 40 to 400, the default is 50). All the calls of this site are counted. When the limit is reached the import waits, then resumes by itself; the collection of current data is never held back. Lower values leave more room for your other applications which use the same Netatmo account.', 'live-weather-station'), 'label_for' => 'lws_system_netatmo_import_rate'));
+        register_setting('lws_system', 'lws_system_netatmo_import_rate', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_rate_limit', __('Public requests limit', 'live-weather-station'),
             array($this, 'lws_system_rate_limit_callback'), 'lws_system', 'lws_system_section',
             array(__('Maximum number of requests per minute and per visitor on the live controls and charts of your pages (the default is 120), and on the /get-weather/ feeds (the default is 60). 0 means no limit. A limit per visitor does not protect against an attack coming from many addresses: use the firewall or the CDN of your host for that. Behind a proxy or a CDN all the visitors share the same address: raise the limits or set them to 0.', 'live-weather-station')));
@@ -836,6 +840,16 @@ class Admin {
                         'step' => 1,
                         'unit' => __('minutes', 'live-weather-station'));
         echo $this->field_multi_horizontal_input_number($nmbrs, $args[0]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
+    }
+
+    /**
+     * Renders the interface elements for the corresponding field.
+     *
+     * @param array $args An array of arguments which first element is the description to be displayed next to the control.
+     * @since 4.0.0
+     */
+    public function lws_system_netatmo_import_rate_callback($args) {
+        echo $this->field_input_number(get_option('live_weather_station_netatmo_import_rate', 50), 'lws_system_netatmo_import_rate', 40, 400, 1, $args[0], __('calls per hour', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
     /**
@@ -1442,6 +1456,7 @@ class Admin {
                 update_option('live_weather_station_logger_level', $this->posted_int('lws_system_log_level'));
                 update_option('live_weather_station_rate_limit_public', $this->posted_int('lws_system_rate_limit_public', 0, 100000));
                 update_option('live_weather_station_rate_limit_feed', $this->posted_int('lws_system_rate_limit_feed', 0, 100000));
+                update_option('live_weather_station_netatmo_import_rate', $this->posted_int('lws_system_netatmo_import_rate', 40, 400));
                 update_option('live_weather_station_cache_budget', $this->posted_int('lws_system_cache_budget', 0, 10000000));
                 update_option('live_weather_station_cache_budget_text', $this->posted_int('lws_system_cache_budget_text', 0, 10000000));
                 update_option('live_weather_station_late_collection_minutes', $this->posted_int('lws_system_late_collection', 0, 10080));

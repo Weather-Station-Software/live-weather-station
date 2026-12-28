@@ -180,22 +180,49 @@ class Quota {
             Logger::debug(self::$facility, $service, null, null, null, null, 104, sprintf('%s API call usage was %s (rolling) and %s (strict).', strtoupper($verb), $actual_rolling, $actual_strict));
         }
         if ($verified) {
-            if (!array_key_exists($service, self::$stats)) {
-                self::$stats[$service][$verb] = $count;
-            }
-            else {
-                if (!array_key_exists($verb, self::$stats[$service])) {
-                    self::$stats[$service][$verb] = $count;
-                }
-                else {
-                    self::$stats[$service][$verb] += $count;
-                }
-            }
+            self::record($service, $verb, $count);
         }
         else {
             Logger::warning(self::$facility, $service, null, null, null, null, 104, sprintf('%s API call denied.', strtoupper($verb)));
         }
         return $verified;
+    }
+
+    /**
+     * Count calls, without checking any quota.
+     *
+     * @param string $service The queried service.
+     * @param string $verb The verb used (GET, POST, PUT, etc.).
+     * @param integer $count Optional. The number of calls.
+     * @since 4.0.0
+     */
+    public static function record($service, $verb, $count=1) {
+        $verb = strtolower($verb);
+        if (!isset(self::$stats[$service][$verb])) {
+            self::$stats[$service][$verb] = 0;
+        }
+        self::$stats[$service][$verb] += $count;
+    }
+
+    /**
+     * Get the number of calls made to *service* during the last hour, whatever the verb.
+     *
+     * The calls are stored by slots of 10 minutes: the oldest slot is counted in full, so the result is never too low.
+     *
+     * @param string $service The queried service.
+     * @return integer The number of calls.
+     * @since 4.0.0
+     */
+    public static function get_last_hour_count($service) {
+        global $wpdb;
+        $slot = 10 * MINUTE_IN_SECONDS;
+        $since = gmdate('Y-m-d H:i:s', (int)floor((time() - HOUR_IN_SECONDS) / $slot) * $slot);
+        $sql = "SELECT SUM(`get`+`post`+`put`+`patch`+`delete`) FROM " . $wpdb->prefix . self::live_weather_station_quota_day_table() . " WHERE `service`=%s AND `timestamp`>=%s;";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
+        $stored = (int)$wpdb->get_var($wpdb->prepare($sql, $service, $since));
+        // The calls of the current request are only stored when it ends.
+        $pending = isset(self::$stats[$service]) ? (int)array_sum(self::$stats[$service]) : 0;
+        return $stored + $pending;
     }
 
     /**
