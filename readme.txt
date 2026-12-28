@@ -172,7 +172,7 @@ A map loads its tiles or its script from the provider you choose. It is the brow
 
 Newsletter (Mailchimp): only if you subscribe from the plugin screens, the e-mail address you type is sent to the Mailchimp list of the project. [Terms](https://mailchimp.com/legal/terms/), [privacy policy](https://www.intuit.com/privacy/statement/).
 
-News of the project: the dashboard of the plugin shows the latest articles of the public RSS feed of the blog of the project, https://weather.station.software/feed/, like the news boxes of the WordPress dashboard do. It is a plain feed, read with the feed functions of WordPress (WordPress keeps the answer in cache). Nothing is requested until an administrator clicks the button of the news box of the dashboard of the plugin, and the same box lets you stop it at any time. Nothing is sent but the usual request, so the site of the project sees the address of your server.
+News of the project: the dashboard of the plugin shows the latest articles of the public RSS feed of the blog of the project, https://weather.station.software/feed/, like the news boxes of the WordPress dashboard do. It is a plain feed, read with the feed functions of WordPress (WordPress keeps the answer in cache). Nothing is requested until an administrator clicks the button of the news box of the dashboard of the plugin, and the same box lets you stop it at any time.
 
 Translations (WordPress.org): WordPress.org is the platform every WordPress site already contacts for its updates and language packs. WordPress itself downloads the language packs of the plugin. The plugin itself sends no request for its translations. [Privacy policy](https://wordpress.org/about/privacy/).
 
