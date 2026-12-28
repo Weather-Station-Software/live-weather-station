@@ -26,7 +26,6 @@ use WeatherStation\System\Plugin\Deactivator;
  * Primary Branch:   main
  */
 
-// If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
     die;
 }

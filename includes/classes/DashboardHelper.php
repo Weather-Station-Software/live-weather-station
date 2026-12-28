@@ -167,7 +167,6 @@ class Handling {
      * @since 3.0.0
      */
     public static function update_lws_welcome_panel_callback() {
-        // Check user capabilities
         if (!current_user_can(live_weather_station_manage_capability())) {
             wp_die(-1);
         }
@@ -184,12 +183,10 @@ class Handling {
      * @since 3.6.0
      */
     public static function delete_notification_callback() {
-        // Check user capabilities
         if (!current_user_can(live_weather_station_manage_capability())) {
             wp_die(-1);
         }
         
-        // Check nonce
         check_ajax_referer('lws-delete-notification', 'nonce');
         
         $id = (isset($_POST['id']) && is_scalar($_POST['id'])) ? absint($_POST['id']) : 0;

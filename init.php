@@ -6,7 +6,6 @@
  * @since 3.0.0
  */
 
-// Direct access to this file is forbidden.
 if (!defined('ABSPATH')) {
     exit;
 }

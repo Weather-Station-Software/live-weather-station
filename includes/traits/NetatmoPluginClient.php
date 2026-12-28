@@ -18,13 +18,11 @@ trait Client {
     
     use BaseClient;
 
-    //////////////////////////////////////////////////////////////////////////////////////////////////////
     // These are the keys of the Netatmo application registered for this plugin: do not reuse them in another application.
     // A site can use its own Netatmo application instead of these shared keys (see issue #132 of the repository).
     // If you are thinking to develop something, get your API Keys here: https://dev.netatmo.com
     private $client_id = '561695d4cce37cd35c8b4659';
     private $client_secret = 'yfavTSFLnq5hzJxgMYBkfZdvaX04wx4WFLtqsChm8RGuv';
-    //////////////////////////////////////////////////////////////////////////////////////////////////////
 
     protected $netatmo_scope = 'read_station';
     protected $netatmo_type = LIVE_WEATHER_STATION_NETATMO_SID;

@@ -434,7 +434,6 @@ class Admin {
      * @since 3.3.0
      */
     public static function hide_lws_whatsnew_callback() {
-        // Check user capabilities
         if (!current_user_can(live_weather_station_manage_capability())) {
             wp_die(-1);
         }
@@ -1359,7 +1358,6 @@ class Admin {
      * @since 3.0.0
      */
     private function save_options($section) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to save options.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to save options.');
@@ -1519,7 +1517,6 @@ class Admin {
      * @since 3.0.0
      */
     private function reset_to_defaults($section) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset defaults.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset defaults.');
@@ -1558,7 +1555,6 @@ class Admin {
      * @since 3.0.0
      */
     private function check_options() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to access this page.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to access settings page.');
@@ -2462,7 +2458,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_simplified() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch mode.', 'live-weather-station'));
         }
@@ -2482,7 +2477,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_extended() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch mode.', 'live-weather-station'));
         }
@@ -2502,7 +2496,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_metric() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch mode.', 'live-weather-station'));
         }
@@ -2522,7 +2515,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_imperial() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch mode.', 'live-weather-station'));
         }
@@ -2542,7 +2534,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_full_translation() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch translation mode.', 'live-weather-station'));
         }
@@ -2562,7 +2553,6 @@ class Admin {
      * @since 3.0.0
      */
     private function switch_partial_translation() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             wp_die(esc_html__('You do not have sufficient permissions to switch translation mode.', 'live-weather-station'));
         }
@@ -2584,7 +2574,6 @@ class Admin {
      * @since 3.0.0
      */
     private function reset_dashboard_meta() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset dashboard.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset dashboard.');
@@ -2615,7 +2604,6 @@ class Admin {
      * @since 3.0.0
      */
     private function reset_analytics_meta() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset analytics.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset analytics.');
@@ -2645,7 +2633,6 @@ class Admin {
      * @since 3.0.0
      */
     private function reset_services_meta() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset services.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset services.');
@@ -2675,7 +2662,6 @@ class Admin {
      * @since 3.0.0
      */
     private function reset_stations_meta() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset stations.');
@@ -2707,14 +2693,12 @@ class Admin {
      */
     private function purge_data($auto=false) {
         if (!$auto) {
-            // Check user capabilities
             if (!current_user_can($this->get_manage_options_cap())) {
                 add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to purge data.', 'live-weather-station'), 'error');
                 Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to purge data.');
                 return;
             }
             
-            // Verify nonce for purge-data action
             $nonce_verified = false;
             if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'purge-data')) {
                 $nonce_verified = true;
@@ -2746,14 +2730,12 @@ class Admin {
      */
     private function sync_data($auto=false) {
         if (!$auto) {
-            // Check user capabilities
             if (!current_user_can($this->get_manage_options_cap())) {
                 add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to sync data.', 'live-weather-station'), 'error');
                 Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to sync data.');
                 return;
             }
             
-            // Verify nonce for sync-data action
             $nonce_verified = false;
             if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'sync-data')) {
                 $nonce_verified = true;
@@ -2783,7 +2765,6 @@ class Admin {
      * @since 3.2.0
      */
     private function reset_cache() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset cache.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset cache.');
@@ -2812,7 +2793,6 @@ class Admin {
      * @since 3.2.0
      */
     private function reset_log() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset log.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset log.');
@@ -2842,7 +2822,6 @@ class Admin {
      * @since 3.8.0
      */
     private function export_configuration() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to export configuration.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to export configuration.');
@@ -2878,7 +2857,6 @@ class Admin {
      * @since 3.2.0
      */
     private function cron_reschedule($exec=false) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reschedule cron tasks.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reschedule cron.');
@@ -2938,7 +2916,6 @@ class Admin {
      * @since 3.2.0
      */
     private function relaunch_watchdog() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to relaunch watchdog.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to relaunch watchdog.');
@@ -2968,7 +2945,6 @@ class Admin {
      * @since 3.6.0
      */
     private function reset_palette($id) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset palette.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset palette.');
@@ -2998,7 +2974,6 @@ class Admin {
      * @since 3.6.0
      */
     private function save_palette() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to save palette.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to save palette.');
@@ -3044,7 +3019,6 @@ class Admin {
      * @since 3.0.0
      */
     private function manage_connection() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to manage connections.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to manage connections.');
@@ -3335,7 +3309,6 @@ class Admin {
      * @since 3.0.0
      */
     protected function subscribe_email($email) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to subscribe.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to subscribe to newsletter.');
@@ -3370,7 +3343,6 @@ class Admin {
      * @since 3.0.0
      */
     protected function delete_station($guid=null) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to delete stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to delete station.');
@@ -3460,7 +3432,6 @@ class Admin {
      * @since 3.8.0
      */
     protected function import_configuration($uuid=null) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to import configuration.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to import configuration.');
@@ -3550,7 +3521,6 @@ class Admin {
      * @since 3.8.0
      */
     protected function add_file() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add files.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add file.');
@@ -3594,7 +3564,6 @@ class Admin {
      * @since 3.7.0
      */
     protected function delete_map($mid=null) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to delete maps.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to delete map.');
@@ -4322,7 +4291,6 @@ class Admin {
      * @since 3.0.0
      */
     protected function add_netatmo($device_id=null, $is_hc=false) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Netatmo station.');
@@ -4392,7 +4360,6 @@ class Admin {
      * @since 3.0.0
      */
     protected function add_bloomsky($device_id=null) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add BloomSky station.');
@@ -4450,7 +4417,6 @@ class Admin {
      * @since 3.0.0
      */
     protected function add_ambient($device_id=null) {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Ambient station.');
@@ -4627,7 +4593,6 @@ class Admin {
      * @since 3.0.0
      */
     public function add_loc() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to add stations.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add located station.');
@@ -4788,7 +4753,6 @@ class Admin {
      * @since 3.0.0
      */
     public function add_raw() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Clientraw station.');
@@ -4928,7 +4892,6 @@ class Admin {
      * @since 3.5.0
      */
     public function add_piou() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Pioupiou station.');
@@ -5059,7 +5022,6 @@ class Admin {
      * @since 3.0.0
      */
     public function add_real() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Realtime station.');
@@ -5207,7 +5169,6 @@ class Admin {
      * @since 3.3.0
      */
     public function add_txt() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add Stickertags station.');
@@ -5355,7 +5316,6 @@ class Admin {
      * @since 3.0.0
      */
     public function add_wflw() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add WeatherFlow station.');
@@ -5495,7 +5455,6 @@ class Admin {
      * @since 4.0.0
      */
     public function add_thsp() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add ThingSpeak station.');
@@ -5670,7 +5629,6 @@ class Admin {
      * @since 3.8.0
      */
     public function add_wlink() {
-        // Check user capabilities
         if (!current_user_can($this->get_manage_options_cap())) {
             $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add WeatherLink station.');
