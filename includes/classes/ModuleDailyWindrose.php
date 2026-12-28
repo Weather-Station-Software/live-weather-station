@@ -19,7 +19,7 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'daily';
         $this->module_type = 'windrose';
         $this->module_name = ucfirst(__('radial bar chart', 'live-weather-station'));
-        $this->module_hint = __('Display daily data as a radial bar chart. Particularly suitable to render wind data as windrose, this graph allows to view the segmented distribution of a measurement according to an angle.', 'live-weather-station');
+        $this->module_hint = __('Display daily data as a radial bar chart. Particularly suitable to render wind data as a wind rose, this graph shows the segmented distribution of a measurement according to an angle.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-pie-chart-7';
         $this->layout = '12-3-4';
         $this->series_number = 2;

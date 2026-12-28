@@ -24,7 +24,7 @@ class Lines extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'climat';
         $this->module_type = 'lines';
         $this->module_name = ucfirst(__('line series', 'live-weather-station'));
-        $this->module_hint = __('Display long-term data as multiple lines chart. Allows to view, side by side on the same graph, same or different dataset of the same measurement for different periods.', 'live-weather-station');
+        $this->module_hint = __('Display long-term data as a multiple-line chart. Shows, side by side on the same graph, the same or different datasets of the same measurement for different periods.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-line-chart-7';
         $this->layout = '12-3-4';
         $this->series_number = 8;

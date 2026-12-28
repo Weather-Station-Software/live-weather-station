@@ -163,7 +163,7 @@ $message = __('Adding this station, please wait', 'live-weather-station');
             <?php } ?>
         </form>
     <?php } else { ?>
-        <p><?php esc_html_e( 'All Ambient stations have been already added!', 'live-weather-station' );?></p>
+        <p><?php esc_html_e( 'All Ambient stations have already been added.', 'live-weather-station' );?></p>
         <?php if ($dashboard) { ?>
             <p class="submit"><a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-dashboard')); ?>" class="button button-primary" ><?php esc_html_e( 'Back', 'live-weather-station' );?></a></p>
         <?php } else { ?>

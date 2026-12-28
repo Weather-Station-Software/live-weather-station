@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 if (get_option('live_weather_station_windy_apikey') != '') {
-    $windy_s = ucfirst(__('a full featured map from Windy.com with many weather layers and animations.', 'live-weather-station'));
+    $windy_s = ucfirst(__('a full-featured map from Windy.com with many weather layers and animations.', 'live-weather-station'));
     $windy_l = add_query_arg('_wpnonce', wp_create_nonce('lws-new-map-windy'), live_weather_station_get_admin_page_url('lws-maps', 'form', 'add-edit', 'windy'));
     $windy_t = '_self';
 }
@@ -22,7 +22,7 @@ else {
 }
 
 if (get_option('live_weather_station_owm_apikey') != '') {
-    $owm_s = ucfirst(__('a full featured map from OpenWeatherMap with many weather and agricultural layers.', 'live-weather-station'));
+    $owm_s = ucfirst(__('a full-featured map from OpenWeatherMap with many weather and agricultural layers.', 'live-weather-station'));
     $owm_l = add_query_arg('_wpnonce', wp_create_nonce('lws-new-map-openweathermap'), live_weather_station_get_admin_page_url('lws-maps', 'form', 'add-edit', 'openweathermap'));
     $owm_t = '_self';
 }
@@ -80,7 +80,7 @@ else {
 
 <div id="normal-sortables" class="meta-box-sortables ui-sortable" style="overflow: hidden;">
     <div id="add-map" class="postbox ">
-        <h3 class="hndle" style="cursor:default;"><span><?php esc_html_e('Please, select the type of map you want to add', 'live-weather-station' );?>&hellip;</span></h3>
+        <h3 class="hndle" style="cursor:default;"><span><?php esc_html_e('Select the type of map you want to add', 'live-weather-station' );?>&hellip;</span></h3>
         <div style="width: 100%;text-align: center;padding: 0px;" class="inside">
             <div style="display:flex;flex-direction:row;flex-wrap:wrap;">
                 <style>

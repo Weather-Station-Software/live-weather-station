@@ -33,7 +33,7 @@ class Ephemeris extends Base {
         parent::__construct(
             'Live_Weather_Station_Widget_Ephemeris',
             '<>🌒 ' .  __( 'Ephemeris' , 'live-weather-station'),
-            array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display ephemeris for sun and moon at the location of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
+            array( 'description' => sprintf(/* translators: %s: plugin name */ __('Display ephemeris for the sun and moon at the location of a station added to %s.' , 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME))
         );
         if ( is_admin() || is_blog_admin()) {
             add_action('admin_enqueue_scripts', function ($hook_suffix) {

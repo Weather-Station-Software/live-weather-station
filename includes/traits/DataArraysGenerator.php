@@ -104,7 +104,7 @@ trait Generator {
         $result[0] = array (__('UTC timestamp', 'live-weather-station'), 'raw', $sample[0]);
         $result[1] = array (__('Formatted local date', 'live-weather-station'), 'local-date', $sample[1]);
         $result[2] = array (__('Formatted local time', 'live-weather-station'), 'local-time', $sample[2]);
-        $result[3] = array (__('Elapsed or remaining approximative time', 'live-weather-station'), 'local-diff', $sample[3]);
+        $result[3] = array (__('Elapsed or remaining approximate time', 'live-weather-station'), 'local-diff', $sample[3]);
         return $result;
     }
 
@@ -149,7 +149,7 @@ trait Generator {
         $result[0] = array (__('Unix timestamp', 'live-weather-station'), 'raw', $sample[0]);
         $result[1] = array (__('Formatted local date', 'live-weather-station'), 'local-date', $sample[1]);
         $result[2] = array (__('Formatted local time', 'live-weather-station'), 'local-time', $sample[2]);
-        $result[3] = array (__('Elapsed or remaining approximative time', 'live-weather-station'), 'local-diff', $sample[3]);
+        $result[3] = array (__('Elapsed or remaining approximate time', 'live-weather-station'), 'local-diff', $sample[3]);
         return $result;
     }
 
@@ -1573,7 +1573,7 @@ trait Generator {
      */
     protected function get_justgage_background_js_array() {
         $result = array();
-        $result[] = array('transparent',  __('Test with actual background', 'live-weather-station'));
+        $result[] = array('transparent',  __('Test with current background', 'live-weather-station'));
         $result[] = array('#FFFFFF',  __('Test with white background', 'live-weather-station'));
         $result[] = array('#DDDDDD',  __('Test with light background', 'live-weather-station'));
         $result[] = array('#AAAAAA',  __('Test with medium background', 'live-weather-station'));
@@ -2236,9 +2236,9 @@ trait Generator {
         $result = array();
         $result[] = array('auto',  __('Automatic', 'live-weather-station'));
         if ($adaptative) {
-            $result[] = array('adaptative',  __('Adaptative', 'live-weather-station'));
+            $result[] = array('adaptative',  __('Adaptive', 'live-weather-station'));
             if($focus) {
-                $result[] = array('focus',  __('Adaptative with focus', 'live-weather-station'));
+                $result[] = array('focus',  __('Adaptive with focus', 'live-weather-station'));
             }
         }
         $result[] = array('fixed',  __('Fixed', 'live-weather-station'));
@@ -2255,14 +2255,14 @@ trait Generator {
     protected function get_y_scale_js_array($time_consistent=false, $windrose=false, $reduced=false) {
         $result = array();
         $result[] = array('auto',  __('Automatic', 'live-weather-station'));
-        $result[] = array('adaptative',  __('Adaptative', 'live-weather-station'));
+        $result[] = array('adaptative',  __('Adaptive', 'live-weather-station'));
         if ($time_consistent) {
             $result[] = array('consistent',  __('Time consistent', 'live-weather-station'));
         }
         $result[] = array('fixed',  __('Fixed', 'live-weather-station'));
         if (!$windrose) {
-            $result[] = array('boundaries',  __('Thresholds limits', 'live-weather-station'));
-            $result[] = array('alarm',  __('Thresholds alarms', 'live-weather-station'));
+            $result[] = array('boundaries',  __('Threshold limits', 'live-weather-station'));
+            $result[] = array('alarm',  __('Threshold alarms', 'live-weather-station'));
             if (!$reduced) {
                 $result[] = array('top',  __('0-based - top', 'live-weather-station'));
                 $result[] = array('bottom',  __('0-based - bottom', 'live-weather-station'));
@@ -2472,8 +2472,8 @@ trait Generator {
     protected function get_radial_values_js_array() {
         $result = array();
         $result[] = array('temperature',  __('Temperatures only', 'live-weather-station'));
-        $result[] = array('temperature-rain-raw',  __('Temperatures and precipitations (raw)', 'live-weather-station'));
-        $result[] = array('temperature-rain-threshold',  __('Temperatures and precipitations (thresholds)', 'live-weather-station'));
+        $result[] = array('temperature-rain-raw',  __('Temperatures and precipitation (raw)', 'live-weather-station'));
+        $result[] = array('temperature-rain-threshold',  __('Temperatures and precipitation (thresholds)', 'live-weather-station'));
         return $result;
     }
 

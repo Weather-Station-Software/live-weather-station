@@ -19,7 +19,7 @@ class StackedAreas extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'sareas';
         $this->module_name = ucfirst(__('stacked areas', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as stacked areas chart. Allows to view, side by side on the same graph, several dataset from several types of measurement having the same physical dimension.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a stacked area chart. Shows, side by side on the same graph, several datasets from several types of measurement having the same physical dimension.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-9';
         $this->layout = '12-3-4';
         $this->series_number = 4;

@@ -34,8 +34,8 @@ $show_cache = ((bool)get_option('live_weather_station_frontend_cache') ||
 
     <h2 class="nav-tab-wrapper">
         <a href="?page=lws-analytics&tab=general" class="nav-tab <?php echo $active_tab == 'general' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('General', 'live-weather-station');?></a>
-        <a href="?page=lws-analytics&tab=quota_short" class="nav-tab <?php echo $active_tab == 'quota_short' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('API short-time scale', 'live-weather-station');?></a>
-        <a href="?page=lws-analytics&tab=quota_long" class="nav-tab <?php echo $active_tab == 'quota_long' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('API long-time scale', 'live-weather-station');?></a>
+        <a href="?page=lws-analytics&tab=quota_short" class="nav-tab <?php echo $active_tab == 'quota_short' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('API short term', 'live-weather-station');?></a>
+        <a href="?page=lws-analytics&tab=quota_long" class="nav-tab <?php echo $active_tab == 'quota_long' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('API long term', 'live-weather-station');?></a>
         <?php if ($show_cache) { ?>
             <a href="?page=lws-analytics&tab=cache" class="nav-tab <?php echo $active_tab == 'cache' ? 'nav-tab-active' : ''; ?>"><?php echo esc_html__('Cache', 'live-weather-station');?></a>
         <?php } ?>

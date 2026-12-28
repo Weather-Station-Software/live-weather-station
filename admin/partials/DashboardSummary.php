@@ -45,7 +45,7 @@ if (LIVE_WEATHER_STATION_REQUIREMENTS_OK) {
     $a = $stats->get_log();
     if ($a['emergency'] > 0) {
         /* translators: 1: name of this plugin, 2: link to the events log */
-        $run_str = sprintf(__('%1$s has encountered operating issues in the last 3 days. You should check the %2$s to know the cause of this problem.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $log_url);
+        $run_str = sprintf(__('%1$s has encountered operating issues in the last 3 days. You should check the %2$s to find the cause of this problem.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $log_url);
     } else {
         if ($a['error'] > ($a['recent_error'] == 0 ? 2 : 0)) {
             /* translators: 1: name of this plugin, 2: link to the events log */

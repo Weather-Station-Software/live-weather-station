@@ -35,7 +35,7 @@ class Snapshot extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'current';
         $this->module_type = 'snapshot';
         $this->module_name = ucfirst(__('snapshot', 'live-weather-station'));
-        $this->module_hint = __('Display current snapshot from the station.', 'live-weather-station');
+        $this->module_hint = __('Display a current snapshot from the station.', 'live-weather-station');
         $this->module_icon = LIVE_WEATHER_STATION_FAS . ' fa-image' . ' fa-fw';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

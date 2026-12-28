@@ -35,7 +35,7 @@ class Icon extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'current';
         $this->module_type = 'icon';
         $this->module_name = ucfirst(__('icon data', 'live-weather-station'));
-        $this->module_hint = __('Display current data as icon.', 'live-weather-station');
+        $this->module_hint = __('Display current data as an icon.', 'live-weather-station');
         $this->module_icon = LIVE_WEATHER_STATION_FAS . (LIVE_WEATHER_STATION_FA5?' fa-thumbtack':' fa-thumb-tack') . ' fa-fw';
         $this->layout = '12-3-4';
         parent::__construct($station_information);
@@ -199,7 +199,7 @@ class Icon extends \WeatherStation\Engine\Module\Maintainer {
     protected function get_preview() {
         $id = 'current-icon-measurements-output-'. $this->station_guid;
         $content = '<div style="width:100%;padding:20px;" id="' . $id . '"></div>';
-        $footer = __('This control will inherit from size and color when inserted in a post or a page.', 'live-weather-station');
+        $footer = __('This control will inherit size and color when inserted in a post or a page.', 'live-weather-station');
         return $this->get_box('lws-preview-id', $this->preview_title, $content, $footer);
     }
 }

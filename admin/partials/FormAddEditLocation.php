@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $map = ' ('.sprintf('<a href="https://www.openstreetmap.org/?mlat=%1$s&amp;mlon=%2$s#map=%3$s/%1$s/%2$s"' . ((bool)get_option('live_weather_station_redirect_external_links') ? ' target="_blank" rel="noopener noreferrer"' : '') . '>'.lcfirst(__('Verify on a map', 'live-weather-station')).'</a>',esc_attr(rawurlencode($station['loc_latitude'])), esc_attr(rawurlencode($station['loc_longitude'])), esc_attr(rawurlencode(get_option('live_weather_station_map_zoom')))).')';
-$confirm = sprintf(/* translators: 1: Link to a map to verify the coordinates, 2: Label of the button (Add This Station or Save Changes). */ __('Here are the coordinates we\'ve found %1$s. You can confirm it by clicking again on the button <em>%2$s</em>!', 'live-weather-station'),$map, ($station['station_id'] == 0 ? __( 'Add This Station', 'live-weather-station' ) : __( 'Save Changes', 'live-weather-station' )));
+$confirm = sprintf(/* translators: 1: Link to a map to verify the coordinates, 2: Label of the button (Add This Station or Save Changes). */ __('These are the coordinates we found %1$s. To confirm them, click the <em>%2$s</em> button again.', 'live-weather-station'),$map, ($station['station_id'] == 0 ? __( 'Add This Station', 'live-weather-station' ) : __( 'Save Changes', 'live-weather-station' )));
 $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 
 ?>
@@ -101,12 +101,12 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
         <?php } ?>
         <?php if ($error == 1) { ?>
             <?php $message = __('Adding this station, please wait', 'live-weather-station');?>
-            <p style="color:red;"><?php esc_html_e('Despite our best efforts, we were unable to find the coordinates of this location. Please, enter them here - or try an other location:', 'live-weather-station' );?></p>
+            <p style="color:red;"><?php esc_html_e('The coordinates of this location could not be found. Enter them here, or try another location:', 'live-weather-station' );?></p>
         <?php } ?>
 
         <?php if ($error == 2) { ?>
             <?php $message = __('Verifying coordinates, please wait', 'live-weather-station');?>
-            <p style="color:red;"><?php esc_html_e('The coordinates you have entered are not valid. Please, retry or left blank:', 'live-weather-station' );?></p>
+            <p style="color:red;"><?php esc_html_e('These coordinates are not valid. Try again or leave the fields empty:', 'live-weather-station' );?></p>
         <?php } ?>
         <?php if ($error == 4) { ?>
             <?php $message = __('Adding this station, please wait', 'live-weather-station');?>
@@ -114,11 +114,11 @@ $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
         <?php } ?>
         <table class="form-table">
             <tr class="form-field form-required">
-                <th scope="row"><label for="loc_latitude"><?php esc_html_e( 'Latitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(eg 49.85)', 'live-weather-station' );?></label></th>
+                <th scope="row"><label for="loc_latitude"><?php esc_html_e( 'Latitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(e.g. 49.85)', 'live-weather-station' );?></label></th>
                 <td><input name="loc_latitude" type="text" id="loc_latitude" value="<?php echo esc_attr($station['loc_latitude']) ?>" maxlength="20" style="width:25em;" /></td>
             </tr>
             <tr class="form-field form-required">
-                <th scope="row"><label for="loc_longitude"><?php esc_html_e( 'Longitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(eg -1.6)', 'live-weather-station' );?></label></th>
+                <th scope="row"><label for="loc_longitude"><?php esc_html_e( 'Longitude', 'live-weather-station' );?> <span class="description"><?php esc_html_e( '(e.g. -1.6)', 'live-weather-station' );?></label></th>
                 <td><input name="loc_longitude" type="text" id="loc_longitude" value="<?php echo esc_attr($station['loc_longitude']) ?>" maxlength="20" style="width:25em;" /></td>
             </tr>
         </table>

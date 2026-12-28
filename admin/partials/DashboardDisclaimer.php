@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $brands = array('Ambient', 'BloomSky', 'Davis', 'Mapbox', 'MapTiler', 'Netatmo', 'OpenStreetMap', 'OpenWeatherMap', 'Pioupiou', 'Stadia Maps', 'Stamen', 'Thunderforest', 'ThingSpeak', 'WeatherFlow', 'Windy', 'YoWindow');
-$official = sprintf(/* translators: %s: comma separated list of company and product names */ __('This plugin is not an official software from %s and, as such, is not endorsed or supported by these companies.', 'live-weather-station'), implode (', ', $brands));
+$official = sprintf(/* translators: %s: comma separated list of company and product names */ __('This plugin is not official software from %s and, as such, is not endorsed or supported by these companies.', 'live-weather-station'), implode (', ', $brands));
 $trademarks = __('All brands, icons and graphic illustrations are registered trademarks of their respective owners.', 'live-weather-station');
 
 

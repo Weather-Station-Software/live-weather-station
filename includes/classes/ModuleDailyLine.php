@@ -19,7 +19,7 @@ class Line extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'daily';
         $this->module_type = 'line';
         $this->module_name = ucfirst(__('single line', 'live-weather-station'));
-        $this->module_hint = __('Display daily data as a line chart. Allows to view a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display daily data as a line chart. Shows a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-line-chart-5';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

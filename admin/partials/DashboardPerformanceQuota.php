@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $values = array();
 foreach ($val as $k => $v) {
     if ($v['get']['has_quota']) {
-        $values[$k]['txt'] = sprintf(/* translators: 1: name of the service, 2: percentage of the quota used, 3: percentage of the maximal rate reached */ __('%1$s: %2$s used, peak rate at %3$s of the maximal capacity.', 'live-weather-station'), $k, $v['get']['count'].'%', $v['get']['rate'].'%');
+        $values[$k]['txt'] = sprintf(/* translators: 1: name of the service, 2: percentage of the quota used, 3: percentage of the maximal rate reached */ __('%1$s: %2$s used, peak rate at %3$s of the maximum capacity.', 'live-weather-station'), $k, $v['get']['count'].'%', $v['get']['rate'].'%');
         $q = round(($v['get']['count']*7 +  $v['get']['rate']*3)/10, 0);
         $quality = 100 - $q;
         if ($quality > 100) {

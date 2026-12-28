@@ -27,7 +27,7 @@ foreach ($modules as $module) {
 <div style="margin-left:8px; margin-right: 8px;">
     <div class="postbox">
         <?php if ($this->arg_service == 'station') { ?>
-            <h3 style="border-bottom: 1px solid #EEE;cursor:default;"><span><?php esc_html_e('Please, select the type of control you want to set', 'live-weather-station' );?>&hellip;</span></h3>
+            <h3 style="border-bottom: 1px solid #EEE;cursor:default;"><span><?php esc_html_e('Select the type of control you want to set up', 'live-weather-station' );?>&hellip;</span></h3>
         <?php } else { ?>
             <h3 style="border-bottom: 1px solid #EEE;cursor:default;"><span><?php echo wp_kses_post(sprintf(/* translators: 1: type of module, 2: name of the selected type */ __('The type of %1$s currently selected is %2$s', 'live-weather-station'), esc_html($type), '<em>' . esc_html($name) . '</em>'));?>&hellip;</span></h3>
         <?php } ?>

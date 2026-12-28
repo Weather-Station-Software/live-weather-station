@@ -57,7 +57,7 @@ if (empty($consent)) { ?>
 <div class="rss-widget">
     <ul>
     <?php if ($maxitems == 0) { ?>
-        <li><?php esc_html_e( 'No available news', 'live-weather-station'); ?></li>
+        <li><?php esc_html_e( 'No news available', 'live-weather-station'); ?></li>
     <?php } else { ?>
         <?php foreach ($rss_items as $item) { ?>
             <li>

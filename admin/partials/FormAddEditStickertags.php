@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 $message = __('Adding this station, please wait', 'live-weather-station');
 if ($error_message == '') {
-    $errmsg = __('The source you specified is not accessible. Please, verify it and retry.', 'live-weather-station' );
+    $errmsg = __('The source you specified is not accessible. Check it and try again.', 'live-weather-station' );
 }
 else {
     $errmsg = __('Unable to use this source for a station:', 'live-weather-station' ) . ' ' . (function_exists('mb_strtolower') ? mb_strtolower(mb_substr((string) $error_message, 0, 1)) . mb_substr((string) $error_message, 1) : lcfirst((string) $error_message));

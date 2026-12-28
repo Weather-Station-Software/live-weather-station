@@ -61,7 +61,7 @@ class SunshineAggregator extends Process {
      */
     protected function description() {
         /* translators: %s: name of this plugin */
-        return sprintf(__('This fix modifies the way %s handle and store historical sunshine durations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        return sprintf(__('This fix modifies the way %s handles and stores historical sunshine durations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
     }
 
     /**

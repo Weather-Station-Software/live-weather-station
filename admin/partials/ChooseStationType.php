@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $dashboard = (isset($welcome) && $welcome);
 
 if (get_option('live_weather_station_netatmo_connected')) {
-    $netatmo_s = ucfirst(__('a Netatmo station to which you have access to.', 'live-weather-station'));
+    $netatmo_s = ucfirst(__('a Netatmo station to which you have access.', 'live-weather-station'));
     $netatmo_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add', 'Netatmo', $dashboard);
     $netatmo_t = '_self';
 }
@@ -24,7 +24,7 @@ else {
 }
 
 if (get_option('live_weather_station_netatmohc_connected')) {
-    $netatmo_hc_s = ucfirst(__('a Netatmo "Healthy Home Coach" device to which you have access to.', 'live-weather-station'));
+    $netatmo_hc_s = ucfirst(__('a Netatmo "Healthy Home Coach" device to which you have access.', 'live-weather-station'));
     $netatmo_hc_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add', 'NetatmoHC', $dashboard);
     $netatmo_hc_t = '_self';
 }
@@ -94,7 +94,7 @@ $thsp_t = '_self';
 <div id="normal-sortables" class="meta-box-sortables ui-sortable" style="overflow: hidden;">
     <div <?php if (isset($welcome) && $welcome) { ?>id="add-station" <?php } ?>class="postbox ">
         <?php if (!isset($welcome) || !$welcome) { ?>
-            <h3 class="hndle" style="cursor:default;"><span><?php esc_html_e('Please, select the type of station you want to add', 'live-weather-station' );?>&hellip;</span></h3>
+            <h3 class="hndle" style="cursor:default;"><span><?php esc_html_e('Select the type of station you want to add', 'live-weather-station' );?>&hellip;</span></h3>
         <?php } ?>
         <div style="width: 100%;text-align: center;padding: 0px;" class="inside">
             <div style="display:flex;flex-direction:row;flex-wrap:wrap;">

@@ -111,7 +111,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <label for="<?php echo esc_attr( $this->get_field_id( 'bg_color' ) ); ?>"><?php esc_html_e( 'Background color' , 'live-weather-station'); ?></label><br/>
     <input class="widefat wp-color-picker" id="<?php echo esc_attr( $this->get_field_id( 'bg_color' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_color' ) ); ?>" type="text" value="<?php echo esc_attr( $bg_color ); ?>" />
 </p>
-<label for="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>"><?php esc_html_e( 'Transparence of background' , 'live-weather-station'); ?></label>
+<label for="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>"><?php esc_html_e( 'Background transparency' , 'live-weather-station'); ?></label>
 <select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'bg_opacity' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'bg_opacity' ) ); ?>">
     <?php for ($i=0;$i<11;$i++) { ?>
         <option value="<?php echo (int) $i ?>"<?php selected((int) $bg_opacity, $i); ?>><?php echo (int) ($i*10) . '%' ?></option>

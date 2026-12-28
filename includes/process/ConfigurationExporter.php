@@ -74,7 +74,7 @@ class ConfigurationExporter extends Process {
      * @since 3.8.0
      */
     protected function description() {
-        return __('Exporting all settings of Weather Station plugin as a JSON file.', 'live-weather-station');
+        return __('Exporting all settings of the Weather Station plugin as a JSON file.', 'live-weather-station');
     }
 
     /**

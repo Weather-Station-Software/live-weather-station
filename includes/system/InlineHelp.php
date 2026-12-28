@@ -191,7 +191,7 @@ class InlineHelp {
             $result = 'Patrice Corre'. Intl::get_language_markup(array('fr'));
         }
         if ($number == -9) {
-            $result = '<a href="https://creativecommons.org/licenses/by-sa/4.0/"' . $target . '>' . __('Creative Commons CC:BY-SA 4.0 license', 'live-weather-station') . '</a>' . Intl::get_language_markup(array('en'));
+            $result = '<a href="https://creativecommons.org/licenses/by-sa/4.0/"' . $target . '>' . __('Creative Commons CC BY-SA 4.0 license', 'live-weather-station') . '</a>' . Intl::get_language_markup(array('en'));
         }
         if ($number == -10) {
             $result = sprintf($message, '<a href="https://weather.station.software/languages-translation/"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
@@ -407,14 +407,14 @@ class InlineHelp {
                 'title' => __('Overview', 'live-weather-station'),
                 'id' => 'lws-contextual-maps',
                 'content' => '<p>' . $s . '</p>');
-            $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending of the API key you have set, you can manage the following types of maps:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-            $s6 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_owm_color_logo())) . '" alt="" /><strong>' . 'OpenWeatherMap' . '</strong> &mdash; ' . __('a full featured map from OpenWeatherMap with many weather and agricultural layers.', 'live-weather-station') . '</p>';
+            $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending on the API keys you have set, you can manage the following types of maps:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+            $s6 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_owm_color_logo())) . '" alt="" /><strong>' . 'OpenWeatherMap' . '</strong> &mdash; ' . __('a full-featured map from OpenWeatherMap with many weather and agricultural layers.', 'live-weather-station') . '</p>';
             $s2 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_mapbox_color_logo())) . '" alt="" /><strong>' . 'Mapbox' . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the map provider (a brand name). */ __('a beautiful static map from %s, powered by OpenStreetMap, with many overlays to choose from.', 'live-weather-station'), 'Mapbox') . '</p>';
             $s3 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_stamen_color_logo())) . '" alt="" /><strong>' . 'Stamen' . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the map provider (a brand name). */ __('a beautiful static map from %s, powered by OpenStreetMap, with many overlays to choose from.', 'live-weather-station'), 'Stamen') . '</p>';
             $s4 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_thunderforest_color_logo())) . '" alt="" /><strong>' . 'Thunderforest' . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the map provider (a brand name). */ __('a beautiful static map from %s, powered by OpenStreetMap, with many overlays to choose from.', 'live-weather-station'), 'Thunderforest') . '</p>';
-            $s5 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_windy_color_logo())) . '" alt="" /><strong>' . 'Windy' . '</strong> &mdash; ' . __('a full featured map from Windy.com with many weather layers and animations.', 'live-weather-station') . '</p>';
+            $s5 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_windy_color_logo())) . '" alt="" /><strong>' . 'Windy' . '</strong> &mdash; ' . __('a full-featured map from Windy.com with many weather layers and animations.', 'live-weather-station') . '</p>';
             $tabs[] = array(
-                'title'    => __('Maps types', 'live-weather-station'),
+                'title'    => __('Map types', 'live-weather-station'),
                 'id'       => 'lws-contextual-maps-types',
                 'content'  => '<p>' . $s1 . '</p>' . $s6 . $s2 . $s3 . $s4 . $s5);
 
@@ -480,7 +480,7 @@ class InlineHelp {
             'content' => '<p>' . $s . '</p>');
 
         $s1 = __('From this screen, you can:', 'live-weather-station');
-        $s2 = '<strong>' . __('Download', 'live-weather-station') . '</strong> &mdash; ' . __('Allows to download file. Note: a file is available for download only when it\'s in "ready" state.', 'live-weather-station');
+        $s2 = '<strong>' . __('Download', 'live-weather-station') . '</strong> &mdash; ' . __('Downloads the file. Note: a file can be downloaded only when its status is "ready".', 'live-weather-station');
         $tabs[] = array(
             'title' => __('Features', 'live-weather-station'),
             'id' => 'lws-contextual-files-features',
@@ -529,15 +529,15 @@ class InlineHelp {
         foreach ($pools as $key => $pool) {
             $s .= '<p>' . $pool['icon'] . '<strong>' . $pool['name'] . '</strong> &mdash; ' . $pool['description'] . '</p>';
         }
-        $s1 = __('The pool types shown in the tasks scheduler are:', 'live-weather-station');
+        $s1 = __('The pool types shown in the task scheduler are:', 'live-weather-station');
         $tabs[] = array(
             'title' => __('Pools', 'live-weather-station'),
             'id' => 'lws-contextual-schedulers-pools',
             'content' => '<p>' . $s1 . '</p>' . $s);
 
         $s1 = __('From this screen, you can:', 'live-weather-station');
-        $s2 = '<strong>' . __('Force execution now', 'live-weather-station') . '</strong> &mdash; ' . __('Allows to execute the task prior to the actual scheduling.', 'live-weather-station');
-        $s3 = '<strong>' . __('Reschedule', 'live-weather-station') . '</strong> &mdash; ' . __('Allows to postpone the execution of the task until the next cycle.', 'live-weather-station');
+        $s2 = '<strong>' . __('Force execution now', 'live-weather-station') . '</strong> &mdash; ' . __('Runs the task now, before its scheduled time.', 'live-weather-station');
+        $s3 = '<strong>' . __('Reschedule', 'live-weather-station') . '</strong> &mdash; ' . __('Postpones the task until the next cycle.', 'live-weather-station');
         $tabs[] = array(
             'title' => __('Features', 'live-weather-station'),
             'id' => 'lws-contextual-schedulers-features',
@@ -562,7 +562,7 @@ class InlineHelp {
         $action = null;
         $action = self::request_value('action', 'key');
         if (!isset($action)) {
-            $s = sprintf(/* translators: %1$s: Name of the plugin. */ __('Welcome to your %1$s Dashboard! This is the screen you will see when you click on %1$s icon in the WordPress left-hand navigation menu. You can get help for any %1$s screen by clicking the Help tab above the screen title.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+            $s = sprintf(/* translators: %1$s: Name of the plugin. */ __('Welcome to your %1$s Dashboard! This is the screen you will see when you click the %1$s icon in the WordPress left-hand navigation menu. You can get help for any %1$s screen by clicking the Help tab above the screen title.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
             $screen = get_current_screen();
             $tabs = array();
             $tabs[] = array(
@@ -584,11 +584,11 @@ class InlineHelp {
             $s3 = '<strong>' . __('At a Glance', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Displays a summary of %s operations. Note that a similar box is displayed in your main WordPress Dashboard.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
             $s4 = '<strong>' . __('Quota usage', 'live-weather-station') . '</strong> &mdash; ' . __('Displays quota usage and peak rates for main services.', 'live-weather-station');
             $s5 = '<strong>' . __('Cache performance', 'live-weather-station') . '</strong> &mdash; ' . __('If cache is activated, displays efficiency (hit rate) and time saved.', 'live-weather-station');
-            $s6 = '<strong>' . __('Events', 'live-weather-station') . '</strong> &mdash; ' . __('Displays counts of occurred events.', 'live-weather-station');
-            $s7 = '<strong>' . __('Versions', 'live-weather-station') . '</strong> &mdash; ' . __('Displays important versions numbers.', 'live-weather-station');
-            $s8 = '<strong>' . sprintf(/* translators: %s: Name of the plugin. */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Shows news from %s blog.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-            $s9 = '<strong>' . __('Subscribe', 'live-weather-station') . '</strong> &mdash; ' . __('Displays a form to subscribe for latest news by mail.', 'live-weather-station');
-            $s10 = '<strong>' . __('Translation', 'live-weather-station') . '</strong> &mdash; ' . __('If displayed, shows translations status.', 'live-weather-station');
+            $s6 = '<strong>' . __('Events', 'live-weather-station') . '</strong> &mdash; ' . __('Displays the number of events that occurred.', 'live-weather-station');
+            $s7 = '<strong>' . __('Versions', 'live-weather-station') . '</strong> &mdash; ' . __('Displays important version numbers.', 'live-weather-station');
+            $s8 = '<strong>' . sprintf(/* translators: %s: Name of the plugin. */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Shows news from the %s blog.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+            $s9 = '<strong>' . __('Subscribe', 'live-weather-station') . '</strong> &mdash; ' . __('Displays a form to subscribe to the latest news by email.', 'live-weather-station');
+            $s10 = '<strong>' . __('Translation', 'live-weather-station') . '</strong> &mdash; ' . __('If displayed, shows translation status.', 'live-weather-station');
             $s11= '<strong>' . __('About', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Displays information about %s and contributors.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
             $s12= '<strong>' . __('Licenses', 'live-weather-station') . '</strong> &mdash; ' . __('Displays important information about the licenses under which some weather data are published.', 'live-weather-station');
             $s13= '<strong>' . __('Disclaimer', 'live-weather-station') . '</strong> &mdash; ' . __('Displays a warning stating who is responsible for what.', 'live-weather-station');
@@ -624,29 +624,29 @@ class InlineHelp {
 
         $s1 = __('The tabs on the settings screen are:', 'live-weather-station');
         $s2 = '<strong>' . __('General', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Allows you to switch the mode in which %s runs.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-        $s3 = '<strong>' . __('Services', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('In order to work properly, %s has to be connected to some services. You can manage here these connections.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-        $s4 = '<strong>' . __('Display', 'live-weather-station') . '</strong> &mdash; ' . __('You can set here all the units and display options for controls and widgets.', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s3 = '<strong>' . __('Services', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('In order to work properly, %s has to be connected to some services. You can manage these connections here.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s4 = '<strong>' . __('Display', 'live-weather-station') . '</strong> &mdash; ' . __('Here you can set all the units and display options for controls and widgets.', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
         $s10 = '<strong>' . __('Styles', 'live-weather-station') . '</strong> &mdash; ' . __('Allows you to define and set all the global visual styles for controls, widgets and charts.', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-        $s5 = '<strong>' . __('Thresholds', 'live-weather-station') . '</strong> &mdash; ' . __('You can set here all the thresholds which define limits and alarms in some controls (LCD panel, gauges, meters, etc.).', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s5 = '<strong>' . __('Thresholds', 'live-weather-station') . '</strong> &mdash; ' . __('Here you can set all the thresholds that define limits and alarms in some controls (LCD panel, gauges, meters, etc.).', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
         $s6 = '<strong>' . __('History', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Here, you can set and review the settings used by %s to store and manage historical data.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-        $s7 = '<strong>' . __('System', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('You can set here all the parameters related to the operation of the %s subsystems.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-        $s8 = '<strong>' . __('Maintenance', 'live-weather-station') . '</strong> &mdash; ' . __('Here, you can make some maintenance operations that are not directly accessible elsewhere.', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s7 = '<strong>' . __('System', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('Here you can set all the parameters related to the operation of the %s subsystems.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME) . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s8 = '<strong>' . __('Maintenance', 'live-weather-station') . '</strong> &mdash; ' . __('Here, you can perform some maintenance operations that are not directly accessible elsewhere.', 'live-weather-station') . ' ' . sprintf(/* translators: %s: Name of the plugin. */ __('This tab is visible only if %s runs in extended mode.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
         $tabs[] = array(
             'title'    => __('Content', 'live-weather-station'),
             'id'       => 'lws-contextual-settings-content',
             'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p><p>' . $s4 . '</p><p>' . $s10 . '</p><p>' . $s5 . '</p><p>' . $s6 . '</p><p>' . $s7 . '</p><p>' . $s8 . '</p>');
 
-        $s1 = __('To obtain an API key to access Ambient Weather Network please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key to access Ambient Weather Network, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-27, /* translators: %s: Link text, translated separately (your Ambient dashboard). */ __('Log in to %s.', 'live-weather-station'), __('your Ambient dashboard', 'live-weather-station'));
         $s3 = self::get(-28, /* translators: %s: Link text, translated separately (account settings). */ __('In your %s, at the bottom of the page, click on "Create API Key".', 'live-weather-station'), __('account settings', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the single field of the "Ambient Weather Network" box and click on the "connect" button.', 'live-weather-station');
-        $s5 = sprintf(/* translators: %s: Name of the plugin. */ __('Note: the Ambient Weather Network dashboard allows you to create two sorts of keys: an <em>Application API key</em> or an <em>API key</em>. %s don\'t need an <em>Application API key</em>, just a simple <em>API key</em>', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $s5 = sprintf(/* translators: %s: Name of the plugin. */ __('Note: the Ambient Weather Network dashboard allows you to create two sorts of keys: an <em>Application API key</em> or an <em>API key</em>. %s doesn\'t need an <em>Application API key</em>, just a simple <em>API key</em>.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
         $tabs[] = array(
             'title'    => 'Ambient Weather Network',
             'id'       => 'lws-contextual-station-settings-ambt',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
 
-        $s1 = __('To obtain your BloomSky API key please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain your BloomSky API key, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-29, /* translators: %s: Link text, translated separately (your BloomSky dashboard). */ __('Log in to %s.', 'live-weather-station'), __('your BloomSky dashboard', 'live-weather-station'));
         $s3 = __('In this dashboard, at the bottom of the left column, click on the "Developers" link.', 'live-weather-station');
         $s4 = __('Then, copy and paste your API key in the single field of the "BloomSky" box and click on the "connect" button.', 'live-weather-station');
@@ -654,7 +654,7 @@ class InlineHelp {
             'title'    => 'BloomSky',
             'id'       => 'lws-contextual-station-settings-bsky',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
-        $s1 = __('To obtain an API key from Mapbox please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from Mapbox, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-38, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Mapbox website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-39, /* translators: %s: Link text, translated separately (create and get your API key). */ __('After registration, log in to %s.', 'live-weather-station'), __('create and get your API key', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the corresponding fields of the "Mapbox" box, set your plan and click on the "connect" button.', 'live-weather-station');
@@ -662,7 +662,7 @@ class InlineHelp {
             'title'    => 'Mapbox',
             'id'       => 'lws-contextual-station-settings-mapbox',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
-        $s1 = __('To obtain an API key from MapTiler please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from MapTiler, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-46, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the MapTiler website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-47, /* translators: %s: Link text, translated separately (get your API key). */ __('After registration, log in to %s (use the key named "Maps - MapTiler Cloud").', 'live-weather-station'), __('get your API key', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the corresponding fields of the "MapTiler" box, set your plan and click on the "connect" button.', 'live-weather-station');
@@ -670,7 +670,7 @@ class InlineHelp {
             'title'    => 'MapTiler',
             'id'       => 'lws-contextual-station-settings-maptiler',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
-        $s1 = __('To obtain an API key from Stadia Maps please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from Stadia Maps, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-49, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Stadia Maps website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-51, /* translators: %s: Link text, translated separately (your Stadia Maps dashboard). */ __('After registration, log in to %s and create a property to get your API key.', 'live-weather-station'), __('your Stadia Maps dashboard', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the single field of the "Stadia Maps (Stamen)" box and click on the "connect" button.', 'live-weather-station');
@@ -679,7 +679,7 @@ class InlineHelp {
             'title'    => 'Stadia Maps',
             'id'       => 'lws-contextual-station-settings-stadia',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
-        $s1 = __('To obtain an API key from OpenWeatherMap please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from OpenWeatherMap, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-23, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the OpenWeatherMap website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-24, /* translators: %s: Link text, translated separately (create and get your API key). */ __('After registration, log in to %s.', 'live-weather-station'), __('create and get your API key', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the corresponding fields of the "OpenWeatherMap" box, set your plan and click on the "connect" button.', 'live-weather-station');
@@ -688,7 +688,7 @@ class InlineHelp {
             'title'    => 'OpenWeatherMap',
             'id'       => 'lws-contextual-station-settings-owm',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol><p>' . $s5 .'</p>');
-        $s1 = __('To obtain an API key from Thunderforest please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from Thunderforest, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-40, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Thunderforest website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-41, /* translators: %s: Link text, translated separately (get your API key). */ __('After registration, log in to %s.', 'live-weather-station'), __('get your API key', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the corresponding fields of the "Thunderforest" box, set your plan and click on the "connect" button.', 'live-weather-station');
@@ -696,7 +696,7 @@ class InlineHelp {
             'title'    => 'Thunderforest',
             'id'       => 'lws-contextual-station-settings-thunderforest',
             'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
-        $s1 = __('To obtain an API key from Windy please, follow these steps:', 'live-weather-station' );
+        $s1 = __('To obtain an API key from Windy, please follow these steps:', 'live-weather-station' );
         $s2 = self::get(-36, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Windy.com website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
         $s3 = self::get(-37, /* translators: %s: Link text, translated separately (get your API key). */ __('After registration, log in and %s.', 'live-weather-station'), __('get your API key', 'live-weather-station'));
         $s4 = __('Then, copy and paste your API key in the corresponding fields of the "Windy" box, set your plan and click on the "connect" button.', 'live-weather-station');
@@ -756,7 +756,7 @@ class InlineHelp {
                 'id' => 'lws-contextual-station-' . $tab,
                 'content' => '<p>' . $s1 . '</p><p>' . $s2 . '</p>');
             if (isset(self::$station_instance)) {
-                $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending of your settings, you can use the following shortcodes:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending on your settings, you can use the following shortcodes:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $s2 = self::$station_instance->get_help_modules($tab);
                 $tabs[] = array(
                     'title' => __('Shortcodes', 'live-weather-station'),
@@ -800,19 +800,19 @@ class InlineHelp {
                     'id'       => 'lws-contextual-station-sharing-wow',
                     'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
 
-                $s1 = __('To obtain Station ID from PWS please, follow these steps:', 'live-weather-station' );
+                $s1 = __('To obtain a station ID from PWS, please follow these steps:', 'live-weather-station' );
                 $s2 = self::get(-15, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the PWS website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
                 $s3 = self::get(-16, /* translators: %s: Link text, translated separately (add a new station). */ __('After registration, log in and %s.', 'live-weather-station'), __('add a new station', 'live-weather-station'));
-                $s4 = __('Then, copy and paste <em>Station ID</em> in the corresponding fields of the "PWS Weather" box, set your password and click on the "connect" button.', 'live-weather-station');
+                $s4 = __('Then, copy and paste the <em>Station ID</em> in the corresponding fields of the "PWS Weather" box, set your password and click on the "connect" button.', 'live-weather-station');
                 $tabs[] = array(
                     'title'    => 'PWS Weather',
                     'id'       => 'lws-contextual-station-sharing-pws',
                     'content'  => '<p>' . $s1 . '</p><ol><li>' . $s2 . '</li><li>' . $s3 . '</li><li>' . $s4 . '</li></ol>');
 
-                $s1 = __('To obtain Station ID from Weather Underground please, follow these steps:', 'live-weather-station' );
+                $s1 = __('To obtain a station ID from Weather Underground, please follow these steps:', 'live-weather-station' );
                 $s2 = self::get(-18, /* translators: %s: Link text, translated separately (Create an account). */ __('%s on the Weather Underground website.', 'live-weather-station'), __('Create an account', 'live-weather-station'));
-                $s3 = self::get(-19, /* translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form). */ __('After registration, log in and %s.', 'live-weather-station'), __('add a new station by following the 4 steps registration form', 'live-weather-station'));
-                $s4 = __('Then, copy and paste <em>Station ID</em> in the corresponding fields of the "Weather Underground" box, paste the <em>Station Key</em> shown in My Devices as the password and click on the "connect" button.', 'live-weather-station');
+                $s3 = self::get(-19, /* translators: %s: Link text, translated separately (add a new station by following the 4 steps registration form). */ __('After registration, log in and %s.', 'live-weather-station'), __('add a new station by following the 4-step registration form', 'live-weather-station'));
+                $s4 = __('Then, copy and paste the <em>Station ID</em> in the corresponding fields of the "Weather Underground" box, paste the <em>Station Key</em> shown in My Devices as the password and click on the "connect" button.', 'live-weather-station');
                 if (LIVE_WEATHER_STATION_WU_ACTIVE) {
                     $tabs[] = array(
                         'title' => 'Weather Underground',
@@ -824,7 +824,7 @@ class InlineHelp {
         }
         if (isset($action) && $action == 'form') {
             if (isset($service) && $service == 'modules' && isset($tab) && $tab == 'manage') {
-                $s1 = __('In this screen, you can set a displayed name for each module of the station. You can choose, too, to hide some modules.', 'live-weather-station');
+                $s1 = __('In this screen, you can set a displayed name for each module of the station. You can also choose to hide some modules.', 'live-weather-station');
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -866,7 +866,7 @@ class InlineHelp {
                     'content'  => '<p>' . $s1 . '</p>' . $s2 );
             }
             if (isset($service) && $service == 'netatmo') {
-                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Netatmo station to which you have access to.', 'live-weather-station');
+                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Netatmo station to which you have access.', 'live-weather-station');
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -879,7 +879,7 @@ class InlineHelp {
                     'content'  => '<p>' . $s1 . '</p>');
             }
             if (isset($service) && $service == 'netatmohc') {
-                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Netatmo "Healthy Home Coach" device to which you have access to.', 'live-weather-station');
+                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Netatmo "Healthy Home Coach" device to which you have access.', 'live-weather-station');
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -921,7 +921,7 @@ class InlineHelp {
                 $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Device ID', 'live-weather-station')) . '</strong>';
                 $s1 .= ', <strong>' . __('API Token', 'live-weather-station') . '</strong>';
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Password', 'live-weather-station')) . '</strong>.';
-                $s2 = sprintf(/* translators: %s: Link to a video, translated separately (this video). */ __('You can learn how to obtain your API key in %s', 'live-weather-station'), self::get(-48, '%s', __('this video', 'live-weather-station')));
+                $s2 = sprintf(/* translators: %s: Link to a video, translated separately (this video). */ __('You can learn how to obtain your API key in %s.', 'live-weather-station'), self::get(-48, '%s', __('this video', 'live-weather-station')));
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -949,7 +949,7 @@ class InlineHelp {
             }
 
             if (isset($service) && $service == 'bloomsky') {
-                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Bloomsky station to which you have access to.', 'live-weather-station');
+                $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a BloomSky station to which you have access.', 'live-weather-station');
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -983,7 +983,7 @@ class InlineHelp {
             }
             if (isset($service) && $service == 'location') {
                 $s1 = __('In this screen, you can add or edit:', 'live-weather-station') . ' ' . __('a "virtual" weather station where only the coordinates or the city are known.', 'live-weather-station');
-                $s2 = sprintf(/* translators: %s: Name of the plugin. */ __('A "virtual" weather station is not a real, hardware station. This is in fact an assembly of meteorological measurements collected and updated by OpenWeatherMap service for specific coordinates; these measurements are presented by %s as those from a real station.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s2 = sprintf(/* translators: %s: Name of the plugin. */ __('A "virtual" weather station is not a real, hardware station. This is in fact an assembly of meteorological measurements collected and updated by the OpenWeatherMap service for specific coordinates; these measurements are presented by %s as those from a real station.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $tabs[] = array(
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-' . $service . '-overview',
@@ -998,7 +998,7 @@ class InlineHelp {
                 $s2 = __('If you know the precise coordinates of the location, then complete the fields', 'live-weather-station');
                 $s2 .= ' <strong>' . live_weather_station_lcfirst(__('Latitude', 'live-weather-station')) . '</strong>';
                 $s2 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>. ';
-                $s2 .= sprintf(/* translators: %s: Name of the plugin. */ __('If you don\'t know these coordinates, left blank the corresponding fields, %s will try to find them based on the city and country information.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+                $s2 .= sprintf(/* translators: %s: Name of the plugin. */ __('If you don\'t know these coordinates, leave the corresponding fields blank; %s will try to find them based on the city and country.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
                 $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
                 $tabs[] = array(
                     'title'    => __('Settings', 'live-weather-station'),
@@ -1012,7 +1012,7 @@ class InlineHelp {
                     'id'       => 'lws-contextual-' . $service . '-overview',
                     'content'  => '<p>' . $s1 . '</p>');
 
-                $s1 = __('To add a station of this type, first select the station in the dropdown list then, complete the fields', 'live-weather-station');
+                $s1 = __('To add a station of this type, first select the station in the dropdown list, then complete the fields', 'live-weather-station');
                 $s1 .= ' <strong>' . live_weather_station_lcfirst(__('Station name', 'live-weather-station')) . '</strong>';
                 $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Station model', 'live-weather-station')) . '</strong>';
                 $s1 .= ', <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
@@ -1046,7 +1046,7 @@ class InlineHelp {
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>.';
                 $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follow:', 'live-weather-station') . '<br/>';
+                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/realtime.txt</code>', '<code>C:\path\to\realtime.txt</code>', '<code>\\\\smbserver\share\path\to\realtime.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
@@ -1076,7 +1076,7 @@ class InlineHelp {
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Altitude', 'live-weather-station')) . '</strong>.';
                 $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follow:', 'live-weather-station') . '<br/>';
+                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/clientraw.txt</code>', '<code>C:\path\to\clientraw.txt</code>', '<code>\\\\smbserver\share\path\to\clientraw.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
@@ -1107,7 +1107,7 @@ class InlineHelp {
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Longitude', 'live-weather-station')) . '</strong>.';
                 $s1 .= ' ' . __('Then, complete', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source type', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong> ';
-                $s1 .= ' ' . __('as follow:', 'live-weather-station') . '<br/>';
+                $s1 .= ' ' . __('as follows:', 'live-weather-station') . '<br/>';
                 $s1 .= '<p><strong>' . __('Local file', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
                 $s1 .= ' ' . sprintf(/* translators: 1: Example of a local file path on Linux, 2: Example of a local file path on Windows, 3: Example of a network file path. */ __('you can specify the full path of the file like %1$s or %2$s or %3$s.', 'live-weather-station'), '<code>/path/to/stickertags.txt</code>', '<code>C:\path\to\stickertags.txt</code>', '<code>\\\\smbserver\share\path\to\stickertags.txt</code>') . '</p>';
                 $s1 .= '<p><strong>' . __('Web server', 'live-weather-station') . '</strong> &mdash; ' . __('for the field', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Source name', 'live-weather-station')) . '</strong>';
@@ -1129,11 +1129,11 @@ class InlineHelp {
                     'title'    => __('Overview', 'live-weather-station'),
                     'id'       => 'lws-contextual-stations',
                     'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p>');
-            $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending of the API key you have set, you can add the following types of stations:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
-            $s2 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_netatmo_color_logo())) . '" alt="" /><strong>' . 'Netatmo' . '</strong> &mdash; ' . __('a Netatmo station to which you have access to.', 'live-weather-station') . '</p>';
-            $s3 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_netatmo_hc_color_logo())) . '" alt="" /><strong>' . 'Netatmo "Healthy Home Coach"' . '</strong> &mdash; ' . __('a Netatmo "Healthy Home Coach" device to which you have access to.', 'live-weather-station') . '</p>';
+            $s1 = sprintf(/* translators: %s: Name of the plugin. */ __('In this version of %s and depending on the API keys you have set, you can add the following types of stations:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+            $s2 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_netatmo_color_logo())) . '" alt="" /><strong>' . 'Netatmo' . '</strong> &mdash; ' . __('a Netatmo station to which you have access.', 'live-weather-station') . '</p>';
+            $s3 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_netatmo_hc_color_logo())) . '" alt="" /><strong>' . 'Netatmo "Healthy Home Coach"' . '</strong> &mdash; ' . __('a Netatmo "Healthy Home Coach" device to which you have access.', 'live-weather-station') . '</p>';
             $s4 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_weatherflow_color_logo())) . '" alt="" /><strong>' . 'WeatherFlow' . '</strong> &mdash; ' . __('your own WeatherFlow station (personal access token).', 'live-weather-station') . '</p>';
-            $s12 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_bloomsky_color_logo())) . '" alt="" /><strong>' . 'BloomSky' . '</strong> &mdash; ' . __('a Bloomsky station to which you have access to.', 'live-weather-station') . '</p>';
+            $s12 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_bloomsky_color_logo())) . '" alt="" /><strong>' . 'BloomSky' . '</strong> &mdash; ' . __('a BloomSky station to which you have access.', 'live-weather-station') . '</p>';
             $s5 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_piou_color_logo())) . '" alt="" /><strong>' . 'Pioupiou' . '</strong> &mdash; ' . __('a Pioupiou sensor as a station.', 'live-weather-station') . '</p>';
             $s14 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_weatherlink_color_logo())) . '" alt="" /><strong>' . 'WeatherLink' . '</strong> &mdash; ' .__('a personal weather station connected to WeatherLink 2.', 'live-weather-station') . '</p>';
             $s15 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_thingspeak_color_logo())) . '" alt="" /><strong>' . 'ThingSpeak' . '</strong> &mdash; ' . __('a ThingSpeak channel (public, or private with its read API key).', 'live-weather-station') . '</p>';
@@ -1143,14 +1143,14 @@ class InlineHelp {
             $s10 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_raw_color_logo())) . '" alt="" /><strong>' . __('Clientraw File', 'live-weather-station') . '</strong> &mdash; ' . __('a station exporting its data via a <em>clientraw.txt</em> file (Weather Display, WeeWX, etc.).', 'live-weather-station') . '</p>';
             $s11 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_txt_color_logo())) . '" alt="" /><strong>' . __('Stickertags File', 'live-weather-station') . '</strong> &mdash; ' . __('a station exporting its data via a stickertags file (WeatherLink, WsWin32, MeteoBridge, etc.).', 'live-weather-station') . '</p>';
             $tabs[] = array(
-                'title'    => __('Stations types', 'live-weather-station'),
+                'title'    => __('Station types', 'live-weather-station'),
                 'id'       => 'lws-contextual-stations-types',
                 'content'  => '<p>' . $s1 . '</p>' . $s2 . $s3 . $s4 . $s12 . $s5 . $s14 . $s15 .$s6 . $s8 . $s9 . $s10 . $s11);
 
             $s1 = __('Depending on the type of the station, you can access these features:', 'live-weather-station');
             $s2 = '<strong>' . __('View', 'live-weather-station') . '</strong> &mdash; ' . __('To display the full detailed view of the station.', 'live-weather-station') . ' <strong>[' . __('default action', 'live-weather-station') . ']</strong>';
             $s3 = '<strong>' . __('Modify', 'live-weather-station') . '</strong> &mdash; ' . __('To modify or update the properties of the station (city, country, coordinates, etc.).', 'live-weather-station');
-            $s4 = '<strong>' . __('Remove', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('To remove the station from the %s collect process.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+            $s4 = '<strong>' . __('Remove', 'live-weather-station') . '</strong> &mdash; ' . sprintf(/* translators: %s: Name of the plugin. */ __('To remove the station from the %s collection process.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
             $s5 = '<strong>' . __('Browse events', 'live-weather-station') . '</strong> &mdash; ' . __('To see events associated with the station.', 'live-weather-station');
             $s6 = '<strong>' . __('Verify on a map', 'live-weather-station') . '</strong> &mdash; ' . __('To verify, visually, the coordinates of the station.', 'live-weather-station');
             $s7 = '<strong>' . __('Manage modules', 'live-weather-station') . '</strong> &mdash; ' . __('To rename or hide some modules of the station.', 'live-weather-station');
@@ -1220,19 +1220,19 @@ class InlineHelp {
                 'emergency' => sprintf(/* translators: %s: Name of the plugin. */ __('A major error. %s doesn\'t run anymore or can\'t start.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
                 'alert' => sprintf(/* translators: %s: Name of the plugin. */ __('An error that undoubtedly affects the %s system operations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
                 'critical' => sprintf(/* translators: %s: Name of the plugin. */ __('An error that undoubtedly affects the %s current operations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
-                'error' => sprintf(/* translators: %s: Name of the plugin. */ __('An error that may affects the %s operations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
+                'error' => sprintf(/* translators: %s: Name of the plugin. */ __('An error that may affect the %s operations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
                 'warning' => sprintf(/* translators: %s: Name of the plugin. */ __('A warning related to a temporary condition. Does not usually affect the %s operations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME),
-                'notice' => __('An important information. Now you know!', 'live-weather-station'),
-                'info' => __('A standard information, just for you to know... and forget!', 'live-weather-station'),
-                'debug' => __('An information for coders and testers, so not for humans.', 'live-weather-station'),
-                'unknown' => __('The event is not typed, this can\'t be a good news.', 'live-weather-station')
+                'notice' => __('Important information.', 'live-weather-station'),
+                'info' => __('Standard information.', 'live-weather-station'),
+                'debug' => __('Information for developers and testers.', 'live-weather-station'),
+                'unknown' => __('The event has no type, which should not happen.', 'live-weather-station')
             );
             foreach ($event_types as $key => $event_type) {
                 $s .= '<p><i style="color:' . Logger::get_color($key) . '" class="fa fa-fw fa-lg ' . Logger::get_icon($key) . '"></i>&nbsp;';
                 $s .= '<strong>' . Logger::get_name($key) . '</strong> &mdash; ' . $event_type . '</p>';
             }
             $tabs[] = array(
-                'title' => __('Events types', 'live-weather-station'),
+                'title' => __('Event types', 'live-weather-station'),
                 'id' => 'lws-contextual-events-types',
                 'content' => $s);
             foreach ($tabs as $tab) {

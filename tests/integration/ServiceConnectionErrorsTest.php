@@ -78,7 +78,7 @@ class ServiceConnectionErrorsTest extends WP_UnitTestCase {
 
 	public static function netatmo_failures() {
 		return array(
-			'unknown application' => array( 400, array( 'error' => 'invalid_client' ), 'does not recognize this client id' ),
+			'unknown application' => array( 400, array( 'error' => 'invalid_client' ), 'does not recognize this client ID' ),
 			'refused token'       => array( 400, array( 'error' => 'invalid_grant' ), 'refused the authorization code or the token' ),
 			'refused request'     => array( 403, array( 'error' => array( 'code' => 3, 'message' => 'Access denied' ) ), 'refused this request' ),
 			'server error'        => array( 500, 'Internal Server Error', 'Temporarily unable to contact Netatmo' ),

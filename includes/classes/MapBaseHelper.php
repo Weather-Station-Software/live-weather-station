@@ -861,7 +861,7 @@ abstract class BaseHandling {
             return $this->output_resources() . $this->output_styles() . $this->output_container() . $this->output_script();
         }
         else {
-            return __('This map can not be displayed due to exceeded quota.', 'live-weather-station');
+            return __('This map cannot be displayed because the quota has been exceeded.', 'live-weather-station');
         }
     }
 

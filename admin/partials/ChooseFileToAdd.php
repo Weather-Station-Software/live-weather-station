@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div id="normal-sortables" class="meta-box-sortables ui-sortable" style="overflow: hidden;">
     <div id="add-file-box" class="postbox">
-        <h3 class="hndle" style="cursor:default;"><span id="add-file-title"><?php esc_html_e('Please, select the file you want to add, then click on "upload" button', 'live-weather-station' );?>&hellip;</span></h3>
+        <h3 class="hndle" style="cursor:default;"><span id="add-file-title"><?php esc_html_e('Select the file you want to add, then click the "Upload" button', 'live-weather-station' );?>&hellip;</span></h3>
         <div style="width: 100%;text-align: center;" class="inside">
             <div style="display:flex;flex-direction:row;flex-wrap:wrap;">
                 <form method="post" name="add-file" id="add-file" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-files', 'do', 'add', 'file')); ?>" enctype="multipart/form-data">

@@ -20,7 +20,7 @@ $thsp_unit_labels = array(
 $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 $message = __('Adding this station, please wait', 'live-weather-station');
 if ($error_message == '') {
-    $errmsg = __('The station you specified is not accessible. Please, verify its ID and retry.', 'live-weather-station' );
+    $errmsg = __('The station you specified is not accessible. Check its ID and try again.', 'live-weather-station' );
 }
 else {
     $errmsg = __('Unable to access this station:', 'live-weather-station' ) . ' ' . $error_message;
@@ -110,7 +110,7 @@ else {
                 </tr>
             <?php } ?>
         </table>
-        <p><?php esc_html_e('The plugin reads the last entry of the channel (field values and time of the entry). The data of a public channel are under the license chosen by its owner: read it before showing them on your site. A free ThingSpeak account only lets a channel be updated every 15 seconds, the plugin reads it every few minutes.', 'live-weather-station');?></p>
+        <p><?php esc_html_e('The plugin reads the last entry of the channel (field values and time of the entry). The data of a public channel are under the license chosen by its owner: read it before showing them on your site. A free ThingSpeak account only lets a channel be updated every 15 seconds. The plugin reads it every few minutes.', 'live-weather-station');?></p>
         <?php if ($error != 0) { ?>
             <p style="color:red;"><?php echo esc_html($errmsg);?></p>
         <?php } ?>

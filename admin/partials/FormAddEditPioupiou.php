@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $url = ($dashboard ? 'lws-dashboard' : 'lws-stations');
 $message = __('Adding this station, please wait', 'live-weather-station');
 if ($error_message == '') {
-    $errmsg = __('The station you specified is not accessible. Please, verify its ID and retry.', 'live-weather-station' );
+    $errmsg = __('The station you specified is not accessible. Check its ID and try again.', 'live-weather-station' );
 }
 else {
     $errmsg = __('Unable to access this station:', 'live-weather-station' ) . ' ' . $error_message;

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="handlediv" title="<?php echo esc_attr__('Click to toggle', 'live-weather-station'); ?>"><br></div>
         <h3 class="hndle"><span><?php echo esc_html(sprintf(/* translators: %s: name of the plugin */ __('%s can\'t run on your WordPress site', 'live-weather-station' ), LIVE_WEATHER_STATION_PLUGIN_NAME));?></span></h3>
         <div class="inside">
-            <strong><?php echo esc_html(sprintf(/* translators: %s: name of the plugin */ __('The PHP configuration of your server doesn\'t meet the minimal requirements needed to run %s. Please, see below to identify which PHP extension must be installed:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></strong>
+            <strong><?php echo esc_html(sprintf(/* translators: %s: name of the plugin */ __('The PHP configuration of your server does not meet the minimum requirements to run %s. See below which requirement is not met:', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));?></strong>
             <br/>
             <table cellspacing="10" width="99%">
                 <tbody>

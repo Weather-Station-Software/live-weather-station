@@ -464,22 +464,22 @@ class Admin {
 
     public function services_section_callback() {
         $h = InlineHelp::get(2, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these settings on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . sprintf(/* translators: %s: name of the plugin */ esc_html__('In order to work properly, %s has to be connected to some services. You can manage here these connections.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . sprintf(/* translators: %s: name of the plugin */ esc_html__('In order to work properly, %s has to be connected to some services. You can manage these connections here.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function display_section_callback() {
         $h = InlineHelp::get(3, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these settings on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . esc_html__('You can set here all the units and display options for controls and widgets.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . esc_html__('Here you can set all the units and display options for controls and widgets.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function styles_section_callback() {
         $h = InlineHelp::get(20, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these settings on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . esc_html__('You can set here all the misc styles options for controls and widgets.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . esc_html__('Here you can set all the miscellaneous style options for controls and widgets.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function thresholds_section_callback() {
         $h = InlineHelp::get(4, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these settings on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . esc_html__('You can set here all the thresholds which define limits and alarms in some controls (LCD panel, gauges, meters, etc.).', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . esc_html__('Here you can set all the thresholds that define limits and alarms in some controls (LCD panel, gauges, meters, etc.).', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function history_section_callback() {
@@ -489,12 +489,12 @@ class Admin {
 
     public function system_section_callback() {
         $h = InlineHelp::get(5, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these settings on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . sprintf(/* translators: %s: name of the plugin */ esc_html__('You can set here all the parameters related to the operation of the %s subsystems.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . sprintf(/* translators: %s: name of the plugin */ esc_html__('Here you can set all the parameters related to the operation of the %s subsystems.', 'live-weather-station'), esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME)) . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function maintenance_section_callback() {
         $h = InlineHelp::get(15, /* translators: %s: link to the help page (an HTML anchor) */ __('You can find help on these maintenance operations on %s.', 'live-weather-station'), __('this page', 'live-weather-station'));
-        echo '<p>' . esc_html__('Here, you can make some maintenance operations that are not directly accessible elsewhere.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
+        echo '<p>' . esc_html__('Here, you can perform some maintenance operations that are not directly accessible elsewhere.', 'live-weather-station') . ' ' . $h . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $h comes from InlineHelp::get(), which builds a link to a fixed plugin documentation URL (static table) plus a language marker; the translated text is escaped with esc_html__() and the plugin name with esc_html().
     }
 
     public function tasks_section_callback() {
@@ -552,7 +552,7 @@ class Admin {
 
         add_settings_field('lws_system_upload_allowed', __('Files', 'live-weather-station'),
             array($this, 'lws_system_upload_allowed_callback'), 'lws_system', 'lws_system_section',
-            array(__('Check this to allow adding files, right in the file manager. As a best-practice, it is recommended to activate it before adding a file, and to disable it just after.', 'live-weather-station')));
+            array(__('Check this to allow adding files in the file manager. As a best practice, turn it on just before adding a file and off just after.', 'live-weather-station')));
         register_setting('lws_system', 'lws_system_upload_allowed', array('sanitize_callback' => 'sanitize_text_field'));
 
         add_settings_field('lws_system_file_retention', '',
@@ -574,17 +574,17 @@ class Admin {
             array($this, 'lws_system_overload_hc_callback'), 'lws_system', 'lws_system_section',
             array(sprintf(/* translators: %s: name of the plugin */ __('If you check this, %s will override the Healthy Home Coach health index with its own computed value.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
         register_setting('lws_system', 'lws_system_overload_hc', array('sanitize_callback' => 'sanitize_text_field'));
-        add_settings_field('lws_system_time_shift_threshold', __('Servers time shift', 'live-weather-station'),
+        add_settings_field('lws_system_time_shift_threshold', __('Server clock drift', 'live-weather-station'),
             array($this, 'lws_system_time_shift_threshold_callback'), 'lws_system', 'lws_system_section',
-            array(__('Maximum allowed servers time shift before warning (useful for Netatmo accuracy).', 'live-weather-station')));
+            array(__('Maximum server clock drift allowed before a warning (useful for Netatmo accuracy).', 'live-weather-station')));
         register_setting('lws_system', 'lws_system_time_shift_threshold', array('sanitize_callback' => 'sanitize_text_field'));
-        add_settings_field('lws_system_media', __('Medias retention', 'live-weather-station'),
+        add_settings_field('lws_system_media', __('Media retention', 'live-weather-station'),
             array($this, 'lws_system_media_callback'), 'lws_system', 'lws_system_section',
             array());
         register_setting('lws_system', 'lws_system_media', array('sanitize_callback' => 'sanitize_text_field'));
-        add_settings_field('lws_system_show_technical', __('Stations views', 'live-weather-station'),
+        add_settings_field('lws_system_show_technical', __('Station views', 'live-weather-station'),
             array($this, 'lws_system_show_technical_callback'), 'lws_system', 'lws_system_section',
-            array(__('If you check this, stations views will display detailed technical information for each module.', 'live-weather-station')));
+            array(__('If you check this, station views will display detailed technical information for each module.', 'live-weather-station')));
         register_setting('lws_system', 'lws_system_show_technical', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_system_fa_mode', __('Font Awesome', 'live-weather-station'),
             array($this, 'lws_system_fa_mode_callback'), 'lws_system', 'lws_system_section',
@@ -636,31 +636,31 @@ class Admin {
         register_setting('lws_display', 'lws_display_gas_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_distance_unit', __('Distances', 'live-weather-station'),
             array($this, 'lws_display_distance_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Units system in which distances are expressed.', 'live-weather-station')));
+            array(__('Unit system in which distances are expressed.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_distance_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_altitude_unit', __('Altitudes', 'live-weather-station'),
             array($this, 'lws_display_altitude_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Units system in which altitudes are expressed.', 'live-weather-station')));
+            array(__('Unit system in which altitudes are expressed.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_altitude_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_rain_snow_unit', __('Rain & snow', 'live-weather-station'),
             array($this, 'lws_display_rain_snow_unit_callback'), 'lws_display', 'lws_display_section',
-            array(__('Units system in which rain and snow quantities are expressed.', 'live-weather-station')));
+            array(__('Unit system in which rain and snow quantities are expressed.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_rain_snow_unit', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_density_other', __('Psychrometry', 'live-weather-station'),
             array($this, 'lws_display_density_other_callback'), 'lws_display', 'lws_display_section',
-            array(__('Units system in which density, energy, etc. are expressed.', 'live-weather-station')));
+            array(__('Unit system in which density, energy, etc. are expressed.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_density_other', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_viewing_options', __('Computed values', 'live-weather-station'),
             array($this, 'lws_display_viewing_options_callback'), 'lws_display', 'lws_display_section',
-            array(__('Check this if you want the controls and widgets display the computed values in addition to the measured data.', 'live-weather-station')));
+            array(__('Check this if you want the controls and widgets to display the computed values in addition to the measured data.', 'live-weather-station')));
         register_setting('lws_display', 'lws_display_viewing_options', array('sanitize_callback' => 'sanitize_text_field'));
-        add_settings_field('lws_display_minmax', __('Gauges boundaries', 'live-weather-station'),
+        add_settings_field('lws_display_minmax', __('Gauge boundaries', 'live-weather-station'),
             array($this, 'lws_display_minmax_callback'), 'lws_display', 'lws_display_section',
-            array(sprintf(/* translators: %s: name of the plugin */ __('By default, min/max boundaries in controls are fixed. If you check this, %s will try to adapt it to the amplitude of the measures.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
+            array(sprintf(/* translators: %s: name of the plugin */ __('By default, min/max boundaries in controls are fixed. If you check this, %s will try to adapt them to the range of the measurements.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)));
         register_setting('lws_display', 'lws_display_minmax', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_obsolescence', __('Data obsolescence', 'live-weather-station'),
             array($this, 'lws_display_obsolescence_callback'), 'lws_display', 'lws_display_section',
-            array(__('Duration beyond which a data is considered stale (and will therefore neither be shown nor used in computations).', 'live-weather-station'), 'label_for' => 'lws_display_obsolescence'));
+            array(__('Duration beyond which data is considered stale (and is therefore neither shown nor used in computations).', 'live-weather-station'), 'label_for' => 'lws_display_obsolescence'));
         register_setting('lws_display', 'lws_display_obsolescence', array('sanitize_callback' => 'sanitize_text_field'));
         add_settings_field('lws_display_windsemantics', __('Wind icon', 'live-weather-station'),
             array($this, 'lws_display_windsemantics_callback'), 'lws_display', 'lws_display_section',
@@ -777,11 +777,11 @@ class Admin {
         $cbxs[] = array('text' => __('Scripts in footer', 'live-weather-station'),
             'id' => 'lws_system_footer_scripts',
             'checked' => (bool)get_option('live_weather_station_footer_scripts'),
-            'description' => __('Accelerate render time for pages with controls or graphs.', 'live-weather-station'));
+            'description' => __('Speeds up rendering of pages with controls or charts.', 'live-weather-station'));
         $cbxs[] = array('text' => __('Wait for DOM', 'live-weather-station'),
             'id' => 'lws_system_wait_for_dom',
             'checked' => (bool)get_option('live_weather_station_wait_for_dom'),
-            'description' => __('Force script loader to wait the DOM is fully loaded before activating.', 'live-weather-station'));
+            'description' => __('Make the script loader wait until the DOM is fully loaded before running.', 'live-weather-station'));
         echo $this->field_multi_checkbox($cbxs); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the Forms trait escapes the control.
     }
 
@@ -1007,23 +1007,23 @@ class Admin {
         $cbxs[] = array('text' => __('Cache controls', 'live-weather-station'),
             'id' => 'lws_system_frontend_cache',
             'checked' => (bool)get_option('live_weather_station_frontend_cache'),
-            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the controls rendering (gauges, meters, etc.).', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the rendering of controls (gauges, meters, etc.).', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $cbxs[] = array('text' => __('Cache widgets', 'live-weather-station'),
             'id' => 'lws_system_widget_cache',
             'checked' => (bool)get_option('live_weather_station_widget_cache'),
-            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the widgets rendering.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the rendering of widgets.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $cbxs[] = array('text' => __('Cache daily graphs', 'live-weather-station'),
             'id' => 'lws_system_dgraph_cache',
             'checked' => (bool)get_option('live_weather_station_dgraph_cache'),
-            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for all daily graphs rendering.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the rendering of all daily graphs.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $cbxs[] = array('text' => __('Cache historical graphs', 'live-weather-station'),
             'id' => 'lws_system_ygraph_cache',
             'checked' => (bool)get_option('live_weather_station_ygraph_cache'),
-            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for all historical graphs rendering.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the rendering of all historical graphs.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $cbxs[] = array('text' => __('Cache climatological data', 'live-weather-station'),
             'id' => 'lws_system_cgraph_cache',
             'checked' => (bool)get_option('live_weather_station_cgraph_cache'),
-            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for all climatological (long-term) data rendering.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
+            'description' => sprintf(/* translators: %s: name of the plugin */ __('Check this to activate the cache manager of %s for the rendering of all climatological (long-term) data.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $cbxs[] = array('text' => __('Cache backend features', 'live-weather-station'),
             'id' => 'lws_system_backend_cache',
             'checked' => (bool)get_option('live_weather_station_backend_cache'),
@@ -1105,10 +1105,10 @@ class Admin {
     public function lws_system_compatibility_callback($args) {
         $cache_name = EnvManager::get_installed_cache_name();
         if ($cache_name == '') {
-            $description = __('Check this to prevent your cache manager to cache widgets.', 'live-weather-station');
+            $description = __('Check this to prevent your cache manager from caching widgets.', 'live-weather-station');
         }
         else {
-            $description = sprintf(/* translators: %s: name of the installed cache plugin */ __('Check this to prevent your cache manager, %s, to cache widgets.', 'live-weather-station'), $cache_name);
+            $description = sprintf(/* translators: %s: name of the installed cache plugin */ __('Check this to prevent your cache manager, %s, from caching widgets.', 'live-weather-station'), $cache_name);
         }
         $cbxs = array();
         $cbxs[] = array('text' => __('Tabbed controls', 'live-weather-station'),
@@ -1593,12 +1593,12 @@ class Admin {
         }
         switch ($section) {
             case 'general' : $settings_string = __('General settings', 'live-weather-station'); break;
-            case 'services' : $settings_string = __('Services settings', 'live-weather-station'); break;
+            case 'services' : $settings_string = __('Service settings', 'live-weather-station'); break;
             case 'display' : $settings_string = __('Display settings', 'live-weather-station'); break;
-            case 'thresholds' : $settings_string = __('Thresholds settings', 'live-weather-station'); break;
+            case 'thresholds' : $settings_string = __('Threshold settings', 'live-weather-station'); break;
             case 'history' : $settings_string = __('History settings', 'live-weather-station'); break;
             case 'system' : $settings_string = __('System settings', 'live-weather-station'); break;
-            case 'styles' : $settings_string = __('Styles settings', 'live-weather-station'); break;
+            case 'styles' : $settings_string = __('Style settings', 'live-weather-station'); break;
             default: $settings_string = __('Unknown settings', 'live-weather-station');
         }
         if ($sec) {
@@ -1639,7 +1639,7 @@ class Admin {
 
         }
         else {
-            $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s has not been updated. Please try again.', 'live-weather-station');
+            $message = /* translators: %s: name of the settings section, for example "General settings" */ __('%s have not been updated. Please try again.', 'live-weather-station');
             $message = sprintf($message, '<em>' . ucfirst($settings_string) . '</em>');
             add_settings_error('lws_nonce_error', 403, $message, 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
@@ -2574,7 +2574,7 @@ class Admin {
      */
     private function reset_dashboard_meta() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset dashboard.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset the dashboard.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset dashboard.');
             return;
         }
@@ -2585,7 +2585,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset dashboard. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset the dashboard. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a dashboard reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset dashboard.');
             return;
@@ -2615,7 +2615,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset analytics. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset analytics. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in an analytics reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset analytics.');
             return;
@@ -2644,7 +2644,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset services. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset services. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a services reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset services.');
             return;
@@ -2673,7 +2673,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset stations. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset stations. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a stations reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset stations.');
             return;
@@ -2704,7 +2704,7 @@ class Admin {
             }
             
             if (!$nonce_verified) {
-                add_settings_error('lws_nonce_error', 403, __('Unable to purge data. Security token is missing or invalid.', 'live-weather-station'), 'error');
+                add_settings_error('lws_nonce_error', 403, __('Unable to purge data. The security token is missing or invalid.', 'live-weather-station'), 'error');
                 Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a data purge request.');
                 Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely purge data.');
                 return;
@@ -2713,7 +2713,7 @@ class Admin {
         
         self::truncate_data_table();
         if (!$auto) {
-            add_settings_error('lws_nonce_success', 200, __('All stations data have been purged.', 'live-weather-station'), 'updated');
+            add_settings_error('lws_nonce_success', 200, __('All station data has been purged.', 'live-weather-station'), 'updated');
             Logger::notice($this->service, null, null, null, null, null, 0, 'Data table has been truncated.');
         }
         else {
@@ -2741,7 +2741,7 @@ class Admin {
             }
             
             if (!$nonce_verified) {
-                add_settings_error('lws_nonce_error', 403, __('Unable to sync data. Security token is missing or invalid.', 'live-weather-station'), 'error');
+                add_settings_error('lws_nonce_error', 403, __('Unable to sync data. The security token is missing or invalid.', 'live-weather-station'), 'error');
                 Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a data sync request.');
                 Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely sync data.');
                 return;
@@ -2765,7 +2765,7 @@ class Admin {
      */
     private function reset_cache() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset cache.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset the cache.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset cache.');
             return;
         }
@@ -2776,7 +2776,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset cache. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset the cache. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a cache reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset cache.');
             return;
@@ -2793,7 +2793,7 @@ class Admin {
      */
     private function reset_log() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset log.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset the log.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset log.');
             return;
         }
@@ -2804,7 +2804,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset log. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset the log. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a log reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset log.');
             return;
@@ -2822,7 +2822,7 @@ class Admin {
      */
     private function export_configuration() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to export configuration.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to export the configuration.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to export configuration.');
             return;
         }
@@ -2835,7 +2835,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to export configuration. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to export the configuration. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a configuration export request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely export configuration.');
             return;
@@ -2843,7 +2843,7 @@ class Admin {
         
         // Credentials are excluded from the export unless explicitly requested, with the token of that export.
         ProcessManager::register('ConfigurationExporter', array('include_credentials' => $include_credentials));
-        $message = __('Configuration export has been launched. You will be notified by email of the end of treatment.', 'live-weather-station');
+        $message = __('The configuration export has started. You will be notified by email when it is finished.', 'live-weather-station');
         add_settings_error('lws_nonce_success', 200, $message, 'updated');
         Logger::notice('Export Manager', null, null, null, null, null, null, 'Configuration export launched' . ($include_credentials ? ' (with credentials).' : '.'));
     }
@@ -2871,7 +2871,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('This action is not allowed. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('This action is not allowed. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a cron reschedule request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reschedule cron.');
             return;
@@ -2945,7 +2945,7 @@ class Admin {
      */
     private function reset_palette($id) {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset palette.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to reset the palette.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to reset palette.');
             return;
         }
@@ -2956,7 +2956,7 @@ class Admin {
         }
         
         if (!$nonce_verified) {
-            add_settings_error('lws_nonce_error', 403, __('Unable to reset palette. Security token is missing or invalid.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('Unable to reset the palette. The security token is missing or invalid.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Inconsistent or inexistent security token in a palette reset request.');
             Logger::error($this->service, null, null, null, null, null, 0, 'It was not possible to securely reset palette.');
             return;
@@ -2974,7 +2974,7 @@ class Admin {
      */
     private function save_palette() {
         if (!current_user_can($this->get_manage_options_cap())) {
-            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to save palette.', 'live-weather-station'), 'error');
+            add_settings_error('lws_nonce_error', 403, __('You do not have sufficient permissions to save the palette.', 'live-weather-station'), 'error');
             Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to save palette.');
             return;
         }
@@ -3065,7 +3065,7 @@ class Admin {
                 $s = __('Unknown service.', 'live-weather-station');
                 if ($service == 'Bloomsky') {
                     if ($apikey == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_bloomsky($apikey);
@@ -3073,7 +3073,7 @@ class Admin {
                 }
                 if ($service == 'Ambient') {
                     if ($apikey == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         // The application key of the site: a new connection needs one (the shared key shipped with the plugin
@@ -3086,7 +3086,7 @@ class Admin {
                             || ((string)get_option('live_weather_station_ambient_application_key', '') !== '')
                             || (live_weather_station_credential_from_config('live_weather_station_ambient_application_key') !== null);
                         if (!$has_key) {
-                            $s = __('the application key can not be empty', 'live-weather-station');
+                            $s = __('the application key cannot be empty', 'live-weather-station');
                         }
                         else {
                             // The client reads the key from the option: the new one is set for the test only, and the
@@ -3109,7 +3109,7 @@ class Admin {
                 }
                 if ($service == 'OpenWeatherMap') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_owm($key, $plan);
@@ -3121,7 +3121,7 @@ class Admin {
                 }
                 if ($service == 'Windy') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_windy($key, $plan);
@@ -3129,7 +3129,7 @@ class Admin {
                 }
                 if ($service == 'Thunderforest') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_thunderforest($key, $plan);
@@ -3137,7 +3137,7 @@ class Admin {
                 }
                 if ($service == 'Mapbox') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_mapbox($key, $plan);
@@ -3145,7 +3145,7 @@ class Admin {
                 }
                 if ($service == 'Maptiler') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_maptiler($key, $plan);
@@ -3153,7 +3153,7 @@ class Admin {
                 }
                 if ($service == 'Stadia') {
                     if ($key == '') {
-                        $s = __('the API key can not be empty', 'live-weather-station');
+                        $s = __('the API key cannot be empty', 'live-weather-station');
                     }
                     else {
                         $s = $this->connect_stadia($key);
@@ -3933,7 +3933,7 @@ class Admin {
         check_admin_referer($service);
         list($id, $secret) = $this->netatmo_posted_keys($prefix);
         if (!preg_match('/^[\x21-\x7E]{8,512}$/', $id) || !preg_match('/^[\x21-\x7E]{8,512}$/', $secret)) {
-            $this->netatmo_connection_done($service, __('The client id and the client secret of your Netatmo application are required.', 'live-weather-station'));
+            $this->netatmo_connection_done($service, __('The client ID and the client secret of your Netatmo application are required.', 'live-weather-station'));
         }
         $state = bin2hex(random_bytes(16));
         // The secret is not stored in clear: it is sealed with a key derived from the state, which only travels in the
@@ -4004,12 +4004,12 @@ class Admin {
         }
         if (!is_array($data) || !isset($data['service'], $data['user'], $data['id'], $data['secret']) || (int)$data['user'] !== get_current_user_id()) {
             Logger::warning('Authentication', 'Netatmo', null, null, null, null, 0, 'Netatmo callback with an unknown or expired state.');
-            $this->netatmo_connection_done('Netatmo', __('The authorization is not valid or has expired. Please, start again.', 'live-weather-station'));
+            $this->netatmo_connection_done('Netatmo', __('The authorization is not valid or has expired. Please start again.', 'live-weather-station'));
         }
         $service = ($data['service'] === 'NetatmoHC') ? 'NetatmoHC' : 'Netatmo';
         $prefix = ($service === 'NetatmoHC') ? 'netatmohc' : 'netatmo';
         if ($refused || $code === '') {
-            $this->netatmo_connection_done($service, __('Netatmo did not grant the access.', 'live-weather-station'));
+            $this->netatmo_connection_done($service, __('Netatmo did not grant access.', 'live-weather-station'));
         }
         $collector = ($service === 'NetatmoHC') ? new Netatmo_HCCollector() : new Netatmo_Collector();
         $error = $collector->netatmo_connect_with_own_keys($prefix, $data['id'], $data['secret'], 'code', $code);

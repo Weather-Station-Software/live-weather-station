@@ -736,7 +736,7 @@ trait Storage {
             if (!Env::is_php_version_uptodate()) {
                 Notifier::error(__('Your PHP version is deprecated', 'live-weather-station'),
                                'https://www.php.net/supported-versions.php',
-                                __('This version of PHP is no longer supported by the PHP team and will not even receive security fixes in a few weeks. You should seriously consider to update it.', 'live-weather-station') .
+                                __('This version of PHP is no longer supported by the PHP team and no longer receives security fixes. You should seriously consider updating it.', 'live-weather-station') .
                                 '<br/><em>' . __('Note: even if you do not update, Weather Station will continue to work, but I can\'t offer technical support anymore...', 'live-weather-station') . '</em>');
             }
 
@@ -744,7 +744,7 @@ trait Storage {
             if (!Env::is_wp_version_uptodate()) {
                 Notifier::error(__('Your WordPress version is old', 'live-weather-station'),
                     'https://wordpress.org/download/',
-                    __('This version of WordPress is old. You should seriously consider to update it.', 'live-weather-station') .
+                    __('This version of WordPress is old. You should seriously consider updating it.', 'live-weather-station') .
                     '<br/><em>' . __('Note: even if you do not update, Weather Station will continue to work, but I can\'t offer technical support anymore...', 'live-weather-station') . '</em>');
             }
 
@@ -756,7 +756,7 @@ trait Storage {
                 $url = 'https://weather.station.software/blog/weather-underground-closes-its-doors-to-individual-users/';
                 Notifier::error(__('Weather Underground error', 'live-weather-station'),
                     $url,
-                    sprintf(/* translators: %s: comma separated list of station names */ __('As Weather Underground closed its API service, "%s" can not be collected anymore.', 'live-weather-station'), $st));
+                    sprintf(/* translators: %s: comma separated list of station names */ __('Weather Underground closed its API service, so "%s" can no longer be collected.', 'live-weather-station'), $st));
 
                 $to = get_bloginfo('admin_email');
                 $subject = __('About your Weather Underground stations', 'live-weather-station');

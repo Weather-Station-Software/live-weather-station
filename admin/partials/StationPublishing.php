@@ -13,8 +13,8 @@ $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' 
 
 $url = live_weather_station_get_feed_url($station['station_id'], 'stickertags');
 $s = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
-$message_txt = sprintf( /* translators: %s: link to the file URL */ __('This file can be accessed at %s, or at many alternates URLs.', 'live-weather-station'), $s);
-$message_txt .= InlineHelp::get(16, ' ' . /* translators: %s: link to the documentation */ __('See %s for detailed information.', 'live-weather-station'),  __('documentation', 'live-weather-station'));
+$message_txt = sprintf( /* translators: %s: link to the file URL */ __('This file can be accessed at %s, or at many alternate URLs.', 'live-weather-station'), $s);
+$message_txt .= InlineHelp::get(16, ' ' . /* translators: %s: link to the documentation */ __('See %s for detailed information.', 'live-weather-station'),  __('the documentation', 'live-weather-station'));
 
 $url = live_weather_station_get_feed_url($station['station_id'], 'yowindow');
 $s1 = '<a href="' . esc_url($url) . '"' . $target . '>' . __('this URL', 'live-weather-station') . '</a>';
@@ -32,7 +32,7 @@ $message_yow = sprintf( /* translators: 1: link to the first URL of the file, 2:
             <fieldset>
                 <label>
                     <input name="txt_sync" id="txt_sync" type="checkbox" value="1"<?php echo ($station['txt_sync'] ? ' checked="checked"' : ''); ?>/>
-                    <?php echo esc_html__('Publish outdoor data as stickertags format', 'live-weather-station'); ?>
+                    <?php echo esc_html__('Publish outdoor data in stickertags format', 'live-weather-station'); ?>
                 </label>
             </fieldset>
             <?php if ($station['txt_sync']) { ?>
@@ -41,7 +41,7 @@ $message_yow = sprintf( /* translators: 1: link to the first URL of the file, 2:
             <fieldset style="padding-top: 10px;">
                 <label>
                     <input name="yow_sync" id="yow_sync" type="checkbox" value="1"<?php echo ($station['yow_sync'] ? ' checked="checked"' : ''); ?>/>
-                    <?php echo esc_html__('Publish outdoor data as YoWindow XML format', 'live-weather-station'); ?>
+                    <?php echo esc_html__('Publish outdoor data in YoWindow XML format', 'live-weather-station'); ?>
                 </label>
             </fieldset>
             <?php if ($station['yow_sync']) { ?>

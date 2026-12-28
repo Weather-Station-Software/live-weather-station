@@ -19,6 +19,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 
 <div style="padding:20px;">
-    <h2><?php echo esc_html__('Methods: daily services breakdown', 'live-weather-station'); ?></h2>
+    <h2><?php echo esc_html__('Methods: daily breakdown by service', 'live-weather-station'); ?></h2>
     <?php echo do_shortcode('[live-weather-station-admin-analytics item="quota" metric="service_short"]'); ?>
 </div>

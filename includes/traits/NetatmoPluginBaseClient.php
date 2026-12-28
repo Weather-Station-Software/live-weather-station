@@ -210,7 +210,7 @@ trait BaseClient {
             return __('The client id, the client secret and the code or the token must be filled in, without spaces.', 'live-weather-station');
         }
         if (!Quota::verify($this->service_name, 'GET')) {
-            return __('The quota of requests to Netatmo is reached. Please, retry later.', 'live-weather-station');
+            return __('The Netatmo request quota is reached. Please retry later.', 'live-weather-station');
         }
         $body = array('client_id' => $client_id, 'client_secret' => $client_secret);
         if ($grant === 'code') {
@@ -230,26 +230,26 @@ trait BaseClient {
             'user-agent' => LIVE_WEATHER_STATION_PLUGIN_AGENT,
         ));
         if (is_wp_error($response)) {
-            return __('Temporarily unable to contact Netatmo servers. Please, retry later.', 'live-weather-station');
+            return __('Temporarily unable to contact Netatmo servers. Please retry later.', 'live-weather-station');
         }
         $code = (int)wp_remote_retrieve_response_code($response);
         $data = json_decode((string)wp_remote_retrieve_body($response), true);
         if ($code !== 200 || !is_array($data)) {
             $error = (is_array($data) && isset($data['error']) && is_string($data['error'])) ? $data['error'] : '';
             if ($error === 'invalid_client') {
-                return __('Netatmo does not recognize this client id and client secret. Please, check the keys of your Netatmo application.', 'live-weather-station');
+                return __('Netatmo does not recognize this client ID and client secret. Please check the keys of your Netatmo application.', 'live-weather-station');
             }
             if ($error === 'invalid_grant') {
-                return __('Netatmo refused the authorization code or the token. Please, start again.', 'live-weather-station');
+                return __('Netatmo refused the authorization code or the token. Please start again.', 'live-weather-station');
             }
             if ($code === 403) {
                 return __('Netatmo refused this request.', 'live-weather-station');
             }
-            return __('Temporarily unable to contact Netatmo servers. Please, retry later.', 'live-weather-station');
+            return __('Temporarily unable to contact Netatmo servers. Please retry later.', 'live-weather-station');
         }
         if (!isset($data['access_token'], $data['refresh_token']) || !is_string($data['access_token']) || !is_string($data['refresh_token'])
             || !preg_match($pattern, $data['access_token']) || !preg_match($pattern, $data['refresh_token'])) {
-            return __('Netatmo answered without usable tokens. Please, retry later.', 'live-weather-station');
+            return __('Netatmo answered without usable tokens. Please retry later.', 'live-weather-station');
         }
         update_option('live_weather_station_' . $prefix . '_client_id', $client_id);
         update_option('live_weather_station_' . $prefix . '_client_secret', $client_secret, false);

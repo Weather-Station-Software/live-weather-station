@@ -24,7 +24,7 @@ foreach ($windy_plan as $plan) {
     }
 }
 $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
-$warning = __('All the maps associated to this service will no longer be displayed.', 'live-weather-station');
+$warning = __('All the maps associated with this service will no longer be displayed.', 'live-weather-station');
 
 ?>
 

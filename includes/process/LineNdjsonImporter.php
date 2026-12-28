@@ -37,7 +37,7 @@ class LineNdjsonImporter extends LineImporter {
      * @since 3.7.0
      */
     protected function description() {
-        return __('Importing historical data from a ND-JSON file.', 'live-weather-station');
+        return __('Importing historical data from an ND-JSON file.', 'live-weather-station');
     }
 
     /**

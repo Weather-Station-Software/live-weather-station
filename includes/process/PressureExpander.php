@@ -62,7 +62,7 @@ class PressureExpander extends Process {
      * @since 3.6.3
      */
     protected function description() {
-        return sprintf(/* translators: %s: plugin name */ __('This fix allows %s to handle daily and historical barometric and atmospheric pressures measurements for all types of stations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        return sprintf(/* translators: %s: plugin name */ __('This fix allows %s to handle daily and historical barometric and atmospheric pressure measurements for all types of stations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
     }
 
     /**

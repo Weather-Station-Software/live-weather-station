@@ -104,11 +104,11 @@ trait Client {
             catch (\Throwable $ex) {
                 switch ($ex->getCode()) {
                     case 401:
-                        $this->last_bloomsky_error = __('Wrong credentials. Please, verify your API key.', 'live-weather-station');
+                        $this->last_bloomsky_error = __('Wrong credentials. Please verify your API key.', 'live-weather-station');
                         Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your API key.');
                         break;
                     default:
-                        $this->last_bloomsky_warning = __('Temporary unable to contact BloomSky servers. Retry will be done shortly.', 'live-weather-station');
+                        $this->last_bloomsky_warning = __('Temporarily unable to contact BloomSky servers. A new attempt will be made shortly.', 'live-weather-station');
                         Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), substr(sanitize_text_field($ex->getMessage()), 0, 500));
                 }
                 Logger::critical($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), self::get_http_status($ex->getCode()) . ' => ' . substr(sanitize_text_field($ex->getMessage()), 0, 500));

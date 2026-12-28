@@ -19,7 +19,7 @@ class CalendarHM extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'calendarhm';
         $this->module_name = ucfirst(__('calendar heatmap', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as a heatmap. Allows to view a single dataset from a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a heatmap. Shows a single dataset for a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-calendar-chart';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

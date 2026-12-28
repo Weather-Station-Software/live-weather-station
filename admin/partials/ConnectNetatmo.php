@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
-$warning = sprintf(/* translators: %s: name of this plugin */ __('All stations associated to this service will be removed from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
+$warning = sprintf(/* translators: %s: name of this plugin */ __('All stations associated with this service will be removed from %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
 
 ?>
 
@@ -33,7 +33,7 @@ $warning = sprintf(/* translators: %s: name of this plugin */ __('All stations a
         <table cellspacing="0" class="lws-settings">
             <tbody>
                 <tr>
-                    <th class="lws-login" width="35%" align="left" scope="row"><label for="netatmo-client-id"><?php esc_html_e('Client id', 'live-weather-station');?></label></th>
+                    <th class="lws-login" width="35%" align="left" scope="row"><label for="netatmo-client-id"><?php esc_html_e('Client ID', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left"><?php if (live_weather_station_credential_from_config('live_weather_station_netatmo_client_id') === null) { ?><input id="netatmo-client-id" name="client_id" type="text" size="30" value="<?php echo esc_attr($own_id); ?>" class="regular-text" autocomplete="off" spellcheck="false"><?php } else { ?><em><?php esc_html_e('Defined in wp-config.php', 'live-weather-station'); ?></em> <code>LIVE_WEATHER_STATION_NETATMO_CLIENT_ID</code><?php } ?></td>
                 </tr>

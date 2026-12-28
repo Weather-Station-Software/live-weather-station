@@ -35,7 +35,7 @@ class Lcd extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'current';
         $this->module_type = 'lcd';
         $this->module_name = __('LCD display', 'live-weather-station');
-        $this->module_hint = __('Display current data, cyclically, in a LCD display.', 'live-weather-station');
+        $this->module_hint = __('Display current data, cyclically, in an LCD display.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-lcd';
         $this->layout = '12-3-4';
         parent::__construct($station_information);
@@ -164,7 +164,7 @@ class Lcd extends \WeatherStation\Engine\Module\Maintainer {
         $content .= '<div id="' . esc_attr($this->fingerprint) . '" style="padding:0px;"></div>';
         $special_footer  = '<span id="current-lcd-info-' . $this->station_guid . '" style="display: none;">';
         $special_footer .= '<div id="major-publishing-actions">';
-        $special_footer .= __('This controls will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
+        $special_footer .= __('This control will be dynamically resized to fit its parent\'s size.', 'live-weather-station' );
         $special_footer .= '</div>';
         $special_footer .= '</span>';
         return $this->get_box('lws-preview-id', $this->preview_title, $content, '', $special_footer);

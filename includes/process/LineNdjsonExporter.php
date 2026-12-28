@@ -39,7 +39,7 @@ class LineNdjsonExporter extends LineExporter {
      * @since 3.7.0
      */
     protected function description() {
-        return __('Exporting historical data from a weather station as a ND-JSON file.', 'live-weather-station');
+        return __('Exporting historical data from a weather station as an ND-JSON file.', 'live-weather-station');
     }
 
     /**

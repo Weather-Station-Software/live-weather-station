@@ -58,7 +58,7 @@ trait BaseClient {
                 $this->last_owm_error = __('Wrong OpenWeatherMap API key.', 'live-weather-station');
             }
             else {
-                $this->last_owm_error = __('OpenWeatherMap servers have returned empty response. Please retry.', 'live-weather-station');
+                $this->last_owm_error = __('OpenWeatherMap servers returned an empty response. Please try again.', 'live-weather-station');
             }
             update_option('live_weather_station_owm_apikey', '');
             update_option('live_weather_station_owm_plan', 0);

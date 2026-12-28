@@ -19,7 +19,7 @@ class Bars extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'bars';
         $this->module_name = ucfirst(__('bar series', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as multiple stackable bars chart. Allows to view, side by side on the same graph, several dataset from several types of measurement having the same physical dimension.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a stackable multiple-bar chart. Shows, side by side on the same graph, several datasets from several types of measurement having the same physical dimension.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-up-4';
         $this->layout = '12-3-4';
         $this->series_number = 4;

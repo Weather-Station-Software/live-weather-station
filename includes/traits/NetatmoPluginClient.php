@@ -105,7 +105,7 @@ trait Client {
                     case 2:
                     case 23:
                     case 32:
-                        $this->last_netatmo_error = __('Wrong credentials. Please, verify your login and password.', 'live-weather-station');
+                        $this->last_netatmo_error = __('Wrong credentials. Please verify your username and password.', 'live-weather-station');
                         Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.' . ' ' . $detail);
                         break;
                     case 5:
@@ -118,7 +118,7 @@ trait Client {
                         Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.' . ' ' . $detail);
                         break;
                     default:
-                        $this->last_netatmo_warning = __('Temporary unable to contact Netatmo servers. Retry will be done shortly.', 'live-weather-station');
+                        $this->last_netatmo_warning = __('Temporarily unable to contact Netatmo servers. A new attempt will be made shortly.', 'live-weather-station');
                         Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.' . ' ' . $detail);
                 }
                 return false;
@@ -208,7 +208,7 @@ trait Client {
                     case 2:
                     case 23:
                     case 32:
-                        $this->last_netatmo_error = __('Wrong credentials. Please, verify your login and password.', 'live-weather-station');
+                        $this->last_netatmo_error = __('Wrong credentials. Please verify your username and password.', 'live-weather-station');
                         Logger::critical('Authentication', $this->service_name, null, null, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your login and password.' . ' ' . $detail);
                         break;
                     case 5:
@@ -221,7 +221,7 @@ trait Client {
                         Logger::error($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Too many users with this IP.' . ' ' . $detail);
                         break;
                     default:
-                        $this->last_netatmo_warning = __('Temporary unable to contact Netatmo servers. Retry will be done shortly.', 'live-weather-station');
+                        $this->last_netatmo_warning = __('Temporarily unable to contact Netatmo servers. A new attempt will be made shortly.', 'live-weather-station');
                         Logger::warning($this->facility, $this->service_name, null, null, null, null, $ex->getCode(), 'Temporary unable to contact Netatmo servers. Retry will be done shortly.' . ' ' . $detail);
                 }
                 return array();

@@ -19,7 +19,7 @@ class DoubleLine extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'daily';
         $this->module_type = 'doubleline';
         $this->module_name = ucfirst(__('double line chart', 'live-weather-station'));
-        $this->module_hint = __('Display daily data as a bi-line chart. Allows to view, side by side on the same graph, two types of measurement having different physical dimensions.', 'live-weather-station');
+        $this->module_hint = __('Display daily data as a bi-line chart. Shows, side by side on the same graph, two types of measurement having different physical dimensions.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-line-chart-4';
         $this->layout = '12-3-4';
         $this->series_number = 2;

@@ -934,14 +934,14 @@ trait Description {
                 break;
             // THUNDERSTORM
             case 'strike_count':
-                $result = ($abbr ? __('Strikes tot.', 'live-weather-station') : __('Strikes count', 'live-weather-station'));
+                $result = ($abbr ? __('Strikes tot.', 'live-weather-station') : __('Strike count', 'live-weather-station'));
                 if ($meaning) {
                     /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
                     $result = __('Strikes (total)', 'live-weather-station');
                 }
                 break;
             case 'strike_instant':
-                $result = ($abbr ? __('Strikes', 'live-weather-station') : __('Strikes count in last minute', 'live-weather-station'));
+                $result = ($abbr ? __('Strikes', 'live-weather-station') : __('Strike count in the last minute', 'live-weather-station'));
                 if ($meaning) {
                     /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
                     $result = __('Strikes per min.', 'live-weather-station');
@@ -1167,7 +1167,7 @@ trait Description {
                 case 'dom' : $result = _n('prevalent value', 'prevalent values', $n, 'live-weather-station'); break;
                 case 'amp' : $result = _n('amplitude', 'amplitudes', $n, 'live-weather-station'); break;
                 case 'mid' : $result = _n('mid-range value', 'mid-range values', $n, 'live-weather-station'); break;
-                case 'maxhr' : $result = _n('hourly maximum', 'hourly maximum', $n, 'live-weather-station'); break;
+                case 'maxhr' : $result = _n('hourly maximum', 'hourly maximums', $n, 'live-weather-station'); break;
                 default : $result = __('unknown', 'live-weather-station');
             }
         }

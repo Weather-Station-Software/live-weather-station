@@ -353,7 +353,7 @@ trait Handling {
                 return __('Watchdog', 'live-weather-station');
                 break;
             case 'lws_translation_update':
-                return __('Partial translations updates', 'live-weather-station');
+                return __('Partial translation updates', 'live-weather-station');
                 break;
             case 'lws_log_rotate':
                 return __('Events log rotation', 'live-weather-station');

@@ -158,11 +158,11 @@ trait Output {
                 $result = $Markdown->text($s);
             }
             catch (\Exception $e) {
-                $result = esc_html__('Sorry, unable to find or read changelog file.', 'live-weather-station');
+                $result = esc_html__('Unable to find or read the changelog file.', 'live-weather-station');
             }
         }
         else {
-            $result = esc_html__('Sorry, unable to find or read changelog file.', 'live-weather-station');
+            $result = esc_html__('Unable to find or read the changelog file.', 'live-weather-station');
         }
 
 

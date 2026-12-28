@@ -19,7 +19,7 @@ class Bar extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'bar';
         $this->module_name = ucfirst(__('single bar', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as a bar chart. Allows to view a single dataset from a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a bar chart. Shows a single dataset for a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-up';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

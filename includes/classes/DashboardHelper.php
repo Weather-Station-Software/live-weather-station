@@ -247,7 +247,7 @@ class Handling {
         // Left column
         add_meta_box('lws-summary', __('At a Glance', 'live-weather-station'), array($this, 'summary_widget'), 'lws-dashboard', 'normal');
         if ((bool)get_option('live_weather_station_advanced_mode')) {
-            add_meta_box('lws-notifications', __('Last notifications', 'live-weather-station') . $bubble, array($this, 'notifications_widget'), 'lws-dashboard', 'normal');
+            add_meta_box('lws-notifications', __('Latest notifications', 'live-weather-station') . $bubble, array($this, 'notifications_widget'), 'lws-dashboard', 'normal');
         }
         if ((bool)get_option('live_weather_station_netatmo_connected') ||
             (bool)get_option('live_weather_station_netatmohc_connected') ||

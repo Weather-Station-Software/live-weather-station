@@ -722,7 +722,7 @@ abstract class Maintainer {
     private function get_no_history_box() {
         $title = __('No data yet', 'live-weather-station');
         /* translators: %s: name of this plugin */
-        $content = sprintf(__('%s collects and compiles weather data for this station but, for now, there is not enough historical data to display graphs. Please, come back in 24-36 hours', 'live-weather-station' ), LIVE_WEATHER_STATION_PLUGIN_NAME);
+        $content = sprintf(__('%s collects and compiles weather data for this station but, for now, there is not enough historical data to display graphs. Please check back in 24 to 36 hours.', 'live-weather-station' ), LIVE_WEATHER_STATION_PLUGIN_NAME);
         return $this->get_box('lws-error-id', $title, $content);
     }
 

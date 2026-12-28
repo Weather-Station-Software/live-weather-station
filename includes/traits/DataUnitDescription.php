@@ -54,7 +54,7 @@ trait Description {
     protected function get_enthalpy_unit_full($id = 0) {
         switch ($id) {
             case 1:
-                $result =  __( 'british thermal unit per pound' , 'live-weather-station');
+                $result =  __( 'British thermal unit per pound' , 'live-weather-station');
                 break;
             default:
                 $result = __( 'kilojoule per kilogram' , 'live-weather-station');
@@ -706,7 +706,7 @@ trait Description {
      * @since 2.7.0
      */
     protected function get_o3_unit_full( $id = 0 ) {
-        return __( 'dobson unit' , 'live-weather-station');
+        return __( 'Dobson unit' , 'live-weather-station');
     }
 
     /**
@@ -962,13 +962,13 @@ trait Description {
     protected function get_temperature_unit_full( $id = 0 ) {
         switch ($id) {
             case 1:
-                $result = __( 'fahrenheit degree' , 'live-weather-station');
+                $result = __( 'degree Fahrenheit' , 'live-weather-station');
                 break;
             case 2:
                 $result = __( 'kelvin' , 'live-weather-station');
                 break;
             default:
-                $result = __( 'celsius degree' , 'live-weather-station');
+                $result = __( 'degree Celsius' , 'live-weather-station');
         }
         return $result;
     }
