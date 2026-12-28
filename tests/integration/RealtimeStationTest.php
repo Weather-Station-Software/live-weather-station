@@ -51,6 +51,18 @@ class RealtimeStationTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( 8.4, (float) $temperature, 0.01 );
 	}
 
+	public function test_yesterday_rain_is_stored() {
+		// Field 21 of realtime.txt (#38): the fixture holds 11.6 mm.
+		global $wpdb;
+		$rain = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT measure_value FROM ' . $wpdb->prefix . "live_weather_station_measurements WHERE device_id = %s AND module_type = 'NAModule3' AND measure_type = 'rain_yesterday_aggregated'",
+				$this->station_id
+			)
+		);
+		$this->assertEqualsWithDelta( 11.6, (float) $rain, 0.01 );
+	}
+
 	private function textual_temperature() {
 		global $wpdb;
 		$module_id = $wpdb->get_var(
