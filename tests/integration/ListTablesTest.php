@@ -59,6 +59,7 @@ class ListTablesTest extends WP_UnitTestCase {
 		global $wpdb;
 		$wpdb->query( 'DELETE FROM ' . $wpdb->prefix . 'live_weather_station_stations' );
 		$wpdb->insert( $wpdb->prefix . 'live_weather_station_stations', array( 'station_id' => 'test-table', 'station_type' => LIVE_WEATHER_STATION_REAL_SID, 'station_name' => 'Table station', 'loc_timezone' => 'Europe/Paris' ) );
+		$guid            = $wpdb->insert_id;
 		$_GET['orderby'] = 'station_name';
 		$_GET['order']   = 'desc';
 		$html = $this->render( 'Stations' );
@@ -67,5 +68,7 @@ class ListTablesTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'aria-sort="descending"', $html );
 		$this->assertStringContainsString( 'column-primary', $html );
 		$this->assertSame( 1, substr_count( $html, 'toggle-row' ) );
+		// The name and the View link open the same address.
+		$this->assertSame( 2, substr_count( $html, 'tab=view&service=station&id=' . $guid . '"' ) );
 	}
 }

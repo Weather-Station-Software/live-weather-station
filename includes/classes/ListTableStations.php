@@ -93,7 +93,7 @@ class Stations extends \WP_List_Table {
 
     protected function column_title($item){
         $notice = '';
-        $actions['see'] = sprintf('<a href="?page=lws-stations&action=manage&tab=view&service=station&id=%s" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>'.esc_html__('View', 'live-weather-station').'</a>', rawurlencode($item['station_id']));
+        $actions['see'] = sprintf('<a href="?page=lws-stations&action=manage&tab=view&service=station&id=%s" ' . ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '') . '>'.esc_html__('View', 'live-weather-station').'</a>', rawurlencode($item['guid']));
         switch ($item['station_type']) {
             case LIVE_WEATHER_STATION_NETATMO_SID :
             case LIVE_WEATHER_STATION_NETATMOHC_SID :
