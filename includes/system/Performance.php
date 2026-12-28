@@ -599,7 +599,6 @@ class Performance {
             foreach (Logger::$ordered_severity as $severity) {
                 foreach ($field_list as $element) {
                     $pre_jsonable[$field][$severity][$element] = 0;
-                    //$pre_jsonable[$field.'_values'][] = '"' . $element . '"';
                 }
             }
         }
