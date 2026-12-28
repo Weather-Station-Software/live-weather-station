@@ -91,6 +91,30 @@ trait Conversion {
     }
 
     /**
+     * Get the air quality index (OpenWeather scale, 1 to 5).
+     *
+     * @param float $value The index value.
+     * @return string The index, as a whole number.
+     * @since 4.0.0
+     */
+    protected function get_aqi($value)
+    {
+        return sprintf('%d', round((float)$value, 0));
+    }
+
+    /**
+     * Get a surface concentration of a pollutant, expressed in μg/m³ (the only unit of these measurements).
+     *
+     * @param float $value The concentration value.
+     * @return string The concentration, with one decimal.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration($value)
+    {
+        return sprintf('%.1F', round((float)$value, 1));
+    }
+
+    /**
      * Get the mass mixing ratio from volume mixing ratio.
      *
      * @param float $vmr The volume mixing ratio value.
@@ -1673,6 +1697,19 @@ trait Conversion {
                 break;
             case 'o3':
                 $result = $this->get_reverse_o3($value);
+                break;
+            case 'aqi':
+                $result = $this->get_aqi($value);
+                break;
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
+                $result = $this->get_air_concentration($value);
                 break;
             case 'co':
                 if ($force_ref != 9999) {

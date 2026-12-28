@@ -334,6 +334,19 @@ trait Handling {
     }
 
     /**
+     * Get a "virtual" ID for NAPollution module type.
+     *
+     * @param string $device_id The device ID.
+     * @return string A virtual ID for a NAPollution module attached to the device.
+     *
+     * @since 4.0.0
+     */
+    public static function get_owm_pollution_virtual_id($device_id) {
+        $result = self::$owm_pollution_id.substr($device_id, 2, 40);
+        return $result;
+    }
+
+    /**
      * Get a "virtual" ID for NAEphemer module type.
      *
      * @param string $device_id The device ID.

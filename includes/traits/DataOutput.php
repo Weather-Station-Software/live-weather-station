@@ -41,7 +41,7 @@ trait Output {
     use Unit_Description, Type_Description, Datetime_Conversion, Unit_Conversion, Query;
 
     private $unit_nbspace = '&nbsp;';
-    private $showable_measurements = array('co2', 'co', 'o3', 'humidity', 'humint', 'humext', 'humidity_ref',
+    private $showable_measurements = array('co2', 'co', 'o3', 'aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc', 'humidity', 'humint', 'humext', 'humidity_ref',
         'cloudiness', 'noise', 'rain', 'rain_hour_aggregated', 'rain_day_aggregated' , 'rain_yesterday_aggregated',
         'rain_month_aggregated','rain_season_aggregated', 'rain_year_aggregated','snow', 'windangle', 'gustangle',
         'windangle_max', 'windangle_day_max', 'windangle_hour_max', 'windstrength', 'guststrength', 'windstrength_max',
@@ -9552,6 +9552,9 @@ trait Output {
                     case 'cbi':
                         $result = $this->get_cbi_text($result);
                         break;
+                    case 'aqi':
+                        $result = $this->get_aqi_text($result);
+                        break;
                     case 'day_length':
                     case 'day_length_c':
                     case 'day_length_n':
@@ -9958,6 +9961,24 @@ trait Output {
             case 'o3':
                 $result = $this->get_o3($value);
                 $result .= ($unit ? $this->unit_nbspace.$this->get_o3_unit() : '');
+                break;
+            case 'aqi':
+                $result = $this->get_aqi($value);
+                $result .= ($unit ? $this->unit_nbspace.$this->get_aqi_unit() : '');
+                if ($textual) {
+                    $result = $this->get_aqi_text($value);
+                }
+                break;
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
+                $result = $this->get_air_concentration($value);
+                $result .= ($unit ? $this->unit_nbspace.$this->get_air_concentration_unit() : '');
                 break;
             case 'humidity':
             case 'humint':
@@ -10501,6 +10522,15 @@ trait Output {
                         'pressure_trend' => 'wi-barometer',
                         'pressure_ref' => 'wi-barometer',
                         'o3' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'circle-notch':'circle-o-notch'),
+                        'aqi' => 'wi-smog',
+                        'pm25' => 'wi-smoke',
+                        'pm10' => 'wi-smoke',
+                        'co_conc' => 'wi-smoke',
+                        'no_conc' => 'wi-smoke',
+                        'no2_conc' => 'wi-smoke',
+                        'o3_conc' => 'fa-' . (LIVE_WEATHER_STATION_FA5?'circle-notch':'circle-o-notch'),
+                        'so2_conc' => 'wi-smoke',
+                        'nh3_conc' => 'wi-smoke',
                         'o3_distance' => 'fa-crosshairs',
                         'picture' => 'fa-image',
                         'potential_temperature' => 'wi-thermometer-exterior',
@@ -10999,6 +11029,24 @@ trait Output {
                 $result['unit'] = $this->get_o3_unit($ref) ;
                 $result['long'] = $this->get_o3_unit_full($ref) ;
                 $result['dimension'] = 'area-density';
+                break;
+            case 'aqi':
+                $result['unit'] = $this->get_aqi_unit() ;
+                $result['long'] = $this->get_aqi_unit_full() ;
+                $result['comp'] = __('AQI', 'live-weather-station') ;
+                $result['dimension'] = 'dimensionless';
+                break;
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
+                $result['unit'] = $this->get_air_concentration_unit() ;
+                $result['long'] = $this->get_air_concentration_unit_full() ;
+                $result['dimension'] = 'concentration-mass';
                 break;
             case 'humidity':
             case 'humidity_min':
@@ -11582,6 +11630,14 @@ trait Output {
             case 'equivalent_potential_temperature':
             case 'wood_emc':
             case 'emc':
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
                 $result = 1 ;
                 break;
             case 'pressure':
@@ -12228,6 +12284,30 @@ trait Output {
     }
 
     /**
+     * Get the air quality index (OpenWeather scale, 1 to 5) in human readable text.
+     *
+     * @param integer $value The air quality index.
+     * @return string The air quality index in human readable text.
+     * @since 4.0.0
+     */
+    protected function get_aqi_text($value) {
+        $value = (int)round((float)$value);
+        if ($value <= 1) {
+            return __('Good', 'live-weather-station');
+        }
+        if ($value == 2) {
+            return __('Fair', 'live-weather-station');
+        }
+        if ($value == 3) {
+            return __('Moderate', 'live-weather-station');
+        }
+        if ($value == 4) {
+            return __('Poor', 'live-weather-station');
+        }
+        return __('Very poor', 'live-weather-station');
+    }
+
+    /**
      * Get the Chandler Burning index in human readable text.
      *
      * @param integer $value The value of the Chandler Burning index.
@@ -12841,6 +12921,15 @@ trait Output {
                 break;
             case 'o3':
             case 'co':
+            case 'aqi':
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
                 $result = $aggregated || $pollution;
                 break;
         }
@@ -13100,6 +13189,15 @@ trait Output {
                         switch (strtolower($data['measure_type'])) {
                             case 'o3':
                             case 'co':
+                            case 'aqi':
+                            case 'pm25':
+                            case 'pm10':
+                            case 'co_conc':
+                            case 'no_conc':
+                            case 'no2_conc':
+                            case 'o3_conc':
+                            case 'so2_conc':
+                            case 'nh3_conc':
                             case 'health_idx':
                             case 'cbi':
                                 $response[] = $measure;

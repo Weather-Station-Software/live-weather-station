@@ -275,6 +275,69 @@ trait Description {
                 if ($meaning){$abbr = false;}
                 $result = ($abbr ? __('O₃', 'live-weather-station') : __('Ozone layer', 'live-weather-station'));
                 break;
+            case 'aqi':
+                $result = ($abbr ? __('AQI', 'live-weather-station') : __('Air quality index', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Air quality', 'live-weather-station');
+                }
+                break;
+            case 'pm25':
+                $result = ($abbr ? __('PM2.5', 'live-weather-station') : __('Fine particles (PM2.5) concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Fine particles', 'live-weather-station');
+                }
+                break;
+            case 'pm10':
+                $result = ($abbr ? __('PM10', 'live-weather-station') : __('Coarse particles (PM10) concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Coarse particles', 'live-weather-station');
+                }
+                break;
+            case 'co_conc':
+                $result = ($abbr ? __('CO', 'live-weather-station') : __('Carbon monoxide concentration at ground level', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('CO at ground level', 'live-weather-station');
+                }
+                break;
+            case 'no_conc':
+                $result = ($abbr ? __('NO', 'live-weather-station') : __('Nitrogen monoxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Nitrogen monoxide', 'live-weather-station');
+                }
+                break;
+            case 'no2_conc':
+                $result = ($abbr ? __('NO₂', 'live-weather-station') : __('Nitrogen dioxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Nitrogen dioxide', 'live-weather-station');
+                }
+                break;
+            case 'o3_conc':
+                $result = ($abbr ? __('O₃', 'live-weather-station') : __('Ozone concentration at ground level', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Ozone at ground', 'live-weather-station');
+                }
+                break;
+            case 'so2_conc':
+                $result = ($abbr ? __('SO₂', 'live-weather-station') : __('Sulphur dioxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Sulphur dioxide', 'live-weather-station');
+                }
+                break;
+            case 'nh3_conc':
+                $result = ($abbr ? __('NH₃', 'live-weather-station') : __('Ammonia concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Ammonia', 'live-weather-station');
+                }
+                break;
             case 'co_distance':
                 $result = ($abbr ? __('CO', 'live-weather-station') : __('Carbon monoxide probe distance', 'live-weather-station'));
                 if ($meaning) {
@@ -1008,6 +1071,9 @@ trait Description {
                 break;
             case 'area-density':
                 $result =  _n('Area density', 'Area densities', $n, 'live-weather-station');
+                break;
+            case 'concentration-mass':
+                $result =  _n('Mass concentration', 'Mass concentrations', $n, 'live-weather-station');
                 break;
             case 'count':
             case 'base-11':

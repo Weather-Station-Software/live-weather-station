@@ -314,6 +314,50 @@ trait Description {
     }
 
     /**
+     * Get the unit of the air quality index (dimensionless).
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_aqi_unit( $id = 0 ) {
+        return '';
+    }
+
+    /**
+     * Get the full unit of the air quality index (dimensionless).
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_aqi_unit_full( $id = 0 ) {
+        return '';
+    }
+
+    /**
+     * Get the unit of the surface concentrations of pollutants.
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration_unit( $id = 0 ) {
+        return __( 'μg/m³' , 'live-weather-station');
+    }
+
+    /**
+     * Get the full unit of the surface concentrations of pollutants.
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration_unit_full( $id = 0 ) {
+        return __( 'micrograms per cubic meter' , 'live-weather-station');
+    }
+
+    /**
      * Get available signal level full units.
      *
      * @param   integer $id     Optional. The unit id.

@@ -116,6 +116,9 @@ spl_autoload_register(
         case 'WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentCollector': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentOpenWeatherMapCollector.php'; break;
         case 'WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentInitiator': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentOpenWeatherMapInitiator.php'; break;
         case 'WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentUpdater': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentOpenWeatherMapUpdater.php'; break;
+        case 'WeatherStation\SDK\OpenWeatherMap\Plugin\PollutionClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/OpenWeatherMapPluginPollutionClient.php'; break;
+        case 'WeatherStation\SDK\OpenWeatherMap\Plugin\PollutionCollector': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherPollutionOpenWeatherMapCollector.php'; break;
+        case 'WeatherStation\SDK\OpenWeatherMap\Plugin\PollutionUpdater': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherPollutionOpenWeatherMapUpdater.php'; break;
         case 'WeatherStation\SDK\OpenWeatherMap\Plugin\Pusher': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentOpenWeatherMapPusher.php'; break;
         case 'WeatherStation\SDK\OpenWeatherMap\OWMApiClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'libraries/owm/autoload.php'; break;
         case 'WeatherStation\SDK\Pioupiou\PIOUApiClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'libraries/piou/autoload.php'; break;

@@ -818,8 +818,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($wug) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -839,8 +839,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($raw) {
             $capacities['namain']['full'] = array('battery', 'firmware', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -874,8 +874,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($real) {
             $capacities['namain']['full'] = array('battery', 'firmware', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -907,8 +907,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($txt) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -933,8 +933,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($wflw) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -961,8 +961,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($piou) {
             $capacities['namain']['full'] = array('battery', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -981,8 +981,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($bsky) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1008,8 +1008,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($bstorm) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1038,8 +1038,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($ambt) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1067,8 +1067,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($wlink) {
             $capacities['namain']['full'] = array('firmware', 'last_seen', 'last_setup', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1096,8 +1096,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($owm) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1108,8 +1108,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         if ($noned) {
             $result[] = array('- ' . __('None', 'live-weather-station') . ' -', 'none', array(), 'none', array(array('none', '- ' . __('None', 'live-weather-station') . ' -')));

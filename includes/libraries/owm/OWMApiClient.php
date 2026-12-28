@@ -27,6 +27,11 @@ class OWMApiClient
     private $weatherUrl = "https://api.openweathermap.org/data/2.5/weather?";
 
     /**
+     * @var string $airPollutionUrl The api url to fetch the current air pollution from.
+     */
+    private $airPollutionUrl = "https://api.openweathermap.org/data/2.5/air_pollution?";
+
+    /**
      * @var string $weatherUrl The  api url to fetch station data from.
      */
     private $stationUrl = "https://api.openweathermap.org/data/2.5/station?";
@@ -346,6 +351,31 @@ class OWMApiClient
     public function getRawWeatherData($query, $units = 'imperial', $lang = 'en', $appid = '', $mode = 'xml')
     {
         $url = $this->buildUrl($query, $units, $lang, $appid, $mode, $this->weatherUrl);
+
+        return $this->cacheOrFetchResult($url);
+    }
+
+    /**
+     * Directly returns the json string returned by OpenWeatherMap for the current air pollution of a place.
+     *
+     * @param float  $lat   The latitude of the place.
+     * @param float  $lon   The longitude of the place.
+     * @param string $appid Your app id.
+     *
+     * @return string The fetched data in json format (an error payload is json too).
+     *
+     * @throws \InvalidArgumentException If the coordinates are not numeric.
+     * @api
+     */
+    public function getRawAirPollutionData($lat, $lon, $appid = '')
+    {
+        if (!is_numeric($lat) || !is_numeric($lon)) {
+            throw new \InvalidArgumentException('Latitude and longitude must be numeric.');
+        }
+        $url = $this->airPollutionUrl . 'lat=' . rawurlencode((string)(float)$lat) . '&lon=' . rawurlencode((string)(float)$lon);
+        if (!empty($appid)) {
+            $url .= '&appid=' . rawurlencode((string)$appid);
+        }
 
         return $this->cacheOrFetchResult($url);
     }
