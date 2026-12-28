@@ -971,6 +971,25 @@ class InlineHelp {
                     'content'  => '<p>' . $s1 . '</p><p>' . $s2 . '</p><p>' . $s3 . '</p>');
             }
 
+            if (isset($service) && $service == 'thingspeak') {
+                $s1 = __('In this screen, you can add or edit:', 'live-weather-station') . ' ' . __('a ThingSpeak channel (public, or private with its read API key).', 'live-weather-station');
+                $tabs[] = array(
+                    'title'    => __('Overview', 'live-weather-station'),
+                    'id'       => 'lws-contextual-' . $service . '-overview',
+                    'content'  => '<p>' . $s1 . '</p>');
+
+                $s1 = __('To add a station of this type, complete the fields', 'live-weather-station');
+                $s1 .= ' <strong>' . live_weather_station_lcfirst(__('City', 'live-weather-station')) . '</strong>';
+                $s1 .= ', <strong>' . live_weather_station_lcfirst(__('Country', 'live-weather-station')) . '</strong>';
+                $s1 .= ' ' . __('and', 'live-weather-station') . ' <strong>' . live_weather_station_lcfirst(__('Channel ID', 'live-weather-station')) . '</strong>';
+                $s1 .= ', ' . __('then choose the measure carried by each field of the channel and the units of the channel.', 'live-weather-station');
+                $s3 = '<em>' . __('Note that the information you enter here is required for computations and presentations of meteorological and astronomical data. It is therefore crucial that they are as accurate as possible.', 'live-weather-station') . '</em>';
+                $tabs[] = array(
+                    'title'    => __('Settings', 'live-weather-station'),
+                    'id'       => 'lws-contextual-' . $service . '-settings',
+                    'content'  => '<p>' . $s1 . '</p><p>' . $s3 . '</p>');
+            }
+
             if (isset($service) && $service == 'bloomsky') {
                 $s1 = __('In this screen, you can add:', 'live-weather-station') . ' ' . __('a Bloomsky station to which you have access to.', 'live-weather-station');
                 $tabs[] = array(
@@ -1159,6 +1178,7 @@ class InlineHelp {
             $s12 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_bloomsky_color_logo())) . '" alt="" /><strong>' . 'BloomSky' . '</strong> &mdash; ' . __('a Bloomsky station to which you have access to.', 'live-weather-station') . '</p>';
             $s5 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_piou_color_logo())) . '" alt="" /><strong>' . 'Pioupiou' . '</strong> &mdash; ' . __('a Pioupiou sensor as a station.', 'live-weather-station') . '</p>';
             $s14 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_weatherlink_color_logo())) . '" alt="" /><strong>' . 'WeatherLink' . '</strong> &mdash; ' .__('a personal weather station connected to WeatherLink 2.', 'live-weather-station') . '</p>';
+            $s15 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_thingspeak_color_logo())) . '" alt="" /><strong>' . 'ThingSpeak' . '</strong> &mdash; ' . __('a ThingSpeak channel (public, or private with its read API key).', 'live-weather-station') . '</p>';
             $s6 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_loc_color_logo())) . '" alt="" /><strong>' . __('Virtual', 'live-weather-station') . '</strong> &mdash; ' . __('a "virtual" weather station where only the coordinates or the city are known.', 'live-weather-station') . '</p>';
             $s8 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_ambient_color_logo())) . '" alt="" /><strong>' .'Ambient Weather Network' . '</strong> &mdash; ' . __('a personal weather station published on Ambient Weather Network.', 'live-weather-station') . '</p>';
             $s9 = '<p><img style="width:26px;float:left;margin-top: -4px;padding-right: 6px;" src="' . esc_attr(set_url_scheme(SVG::get_base64_real_color_logo())) . '" alt="" /><strong>' . __('Realtime File', 'live-weather-station') . '</strong> &mdash; ' . __('a station exporting its data via a <em>realtime.txt</em> file (Cumulus, etc.).', 'live-weather-station') . '</p>';
@@ -1167,7 +1187,7 @@ class InlineHelp {
             $tabs[] = array(
                 'title'    => __('Stations types', 'live-weather-station'),
                 'id'       => 'lws-contextual-stations-types',
-                'content'  => '<p>' . $s1 . '</p>' . $s2 . $s3 . $s4 . $s12 . $s5 . $s14 .$s6 . $s8 . $s9 . $s10 . $s11);
+                'content'  => '<p>' . $s1 . '</p>' . $s2 . $s3 . $s4 . $s12 . $s5 . $s14 . $s15 .$s6 . $s8 . $s9 . $s10 . $s11);
 
             $s1 = __('Depending on the type of the station, you can access these features:', 'live-weather-station');
             $s2 = '<strong>' . __('View', 'live-weather-station') . '</strong> &mdash; ' . __('To display the full detailed view of the station.', 'live-weather-station') . ' <strong>[' . __('default action', 'live-weather-station') . ']</strong>';

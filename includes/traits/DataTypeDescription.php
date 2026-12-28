@@ -54,6 +54,9 @@ trait Description {
             case 12:
                 $result = 'WeatherLink';
                 break;
+            case 13:
+                $result = 'ThingSpeak';
+                break;
             case 101:
                 $result = 'Windy';
                 break;

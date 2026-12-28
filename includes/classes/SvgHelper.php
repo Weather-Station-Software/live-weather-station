@@ -104,6 +104,9 @@ class Handling {
             case 12:
                 $result = self::get_base64_weatherlink_icon($color);
                 break;
+            case 13:
+                $result = self::get_base64_thingspeak_icon($color);
+                break;
             default:
                 $result = self::get_base64_lws_icon();
         }
@@ -158,6 +161,9 @@ class Handling {
             case 12:
                 $result = self::get_base64_weatherlink_color_logo();
                 break;
+            case 13:
+                $result = self::get_base64_thingspeak_color_logo();
+                break;
             default:
                 $result = self::get_base64_lws_icon();
         }
@@ -205,6 +211,35 @@ class Handling {
         return self::get_base64_owm_icon('#F9853B');
     }
 
+
+    /**
+     * Returns a base64 svg resource for the ThingSpeak channel icon (a generic chart, not the logo of the service).
+     *
+     * @param string $color Optional. Color of the icon.
+     * @return string The svg resource as a base64.
+     * @since 4.0.0
+     */
+    public static function get_base64_thingspeak_icon($color='#000') {
+        $color = self::safe_color($color);
+        $source =  '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" fill="none" width="100%" height="100%" viewBox="0 0 100 100">';
+        $source .= '<path style="fill:none;stroke:' . $color . ';stroke-width:6;stroke-linecap:round;stroke-linejoin:round" d="M 12,12 L 12,88 L 88,88"/>';
+        $source .= '<path style="fill:none;stroke:' . $color . ';stroke-width:6;stroke-linecap:round;stroke-linejoin:round" d="M 22,70 L 40,46 L 56,58 L 82,22"/>';
+        $source .= '<circle style="fill:' . $color . '" cx="40" cy="46" r="5"/>';
+        $source .= '<circle style="fill:' . $color . '" cx="56" cy="58" r="5"/>';
+        $source .= '<circle style="fill:' . $color . '" cx="82" cy="22" r="5"/>';
+        $source .= '</svg>';
+        return 'data:image/svg+xml;base64,' . base64_encode($source);
+    }
+
+    /**
+     * Returns a base64 svg resource for the colored ThingSpeak channel logo.
+     *
+     * @return string The svg resource as a base64.
+     * @since 4.0.0
+     */
+    public static function get_base64_thingspeak_color_logo() {
+        return self::get_base64_thingspeak_icon('#285291');
+    }
 
     /**
      * Returns a base64 svg resource for the Pioupiou icon.

@@ -6,6 +6,7 @@ use WeatherStation\System\Environment\Manager as EnvManager;
 use WeatherStation\SDK\Clientraw\Plugin\StationCollector as ClientrawCollector;
 use WeatherStation\SDK\Realtime\Plugin\StationCollector as RealtimeCollector;
 use WeatherStation\SDK\WeatherFlow\Plugin\StationCollector as WeatherFlowCollector;
+use WeatherStation\SDK\ThingSpeak\Plugin\StationCollector as ThingSpeakCollector;
 use WeatherStation\SDK\WeatherLink\Plugin\StationCollector as WeatherLinkCollector;
 use WeatherStation\SDK\Pioupiou\Plugin\StationCollector as PioupiouCollector;
 use WeatherStation\SDK\BloomSky\Plugin\StationCollector as BloomskyCollector;
@@ -39,6 +40,7 @@ use WeatherStation\SDK\Clientraw\Plugin\StationInitiator as Clientraw_Station_In
 use WeatherStation\SDK\Realtime\Plugin\StationInitiator as Realtime_Station_Initiator;
 use WeatherStation\SDK\Stickertags\Plugin\StationInitiator as Stickertags_Station_Initiator;
 use WeatherStation\SDK\WeatherFlow\Plugin\StationInitiator as WeatherFlow_Station_Initiator;
+use WeatherStation\SDK\ThingSpeak\Plugin\StationInitiator as ThingSpeak_Station_Initiator;
 use WeatherStation\SDK\WeatherLink\Plugin\StationInitiator as WeatherLink_Station_Initiator;
 use WeatherStation\SDK\Pioupiou\Plugin\StationInitiator as Pioupiou_Station_Initiator;
 use WeatherStation\SDK\BloomSky\Plugin\StationInitiator as Bloomsky_Station_Initiator;
@@ -1677,6 +1679,7 @@ class Admin {
         $content .= '<p>' . esc_html__('Weather Station does not collect, store or share personal data about visitors of your site, and does not store personal data tied to WordPress user accounts. The only exception: when a request to one of the public feed addresses (for example the YoWindow feed) is refused or fails, the event log keeps the requested address and the IP address of the visitor with its last part cleared (anonymized). Event log entries are deleted after the retention period set in the plugin settings (14 days by default).', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('The plugin stores in your database the station settings you enter (names, locations and coordinates of stations, and the credentials needed to query or feed the weather services you connect) as well as the collected measurements. Station credentials are only used server-side and are never displayed on the public pages.', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('Depending on the stations you configure, your server sends requests (and, for the publishing features, station measurements) to third-party services such as Netatmo, WeatherFlow, WeatherLink, Ambient Weather, BloomSky, Pioupiou, Weather Underground, OpenWeatherMap or PWS/WOW-type services. Your server address is visible to these services.', 'live-weather-station') . '</p>';
+        $content .= '<p>' . esc_html__('A station of the ThingSpeak type sends requests to api.thingspeak.com (MathWorks) to read the channel you enter, with its read API key if the channel is private. Your server address is visible to ThingSpeak.', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('Maps displayed on your pages load tiles and scripts from the tile provider you select (OpenStreetMap, Thunderforest, Mapbox, MapTiler, Stadia Maps, Windy, OpenWeatherMap...). The browser of your visitors therefore sends its IP address and user agent to this provider. Please refer to their privacy policies.', 'live-weather-station') . '</p>';
         $content .= '<p>' . esc_html__('Windy maps also send usage statistics from the browser of your visitors to Windy.', 'live-weather-station') . '</p>';
         wp_add_privacy_policy_content(LIVE_WEATHER_STATION_PLUGIN_NAME, wp_kses_post(wpautop($content, false)));
@@ -1949,6 +1952,18 @@ class Admin {
                             $error_message = '';
                             $args = compact('station', 'countries', 'error', 'error_message', 'dashboard');
                             break;
+                        case 'thingspeak':
+                            if ($id) {
+                                $station = $this->get_station_information_by_guid($id);
+                            }
+                            else {
+                                $station = $this->get_thsp_station();
+                            }
+                            $countries = $this->get_country_names();
+                            $error = 0;
+                            $error_message = '';
+                            $args = compact('station', 'countries', 'error', 'error_message', 'dashboard');
+                            break;
                         case 'weatherlink':
                             if ($id) {
                                 $station = $this->get_station_information_by_guid($id);
@@ -2188,6 +2203,30 @@ class Admin {
                                 }
                             }
                             break;
+                        case 'thingspeak':
+                            if (array_key_exists('add-edit-thsp', $_POST)) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- routing only: the called handler verifies its own nonce with wp_verify_nonce() before any change.
+                                $station = $this->add_thsp();
+                                $error = 0;
+                                $countries = $this->get_country_names();
+                                if (array_key_exists('error', $station)) {
+                                    $error = $station['error'];
+                                    unset($station['error']);
+                                }
+                                if (array_key_exists('message', $station)) {
+                                    $error_message = $station['message'];
+                                    unset($station['message']);
+                                }
+                                if ($error == 0) {
+                                    if ($dashboard) {
+                                        $view = 'dashboard' ;
+                                    }
+                                }
+                                else {
+                                    $view = 'form-add-edit-thingspeak' ;
+                                    $args = compact('station', 'countries', 'error', 'error_message', 'dashboard');
+                                }
+                            }
+                            break;
                         case 'weatherlink':
                             if (array_key_exists('add-edit-wlink', $_POST)) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- routing only: the called handler verifies its own nonce with wp_verify_nonce() before any change.
                                 $station = $this->add_wlink();
@@ -2405,7 +2444,7 @@ class Admin {
             if (!isset($subject)) {
                 $subject = null;
             }
-            $needs_station = array('form-add-edit-ambient', 'form-add-edit-clientraw', 'form-add-edit-location', 'form-add-edit-pioupiou', 'form-add-edit-realtime', 'form-add-edit-stickertags', 'form-add-edit-weatherflow', 'form-add-edit-weatherlink', 'form-delete-station', 'form-export-data', 'form-import-data', 'form-manage-modules');
+            $needs_station = array('form-add-edit-ambient', 'form-add-edit-clientraw', 'form-add-edit-location', 'form-add-edit-pioupiou', 'form-add-edit-realtime', 'form-add-edit-stickertags', 'form-add-edit-thingspeak', 'form-add-edit-weatherflow', 'form-add-edit-weatherlink', 'form-delete-station', 'form-export-data', 'form-import-data', 'form-manage-modules');
             if (in_array($name, $needs_station, true) && (!isset($station) || !is_array($station) || !isset($station['guid']))) {
                 $f = LIVE_WEATHER_STATION_ADMIN_DIR.'partials/404.php';
             }
@@ -3706,6 +3745,17 @@ class Admin {
      */
     private function get_piou() {
         $n = new Pioupiou_Station_Initiator(LIVE_WEATHER_STATION_PLUGIN_ID, LIVE_WEATHER_STATION_VERSION);
+        $n->run();
+        $this->get_current();
+    }
+
+    /**
+     * First getting of data for ThingSpeak station.
+     *
+     * @since 4.0.0
+     */
+    private function get_thsp() {
+        $n = new ThingSpeak_Station_Initiator(LIVE_WEATHER_STATION_PLUGIN_ID, LIVE_WEATHER_STATION_VERSION);
         $n->run();
         $this->get_current();
     }
@@ -5406,6 +5456,181 @@ class Admin {
                     add_settings_error('lws_nonce_success', 200, $message, 'updated');
                     Logger::notice($this->service, null, $station_id, $station_name, null, null, null, $log);
                     $this->get_wflw();
+                    $st = $this->get_station_information_by_guid($guid);
+                    $this->modify_table(self::live_weather_station_log_table(), 'device_id', $station_id, $st['station_id']);
+                }
+                else {
+                    if ($update) {
+                        $message = $message = /* translators: %s: name of the station */ __('Unable to update the station %s.', 'live-weather-station');
+                        $log = 'Unable to update this station.';
+                        $station_id = $station['station_id'];
+                        $station_name = $station['station_name'];
+                    }
+                    else {
+                        $message = $message = /* translators: %s: name of the station */ __('Unable to add the station %s.', 'live-weather-station');
+                        $log = 'Unable to add this station.';
+                        $station_id = null;
+                        $station_name = null;
+                    }
+                    $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
+                    add_settings_error('lws_nonce_error', 403, $message, 'error');
+                    Logger::error($this->service, null, $station_id, $station_name, null, null, null, $log);
+                }
+            }
+            else {
+                if ($update) {
+                    $message = $message = /* translators: %s: name of the station */ __('Unable to update the station %s.', 'live-weather-station');
+                    $station_id = $station['station_id'];
+                    $station_name = $station['station_name'];
+                }
+                else {
+                    $message = $message = /* translators: %s: name of the station */ __('Unable to add the station %s.', 'live-weather-station');
+                    $station_id = null;
+                    $station_name = null;
+                }
+                $message = sprintf($message, '<em>' . esc_html($station['station_name']) . '</em>');
+                add_settings_error('lws_nonce_error', 403, $message, 'error');
+                Logger::critical('Security', null, $station_id, $station_name, null, null, 0, 'Inconsistent or inexistent security token in a backend form submission via HTTP/POST.');
+                Logger::error($this->service, null, $station_id, $station_name, null, null, 0, 'It was not possible to securely add or update this station.');
+            }
+        }
+        if (!array_key_exists('guid', $station)) {
+            $station['guid'] = 0;
+        }
+        $station['error'] = $error;
+        $station['message'] = $message;
+        return $station;
+    }
+
+    /**
+     * Add a ThingSpeak channel as a station.
+     *
+     * @since 4.0.0
+     */
+    public function add_thsp() {
+        // Check user capabilities
+        if (!current_user_can($this->get_manage_options_cap())) {
+            $station = array('error' => 403, 'message' => __('You do not have sufficient permissions to add stations.', 'live-weather-station'));
+            Logger::critical('Security', null, null, null, null, null, 0, 'Unauthorized attempt to add ThingSpeak station.');
+            return $station;
+        }
+        
+        // Verify the security token before any input processing or remote call
+        if (!wp_verify_nonce((isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : ''), 'add-edit-thsp')) {
+            return $this->reject_insecure_station_request(null);
+        }
+
+        $station = array();
+        $error = 0;
+        $message = '';
+        if (array_key_exists('guid', $_POST) &&
+            array_key_exists('station_id', $_POST) &&
+            array_key_exists('loc_city', $_POST) &&
+            array_key_exists('loc_country_code', $_POST) &&
+            array_key_exists('service_id', $_POST)) {
+            $station['station_type'] = LIVE_WEATHER_STATION_THSP_SID;
+            $station['guid'] = sanitize_text_field(wp_unslash($_POST['guid']));
+            $station['station_id'] = sanitize_text_field(wp_unslash($_POST['station_id']));
+            $station['loc_city'] = sanitize_text_field(wp_unslash($_POST['loc_city']));
+            $station['loc_country_code'] = sanitize_text_field(wp_unslash($_POST['loc_country_code']));
+            $channel = sanitize_text_field(wp_unslash($_POST['service_id']));
+            $station['service_id'] = $channel;
+            $thsp_key = array_key_exists('service_token', $_POST) ? sanitize_text_field(wp_unslash($_POST['service_token'])) : '';
+            $stored_setting = null;
+            if ($station['guid'] != 0) {
+                $stored = $this->get_station_information_by_guid($station['guid']);
+                if (is_array($stored) && array_key_exists('service_id', $stored)) {
+                    $stored_setting = ThingSpeakCollector::split_thsp_service_id($stored['service_id']);
+                }
+            }
+            if ($thsp_key === '' && $stored_setting !== null && !array_key_exists('thsp_clear_key', $_POST) && $stored_setting[0] === $channel) {
+                // Secrets are never re-displayed: an empty field means "keep the stored value" (as long as the channel is the same).
+                $thsp_key = $stored_setting[1];
+            }
+            // The measure of each field and the units.
+            $fields = array();
+            $known = ThingSpeakCollector::thsp_measures();
+            for ($n = 1; $n <= 8; $n++) {
+                if (array_key_exists('thsp_field_' . $n, $_POST)) {
+                    $code = sanitize_text_field(wp_unslash($_POST['thsp_field_' . $n]));
+                    if ($code !== '' && $code !== 'none') {
+                        if (array_key_exists($code, $known) && !in_array($code, $fields, true)) {
+                            $fields[$n] = $code;
+                        }
+                        else {
+                            $message = 'a measure is unknown or used by two fields';
+                        }
+                    }
+                }
+            }
+            $units = array();
+            foreach (array('temperature', 'pressure', 'wind', 'rain') as $group) {
+                $units[$group] = array_key_exists('thsp_unit_' . $group, $_POST) ? (int)sanitize_text_field(wp_unslash($_POST['thsp_unit_' . $group])) : 0;
+            }
+            $station['station_model'] = 'ThingSpeak channel';
+            if ($message !== '') {
+                $error = 1;
+            }
+            elseif (count($fields) == 0) {
+                $message = 'choose the measure of at least one field';
+                $error = 1;
+            }
+            else {
+                $collector = new ThingSpeakCollector();
+                if ($message = $collector->test_station($channel, $thsp_key)) {
+                    $error = 1;
+                }
+                else {
+                    if ($collector->detected_station_name != '') {
+                        $station['station_name'] = $collector->detected_station_name;
+                    }
+                    else {
+                        $station['station_name'] = __('no name', 'live-weather-station');
+                    }
+                    // The coordinates and the altitude of the channel, when its owner has filled them (ThingSpeak sends 0 for the ones left empty).
+                    if ($collector->detected_latitude !== '' && $collector->detected_longitude !== '' && ((float)$collector->detected_latitude != 0 || (float)$collector->detected_longitude != 0)) {
+                        $station['loc_latitude'] = $collector->detected_latitude;
+                        $station['loc_longitude'] = $collector->detected_longitude;
+                    }
+                    if ($collector->detected_altitude !== '' && (float)$collector->detected_altitude != 0) {
+                        $station['loc_altitude'] = $collector->detected_altitude;
+                    }
+                    $station['service_id'] = ThingSpeakCollector::build_thsp_service_id($channel, $thsp_key, $fields, $units);
+                }
+            }
+        }
+        else {
+            $error = 3;
+        }
+        if ($error != 0 && isset($channel, $fields, $units)) {
+            // The form is shown again: it keeps the choices of the user, but never the key.
+            $station['service_id'] = ThingSpeakCollector::build_thsp_service_id(preg_replace('/[^0-9]/', '', $channel), '', $fields, $units);
+        }
+        if ($error == 0) {
+            $update = true;
+            if (array_key_exists('guid', $station)) {
+                if ($station['guid'] == 0) {
+                    unset($station['guid']);
+                    $update = false;
+                }
+            }
+            if (wp_verify_nonce((isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : ''), 'add-edit-thsp')) {
+                if ($guid = $this->update_stations_table($station, true)) {
+                    $st = $this->get_station_information_by_guid($guid);
+                    $station_id = $st['station_id'];
+                    $station_name = $st['station_name'];
+                    if ($update) {
+                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly updated.', 'live-weather-station');
+                        $log = 'Station updated.';
+                    }
+                    else {
+                        $message = /* translators: %s: name of the station */ __('The station %s has been correctly added.', 'live-weather-station');
+                        $log = 'Station added.';
+                    }
+                    $message = sprintf($message, '<em>' . esc_html($station_name) . '</em>');
+                    add_settings_error('lws_nonce_success', 200, $message, 'updated');
+                    Logger::notice($this->service, null, $station_id, $station_name, null, null, null, $log);
+                    $this->get_thsp();
                     $st = $this->get_station_information_by_guid($guid);
                     $this->modify_table(self::live_weather_station_log_table(), 'device_id', $station_id, $st['station_id']);
                 }

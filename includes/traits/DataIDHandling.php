@@ -21,6 +21,7 @@ trait Handling {
     private static $txt_id = 'zx';
     private static $wflw_id = 'zy';
     private static $piou_id = 'zz';
+    private static $thsp_id = 'zt';
 
     private static $bsky_id = array('04:e6:76', '40:ed:98', '44:2c:05', '94:a1:a2', 'e0:76:d0');
 
@@ -141,6 +142,19 @@ trait Handling {
     }
 
     /**
+     * Generate a unique id for a ThingSpeak station.
+     *
+     * @param integer $guid The numeric guid of the station.
+     * @return string The unique id of the station.
+     * @since 4.0.0
+     */
+    public static function get_unique_thsp_id($guid) {
+        $st = self::$thsp_id.str_pad(dechex((int)$guid), 10, '0', STR_PAD_LEFT);
+        $result = $st[0].$st[1].':'.$st[2].$st[3].':'.$st[4].$st[5].':'.$st[6].$st[7].':'.$st[8].$st[9].':'.$st[10].$st[11];
+        return strtolower($result);
+    }
+
+    /**
      * Indicates if the id is the id of an OWM station.
      *
      * @param string $station_id The id of the station.
@@ -229,6 +243,17 @@ trait Handling {
     }
 
     /**
+     * Indicates if the id is the id of a ThingSpeak station.
+     *
+     * @param string $station_id The id of the station.
+     * @return boolean True if it's a ThingSpeak station, false otherwise.
+     * @since 4.0.0
+     */
+    public static function is_thsp_station($station_id) {
+        return (substr($station_id, 0, 2) == self::$thsp_id);
+    }
+
+    /**
      * Indicates if the id is the id of a BloomSky station.
      *
      * @param string $station_id The id of the station.
@@ -258,7 +283,8 @@ trait Handling {
             !self::is_raw_station($station_id) && !self::is_real_station($station_id) &&
             !self::is_txt_station($station_id) && !self::is_wflw_station($station_id) &&
             !self::is_piou_station($station_id) && !self::is_bsky_station($station_id) &&
-            !self::is_netatmo_station($station_id) && !self::is_wlink_station($station_id));
+            !self::is_netatmo_station($station_id) && !self::is_wlink_station($station_id) &&
+            !self::is_thsp_station($station_id));
     }
 
     /**

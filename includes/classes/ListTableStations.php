@@ -82,6 +82,9 @@ class Stations extends Base {
             case LIVE_WEATHER_STATION_WLINK_SID :
                 $result = '<img style="width:34px;float:left;padding-right:6px;" src="' . set_url_scheme(SVG::get_base64_weatherlink_icon('#666666')) . '" />';
                 break;
+            case LIVE_WEATHER_STATION_THSP_SID :
+                $result = '<img style="width:34px;float:left;padding-right:6px;" src="' . set_url_scheme(SVG::get_base64_thingspeak_icon('#666666')) . '" />';
+                break;
         }
         return $result;
     }
@@ -141,6 +144,10 @@ class Stations extends Base {
                 break;
             case LIVE_WEATHER_STATION_WLINK_SID :
                 $actions['edit'] = sprintf('<a href="?page=lws-stations&action=form&tab=add-edit&service=weatherlink&id=%s">'.esc_html__('Modify', 'live-weather-station').'</a>', rawurlencode($item['guid']));
+                $actions['delete'] = sprintf('<a href="?page=lws-stations&action=form&tab=delete&service=station&id=%s">'.esc_html__('Remove', 'live-weather-station').'</a>', rawurlencode($item['guid']));
+                break;
+            case LIVE_WEATHER_STATION_THSP_SID :
+                $actions['edit'] = sprintf('<a href="?page=lws-stations&action=form&tab=add-edit&service=thingspeak&id=%s">'.esc_html__('Modify', 'live-weather-station').'</a>', rawurlencode($item['guid']));
                 $actions['delete'] = sprintf('<a href="?page=lws-stations&action=form&tab=delete&service=station&id=%s">'.esc_html__('Remove', 'live-weather-station').'</a>', rawurlencode($item['guid']));
                 break;
         }

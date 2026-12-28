@@ -27,7 +27,7 @@ class SiteHealth {
     private static $station_types = array(
         0 => 'Netatmo', 1 => 'Location', 2 => 'OpenWeatherMap (no longer available)', 3 => 'Weather Underground (no longer available)',
         4 => 'Clientraw', 5 => 'Realtime', 6 => 'Netatmo Healthy Home Coach', 7 => 'Stickertags', 8 => 'WeatherFlow', 9 => 'Pioupiou',
-        10 => 'BloomSky (no longer available)', 11 => 'Ambient Weather', 12 => 'WeatherLink',
+        10 => 'BloomSky (no longer available)', 11 => 'Ambient Weather', 12 => 'WeatherLink', 13 => 'ThingSpeak',
     );
 
     /**

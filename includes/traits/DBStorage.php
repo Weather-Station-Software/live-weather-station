@@ -34,6 +34,7 @@ define('LIVE_WEATHER_STATION_PIOU_SID', 9);
 define('LIVE_WEATHER_STATION_BSKY_SID', 10);
 define('LIVE_WEATHER_STATION_AMBT_SID', 11);
 define('LIVE_WEATHER_STATION_WLINK_SID', 12);
+define('LIVE_WEATHER_STATION_THSP_SID', 13);
 
 
 trait Storage {
@@ -1981,6 +1982,17 @@ trait Storage {
      */
     protected function clean_wflw_from_table($values) {
         return self::clean_measurements_by_prefix('zy', $values);
+    }
+
+    /**
+     * Delete some ThingSpeak stations.
+     *
+     * @param array $values The values NOT to delete from the table
+     * @return int|false The number of rows deleted, or false on error.
+     * @since 4.0.0
+     */
+    protected function clean_thsp_from_table($values) {
+        return self::clean_measurements_by_prefix('zt', $values);
     }
 
     /**

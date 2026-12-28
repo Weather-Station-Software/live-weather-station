@@ -1,0 +1,16 @@
+<?php
+
+namespace WeatherStation\SDK\ThingSpeak\Plugin;
+
+/**
+ * ThingSpeak station collector for Weather Station plugin.
+ *
+ * @package Includes\Classes
+ * @author Jason Rouet <https://jasonrouet.com/>.
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
+ * @since 4.0.0
+ */
+class StationCollector {
+
+    use PublicClient;
+}

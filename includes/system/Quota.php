@@ -402,6 +402,13 @@ class Quota {
                         break;
                 }
                 break;
+            case 'ThingSpeak':
+                switch ($verb) {
+                    case 'GET' :
+                        $quota = 10;
+                        break;
+                }
+                break;
             case 'Ambient':
                 switch ($verb) {
                     case 'GET' :

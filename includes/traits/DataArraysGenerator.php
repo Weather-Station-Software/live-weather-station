@@ -784,6 +784,7 @@ trait Generator {
         $bsky = OWM_Base_Collector::is_bsky_station($ref['device_id']);
         $ambt = OWM_Base_Collector::is_ambt_station($ref['device_id']);
         $wlink = OWM_Base_Collector::is_wlink_station($ref['device_id']);
+        $thsp = OWM_Base_Collector::is_thsp_station($ref['device_id']);
         $owm = OWM_Base_Collector::is_owm_station($ref['device_id']);
         $bstorm = false;
         if ($bsky) {
@@ -1070,7 +1071,7 @@ trait Generator {
             $capacities['napollution']['full'] = array('firmware', 'last_refresh');
             $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
-        elseif ($wlink) {
+        elseif ($wlink || $thsp) {
             $capacities['namain']['full'] = array('firmware', 'last_seen', 'last_setup', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
             $capacities['namain']['extended'] = array('pressure', 'pressure_sl');
             $capacities['namodule1']['full'] = array('last_seen', 'last_refresh');
@@ -1225,6 +1226,7 @@ trait Generator {
             $bsky = OWM_Base_Collector::is_bsky_station($data['station']['station_id']);
             $ambt = OWM_Base_Collector::is_ambt_station($data['station']['station_id']);
             $wlink = OWM_Base_Collector::is_wlink_station($data['station']['station_id']);
+            $thsp = OWM_Base_Collector::is_thsp_station($data['station']['station_id']);
             $mainbase = array();
             if (isset($data['module']) && is_array($data['module']) && count($data['module']) > 0) {
                 foreach ($data['module'] as $module) {
@@ -1251,7 +1253,7 @@ trait Generator {
                 $ref['loc_timezone'] = $data['station']['loc_timezone'];
                 $modules[] = array ('- ' . __('None', 'live-weather-station') . ' -', 'none', array(array('- ' . __('None', 'live-weather-station') . ' -', 'none', array(), 'none' , array(array('none', '- ' . __('None', 'live-weather-station') . ' -')))));
             }
-            if ($aggregated  && ($netatmo || $wug || $raw || $real || $txt || $wflw || $wlink || $piou || $bsky || $ambt)) {
+            if ($aggregated  && ($netatmo || $wug || $raw || $real || $txt || $wflw || $wlink || $thsp || $piou || $bsky || $ambt)) {
                 $ref = array();
                 $ref['device_id'] = $data['station']['station_id'];
                 $ref['device_name'] = $data['station']['station_name'];

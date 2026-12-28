@@ -86,6 +86,10 @@ $wlink_s = ucfirst(__('a personal weather station connected to WeatherLink 2.', 
 $wlink_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add-edit', 'weatherlink', $dashboard);
 $wlink_t = '_self';
 
+$thsp_s = ucfirst(__('a ThingSpeak channel (public, or private with its read API key).', 'live-weather-station'));
+$thsp_l = live_weather_station_get_admin_page_url('lws-stations', 'form', 'add-edit', 'thingspeak', $dashboard);
+$thsp_t = '_self';
+
 
 
 ?>
@@ -108,6 +112,7 @@ $wlink_t = '_self';
                 <div style="flex:auto;padding:14px;"><button type="button" id="weatherflow" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('WeatherFlow - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherflow_color_logo()));?>" /></button></div>
                 <div style="flex:auto;padding:14px;"><button type="button" id="pioupiou" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Pioupiou - Sensor', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_piou_color_logo()));?>" /></button></div>
                 <div style="flex:auto;padding:14px;"><button type="button" id="weatherlink" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('WeatherLink - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_weatherlink_color_logo()));?>" /></button></div>
+                <div style="flex:auto;padding:14px;"><button type="button" id="thingspeak" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('ThingSpeak - Channel', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_thingspeak_color_logo()));?>" /></button></div>
                 <div style="flex:auto;padding:14px;"><button type="button" id="loc" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Location', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_loc_color_logo()));?>" /></button></div>
                 <div style="flex:auto;padding:14px;"><button type="button" id="ambient" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(__('Ambient - Weather station', 'live-weather-station'));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_ambient_color_logo()));?>" /></button></div>
                 <div style="flex:auto;padding:14px;"><button type="button" id="real" class="actionable"><img style="width:80px;display:block;" alt="<?php echo esc_attr(wp_strip_all_tags(__('Add a station via <em>realtime</em> file', 'live-weather-station')));?>" src="<?php echo esc_attr(set_url_scheme(SVG::get_base64_real_color_logo()));?>" /></button></div>
@@ -190,6 +195,12 @@ $wlink_t = '_self';
             });
             $("#weatherlink").click(function() {
                 window.open(<?php echo Guard::js($wlink_l); ?>, <?php echo Guard::js($wlink_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+            });
+            $("#thingspeak").mouseover(function() {
+                $("#tip-text").html(<?php echo Guard::js($thsp_s); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
+            });
+            $("#thingspeak").click(function() {
+                window.open(<?php echo Guard::js($thsp_l); ?>, <?php echo Guard::js($thsp_t); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a JSON encoded JS literal (wp_json_encode with the HEX_TAG, HEX_AMP, HEX_APOS and HEX_QUOT flags), safe inside an inline script or an HTML attribute. ?>);
             });
         });
     </script>

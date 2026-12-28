@@ -1971,6 +1971,54 @@ trait Query {
     }
 
     /**
+     * Get a ThingSpeak station.
+     *
+     * @param integer $guid Optional. The station guid.
+     * @return array An array containing the station details.
+     * @since 4.0.0
+     */
+    protected function get_thsp_station($guid=0) {
+        if ($guid == 0) {
+            $ccs = '';
+            $cc = explode ('_', live_weather_station_get_display_locale());
+            if (count($cc) > 1) {
+                $ccs = strtoupper(substr($cc[1], 0, 2));
+            }
+            $nothing = array();
+            $nothing['guid'] = 0;
+            $nothing['station_id'] = 'TMP-' . substr(uniqid('', true), 10, 13);
+            $nothing['station_type'] = LIVE_WEATHER_STATION_THSP_SID;
+            $nothing['station_name'] = '';
+            $nothing['loc_city'] = '';
+            $nothing['loc_country_code'] = $ccs;
+            $nothing['loc_timezone'] = '';
+            $nothing['loc_latitude'] = '';
+            $nothing['loc_longitude'] = '';
+            $nothing['loc_altitude'] = '';
+            $nothing['service_id'] = '';
+            return $nothing;
+        }
+        else {
+            global $wpdb;
+            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, name from the internal self::live_weather_station_*_table() method prefixed by $wpdb->prefix, values bound by prepare()
+            $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
+            try {
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table stations (name from the internal self::live_weather_station_stations_table() method prefixed by $wpdb->prefix); SQL prepared above with bound values; uncached, configuration must be current
+                $query = (array)$wpdb->get_results($sql);
+                $query_a = (array)$query;
+                $result = array();
+                foreach ($query_a as $val) {
+                    $result[] = (array)$val;
+                }
+                return isset($result[0]) ? $result[0] : array();
+            } catch (\Exception $ex) {
+                return array();
+            }
+        }
+    }
+
+    /**
      * Get a Ambient station.
      *
      * @param integer $guid Optional. The station guid.
@@ -2276,6 +2324,16 @@ trait Query {
      */
     protected function get_all_wlink_id_stations() {
         return $this->get_all_stations_by_type(LIVE_WEATHER_STATION_WLINK_SID);
+    }
+
+    /**
+     * Get a list of all ThingSpeak (by Id) stations.
+     *
+     * @return array An array containing the details of all stations.
+     * @since 4.0.0
+     */
+    protected function get_all_thsp_id_stations() {
+        return $this->get_all_stations_by_type(LIVE_WEATHER_STATION_THSP_SID);
     }
 
     /**

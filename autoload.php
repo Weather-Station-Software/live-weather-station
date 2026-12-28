@@ -142,6 +142,11 @@ spl_autoload_register(
         case 'WeatherStation\SDK\WeatherFlow\Plugin\StationCollector': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentWeatherFlowStationCollector.php'; break;
         case 'WeatherStation\SDK\WeatherFlow\Plugin\StationInitiator': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentWeatherFlowStationInitiator.php'; break;
         case 'WeatherStation\SDK\WeatherFlow\Plugin\StationUpdater': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentWeatherFlowStationUpdater.php'; break;
+        case 'WeatherStation\SDK\ThingSpeak\Plugin\BaseClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/ThingSpeakPluginBaseClient.php'; break;
+        case 'WeatherStation\SDK\ThingSpeak\Plugin\PublicClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/ThingSpeakPluginPublicClient.php'; break;
+        case 'WeatherStation\SDK\ThingSpeak\Plugin\StationCollector': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentThingSpeakStationCollector.php'; break;
+        case 'WeatherStation\SDK\ThingSpeak\Plugin\StationInitiator': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentThingSpeakStationInitiator.php'; break;
+        case 'WeatherStation\SDK\ThingSpeak\Plugin\StationUpdater': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/WeatherCurrentThingSpeakStationUpdater.php'; break;
         case 'WeatherStation\SDK\WeatherLink\WLINKApiClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'libraries/wlink/autoload.php'; break;
         case 'WeatherStation\SDK\WeatherLink\Plugin\BaseClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/WeatherLinkPluginBaseClient.php'; break;
         case 'WeatherStation\SDK\WeatherLink\Plugin\PublicClient': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/WeatherLinkPluginPublicClient.php'; break;
