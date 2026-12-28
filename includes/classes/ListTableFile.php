@@ -56,10 +56,6 @@ class File extends Base {
         return sprintf('%1$s %2$s', $result, $this->row_actions($actions));
     }
 
-    /*protected function column_from($item){
-        return $item['from'];
-    }*/
-
     protected function column_to($item){
         if ($item['ext'] !== 'ukn' && $item['ext'] !== 'wsconf.json') {
             $result = esc_html($item['to']);
