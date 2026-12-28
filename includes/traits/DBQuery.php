@@ -1886,6 +1886,54 @@ trait Query {
     }
 
     /**
+     * Get a WeatherFlow station.
+     *
+     * @param integer $guid Optional. The station guid.
+     * @return array An array containing the station details.
+     * @since 3.3.0
+     */
+    protected function get_wflw_station($guid=0) {
+        if ($guid == 0) {
+            $ccs = '';
+            $cc = explode ('_', live_weather_station_get_display_locale());
+            if (count($cc) > 1) {
+                $ccs = strtoupper(substr($cc[1], 0, 2));
+            }
+            $nothing = array();
+            $nothing['guid'] = 0;
+            $nothing['station_id'] = 'TMP-' . substr(uniqid('', true), 10, 13);
+            $nothing['station_type'] = LIVE_WEATHER_STATION_WFLW_SID;
+            $nothing['station_name'] = '';
+            $nothing['loc_city'] = '';
+            $nothing['loc_country_code'] = $ccs;
+            $nothing['loc_timezone'] = '';
+            $nothing['loc_latitude'] = '';
+            $nothing['loc_longitude'] = '';
+            $nothing['loc_altitude'] = '';
+            $nothing['service_id'] = '';
+            return $nothing;
+        }
+        else {
+            global $wpdb;
+            $table_name = $wpdb->prefix . self::live_weather_station_stations_table();
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+            $sql = $wpdb->prepare("SELECT * FROM " . $table_name . " WHERE guid=%s", $guid);
+            try {
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
+                $query = (array)$wpdb->get_results($sql);
+                $query_a = (array)$query;
+                $result = array();
+                foreach ($query_a as $val) {
+                    $result[] = (array)$val;
+                }
+                return isset($result[0]) ? $result[0] : array();
+            } catch (\Exception $ex) {
+                return array();
+            }
+        }
+    }
+
+    /**
      * Get a WeatherLink station.
      *
      * @param integer $guid Optional. The station guid.
