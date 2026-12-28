@@ -53,6 +53,21 @@ class LeafletVersionTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $this->files( array( 'WeatherStation\UI\Map\WindyHandling' ) ) );
 	}
 
+	/**
+	 * A block theme renders the content of the page before the scripts are registered.
+	 */
+	#[PHPUnit\Framework\Attributes\DataProvider( 'pages' )]
+	public function test_block_theme( $classes, $expected ) {
+		unset( $GLOBALS['wp_scripts'], $GLOBALS['wp_styles'] );
+		remove_all_actions( 'wp_enqueue_scripts' );
+		$frontend = new WeatherStation\System\Plugin\Frontend( 'live-weather-station', LIVE_WEATHER_STATION_VERSION );
+		add_action( 'wp_enqueue_scripts', array( $frontend, 'register_scripts' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( $frontend, 'register_styles' ), 1 );
+		$this->files( $classes );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assertSame( $expected, $this->files( array() ) );
+	}
+
 	public static function pages() {
 		$windy = 'WeatherStation\UI\Map\WindyHandling';
 		$other = 'WeatherStation\UI\Map\StamenHandling';

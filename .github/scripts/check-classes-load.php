@@ -15,6 +15,7 @@ define('LIVE_WEATHER_STATION_PLUGIN_DIR', $root . '/');
 error_reporting(E_ALL);
 // Minimal stand-ins for the few WordPress symbols touched while a class is being declared.
 if (!class_exists('WP_Widget')) { class WP_Widget { public function __construct() {} } }
+if (!class_exists('WP_List_Table')) { class WP_List_Table { public function __construct($args = array()) {} } }
 if (!function_exists('get_option')) { function get_option($name, $default = false) { return $default; } }
 if (!function_exists('update_option')) { function update_option($name, $value = null) { return true; } }
 require $root . '/autoload.php';
