@@ -1,0 +1,44 @@
+# The traits, each read in one of the classes which use it (see phpstan.neon.dist).
+# A trait is only checked through a class of this list: add one when a new trait is used by none of them.
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 0
+	# The supported versions, whatever the PHP which runs PHPStan.
+	phpVersion:
+		min: 80200
+		max: 80500
+	paths:
+		- includes/traits
+		- admin/SystemPluginAdmin.php
+		- includes/classes/EphemerisComputer.php
+		- includes/classes/MappingHelper.php
+		- includes/classes/PageStandaloneFramework.php
+		- includes/classes/WeatherCurrentAmbientStationCollector.php
+		- includes/classes/WeatherCurrentBloomSkyStationCollector.php
+		- includes/classes/WeatherCurrentClientrawStationCollector.php
+		- includes/classes/WeatherCurrentNetatmoCollector.php
+		- includes/classes/WeatherCurrentNetatmoHCCollector.php
+		- includes/classes/WeatherCurrentOpenWeatherMapCollector.php
+		- includes/classes/WeatherCurrentPioupiouStationCollector.php
+		- includes/classes/WeatherCurrentRealtimeStationCollector.php
+		- includes/classes/WeatherCurrentStickertagsStationCollector.php
+		- includes/classes/WeatherCurrentThingSpeakStationCollector.php
+		- includes/classes/WeatherCurrentWeatherFlowStationCollector.php
+		- includes/classes/WeatherCurrentWeatherLinkStationCollector.php
+		- includes/classes/WeatherIndexComputer.php
+		- includes/classes/WeatherPollutionOpenWeatherMapCollector.php
+		- includes/process/PioupiouImporter.php
+	scanFiles:
+		- autoload.php
+		- functions.php
+		- init.php
+		- live-weather-station.php
+	scanDirectories:
+		- admin
+		- includes
+		- public
+	treatPhpDocTypesAsCertain: false
+	# The baseline also has the alerts of the files which are not in this list.
+	reportUnmatchedIgnoredErrors: false

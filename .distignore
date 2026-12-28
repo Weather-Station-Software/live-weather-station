@@ -13,6 +13,7 @@ composer.json
 composer.lock
 phpcs.xml.dist
 phpstan.neon.dist
+phpstan-traits.neon.dist
 phpstan-baseline.neon
 vendor
 tests

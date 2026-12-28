@@ -3,10 +3,18 @@ includes:
 
 parameters:
 	level: 0
+	# The supported versions, whatever the PHP which runs PHPStan.
+	phpVersion:
+		min: 80200
+		max: 80500
 	paths:
 		- .
 	excludePaths:
 		analyse:
+			# PHPStan reads a trait again in each class which uses it, 1.3 million lines here: phpstan-traits.neon.dist does it once.
+			- includes/traits
+			# Uses a trait written when it runs.
+			- tests/tools/make-golden-calculations.php
 			- vendor (?)
 			- node_modules (?)
 			- includes/libraries
