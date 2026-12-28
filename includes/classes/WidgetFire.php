@@ -10,9 +10,6 @@ use WeatherStation\Data\ID\Handling as ID;
 /**
  * Fire weather widget class for Weather Station plugin
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.1.0
  */
 class Fire extends Base {

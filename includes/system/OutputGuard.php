@@ -10,9 +10,6 @@ namespace WeatherStation\System\Output;
  * Values coming from shortcode attributes or AJAX parameters must also be validated with enum(), token(),
  * color(), css_size() or int() before being used to build markup, JS or CSS.
  *
- * @package Includes\System
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 class Guard {

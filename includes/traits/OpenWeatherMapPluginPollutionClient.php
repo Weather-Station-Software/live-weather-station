@@ -15,9 +15,6 @@ use WeatherStation\System\Quota\Quota;
  * measurement types (aqi, pm25, pm10, co_conc, no_conc, no2_conc, o3_conc, so2_conc, nh3_conc), never under the types
  * "o3" and "co" of the former pollution API, which were atmospheric column quantities (DU and ppmv).
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 trait PollutionClient {

@@ -9,9 +9,6 @@ namespace WeatherStation\System\SQL;
  * bound, so they must be validated against an allowlist with ident(). IN() lists need one placeholder per value,
  * see placeholders().
  *
- * @package Includes\System
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 class Guard {

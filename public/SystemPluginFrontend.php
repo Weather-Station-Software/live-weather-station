@@ -9,9 +9,6 @@ use WeatherStation\SDK\Clientraw\Plugin\StationCollector;
 /**
  * The public front functionality of the plugin.
  *
- * @package Public
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 class Frontend {

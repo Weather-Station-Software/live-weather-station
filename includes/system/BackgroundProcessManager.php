@@ -10,9 +10,6 @@ use WeatherStation\System\Schedules\Handling as Schedules;
 /**
  * The class to perform background process.
  *
- * @package Includes\System
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.6.0
  */
 class ProcessManager {

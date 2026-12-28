@@ -14,9 +14,6 @@ use WeatherStation\Data\DateTime\Handling as TimeHandling;
 /**
  * Arrays generator for javascript conversion.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 trait Generator {

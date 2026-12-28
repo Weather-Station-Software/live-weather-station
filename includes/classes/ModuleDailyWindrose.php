@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Daily;
 /**
  * Class to generate parameter daily windrose form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class Windrose extends \WeatherStation\Engine\Module\Maintainer {

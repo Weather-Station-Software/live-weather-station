@@ -30,9 +30,6 @@ use WeatherStation\UI\Widget\Ephemeris;
  * Also maintains the unique identifier of this plugin as well as the current
  * version of the plugin.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 class Core {

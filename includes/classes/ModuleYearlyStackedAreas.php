@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly sareas form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class StackedAreas extends \WeatherStation\Engine\Module\Maintainer {

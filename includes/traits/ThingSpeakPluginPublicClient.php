@@ -16,9 +16,6 @@ use WeatherStation\Data\Unit\Conversion;
  * key of a private channel) and stores each field as the measure the user chose for it.
  * See https://www.mathworks.com/help/thingspeak/readlastfeed.html
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 trait PublicClient {

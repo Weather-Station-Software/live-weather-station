@@ -14,9 +14,6 @@ use WeatherStation\Data\Type\Description;
  * "channel[;field=measure,field=measure...;u=temperature.pressure.wind.rain]{LIVE_WEATHER_STATION_SERVICE_SEPARATOR}read API key".
  * Only the key (the only secret) is after the separator, so that the export of the configuration without credentials keeps the mapping.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 trait BaseClient {

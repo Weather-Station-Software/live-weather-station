@@ -7,10 +7,7 @@ use WeatherStation\System\Plugin\Core as Options;
 /**
  * Color schemes list table for Weather Station plugin.
  *
- * @package Includes\Classes
  * @author WordPress
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.6.0
  */
 class ColorSchemes extends Base {

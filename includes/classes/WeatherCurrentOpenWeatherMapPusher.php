@@ -11,9 +11,6 @@ use WeatherStation\System\Quota\Quota;
 /**
  * Class to push data to OpenWeatherMap.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.5.0
  */
 class Pusher extends Abstract_Pusher {

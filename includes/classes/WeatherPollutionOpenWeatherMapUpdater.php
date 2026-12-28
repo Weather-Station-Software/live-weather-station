@@ -5,9 +5,6 @@ namespace WeatherStation\SDK\OpenWeatherMap\Plugin;
 /**
  * This class is responsible for all the croned updates from OpenWeatherMap air pollution data.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 class PollutionUpdater {

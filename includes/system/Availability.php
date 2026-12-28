@@ -11,9 +11,6 @@ use WeatherStation\DB\Storage;
  * (never its address, its parameters or its answer, which can hold keys). The counters are aggregated by service and by hour
  * in a small table, written once at the end of the request, and purged after eight days.
  *
- * @package Includes\System
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 class Availability {

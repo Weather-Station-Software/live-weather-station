@@ -5,9 +5,6 @@ namespace WeatherStation\UI\Services;
 /**
  * This class builds elements of services tab for settings page.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
 

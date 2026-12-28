@@ -5,9 +5,6 @@ namespace WeatherStation\System\Logs;
 /**
  * Loggable exception to be used by Logger class.
  *
- * @package Includes\System
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.8.0
  */
 class LoggableException extends \Exception {

@@ -10,10 +10,7 @@ namespace WeatherStation\UI\ListTable;
  *
  * Modified copy of WP_List_Table from WordPress 4.3.1.
  *
- * @package Includes\Classes
  * @author WordPress
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.0.0
  */
 class Base {

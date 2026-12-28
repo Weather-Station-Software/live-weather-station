@@ -7,9 +7,6 @@ namespace WeatherStation\System\Plugin;
  * Loads and defines the internationalization files for this plugin
  * so that it is ready for translation.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 

@@ -9,10 +9,7 @@ use WeatherStation\UI\SVG\Handling as SVG;
 /**
  * Maps list table for Weather Station plugin.
  *
- * @package Includes\Classes
  * @author WordPress
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.7.0
  */
 class Maps extends Base {

@@ -9,8 +9,6 @@
  * redirection, to the same feed on the front page of the site (query string address, which works with every permalink
  * setting). Nothing of WordPress is loaded here and only known values are passed on.
  *
- * @package Bootstrap
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 

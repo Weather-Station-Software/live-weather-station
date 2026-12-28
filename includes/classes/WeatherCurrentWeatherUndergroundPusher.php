@@ -9,9 +9,6 @@ use WeatherStation\System\Logs\Logger;
 /**
  * Class to push data to Weather Underground.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.6.0
  */
 class Pusher extends Abstract_Pusher {

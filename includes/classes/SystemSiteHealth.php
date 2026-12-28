@@ -11,9 +11,6 @@ use WeatherStation\System\Logs\Logger;
  * a report to paste in an issue. Nothing is sent anywhere. The section holds no name, identifier, address, key, token or
  * password: only counts, dates, switches and settings.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 4.0.0
  */
 class SiteHealth {
