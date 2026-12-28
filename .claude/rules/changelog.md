@@ -13,4 +13,5 @@ Before each commit touching plugin code (not `changelog.txt`, `readme.*` or docs
 
 - Sections are `#X.Y.Z / <month> <day>th, <year>`, newest first. The version in progress stays dated `xx <month> <year>` until it is tagged.
 - Lines start with `* ` and a category: `New:`, `Improvement:`, `Bug fix:`, `Security:`. A full sentence, no bug description alone: say what works now.
+- From 4.0.0, the lines of a section are grouped by theme under `#### ` headings: add a line to the matching theme, never above the first heading. A change which asks something of the user goes to `Before you update`.
 - Technical detail (file, function) is fine at the end of a line when useful to a contributor, but the line must stay readable for a non-developer.
