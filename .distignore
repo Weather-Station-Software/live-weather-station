@@ -17,6 +17,8 @@ phpstan-baseline.neon
 vendor
 tests
 phpunit.xml.dist
+phpunit-multisite.xml.dist
 .phpunit.cache
 tools
 VENDOR.md
+THREAT-MODEL.md
