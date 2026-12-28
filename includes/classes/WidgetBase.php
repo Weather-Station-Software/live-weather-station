@@ -50,6 +50,7 @@ abstract class Base extends \WP_Widget {
      * @since 3.8.0
      */
     public function enqueue_styles() {
+        wp_enqueue_style('lws-public');
         wp_enqueue_style('lws-weather-icons');
         wp_enqueue_style('lws-weather-icons-wind');
         live_weather_station_font_awesome();

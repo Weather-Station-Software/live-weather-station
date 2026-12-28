@@ -64,14 +64,14 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-files')); ?>" class="button" ><?php esc_html_e('Cancel', 'live-weather-station');?></a></p>
         </div>
     </form>
-    <script type="text/javascript">
+    <?php ob_start(); ?>
         jQuery(document).ready(function($) {
             var boxes = $("#configuration-settings, #configuration-stations, #configuration-maps");
             boxes.on("change", function() {
                 $("#do-import-configuration").prop("disabled", boxes.filter(":checked").length === 0);
             });
         });
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 <?php }  ?>
 </div>
 

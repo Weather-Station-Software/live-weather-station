@@ -43,7 +43,7 @@ foreach (Notifier::get() as $notification) {
     <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $boxes is assembled above from escaped parts only: (int) ids, Guard::token() + esc_attr() levels, esc_html() names, esc_url() urls, wp_kses_post() descriptions and esc_html__() labels ?>
     <?php echo $boxes; ?>
 </div>
-<script>
+<?php ob_start(); ?>
 jQuery(function($) {
     var nonce = <?php echo wp_json_encode(wp_create_nonce('lws-delete-notification')); ?>;
     $(document).on('click', '.lws-notification-expand, .lws-notification-collapse', function() {
@@ -62,6 +62,4 @@ jQuery(function($) {
         });
     });
 });
-</script>
-
-
+<?php wp_print_inline_script_tag((string)ob_get_clean()); ?>

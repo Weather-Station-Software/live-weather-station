@@ -57,13 +57,20 @@ class Frontend {
     }
 
 	/**
-	 * Enqueues the stylesheets for the public-front side of the site.
+	 * Enqueues the public stylesheet when a shortcode of the plugin is rendered.
 	 *
-	 * @since 1.0.0
+	 * @param false|string $output The output given by another filter, left as it is.
+	 * @param string $tag The name of the shortcode.
+	 * @return false|string The same output.
+	 * @since 4.0.0
 	 */
-	public function enqueue_styles() {
-		wp_enqueue_style('lws-public');
+	public function enqueue_shortcode_style($output, $tag) {
+		if (strpos((string)$tag, 'live-weather-station-') === 0) {
+			wp_enqueue_style('lws-public');
+		}
+		return $output;
 	}
+
 
 	/**
 	 * Enqueues the scripts for the public-front side of the site.
@@ -75,23 +82,6 @@ class Frontend {
 	 */
 	public function enqueue_scripts() {
 	}
-
-    /**
-     * Modify the tags when rendering scripts.
-     *
-     * For now, only "defer" tag is supported.
-     *
-     * @since 3.5.3
-     */
-    public function modify_scripts($tag, $handle) {
-        $scripts_to_defer = array('lws-fa-brands', 'lws-fa-regular', 'lws-fa-solid');
-        foreach($scripts_to_defer as $defer_script) {
-            if ($defer_script === $handle) {
-                return str_replace(' src', ' defer src', $tag);
-            }
-        }
-        return $tag;
-    }
 
     /**
      * Registers (but don't enqueues) the scripts for the public-front side of the site.
@@ -119,9 +109,9 @@ class Frontend {
         live_weather_station_register_script('lws-spin', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/spin.min.js');
         live_weather_station_register_script('lws-fa-loader', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fontawesome.min.js');
         live_weather_station_register_script('lws-fa-all', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fontawesome-all.min.js');
-        live_weather_station_register_script('lws-fa-brands', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-brands.min.js', array('lws-fa-loader'));
-        live_weather_station_register_script('lws-fa-regular', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-regular.min.js', array('lws-fa-loader'));
-        live_weather_station_register_script('lws-fa-solid', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-solid.min.js', array('lws-fa-loader'));
+        live_weather_station_register_script('lws-fa-brands', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-brands.min.js', array('lws-fa-loader'), true);
+        live_weather_station_register_script('lws-fa-regular', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-regular.min.js', array('lws-fa-loader'), true);
+        live_weather_station_register_script('lws-fa-solid', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-solid.min.js', array('lws-fa-loader'), true);
         live_weather_station_register_script('lws-leaflet', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-194.min.js');
         // Leaflet 1.4 stays for the Windy maps only: the Windy map API accepts no other version.
         live_weather_station_register_script('lws-leaflet-140', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-140.min.js');

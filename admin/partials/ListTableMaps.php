@@ -30,7 +30,7 @@ $mapsListTable->prepare_items();
         <?php $mapsListTable->display(); ?>
     </form>
 
-    <script type="text/javascript">
+    <?php ob_start(); ?>
         jQuery(document).ready(function($) {
             $(".add-trigger").on("click", function(e) {
                 e.preventDefault();
@@ -39,5 +39,5 @@ $mapsListTable->prepare_items();
                 $(".add-text").slideToggle(400);
             });
         });
-    </script>
+    <?php wp_print_inline_script_tag((string)ob_get_clean()); ?>
 </div>

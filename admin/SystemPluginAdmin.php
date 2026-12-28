@@ -139,23 +139,6 @@ class Admin {
     }
 
     /**
-     * Modify the tags when rendering scripts.
-     *
-     * For now, only "defer" tag is supported.
-     *
-     * @since 3.5.3
-     */
-    public function modify_scripts($tag, $handle) {
-        $scripts_to_defer = array('lws-fa-brands', 'lws-fa-regular', 'lws-fa-solid');
-        foreach($scripts_to_defer as $defer_script) {
-            if ($defer_script === $handle) {
-                return str_replace(' src', ' defer src', $tag);
-            }
-        }
-        return $tag;
-    }
-
-    /**
      * Registers (but don't enqueues) the scripts for the backend side of the site.
      *
      * In doing this way, we can enqueue the needed scripts only when rendering pages...
@@ -182,9 +165,9 @@ class Admin {
         live_weather_station_register_script('lws-spin', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/spin.min.js');
         live_weather_station_register_script('lws-fa-loader', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fontawesome.min.js');
         live_weather_station_register_script('lws-fa-all', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fontawesome-all.min.js');
-        live_weather_station_register_script('lws-fa-brands', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-brands.min.js', array('lws-fa-loader'));
-        live_weather_station_register_script('lws-fa-regular', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-regular.min.js', array('lws-fa-loader'));
-        live_weather_station_register_script('lws-fa-solid', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-solid.min.js', array('lws-fa-loader'));
+        live_weather_station_register_script('lws-fa-brands', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-brands.min.js', array('lws-fa-loader'), true);
+        live_weather_station_register_script('lws-fa-regular', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-regular.min.js', array('lws-fa-loader'), true);
+        live_weather_station_register_script('lws-fa-solid', LIVE_WEATHER_STATION_PUBLIC_URL , 'js/fa-solid.min.js', array('lws-fa-loader'), true);
         live_weather_station_register_script('lws-leaflet', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-194.min.js');
         // Leaflet 1.4 stays for the Windy maps only: the Windy map API accepts no other version.
         live_weather_station_register_script('lws-leaflet-140', LIVE_WEATHER_STATION_PUBLIC_URL, 'js/leaflet-140.min.js');
@@ -360,7 +343,7 @@ class Admin {
                 $s .= esc_html__('Register your station again on wow.meteo.be, then enter its new station ID and authentication key in the sharing settings of your station. The history of your station cannot be transferred.', 'live-weather-station');
                 $s .= ' <a href="' . esc_url('https://wow.meteo.be/en/join/') . '">' . esc_html__('How to migrate', 'live-weather-station') . '</a>';
                 print('<div id="lws-wow-be-notice" class="notice notice-warning is-dismissible" data-nonce="' . esc_attr($nonce) . '"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and a link whose URL goes through esc_url(); the nonce goes through esc_attr().
-                print('<script>jQuery(function($){$(document).on("click","#lws-wow-be-notice .notice-dismiss",function(){$.post(ajaxurl,{action:"hide_lws_wow_be_notice",lwswowbenonce:$("#lws-wow-be-notice").data("nonce")});});});</script>');
+                wp_print_inline_script_tag('jQuery(function($){$(document).on("click","#lws-wow-be-notice .notice-dismiss",function(){$.post(ajaxurl,{action:"hide_lws_wow_be_notice",lwswowbenonce:$("#lws-wow-be-notice").data("nonce")});});});');
             }
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the page slug only decides whether notices are displayed on the plugin screens, nothing is changed.

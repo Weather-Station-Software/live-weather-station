@@ -197,6 +197,9 @@
 * Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
 
 #### Performance and caches
+* Improvement: the stylesheet of the plugin is only loaded on the pages which show a shortcode or a widget of the plugin, instead of every page of the site.
+* Improvement: the scripts of the plugin are printed by WordPress, so a security plugin which sets a content security policy can authorize them.
+* Improvement: the task which deleted the expired cache entries is removed, as WordPress does it every day. Emptying the whole cache from the plugin still works.
 * Improvement: the public pages load far fewer files of the plugin: the administration screens are only loaded in the administration, and the client of a weather service is only loaded when its task runs.
 * Changed: only the tasks of the services used by your stations are scheduled, instead of those of every service on every site. The scheduled tasks screen lists these tasks and the internal ones; the task of a new service appears within a few minutes.
 * Improvement: the maximum number of new entries written per hour in the caches of your pages (6000 for widgets, controls and charts, 300 for the textual climate shortcode) can be changed, or removed with 0, in the system settings.
