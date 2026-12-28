@@ -71,7 +71,8 @@ class NAApiErrorType extends NAClientException
             }
         }
         $t = $m . PHP_EOL . 'Type: ' . $r . PHP_EOL .  'Detail: ' . $s;
-        if ($r == 'unknown' && ($c == 2 || $c == 26 || $c == 429)) {
+        if ($r == 'unknown' && ($c == 2 || $c == 3 || $c == 26 || $c == 429)) {
+            // Expired token (3): the client renews it and calls again, a failed renewal has its own entry.
             // Rate limit (26 or 429): the client logs one single warning when it pauses the collection.
             Logger::debug('API / SDK', 'Netatmo', null, null, null, null, $c, $t);
         }

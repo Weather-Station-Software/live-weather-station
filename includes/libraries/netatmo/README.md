@@ -15,6 +15,8 @@ Weather Station uses the Netatmo Weather API only for non-commercial purposes, a
 - Requests go through the WordPress HTTP API (`wp_remote_get`, `wp_remote_post`) with a bounded timeout and no redirection, instead of the original cURL code.
 - The OAuth `state` is random and checked (`verifyState()`), and the authorization code is never read from the request by the SDK.
 - Handling of the Netatmo rate limit (`Retry-After`).
+- Tokens renewed by one process at a time, from the tokens currently stored.
+- `getData()` and `getHCData()` send named parameters, and the favorite stations are not requested by default.
 - Compatibility with PHP 8.1 and later.
 - Removed unused code, including the password grant (Netatmo no longer accepts it).
 

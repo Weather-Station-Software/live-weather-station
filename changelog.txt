@@ -108,6 +108,9 @@
 * Improvement: the file connector checks every redirection of a web address.
 * Bug fix: the lightning counter of a WeatherFlow station no longer freezes above 50 strikes in 3 hours.
 * Bug fix: the new Netatmo and Healthy Home Coach tokens are kept when the call made after their renewal fails, so the site is no longer disconnected.
+* Bug fix: two tasks (for example the collection and a long history import) no longer renew the Netatmo tokens at the same time or from outdated tokens, which could disconnect the site.
+* Bug fix: the normal renewal of the Netatmo tokens is no longer reported as a warning in the events log.
+* Bug fix: the requests for the Netatmo stations and Healthy Home Coaches have properly named parameters.
 * Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
 * Bug fix: the errors of the public feeds are logged within their hourly limit.
 * Bug fix: the files read by FTP are fetched from the server of the station only, and the public feeds are no longer kept by page caches.
