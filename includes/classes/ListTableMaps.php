@@ -6,13 +6,17 @@ use WeatherStation\System\Logs\Logger;
 use WeatherStation\Data\Output;
 use WeatherStation\UI\SVG\Handling as SVG;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Maps list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 3.7.0
  */
-class Maps extends Base {
+class Maps extends \WP_List_Table {
 
     use Output;
 

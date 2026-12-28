@@ -8,13 +8,17 @@ use WeatherStation\System\Logs\Logger;
 use WeatherStation\Data\Output;
 use WeatherStation\System\Storage\Manager as FS;
 
+if (!class_exists('WP_List_Table')) {
+    require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
 /**
  * Files list table for Weather Station plugin.
  *
  * @author WordPress
  * @since 3.7.0
  */
-class File extends Base {
+class File extends \WP_List_Table {
 
     use Output;
 

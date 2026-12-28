@@ -190,7 +190,6 @@ spl_autoload_register(
         case 'WeatherStation\UI\Analytics\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/AnalyticsHelper.php'; break;
         case 'WeatherStation\UI\Dashboard\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/DashboardHelper.php'; break;
         case 'WeatherStation\UI\Forms\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/Forms.php'; break;
-        case 'WeatherStation\UI\ListTable\Base': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTable.php'; break;
         case 'WeatherStation\UI\ListTable\File': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableFile.php'; break;
         case 'WeatherStation\UI\ListTable\Log': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableLog.php'; break;
         case 'WeatherStation\UI\ListTable\ColorSchemes': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/ListTableColorSchemes.php'; break;
