@@ -2,8 +2,8 @@
 
 #### Before you update
 * Improvement: Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.5).
-* Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in 4.1.0.
-* Improvement: the keys built in the plugin are only used by the Netatmo connections made before this version, which should be made again with your own application: Netatmo may refuse these keys at any time, and they will be removed in 4.1.0.
+* Improvement: a new Ambient Weather connection needs the application key of the site; the shared keys still used by older Netatmo, Healthy Home Coach and Ambient connections are announced as removed in the near future.
+* Improvement: the keys built in the plugin are only used by the Netatmo connections made before this version, which should be made again with your own application: Netatmo may refuse these keys at any time, and they will be removed in the near future.
 * Improvement: a notice on the dashboard and on the screens of the plugin asks to connect Netatmo again while a connection still uses the shared keys.
 * Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaces the Met Office WOW; a notice asks you to register your station again and enter its new station ID and authentication key.
 * Bug fix: WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
