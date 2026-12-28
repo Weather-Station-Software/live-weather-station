@@ -476,7 +476,6 @@ class Outdoor extends Base {
                         }
                         break;
                     case 'NAModule3': // Rain gauge
-                        //$wug = ID::is_fake_modulex_id($module['id'], 3);
                         if (array_key_exists('rain', $module['measurements'])) {
                             $NAModule3 = true;
                             $measurements['rain'] = array();

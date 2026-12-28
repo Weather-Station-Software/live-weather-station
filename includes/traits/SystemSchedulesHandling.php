@@ -89,13 +89,16 @@ trait Handling {
     public static $owm_push_schedule_name = 'lws_owm_current_push';
     public static $pws_push_schedule_name = 'lws_pws_current_push';
     public static $wug_push_schedule_name = 'lws_wug_current_push';
-    public static $cron_push = array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push', 'lws_wug_current_push');
+    // The Weather Underground upload only runs when its sharing box is shown: without the box, nobody could stop it.
+    public static $cron_push = LIVE_WEATHER_STATION_WU_ACTIVE
+        ? array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push', 'lws_wug_current_push')
+        : array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push');
 
-    // Crons of removed features (OpenWeatherMap station, Weather Underground collection, plugin statistics).
+    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics).
     // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
     public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
                                     'lws_owm_station_update', 'lws_wug_station_update',
-                                    'lws_plugin_stat');
+                                    'lws_plugin_stat', 'lws_wug_current_push');
 
 
     /**

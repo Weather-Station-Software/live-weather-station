@@ -3059,8 +3059,10 @@ trait Query {
         }
         $credentials = array();
         $service_ids = array();
+        $visibility = array();
         foreach (self::get_table(self::live_weather_station_stations_table()) as $current) {
             if (isset($current['station_id'])) {
+                $visibility[$current['station_id']] = (int)$current['public_access'];
                 $credentials[$current['station_id']] = array_intersect_key($current, array_flip(self::stations_credential_columns()));
                 $service_ids[$current['station_id']] = isset($current['service_id']) ? (string)$current['service_id'] : '';
             }
@@ -3070,6 +3072,10 @@ trait Query {
             unset($row['last_refresh']);
             unset($row['last_seen']);
             unset($row['oldest_data']);
+            if (!isset($row['public_access'])) {
+                // A configuration exported by 3.x has no visibility: every station was public, unless this site has made it private since.
+                $row['public_access'] = isset($row['station_id'], $visibility[$row['station_id']]) ? $visibility[$row['station_id']] : 1;
+            }
             if (isset($row['station_id']) && array_key_exists($row['station_id'], $credentials)) {
                 foreach ($credentials[$row['station_id']] as $column => $value) {
                     if (!isset($row[$column]) || $row[$column] === '') {

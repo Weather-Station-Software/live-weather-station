@@ -45,10 +45,11 @@ Weather Station supports:
 
 If you want, Weather Station can send outdoor data to the following services:
 
-* [Weather Underground](https://www.wunderground.com/)
 * [PWS Weather](https://www.pwsweather.com/)
 * [WOW-BE](https://wow.meteo.be/)
 * [OpenWeatherMap](https://openweathermap.org/)
+
+Sharing with Weather Underground is not available in this version.
 
 = Instructions =
 You can find a more in-depth description and instructions to configure [in the handbook](https://weather.station.software/handbook/).
@@ -146,7 +147,6 @@ BloomSky stopped its service in 2022: the plugin does not contact it anymore.
 
 Only if you enable the sharing of a station, at each upload (every few minutes), your server sends the measurements of the station with its identifier and its key or password to:
 
-* Weather Underground (weatherstation.wunderground.com): [terms](https://weather.com/privacy/terms-of-use), [privacy policy](https://weather.com/privacy/privacy-policy).
 * PWS Weather (www.pwsweather.com): [terms](https://www.xweather.com/terms-of-use), [privacy policy](https://www.xweather.com/privacy).
 * WOW-BE (wow.meteo.be): [disclaimer](https://wow.meteo.be/en/disclaimer-en/). The service publishes no privacy page.
 * OpenWeatherMap (openweathermap.org): [terms](https://openweathermap.org/terms), [privacy policy](https://openweather.co.uk/privacy-policy).
@@ -174,7 +174,7 @@ Newsletter (Mailchimp): only if you subscribe from the plugin screens, the e-mai
 
 News of the project: the dashboard of the plugin shows the latest articles of the public RSS feed of the blog of the project, https://weather.station.software/feed/, like the news boxes of the WordPress dashboard do. It is a plain feed, read with the feed functions of WordPress (WordPress keeps the answer in cache). Nothing is requested until an administrator clicks the button of the news box of the dashboard of the plugin, and the same box lets you stop it at any time. Nothing is sent but the usual request, so the site of the project sees the address of your server.
 
-Translations (WordPress.org): WordPress.org is the platform every WordPress site already contacts for its updates and language packs. WordPress itself downloads the language packs of the plugin. The screens of the plugin also ask translate.wordpress.org, the translation platform of WordPress.org, for the translation level of your language (the slug of the plugin is sent). [Privacy policy](https://wordpress.org/about/privacy/).
+Translations (WordPress.org): WordPress.org is the platform every WordPress site already contacts for its updates and language packs. WordPress itself downloads the language packs of the plugin. The screens of the plugin also ask translate.wordpress.org, the translation platform of WordPress.org, for the translation level of your language (the slug of the plugin is sent), and download the unfinished translation of your language from it if you turn on partial translations in the settings. [Privacy policy](https://wordpress.org/about/privacy/).
 
 == Frequently Asked Questions ==
 
@@ -206,14 +206,14 @@ The Patchstack team will assist you with verification, CVE assignment, and notif
 Alternatively, you can also [contact me directly by email](mailto:weather@station.network).
 
 = Where are the credentials of the weather services stored? =
-The passwords and access tokens that the plugin needs to talk to the services (for example the Netatmo tokens, or the identifiers used to share your data with Weather Underground, PWS Weather or WOW) are stored in the database of your site, in clear, like the secrets stored by WordPress itself and by most plugins. The configuration export only contains them if you tick the option to include the credentials.
+The passwords and access tokens that the plugin needs to talk to the services (for example the Netatmo tokens, or the identifiers used to share your data with PWS Weather or WOW-BE) are stored in the database of your site, in clear, like the secrets stored by WordPress itself and by most plugins. The configuration export only contains them if you tick the option to include the credentials.
 Protect your database and its backups like you protect your site. When a service gives you a key dedicated to your station or to an application, use it instead of the password of your main account: if it leaks, you can replace it without changing your account password.
 
 To keep the keys of the services out of the database, define them in `wp-config.php`, before the line `/* That's all, stop editing! */`. Each constant has the name of the option in upper case, for example:
 
 `define( 'LIVE_WEATHER_STATION_OWM_APIKEY', 'your-key' );`
 
-Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMO_CLIENT_SECRET`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET`, `LIVE_WEATHER_STATION_AMBIENT_KEY`, `LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY`, `LIVE_WEATHER_STATION_OWM_APIKEY`, `LIVE_WEATHER_STATION_OWM_TILES_APIKEY` (OpenWeatherMap key for the maps), `LIVE_WEATHER_STATION_WINDY_APIKEY`, `LIVE_WEATHER_STATION_THUNDERFOREST_APIKEY`, `LIVE_WEATHER_STATION_MAPBOX_APIKEY`, `LIVE_WEATHER_STATION_MAPTILER_APIKEY`, `LIVE_WEATHER_STATION_STADIA_APIKEY`. A value defined there always wins: the settings show it as defined in `wp-config.php`, the copy stored in the database is deleted, and it is never exported. If you remove the constant later, enter the key again in the settings. The Netatmo tokens and the credentials of each station (sharing with Weather Underground, PWS Weather or WOW, WeatherFlow token) stay in the database.
+Available constants: `LIVE_WEATHER_STATION_NETATMO_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMO_CLIENT_SECRET`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_ID`, `LIVE_WEATHER_STATION_NETATMOHC_CLIENT_SECRET`, `LIVE_WEATHER_STATION_AMBIENT_KEY`, `LIVE_WEATHER_STATION_AMBIENT_APPLICATION_KEY`, `LIVE_WEATHER_STATION_OWM_APIKEY`, `LIVE_WEATHER_STATION_OWM_TILES_APIKEY` (OpenWeatherMap key for the maps), `LIVE_WEATHER_STATION_WINDY_APIKEY`, `LIVE_WEATHER_STATION_THUNDERFOREST_APIKEY`, `LIVE_WEATHER_STATION_MAPBOX_APIKEY`, `LIVE_WEATHER_STATION_MAPTILER_APIKEY`, `LIVE_WEATHER_STATION_STADIA_APIKEY`. A value defined there always wins: the settings show it as defined in `wp-config.php`, the copy stored in the database is deleted, and it is never exported. If you remove the constant later, enter the key again in the settings. The Netatmo tokens and the credentials of each station (sharing with PWS Weather or WOW-BE, WeatherFlow token) stay in the database.
 
 = Is the API key of my maps visible on my site? =
 Yes. The maps are drawn by the browser of your visitors, which downloads the tiles directly from the map service (Mapbox, Maptiler, Thunderforest, OpenWeatherMap, Windy, Stadia) with your key in the address, so anyone can read it in the code of the page. It is the same for every map plugin. Use a key restricted to your domain name, as these services let you do in their dashboard: the key then only works on your site. For OpenWeatherMap, you can also set a second key for the maps only (Settings, Services), so that the key used to collect your data is not sent to your visitors.

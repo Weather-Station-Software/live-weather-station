@@ -6,6 +6,7 @@
 use WeatherStation\System\Plugin\Activator;
 use WeatherStation\SDK\Realtime\Plugin\StationUpdater;
 use WeatherStation\SDK\WeatherUnderground\Plugin\Pusher;
+use WeatherStation\System\Schedules\Watchdog;
 
 class WeatherUndergroundPushTest extends WP_UnitTestCase {
 
@@ -32,6 +33,18 @@ class WeatherUndergroundPushTest extends WP_UnitTestCase {
 	public function answer( $pre, $args, $url ) {
 		$this->requests[] = array( $url, $args );
 		return array( 'headers' => array(), 'body' => $this->body, 'response' => array( 'code' => $this->status, 'message' => get_status_header_desc( $this->status ) ), 'cookies' => array(), 'filename' => null );
+	}
+
+	public function test_the_upload_is_not_scheduled_while_its_box_is_hidden() {
+		$this->assertFalse( LIVE_WEATHER_STATION_WU_ACTIVE );
+		$this->assertNotContains( 'lws_wug_current_push', Watchdog::$cron_push );
+		wp_schedule_event( time(), 'hourly', 'lws_wug_current_push' );
+		Watchdog::stop();
+		$this->assertFalse( wp_next_scheduled( 'lws_wug_current_push' ) );
+		Watchdog::reschedule_cron( 'lws_wug_current_push' );
+		Watchdog::reschedule_cron( 'lws_pws_current_push' );
+		$this->assertFalse( wp_next_scheduled( 'lws_wug_current_push' ) );
+		$this->assertNotFalse( wp_next_scheduled( 'lws_pws_current_push' ) );
 	}
 
 	private function process( $data ) {

@@ -17,9 +17,8 @@ widgets, shortcodes, and blocks. Published on wordpress.org
   2027. Policy in `.claude/rules/php-support.md`.
 - No JS/CSS build step — assets under `admin/{css,js}` and `public/{css,js,font}`
   are committed directly, not compiled.
-- No Composer, no `package.json`, no configured linter (phpcs/phpstan) or test
-  suite (phpunit) at the time of this scaffold — don't invent commands that
-  don't exist; if any of this gets added later, update this section.
+- Composer is for the development tools only (`phpcs`, `phpstan`, `phpunit`):
+  the plugin has no runtime dependency. No `package.json`.
 - No PSR-4 autoloader — `autoload.php` at the repo root implements a
   hand-rolled `spl_autoload_register` for the `WeatherStation\` namespace.
 - Architecture is namespace-based (`WeatherStation\<Area>\<Sub>\ClassName`),
@@ -27,10 +26,18 @@ widgets, shortcodes, and blocks. Published on wordpress.org
 
 ## Commands
 
-There is no build/lint/test tooling configured in this repo. Verify changes
-by reading the code path and, where practical, exercising it in a real WP
-install (see the `run` skill). Do not add `composer lint`/`stan`/`test`
-invocations to instructions until such tooling actually exists here.
+Install the tools once with `composer install`, then run before pushing:
+
+- `composer lint`: PHP syntax of every file.
+- `composer phpcs`: WordPress coding standards and security rules. The code
+  base is not clean yet: compare before and after, add no new alert.
+- `composer phpstan`: static analysis, known alerts in `phpstan-baseline.neon`.
+- `composer test`: the PHPUnit suite, which needs a WordPress install and an
+  empty test database (see `CONTRIBUTING.md`).
+- `composer test:multisite`: the same suite on a network, before a release.
+
+The tests do not check how pages and charts look: open the changed screen in a
+real WordPress install too (see the `run` skill).
 
 ## Architecture
 

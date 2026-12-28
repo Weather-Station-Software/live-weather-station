@@ -86,14 +86,12 @@ trait Handling {
         // Internet Information Services codes
         440 => 'Login Timeout (IIS)',
         449 => 'Retry With (IIS)',
-        //451 => 'Redirect (IIS)',
 
         // nginx codes
         444 => 'No Response (nginx)',
         495 => 'SSL Certificate Error (nginx)',
         496 => 'SSL Certificate Required (nginx)',
         497 => 'HTTP Request Sent to HTTPS Port (nginx)',
-        //499 => 'Client Closed Request (nginx)',
         
         // CloudFlare codes
         520 => 'Unknown Error (CloudFlare)',

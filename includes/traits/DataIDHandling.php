@@ -396,16 +396,4 @@ trait Handling {
         $result = $st[0].$st[1].':'.$st[2].$st[3].':'.$st[4].$st[5].':'.$st[6].$st[7].':'.$st[8].$st[9].':'.$st[10].$st[11];
         return strtolower($result);
     }
-
-    /**
-     * Indicates if the id is the id of fake module.
-     *
-     * @param string $device_id The device ID.
-     * @param string|integer $id The X in NAModuleX type.
-     * @return boolean True if it's a fake module id, false otherwise.
-     * @since 3.0.0
-     */
-    public static function is_fake_modulex_id($device_id, $id) {
-        return (substr($device_id, 0, 2) == str_replace('x', $id, self::$fake_modulex_id));
-    }
 }

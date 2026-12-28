@@ -622,7 +622,6 @@ trait Output {
                         $result['xdomain']['12'] = $result['xdomain']['min'] + 14400000*3;
                         $result['xdomain']['16'] = $result['xdomain']['min'] + 14400000*4;
                         $result['xdomain']['20'] = $result['xdomain']['min'] + 14400000*5;
-                        //$result['xdomain']['max'] = (int)self::get_js_datetime_from_mysql_utc($max, $station['loc_timezone']) + 1000;
                         $result['xdomain']['max'] = self::get_js_datetime_from_mysql_utc($max, $station['loc_timezone']);
                         $table_name = $wpdb->prefix . self::live_weather_station_histo_daily_table();
                     }
@@ -2990,12 +2989,10 @@ trait Output {
         if ($valuescale == 'percentage') {
             $ticks = array();
             if ($small) {
-                //$ticks[] = 0;
                 $ticks[] = 50;
                 $ticks[] = 100;
             }
             else {
-                //$ticks[] = 0;
                 $ticks[] = 25;
                 $ticks[] = 50;
                 $ticks[] = 75;
@@ -3005,12 +3002,10 @@ trait Output {
         if ($valuescale == 'base-11') {
             $ticks = array();
             if ($small) {
-                //$ticks[] = 0;
                 $ticks[] = 6;
                 $ticks[] = 10;
             }
             else {
-                //$ticks[] = 0;
                 $ticks[] = 3;
                 $ticks[] = 6;
                 $ticks[] = 8;
@@ -3019,7 +3014,6 @@ trait Output {
         }
         if ($valuescale == 'angle') {
             $ticks = array();
-            //$ticks[] = 0;
             $ticks[] = $this->output_value(90, 'angle');
             $ticks[] = $this->output_value(180, 'angle');
             $ticks[] = $this->output_value(270, 'angle');
@@ -3717,7 +3711,6 @@ trait Output {
                 $body .= '    var h03Tick'.$uniq.' = new Date(x' . $uniq . ' + ' . ($values['xdomain']['03'] ?? 0) . ');' . PHP_EOL;
                 $body .= '    var h04Tick'.$uniq.' = new Date(x' . $uniq . ' + ' . $values['xdomain']['max'] . ');' . PHP_EOL;
             }
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '    nv.addGraph(function() {' . PHP_EOL;
             $body .= '       chart'.$uniq.' = nv.models.candlestickBarChart()' . PHP_EOL;
             $body .= '               .x(function(d) {return x' . $uniq . ' + d["date"] + 43200000})' . PHP_EOL;
@@ -3892,7 +3885,6 @@ trait Output {
                 }
             }
 
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '      nv.addGraph(function() {' . PHP_EOL;
             $body .= '         chart'.$uniq.' = nv.models.stackedAreaChart()' . PHP_EOL;
             $body .= '               .x(function(d) {return x' . $uniq . ' + d[0]})' . PHP_EOL;
@@ -3997,7 +3989,6 @@ trait Output {
                     $body .= '    var color' . $uniq . ' = [' . implode(', ', $legendColors) . '];' . PHP_EOL;
                 }
             }
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '      nv.addGraph(function() {' . PHP_EOL;
             $body .= '         chart'.$uniq.' = nv.models.stackedAreaChart()' . PHP_EOL;
             $body .= '               .x(function(d) {return x' . $uniq . ' + d[0]})' . PHP_EOL;
@@ -4008,7 +3999,6 @@ trait Output {
             if ($fixed_valuescale && $type_guideline == 'stacked') {
                 $body .= '               .yDomain(['.$domain['min'].', '.$domain['max'].'])' . PHP_EOL;
             }
-            //$body .= '               .showLegend(true)' . PHP_EOL;
             $body .= '               .noData("' . self::js_str(__('No data to display', 'live-weather-station')) .'")' . PHP_EOL;
             $body .= '               .color(color' . $uniq . ')' . PHP_EOL;
             $body .= '               .controlLabels({"stacked":"' . self::js_str(__('Stacked', 'live-weather-station')) . '","grouped":"' . self::js_str(__('Grouped', 'live-weather-station')) . '"}).showControls(false);' . PHP_EOL;
@@ -4038,7 +4028,6 @@ trait Output {
                 $body .= '      chart'.$uniq.'.style("expand");' . PHP_EOL;
             }
             $body .= '      chart'.$uniq.'.interactiveLayer.tooltip.gravity("s");' . PHP_EOL;
-            //$body .= '      chart'.$uniq.'.yAxis.tickFormat(function(d) { return d + " ' . self::js_str($unit) . '"; });' . PHP_EOL;
             if ($dimension1 === 'duration') {
                 $body .= '      chart'.$uniq.'.yAxis.tickFormat(function(d) { return Math.floor(d/3600).toString() + "' . self::js_str(__('h', 'live-weather-station')) . '" + Math.floor((d%3600)/60).toString().padStart(2,"0")  ;});' . PHP_EOL;
             }
@@ -4117,7 +4106,6 @@ trait Output {
                 $body .= '    var color' . $uniq . ' = [' . implode(', ', $legendColors) . '];' . PHP_EOL;
             }
 
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '      nv.addGraph(function() {' . PHP_EOL;
             $body .= '         chart'.$uniq.' = nv.models.multiBarChart()' . PHP_EOL;
             $body .= '               .x(function(d) {return x' . $uniq . ' + d[0]})' . PHP_EOL;
@@ -4272,7 +4260,6 @@ trait Output {
             else {
                 $body .= '    var color' . $uniq . ' = [' . implode(', ', $legendColors) . '];' . PHP_EOL;
             }
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '    nv.addGraph(function() {' . PHP_EOL;
             $body .= '       chart'.$uniq.' = nv.models.lineChart()' . PHP_EOL;
             $body .= '               .x(function(d) {return x' . $uniq . ' + d[0]})' . PHP_EOL;
@@ -4492,7 +4479,6 @@ trait Output {
                 $body .= '    var color' . $uniq . ' = [' . implode(', ', $legendColors) . '];' . PHP_EOL;
                 $refcolor = str_replace('"', '', $legendColors[0]);
             }
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '      nv.addGraph(function() {' . PHP_EOL;
             $body .= '        chart'.$uniq.' = nv.models.bilineChart()' . PHP_EOL;
             $body .= '               .x(function(d,i) {return x' . $uniq . ' + d[0]})' . PHP_EOL;
@@ -4689,7 +4675,6 @@ trait Output {
             else{
                 $body .= '    var color' . $uniq . ' = [' . implode(', ', $legendColors) . '];' . PHP_EOL;
             }
-            //-//$body .= '      var chart'.$uniq.' = null;' . PHP_EOL;
             $body .= '      nv.addGraph(function() {' . PHP_EOL;
             $body .= '        chart'.$uniq.' = nv.models.linePlusBarChart()' . PHP_EOL;
             if ($label == 'none') {
@@ -4732,7 +4717,6 @@ trait Output {
             $body .= '      if (d.hasOwnProperty("element")){' . PHP_EOL;
             $body .= '        _color = d.series[0].color;' . PHP_EOL;
             $body .= '        _key = $("<div>").text(d.series[0].key).html();' . PHP_EOL;
-            //$body .= '        _value = d.series[0].value+" ' . self::js_html($unit) . '";' . PHP_EOL;
             if ($dimension2 === 'duration') {
                 $body .= '        _value = Math.floor(d.series[0].value/3600).toString() + "' . self::js_str(__('h', 'live-weather-station')) . '" + Math.floor((d.series[0].value%3600)/60).toString().padStart(2,"0");' . PHP_EOL;
             }
@@ -6881,13 +6865,6 @@ trait Output {
                 $simple_aggregated_sql = str_replace('{ORDERBY}', $order, $simple_aggregated_sql);
             }
 
-            //return $nested_fixed_sql;
-
-            //return $simple_fixed_sql;
-
-            //return $simple_aggregated_sql;
-
-
             switch ($computed) {
                 case 'simple-val':
                     if ($fixed) {
@@ -7334,7 +7311,6 @@ trait Output {
                 $result .= live_weather_station_print_begin_script($jsInitId) . PHP_EOL;
                 $result .= '  lwsReady(function($) {'.PHP_EOL;
                 $result .= '    var data'.$uniq.' =' . self::json_inline($perf['dat'][$_attributes['metric']]) . ';' . PHP_EOL;
-                //$result .= '    var xValues'.$uniq.' = ' . self::json_inline($perf['dat'][$_attributes['metric'].'_values']) . ';' . PHP_EOL;
                 $result .= '    nv.addGraph(function() {' . PHP_EOL;
                 $result .= '      var chart'.$uniq.' = nv.models.multiBarChart()' . PHP_EOL;
                 $result .= '               .reduceXTicks(false)' . PHP_EOL;
@@ -7342,7 +7318,6 @@ trait Output {
                 $result .= '               .controlLabels({"stacked":"' . self::js_str(__('Stacked', 'live-weather-station')) . '","grouped":"' . self::js_str(__('Grouped', 'live-weather-station')) . '"});' . PHP_EOL;
                 $result .= '      chart'.$uniq.'.xAxis' . PHP_EOL;
                 $result .= '                 .showMaxMin(false)' . PHP_EOL;
-                //$result .= '                 .tickValues(xValues'.$uniq.')' . PHP_EOL;
                 $result .= '                 .rotateLabels(-30);' . PHP_EOL;
                 $result .= '      chart'.$uniq.'.yAxis' . PHP_EOL;
                 $result .= '                 .showMaxMin(false)' . PHP_EOL;
@@ -11342,7 +11317,6 @@ trait Output {
                 }
                 $result['unit'] = $this->get_density_unit($ref) ;
                 $result['long'] = $this->get_density_unit_full($ref) ;
-                //$result['comp'] = __('air', 'live-weather-station') ;
                 $result['dimension'] = 'density';
                 break;
             case 'wood_emc':
@@ -11641,14 +11615,6 @@ trait Output {
                     $result = 1 ;
                 }
                 break;
-            /*case 'co':
-                $ref = get_option('live_weather_station_unit_co');
-                switch ($ref) {
-                    case 0 : $result = 6 ; break;
-                    case 1 : $result = 4 ; break;
-                    case 2 : $result = 5 ; break;
-                }
-                break;*/
             case 'windstrength':
             case 'guststrength':
             case 'windstrength_max':
@@ -13677,9 +13643,6 @@ trait Output {
         if ($strike) {
             $values .= '  <thunderstorm value="yes"/>' . PHP_EOL;
         }
-        //$values .= '  <auto_update>' . PHP_EOL;
-        //$values .= '   <interval value="300" />' . PHP_EOL;
-        //$values .= '  </auto_update>' . PHP_EOL;
         $values .= ' </current_weather>' . PHP_EOL;
         $values .= '</response>' . PHP_EOL;
 
