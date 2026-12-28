@@ -22,6 +22,22 @@ class AdminFormLabelsTest extends WP_UnitTestCase {
 		return $data;
 	}
 
+	/**
+	 * The services screen shows every connection form on one page, so an id used by two forms would send the label
+	 * of the second one to the field of the first one.
+	 */
+	public function test_connection_forms_do_not_share_an_id() {
+		$seen = array();
+		foreach ( glob( dirname( __DIR__, 2 ) . '/admin/partials/Connect*.php' ) as $file ) {
+			preg_match_all( '/<(?:input|select|textarea)\b[^>]*\sid="([^"<]+)"/', file_get_contents( $file ), $ids );
+			foreach ( array_unique( $ids[1] ) as $id ) {
+				$this->assertArrayNotHasKey( $id, $seen, '#' . $id . ' is used by ' . basename( $file ) . ' and ' . ( $seen[ $id ] ?? '' ) );
+				$seen[ $id ] = basename( $file );
+			}
+		}
+		$this->assertNotEmpty( $seen );
+	}
+
 	#[PHPUnit\Framework\Attributes\DataProvider( 'partials' )]
 	public function test_each_field_has_a_label( $file ) {
 		$source = file_get_contents( $file );

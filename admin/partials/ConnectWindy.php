@@ -41,10 +41,10 @@ $warning = __('All the maps associated to this service will no longer be display
             <tbody>
             <?php if (!$has_key) { ?>
                 <tr>
-                    <th class="lws-login" width="20%" align="left" scope="row"><label for="key"><?php esc_html_e('API key', 'live-weather-station');?></label></th>
+                    <th class="lws-login" width="20%" align="left" scope="row"><label for="windy-key"><?php esc_html_e('API key', 'live-weather-station');?></label></th>
                     <td width="2%"></td>
                     <td align="left">
-                        <span class="login"><input id="key" name="key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
+                        <span class="login"><input id="windy-key" name="key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
                     </td>
                 </tr>
                 <tr>
