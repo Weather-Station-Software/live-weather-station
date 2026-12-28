@@ -13,7 +13,6 @@ use WeatherStation\System\Logs\Logger;
 use WeatherStation\Utilities\ColorsManipulation;
 use WeatherStation\DB\Query;
 use WeatherStation\System\Analytics\Performance;
-use WeatherStation\Utilities\Markdown;
 use WeatherStation\Data\History\Builder as History;
 use WeatherStation\System\Environment\Manager as EnvManager;
 use WeatherStation\Utilities\ColorBrewer;
@@ -139,59 +138,6 @@ trait Output {
         return '';
     }
 
-    /**
-     * @param string $attributes The type of analytics queryed by the shortcode.
-     * @return string The output of the shortcode.
-     * @since 3.3.0
-     */
-    public function admin_changelog_shortcodes($attributes) {
-        $_attributes = shortcode_atts( array('style' => 'markdown', 'title' => 'h3', 'list' => 'bullet'), $attributes );
-        $style = $_attributes['style'];
-        $title = Guard::enum($_attributes['title'], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6'), 'h3');
-        $list = $_attributes['list'];
-
-        $changelog = LIVE_WEATHER_STATION_PLUGIN_DIR . 'changelog.txt';
-        if (file_exists($changelog)) {
-            try {
-                $s = file_get_contents($changelog);
-                $Markdown = new Markdown();
-                $result = $Markdown->text($s);
-            }
-            catch (\Exception $e) {
-                $result = esc_html__('Unable to find or read the changelog file.', 'live-weather-station');
-            }
-        }
-        else {
-            $result = esc_html__('Unable to find or read the changelog file.', 'live-weather-station');
-        }
-
-
-        if ($list == 'icon') {
-            live_weather_station_font_awesome();
-            $result = str_replace('<ul>', '', $result);
-            $result = str_replace('</ul>', '', $result);
-            $result = str_replace('<li>', '', $result);
-            $result = str_replace('</li>', '<br/>', $result);
-            $result = str_replace('New: ', '<i class="'. LIVE_WEATHER_STATION_FAS . ' fa-plus-square" aria-hidden="true"></i>&nbsp;', $result);
-            $result = str_replace('Removed: ', '<i class="'. LIVE_WEATHER_STATION_FAS . ' fa-minus-square" aria-hidden="true"></i>&nbsp;', $result);
-            $result = str_replace('New language: ', '<i class="'. LIVE_WEATHER_STATION_FAS . ' fa-language" aria-hidden="true"></i>&nbsp;new translation: ', $result);
-            $result = str_replace('Improvement: ', '<i class="'. LIVE_WEATHER_STATION_FAS . ' fa-check-square" aria-hidden="true"></i>&nbsp;', $result);
-            $result = str_replace('Bug fix: ', '<i class="'. LIVE_WEATHER_STATION_FAS . ' fa-bug" aria-hidden="true"></i>&nbsp;fixed: ', $result);
-        }
-
-        if ($style == 'divi_accordion') {
-            $result = str_replace('<h1>',  '</p>' . PHP_EOL .'</div>' . PHP_EOL . '</div>' . PHP_EOL . '<div class="et_pb_module et_pb_toggle et_pb_toggle_close">' . PHP_EOL . '<h1 class="et_pb_toggle_title">', $result);
-            $result = str_replace('</h1>',  '</h1>' . PHP_EOL . '<div class="et_pb_toggle_content clearfix"><p>', $result);
-            $result = substr($result, 78, 100000000);
-            $result = '<div class="et_pb_module et_pb_toggle et_pb_toggle_open">' . PHP_EOL . $result;
-            $result = '<div class="et_pb_module et_pb_accordion">' . PHP_EOL . $result;
-            $result .= '</p></div></div></div>';
-        }
-
-        $result = str_replace('<h1', '<'.$title, $result);
-        $result = str_replace('</h1', '</'.$title, $result);
-        return $result;
-    }
 
     /**
      * Transform in a json string.

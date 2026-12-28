@@ -9,7 +9,7 @@ use WeatherStation\System\Plugin\Activator;
 class ShortcodesRenderTest extends WP_UnitTestCase {
 
 	public static function shortcodes() {
-		$tags = array( 'icon', 'liveicon', 'textual', 'livetextual', 'snapshot', 'livesnapshot', 'lcd', 'timelapse', 'justgage', 'steelmeter', 'graph', 'radial', 'ltgraph', 'lttextual', 'map', 'changelog', 'historical-capabilities', 'statistics', 'translations' );
+		$tags = array( 'icon', 'liveicon', 'textual', 'livetextual', 'snapshot', 'livesnapshot', 'lcd', 'timelapse', 'justgage', 'steelmeter', 'graph', 'radial', 'ltgraph', 'lttextual', 'map', 'historical-capabilities', 'statistics', 'translations' );
 		return array_map( static fn( $t ) => array( 'live-weather-station-' . $t ), $tags );
 	}
 

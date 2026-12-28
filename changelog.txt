@@ -23,6 +23,7 @@
 * Changed: the internal statistics shortcode (live-weather-station-admin-analytics) and the Weather Station widget of the WordPress dashboard are only displayed to the users who can manage the plugin.
 * Improvement: global functions, constants and hooks now carry the unique prefix `live_weather_station_` (wordpress.org naming rules). The filter `lws_manage_options_capability` is renamed `live_weather_station_manage_options_capability`; the old name is still honoured.
 * Improvement: the languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing, and the plugin is 3 MB lighter.
+* Changed: the changelog shortcode (live-weather-station-changelog) is removed: it only served the plugin website, which now shows the changelog itself; the Changelog screen of the plugin does not need it.
 * Improvement: the public CDN option (jsDelivr) is removed: scripts and styles are always served by the plugin itself.
 * Improvement: the plugin no longer forces its own automatic update. Sites that relied on it (the default) are moved to the automatic update setting of WordPress, visible and changeable on the Plugins screen. On a multisite this setting is the one of the whole network, and the network administrator can change it at any time.
 * Improvement: the PHP configuration screen (phpinfo) and the hoster lookup through ip-api.com (plain HTTP only) are removed.
@@ -133,6 +134,7 @@
 * Bug fix: pictures and videos whose retention is set to unlimited are no longer deleted after one day.
 
 #### Administration screens and accessibility
+* Improvement: the Changelog screen shows each line with its label (new, improved, fix, changed, removed, security), the themes of each version, the newest version open and the older ones folded.
 * Improvement: the Services settings are laid out in columns, with filters for the weather stations, the weather data and the maps.
 * Improvement: the welcome panel of the dashboard shows the three steps to get started and which ones are done.
 * Improvement: the notices of the plugin are printed under the page title, so the page no longer jumps, and its styles and scripts are no longer loaded on unrelated admin screens.
@@ -253,9 +255,6 @@
 * Bug fix: PHP 8.1 to 8.4 deprecation notices and warnings are fixed (static trait access, null arguments, explicit casts).
 * Bug fix: the standalone pages (generator, clientraw, realtime) no longer raise a deprecation notice on recent WordPress and PHP versions.
 * Bug fix: many PHP 8 fatal errors on unexpected data are fixed (non-numeric values from the vendors, missing keys, empty series, corrupted stored options): the page or the cron task now goes on instead of stopping.
-
-#3.9.0 / never released
-* Prepared after 3.8.14 but never released: its work became part of the 4.0.0 rework, above.
 
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x

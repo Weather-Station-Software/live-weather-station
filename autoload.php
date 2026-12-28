@@ -161,6 +161,7 @@ spl_autoload_register(
         case 'WeatherStation\System\HTTP\Client': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/SystemHTTPClient.php'; break;
         case 'WeatherStation\System\Environment\Manager': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Environment.php'; break;
         case 'WeatherStation\System\Help\InlineHelp': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/InlineHelp.php'; break;
+        case 'WeatherStation\System\Help\Changelog': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Changelog.php'; break;
         case 'WeatherStation\System\HTTP\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'traits/SystemHTTPHandling.php'; break;
         case 'WeatherStation\System\I18N\Handling': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'classes/I18nHelper.php'; break;
         case 'WeatherStation\System\Logs\Logger': $file = LIVE_WEATHER_STATION_INCLUDES_DIR.'system/Logger.php'; break;

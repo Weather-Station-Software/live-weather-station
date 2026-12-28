@@ -3,6 +3,8 @@
  * @since 3.0.7
  */
 
+use WeatherStation\System\Help\Changelog;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -10,13 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wrap">
     <h2><?php echo esc_html__('Changelog', 'live-weather-station'); ?></h2>
     <?php live_weather_station_admin_header_end(); ?>
-    <div class="markdown">
-        <style type="text/css">
-            .markdown ul {
-                list-style-type: disc !important;
-                padding-left: 40px !important;
-            }
-        </style>
-        <?php echo wp_kses_post(do_shortcode('[live-weather-station-changelog]')); ?>
+    <div class="lws-changelog">
+        <?php
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Changelog::html() escapes each part.
+        echo Changelog::html();
+        ?>
     </div>
 </div>

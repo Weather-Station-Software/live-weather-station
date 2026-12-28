@@ -409,3 +409,21 @@ div.lws-brandicon {
 .lws-services-flow .postbox{display:inline-block;width:100%;margin:0 0 16px;break-inside:avoid}
 .lws-services-flow .postbox-header .hndle{cursor:default}
 .lws-services-flow .handle-actions{display:none}
+
+/* Changelog screen: one label per line, the newest version open. Each label carries its word, not only a colour. */
+.lws-changelog { background: #fff; border: 1px solid #c3c4c7; padding: 4px 20px 12px; max-width: 1000px; }
+.lws-changelog details { border-top: 1px solid #f0f0f1; }
+.lws-changelog details:first-child { border-top: 0; }
+.lws-changelog summary { cursor: pointer; padding: 12px 0; }
+.lws-changelog-number { font-size: 16px; font-weight: 600; }
+.lws-changelog-date { color: #646970; margin-left: 8px; }
+.lws-changelog h3 { font-size: 14px; margin: 14px 0 6px; }
+.lws-changelog h3.lws-changelog-first { background: #fcf9e8; padding: 8px 10px; }
+.lws-changelog ul { margin: 0 0 12px; }
+.lws-changelog li { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 4px 0; }
+.lws-changelog-label { flex: none; min-width: 76px; text-align: center; font-size: 10.5px; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: .04em; padding: 4px 6px; margin-top: 2px; border-radius: 3px; color: #fff; background: #50575e; }
+.lws-changelog-new { background: #2271b1; }
+.lws-changelog-improved { background: #00702a; }
+.lws-changelog-fix { background: #b32d2e; }
+.lws-changelog-changed { background: #8a5a00; }
+.lws-changelog-security { background: #5b3a99; }

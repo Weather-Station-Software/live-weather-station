@@ -234,7 +234,6 @@ class Core {
         add_shortcode( 'live-weather-station-ltgraph', array($plugin_public, 'ltgraph_shortcodes'));
         add_shortcode( 'live-weather-station-lttextual', array($plugin_public, 'lttextual_shortcodes'));
         add_shortcode( 'live-weather-station-admin-analytics', array($plugin_public, 'admin_analytics_shortcodes'));
-        add_shortcode( 'live-weather-station-changelog', array($plugin_public, 'admin_changelog_shortcodes'));
         add_shortcode( 'live-weather-station-historical-capabilities', array($plugin_public, 'admin_historical_capabilities_shortcodes'));
         add_shortcode( 'live-weather-station-statistics', array($plugin_public, 'admin_statistics_shortcodes'));
         add_shortcode( 'live-weather-station-translations', array($plugin_public, 'admin_translations_shortcodes'));
