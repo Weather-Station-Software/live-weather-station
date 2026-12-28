@@ -13,7 +13,6 @@ use WeatherStation\System\Environment\Manager as EnvManager;
 
 trait Handling {
 
-    private static $live_weather_station_partial_translation = 0 ;
 
     private static $live_weather_station_version = '-' ;
     private static $live_weather_station_logger_level = 5 ;
@@ -162,7 +161,7 @@ trait Handling {
         'live_weather_station_cron_speed' => 'int', 'live_weather_station_show_update' => 'bool',
         'live_weather_station_keep_tables' => 'bool', 'live_weather_station_ajax_widget' => 'bool', 'live_weather_station_collection_http_timeout' => 'int', 'live_weather_station_rate_limit_public' => 'int', 'live_weather_station_rate_limit_feed' => 'int', 'live_weather_station_netatmo_import_rate' => 'int', 'live_weather_station_cache_budget' => 'int', 'live_weather_station_cache_budget_text' => 'int', 'live_weather_station_late_collection_minutes' => 'int',
         'live_weather_station_sharing_http_timeout' => 'int', 'live_weather_station_system_http_timeout' => 'int', 'live_weather_station_picture_retention' => 'int',
-        'live_weather_station_video_retention' => 'int', 'live_weather_station_retention_notifications' => 'int', 'live_weather_station_partial_translation' => 'bool',
+        'live_weather_station_video_retention' => 'int', 'live_weather_station_retention_notifications' => 'int',
         'live_weather_station_map_zoom' => 'int', 'live_weather_station_map_layer' => 'token',
         'live_weather_station_netatmo_refresh_token' => 'secret', 'live_weather_station_ambient_application_key' => 'secret', 'live_weather_station_netatmo_access_token' => 'secret', 'live_weather_station_netatmo_connected' => 'flag', 'live_weather_station_netatmo_client_id' => 'secret', 'live_weather_station_netatmo_client_secret' => 'secret', 'live_weather_station_netatmo_own_keys' => 'flag',
         'live_weather_station_netatmohc_refresh_token' => 'secret', 'live_weather_station_netatmohc_access_token' => 'secret', 'live_weather_station_netatmohc_connected' => 'flag', 'live_weather_station_netatmohc_client_id' => 'secret', 'live_weather_station_netatmohc_client_secret' => 'secret', 'live_weather_station_netatmohc_own_keys' => 'flag',
@@ -920,7 +919,6 @@ trait Handling {
         delete_option('live_weather_station_footer_scripts');
         delete_option('live_weather_station_wait_for_dom');
         delete_option('live_weather_station_fa_mode');
-        delete_option('live_weather_station_partial_translation');
         delete_option('live_weather_station_news_consent');
         delete_option('live_weather_station_news_last');
         delete_option('live_weather_station_version');
@@ -1305,7 +1303,6 @@ trait Handling {
         update_option('live_weather_station_unit_psychrometry', self::$live_weather_station_unit_psychrometry);
         update_option('live_weather_station_unit_rain_snow', self::$live_weather_station_unit_rain_snow);
         update_option('live_weather_station_advanced_mode', (self::$live_weather_station_advanced_mode ? 1 : 0));
-        update_option('live_weather_station_partial_translation', (self::$live_weather_station_partial_translation ? 1 : 0));
         update_option('live_weather_station_show_update', self::$live_weather_station_show_update);
     }
 
@@ -1470,7 +1467,6 @@ trait Handling {
         self::verify_option_boolean('live_weather_station_show_tasks', self::$live_weather_station_show_tasks);
         self::verify_option_integer('live_weather_station_analytics_cutoff', self::$live_weather_station_analytics_cutoff);
         self::verify_option_boolean('live_weather_station_advanced_mode', self::$live_weather_station_advanced_mode);
-        self::verify_option_boolean('live_weather_station_partial_translation', self::$live_weather_station_partial_translation);
         self::verify_option_boolean('live_weather_station_show_update', self::$live_weather_station_show_update);
         self::verify_option_boolean('live_weather_station_keep_tables', self::$live_weather_station_keep_tables);
         self::verify_option_boolean('live_weather_station_ajax_widget', self::$live_weather_station_ajax_widget);

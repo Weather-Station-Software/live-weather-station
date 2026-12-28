@@ -3,7 +3,6 @@
 namespace WeatherStation\UI\Dashboard;
 
 use WeatherStation\System\Help\InlineHelp as RSS;
-use WeatherStation\System\I18N\Handling as I18N;
 use WeatherStation\System\Analytics\Performance;
 use WeatherStation\System\Notifications\Notifier;
 use WeatherStation\DB\Query;
@@ -264,10 +263,6 @@ class Handling {
         add_meta_box('lws-perf-event24', __('Events', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_event_widget_24'), 'lws-dashboard', 'normal');
         add_meta_box('lws-version', __('Versions', 'live-weather-station'), array($this, 'version_widget'), 'lws-dashboard', 'normal');
         // Right column
-        $intl = new I18N();
-        if ($intl->is_translatable()) {
-            add_meta_box('lws-translation', __('Translation', 'live-weather-station'), array($this, 'translation_widget'), 'lws-dashboard', 'side', 'high', array('message' => $intl->get_message()));
-        }
         add_meta_box('lws-news', sprintf(/* translators: %s: plugin name */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), array($this, 'news_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-signup', __('Subscribe', 'live-weather-station'), array($this, 'signup_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-about', __('About', 'live-weather-station'), array($this, 'about_widget'), 'lws-dashboard', 'side');
@@ -479,19 +474,6 @@ class Handling {
      */
     public function signup_widget() {
         include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardSignup.php');
-    }
-
-    /**
-     * Get content of the translation box.
-     *
-     * @since 3.0.0
-     */
-    public function translation_widget($n, $args) {
-        $message = '';
-        if (array_key_exists('message', $args['args'])) {
-            $message = $args['args']['message'];
-        }
-        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardTranslation.php');
     }
 
     /**

@@ -2,7 +2,6 @@
 
 namespace WeatherStation\System\Subscription;
 
-use WeatherStation\System\I18N\Handling as Intl;
 use WeatherStation\System\Quota\Quota;
 use WeatherStation\System\Logs\Logger;
 

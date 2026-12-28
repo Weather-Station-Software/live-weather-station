@@ -30,7 +30,6 @@ class Cache {
     public static $ygraph_expiry = 43200;  // 12 hours
     public static $cgraph_expiry = 172800;  // 48 hours
     public static $wp_expiry = 7200;       // 2 hours
-    public static $i18n_expiry = 43200;    // 12 hours
     public static $db_stat = 'stat';
     public static $db_stat_log = 'stat_log';
     public static $db_bg_processes = 'stat_bgp';
@@ -666,55 +665,6 @@ class Cache {
      */
     public static function flush_widget($expired=true) {
         return self::_flush(self::$widget, $expired);
-    }
-
-    /**
-     * Get the value of a cached element.
-     *
-     * If the element does not exist, does not have a value, or has expired,
-     * then the return value will be false.
-     *
-     * @param string $cache_id The cached element slug. Expected to not be SQL-escaped.
-     * @return mixed Value of element.
-     * @since 3.1.0
-     *
-     */
-    public static function get_i18n($cache_id) {
-        self::_init_chrono(self::$i18n.'_'.$cache_id);
-        if ($r = live_weather_station_meta_uncache(self::$i18n.'_'.$cache_id, self::$i18n_expiry)) {
-            self::_stop_chrono(self::$i18n.'_'.$cache_id);
-        }
-        return $r;
-    }
-
-    /**
-     * Set/update the value of a cached element.
-     *
-     * You do not need to serialize values. If the value needs to be serialized, then
-     * it will be serialized before it is set.
-     *
-     * @param string $cache_id The cached element slug. Expected to not be SQL-escaped.
-     * @param mixed $value Cached element value, must be serializable if non-scalar. Expected to not be SQL-escaped.
-     * @return bool False if value was not set and true if value was set.
-     * @since 3.1.0
-     *
-     */
-    public static function set_i18n($cache_id, $value) {
-        $r = live_weather_station_meta_cache(self::$i18n.'_'.$cache_id, $value, self::$i18n_expiry);
-        self::_stop_chrono(self::$i18n.'_'.$cache_id, false);
-        return $r;
-    }
-
-    /**
-     * Delete the cached element.
-     *
-     * @param string $cache_id The cached element slug. Expected to not be SQL-escaped.
-     * @return bool True if successful, false otherwise.
-     * @since 3.1.0
-     *
-     */
-    public static function invalidate_i18n($cache_id) {
-        return live_weather_station_meta_rmcache(self::$i18n.'_'.$cache_id);
     }
 
     /**

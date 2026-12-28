@@ -27,6 +27,7 @@
 * Improvement: the public CDN option (jsDelivr) is removed: scripts and styles are always served by the plugin itself.
 * Improvement: the plugin no longer forces its own automatic update. Sites that relied on it (the default) are moved to the automatic update setting of WordPress, visible and changeable on the Plugins screen. On a multisite this setting is the one of the whole network, and the network administrator can change it at any time.
 * Improvement: the PHP configuration screen (phpinfo) and the hoster lookup through ip-api.com (plain HTTP only) are removed.
+* Removed: the "partial translation" option and its daily download. The language packs of WordPress.org, installed by WordPress, are used instead: if your site used a partial translation, the texts missing from the pack of your language are in English. You can complete it on https://translate.wordpress.org/projects/wp-plugins/live-weather-station/.
 
 #### New features
 * New: a ThingSpeak channel can be added as a station, its fields mapped to the measurements of the plugin.
@@ -212,14 +213,11 @@
 * Improvement: the English and French texts of the interface are reviewed and corrected.
 * Improvement: the French translation is completed for the strings added since the last language pack of WordPress.org and shipped with the plugin: it fills the strings which the language pack of WordPress.org does not have yet, without replacing its translations.
 * Improvement: the translation template (languages/live-weather-station.pot) is regenerated from the code of this version (the previous one dated from 2018), for the translators.
-* Improvement: translations are loaded by WordPress itself, and the partial translation files downloaded by the plugin are stored in the uploads folder instead of the plugin folder (they survive plugin updates).
+* Improvement: translations are loaded by WordPress itself, like those of any other plugin. A site which is not in English no longer checks the translations at every page, nor waits for WordPress.org when this check expired.
 * Improvement: readme sharing and external services lists match the services really offered.
 * Improvement: the readme now lists every external service the plugin can contact, what is sent to it and when, with its terms and privacy policy (section "External services").
 * Improvement: the readme lists the front-end libraries shipped with the plugin and their versions.
 * Improvement: the help links to closed pages and to stations that no longer report are removed.
-* Bug fix: a failed download of the translation file is remembered for a few hours, and the download no longer runs while a page is loading (the scheduled task does it).
-* Bug fix: the automatic download of the partial translation works again when run by WP-Cron.
-* Bug fix: a language which has no translation set on translate.wordpress.org is remembered for 12 hours instead of being asked again at every request.
 * Bug fix: about thirty links of the help and of the screens which led to moved or deleted pages are updated (PWS Weather station page, Weather Underground, Windy, Ambient, Mapbox, MapTiler, WOW-BE, CARTO attribution, PHP and WordPress notices), and two links to sites of translators which no longer exist are removed.
 
 #### Security

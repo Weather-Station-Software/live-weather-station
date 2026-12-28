@@ -24,7 +24,6 @@ use WeatherStation\SDK\BloomSky\Plugin\StationUpdater as BSKY_Updater;
 use WeatherStation\SDK\Ambient\Plugin\StationUpdater as AMBT_Updater;
 use WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentUpdater as Owm_Current_Updater;
 use WeatherStation\SDK\OpenWeatherMap\Plugin\PollutionUpdater as Owm_Pollution_Updater;
-use WeatherStation\System\I18N\Handling as i18n;
 use WeatherStation\Data\History\Builder as HistoryBuilder;
 use WeatherStation\Data\History\Cleaner as HistoryCleaner;
 use WeatherStation\System\Device\Manager as DeviceManager;
@@ -46,7 +45,6 @@ trait Handling {
 
     // SYSTEM
     public static $watchdog_name = 'lws_watchdog';
-    public static $translation_update_name = 'lws_translation_update';
     public static $log_rotate_name = 'lws_log_rotate';
     public static $notif_rotate_name = 'lws_notif_rotate';
     public static $file_rotate_name = 'lws_file_rotate';
@@ -55,7 +53,7 @@ trait Handling {
     public static $integrity_check_name = 'lws_integrity_check';
     public static $device_management_name = 'lws_device_management';
     public static $background_process_name = 'lws_background_process';
-    public static $cron_system = array('lws_watchdog', 'lws_translation_update', 'lws_log_rotate', 'lws_cache_flush',
+    public static $cron_system = array('lws_watchdog', 'lws_log_rotate', 'lws_cache_flush',
                                         'lws_stats_clean', 'lws_integrity_check', 'lws_device_management',
                                         'lws_background_process', 'lws_notif_rotate', 'lws_file_rotate');
 
@@ -94,11 +92,11 @@ trait Handling {
         ? array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push', 'lws_wug_current_push')
         : array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push');
 
-    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics).
+    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics, partial translations).
     // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
     public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
                                     'lws_owm_station_update', 'lws_wug_station_update',
-                                    'lws_plugin_stat', 'lws_wug_current_push');
+                                    'lws_plugin_stat', 'lws_translation_update', 'lws_wug_current_push');
 
 
     /**
@@ -268,7 +266,6 @@ trait Handling {
             'lws_cache_flush'          => array(Cache::class, 'flush'),
             'lws_stats_clean'          => array(Performance::class, 'rotate'),
             'lws_integrity_check'      => array(Data::class, 'full_check'),
-            'lws_translation_update'   => array(i18n::class, 'cron_run'),
             'lws_wow_current_push'     => array(Wow_Pusher::class, 'cron_run'),
             'lws_pws_current_push'     => array(Pws_Pusher::class, 'cron_run'),
             'lws_owm_current_push'     => array(Owm_Pusher::class, 'cron_run'),
@@ -290,7 +287,7 @@ trait Handling {
             return;
         }
         list($class, $method) = $runners[$cron_id];
-        $task = ($class === i18n::class) ? new $class() : new $class(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
+        $task = new $class(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
         $task->$method();
     }
 
@@ -471,9 +468,6 @@ trait Handling {
         switch ($cron_id) {
             case 'lws_watchdog':
                 return __('Watchdog', 'live-weather-station');
-                break;
-            case 'lws_translation_update':
-                return __('Partial translation updates', 'live-weather-station');
                 break;
             case 'lws_log_rotate':
                 return __('Events log rotation', 'live-weather-station');
@@ -948,21 +942,6 @@ trait Handling {
         if (!wp_next_scheduled(self::$integrity_check_name)) {
             wp_schedule_event(time() + $timeshift, 'twicedaily', self::$integrity_check_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$integrity_check_name).'" (re)scheduled.');
-        }
-    }
-
-    /**
-     * Launch the log rotate cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since    2.8.0
-     */
-    protected static function launch_translation_update_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$translation_update_name)) {
-            wp_schedule_event(time() + $timeshift, 'daily', self::$translation_update_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$translation_update_name).'" (re)scheduled.');
         }
     }
 
