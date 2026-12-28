@@ -52,6 +52,19 @@ class NativeAssetsTest extends WP_UnitTestCase {
 		$this->assertFalse( live_weather_station_refresh_script_tags( false ) );
 	}
 
+	/**
+	 * The live controls start with lwsReady(), which waits for jQuery: a theme may not load it by itself.
+	 */
+	public function test_the_scripts_of_the_live_controls_bring_jquery() {
+		do_action( 'wp_enqueue_scripts' );
+		foreach ( array( 'lws-lcd', 'lws-justgage', 'lws-steelseries', 'lws-d3', 'lws-d4', 'lws-nvd3', 'lws-cal-heatmap', 'lws-radarchart', 'lws-bilinechart', 'lws-windrose' ) as $handle ) {
+			$scripts = clone wp_scripts();
+			$scripts->to_do = array();
+			$scripts->all_deps( $handle );
+			$this->assertContains( 'jquery', $scripts->to_do, $handle );
+		}
+	}
+
 	public function test_the_icon_scripts_are_deferred_by_wordpress() {
 		live_weather_station_register_script( 'lws-test-defer', 'https://example.org/', 'a.js', array(), true );
 		$this->assertSame( 'defer', wp_scripts()->get_data( 'lws-test-defer', 'strategy' ) );
