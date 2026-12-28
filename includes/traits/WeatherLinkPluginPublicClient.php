@@ -406,7 +406,6 @@ trait PublicClient {
      * @since 3.8.0
      */
     public function get_and_store_data() {
-        $this->synchronize_wlink_station();
         $stations = $this->get_all_wlink_id_stations();
         foreach ($stations as $station) {
             $device_id = $station['station_id'];
