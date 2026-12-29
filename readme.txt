@@ -308,11 +308,7 @@ Older versions: see the [full changelog](https://weather.station.software/change
 == Upgrade Notice ==
 
 = 4.0.0 =
-Weather Station now requires PHP 8.2 and WordPress 6.0. On an older PHP or WordPress, keep 3.8.x until your host upgrades.
-
-After updating: connect Netatmo again with your own application, register your station again on WOW-BE, enter your WeatherFlow token, add a Stadia Maps key for the Stamen maps. A station added from now on is private by default. Details in the FAQ.
-
-Please, see [full changelog](https://weather.station.software/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).
+Major update with breaking changes. Please back up your site and read the guide before updating: https://weather.station.software/handbook/updating-to-4-0/ Netatmo, WOW-BE, WeatherFlow and the Stamen maps need to be set up again.
 
 == Screenshots ==
 
