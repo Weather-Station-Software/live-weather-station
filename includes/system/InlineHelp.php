@@ -41,7 +41,7 @@ class InlineHelp {
             'handbook/settings/maintenance-operations/', //15 source: settings - maintenance tab
             'handbook/technical-specifications/#url', //16 stickertags documentation
             'handbook/', //17 main documentation
-            'community/', //18 main support page
+            'https://wordpress.org/support/plugin/live-weather-station/', //18 main support page
             'handbook/choosing-a-display/', //19 shortcodes
             'handbook/settings/styles/', //20  source: settings - styles tab
             'handbook/stations-management/module-management/',  //21
@@ -96,7 +96,8 @@ class InlineHelp {
      * @since 4.0.0
      */
     public static function url($number) {
-        return 'https://weather.station.software/' . (self::$links['en'][$number] ?? '');
+        $path = self::$links['en'][$number] ?? '';
+        return strpos($path, 'https://') === 0 ? $path : 'https://weather.station.software/' . $path;
     }
 
     /**
@@ -141,11 +142,7 @@ class InlineHelp {
             $path = self::$links['en'][$number];
         }
         if ($path != '') {
-            $lang = array('en');
-            if (strpos($path, 'community/') !== false) {
-                $lang = array('en', 'fr');
-            }
-            $result = sprintf($message, '<a href="https://weather.station.software/' . $path . '"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup($lang));
+            $result = sprintf($message, '<a href="' . esc_url(self::url($number)) . '"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
         }
         if ($number == -1) {
             $result = sprintf($message, '<a href="https://weather.station.software/' . '"' . $target . '>' . $anchor . '</a>' . Intl::get_language_markup(array('en')));
