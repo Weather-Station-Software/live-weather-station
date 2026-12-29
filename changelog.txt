@@ -89,6 +89,8 @@
 * Bug fix: the long-term textual shortcode gives the date of the lowest and highest Finnish cooling degree-days.
 * Bug fix: the outdoor and thunderstorm widgets give the time of the last strike in the time zone of the station (it was in UTC on some stations).
 * Bug fix: with a block theme, the live controls placed in the header, the footer or a template of the site are displayed and refreshed (their script was broken).
+* Bug fix: the monthly charts always show the right month in their title. Around midnight on the first day of a month, they could show the month before or the month after, depending on the time zone of the station.
+* Bug fix: the steel meter is displayed on the themes which do not load jQuery themselves.
 
 #### Maps
 * Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
