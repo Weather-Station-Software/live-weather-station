@@ -8,7 +8,7 @@ If your company, or the organization you work for, uses the Weather Station plug
 
 Corporate and individual sponsorship also helps purchase or upgrade weather station hardware for comprehensive testing, since the maintainer does not own test devices for every brand/model.
 
-Any questions? Contact: bonjour@jasonrouet.com
+Any questions? Contact: weather@station.software
 
 ---
 
