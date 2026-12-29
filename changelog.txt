@@ -396,7 +396,7 @@
 * Improvement: in historical charts, it's now possible to choose up to ten years ago when "sliding year" is selected as period type.
 * Improvement: better layout in station's view.
 * Bug fix: in some templates, textual shortcodes doesn't refresh every 2 minutes.
-* Bug fix: wind & gust strengths are wrongly recorded with WeatherFlow stations - see [patch details](https://weather.station.software/handbook/background-processes/weatherflow-wind-fixer/) (thanks to [@kent](https://weather.station.software/community/profile/kent/)).
+* Bug fix: wind & gust strengths are wrongly recorded with WeatherFlow stations - see [patch details](https://weather.station.software/handbook/background-processes/#weatherflow-wind-fixer) (thanks to [@kent](https://weather.station.software/community/profile/kent/)).
 * Bug fix: the min and max values of the LCD display does not respect decimal specifications.
 * Bug fix: widgets are not fully refreshed when WP-Rocket is used as cache manager.
 * Bug fix: in some conditions, historical candlestick charts display a wrong mid-range values.
@@ -404,7 +404,7 @@
 * Bug fix: some stations may have _holes_ in historical data, due to misspelled identifier.
 * Bug fix: "time consistent" scale for all historical charts are wrong when in non-metric system.
 * Bug fix: in some rare conditions, "time consistent" scale for historical candlestick charts may be wrong.
-* Bug fix: sunshine duration is not correctly compiled in historical data - see [patch details](https://weather.station.software/handbook/background-processes/sunshine-aggregator/).
+* Bug fix: sunshine duration is not correctly compiled in historical data - see [patch details](https://weather.station.software/handbook/background-processes/#sunshine-aggregator).
 * Bug fix: there's some typos in clean gauge module.
 * Bug fix: there's a typo in the "at a glance" box when only one station is collected (thanks to [@zerog981](https://weather.station.software/community/profile/zerog981/)).
 * Removed: alarms for wind direction or source in LCD display, as there's not consistent way to interpret it.
@@ -579,7 +579,7 @@
 
 #3.6.3 / October 19th, 2018
 
-* Improvement: full redesign of pressure handling. There are now two measurements: [Atmospheric and Barometric pressures](https://weather.station.software/handbook/background-processes/pressure-expander/).
+* Improvement: full redesign of pressure handling. There are now two measurements: [Atmospheric and Barometric pressures](https://weather.station.software/handbook/background-processes/#pressure-expander).
 * Improvement: better precision in moon ephemeris computation.
 * Improvement: code cleaning for better download time.
 * Improvement: ready for the next change in WeatherFlow APIs.
@@ -613,7 +613,7 @@
 * New: a new picture control to display last snapshot from the station (shortcode available in current records tab).
 * New: notification system in Weather Station dashboard.
 * New language: German / Formal German (thanks to [@zerog981](https://weather.station.software/community/profile/zerog981/) and all German translators for their involvement).
-* Improvement: full redesign of wind handling. There are now two measurements: [wind source and wind direction](https://weather.station.software/handbook/background-processes/wind-angle-wind-source-expander/).
+* Improvement: full redesign of wind handling. There are now two measurements: [wind source and wind direction](https://weather.station.software/handbook/background-processes/#wind-angle-wind-source-expander).
 * Improvement: textual shortcodes can now be autorefreshed every 2 minutes.
 * Improvement: all charts and graphs can now use user-editable colors schemes (thanks to Ralf Karpa for the suggestion).
 * Improvement: customized name and visibility of modules are now viewable in station view.

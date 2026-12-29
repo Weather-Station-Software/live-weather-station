@@ -40,7 +40,7 @@ abstract class NetatmoImporter extends Process {
      * @since 3.6.0
      */
     protected function url() {
-        return 'https://weather.station.software/handbook/background-processes/netatmo-importer/';
+        return 'https://weather.station.software/handbook/background-processes/#netatmo-importer';
     }
 
     /**

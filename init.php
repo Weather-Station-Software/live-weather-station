@@ -39,7 +39,7 @@ define('LIVE_WEATHER_STATION_SHOW_CHANGELOG', false);
 
 //---------------------------------------------------------------------------------------------------
 
-define('LIVE_WEATHER_STATION_CHANGELOG', 'https://weather.station.software/handbook/changelog/');
+define('LIVE_WEATHER_STATION_CHANGELOG', 'https://weather.station.software/changelog/');
 define('LIVE_WEATHER_STATION_FULL_NAME', 'Weather Station');
 define('LIVE_WEATHER_STATION_MINIMUM_WP_VERSION', '6.0');
 define('LIVE_WEATHER_STATION_MINIMUM_PHP_VERSION', '8.2');

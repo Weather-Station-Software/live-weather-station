@@ -29,7 +29,7 @@ class InlineHelp {
             'handbook/settings/display/', //3  source: settings - display tab
             'handbook/settings/thresholds/', //4  source: settings - thresholds tab
             'handbook/settings/system/', //5  source: settings - system tab
-            'handbook/data-historization/', //6  source: settings - history tab
+            'handbook/settings/history/#compiled-data', //6  source: settings - history tab
             'frequently-asked-questions/', //7  faq section
             'handbook/dashboard/', //8  dashboard
             'handbook/stations-management/', //9  stations
@@ -42,7 +42,7 @@ class InlineHelp {
             'handbook/technical-specifications/#url', //16 stickertags documentation
             'handbook/', //17 main documentation
             'community/', //18 main support page
-            'handbook/controls/', //19 shortcodes
+            'handbook/choosing-a-display/', //19 shortcodes
             'handbook/settings/styles/', //20  source: settings - styles tab
             'handbook/stations-management/module-management/',  //21
             'handbook/stations-management/data-export/',  //22

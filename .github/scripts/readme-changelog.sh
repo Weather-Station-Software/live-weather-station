@@ -7,7 +7,7 @@ set -euo pipefail
 python3 - <<'PY'
 import re
 LIMIT = 4500
-URL = 'https://weather.station.software/handbook/changelog/'
+URL = 'https://weather.station.software/changelog/'
 TYPES = [('New language:', 'New', False), ('New:', 'New', True), ('Improvement:', 'Improved', True),
          ('Bug fix:', 'Fix', True), ('Changed:', 'Changed', True), ('Removed:', 'Removed', True),
          ('Security:', 'Security', True)]

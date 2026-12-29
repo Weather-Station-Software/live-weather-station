@@ -351,7 +351,7 @@ class Admin {
         if (($plugin_screen || (isset($GLOBALS['pagenow']) && $GLOBALS['pagenow'] === 'index.php')) && self::netatmo_uses_shared_keys()) {
             $s = '<strong>' . esc_html__('This site still uses the Netatmo key provided by the plugin.', 'live-weather-station') . '</strong> ';
             $s .= esc_html__('This method is deprecated. It may already have stopped working, or may stop working at any time. Create your own Netatmo application and connect again.', 'live-weather-station');
-            $s .= ' <a href="' . esc_url('https://github.com/Weather-Station-Software/live-weather-station#how-do-i-connect-netatmo-to-my-site') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('How to do it', 'live-weather-station') . '</a>';
+            $s .= ' <a href="' . esc_url('https://weather.station.software/handbook/settings/connecting-netatmo/') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('How to do it', 'live-weather-station') . '</a>';
             $s .= ' &middot; <a href="' . esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')) . '">' . esc_html__('Netatmo settings', 'live-weather-station') . '</a>';
             print('<div class="notice notice-error"><p>' . $s . '</p></div>'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $s is built just above from esc_html__() strings and links whose URLs go through esc_url().
         }

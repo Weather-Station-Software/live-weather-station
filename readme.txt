@@ -240,7 +240,7 @@ Netatmo no longer accepts a login with a password from a plugin, so each site us
 2. Paste the Client id and the Client secret of your application in the plugin.
 3. Click "Connect with Netatmo", sign in on the Netatmo page and accept: you come back to your site, connected.
 
-If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This key will be removed in the near future, and Netatmo may refuse it before. Follow the steps above to connect again with your own application.
+If you prefer, you can paste a refresh token of your application instead (second button). The connections made with previous versions still use the Netatmo key provided by the plugin. This key will be removed in the near future, and Netatmo may refuse it before. Follow the steps above to connect again with your own application. The full guide is [in the handbook](https://weather.station.software/handbook/settings/connecting-netatmo/).
 
 = What is the admin analytics shortcode? =
 The Analytics screens of the plugin (API quotas, events, cache, database, scheduled tasks) are drawn by the shortcode `[live-weather-station-admin-analytics item="quota" metric="service_short"]` (and its variants). It shows internal statistics of your site, so it only displays something to an administrator: for any other visitor it returns nothing. You can put it in a page to see these charts on the front of your site, but do not publish it on a page that is served to visitors through a full-page cache (cache plugin, host cache, CDN page cache): if the page is cached while an administrator is logged in, the charts would be kept in the cache and shown to everyone. Exclude that page from the cache, or keep these statistics in the Analytics screens of the dashboard.
@@ -301,9 +301,9 @@ Although it is not free of charge for its maintainer, I'd rather have your help 
 * **New** · The plugin suggests a text for the privacy policy of the site, including the statistics that Windy maps send to Windy.
 * **Improved** · Site Health warns when a connection still uses the keys shared by every site.
 * **Improved** · The textual shortcode accepts decimals="0" to "3" to choose the number of decimals of a computed value.
-Every other change of 4.0.0, grouped by theme, in the [full changelog](https://weather.station.software/handbook/changelog/).
+Every other change of 4.0.0, grouped by theme, in the [full changelog](https://weather.station.software/changelog/).
 
-Older versions: see the [full changelog](https://weather.station.software/handbook/changelog/).
+Older versions: see the [full changelog](https://weather.station.software/changelog/).
 
 == Upgrade Notice ==
 
@@ -312,7 +312,7 @@ Weather Station now requires PHP 8.2 and WordPress 6.0. On an older PHP or WordP
 
 After updating: connect Netatmo again with your own application, register your station again on WOW-BE, enter your WeatherFlow token, add a Stadia Maps key for the Stamen maps. A station added from now on is private by default. Details in the FAQ.
 
-Please, see [full changelog](https://weather.station.software/handbook/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).
+Please, see [full changelog](https://weather.station.software/changelog/) and [requirements](https://weather.station.software/handbook/requirements/).
 
 == Screenshots ==
 
