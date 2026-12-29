@@ -22,4 +22,3 @@ phpunit-multisite.xml.dist
 .phpunit.cache
 tools
 VENDOR.md
-THREAT-MODEL.md

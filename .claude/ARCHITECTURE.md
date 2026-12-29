@@ -24,7 +24,7 @@ How this repository is laid out and why. For day-to-day commands see
 ├── tools/libraries/             # Versions of the bundled libraries, read by Dependabot (not shipped)
 ├── changelog.txt                # The only source of the changelog
 ├── readme.txt / readme.md       # WordPress.org page / GitHub page
-└── CONTRIBUTING.md, SPONSORS.md, THREAT-MODEL.md, VENDOR.md, props.txt
+└── CONTRIBUTING.md, SPONSORS.md, VENDOR.md, props.txt
 ```
 
 ## `includes/` — modules
