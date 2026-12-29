@@ -2,6 +2,10 @@
 
 namespace WeatherStation\UI\ListTable;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\Data\Output;
 use WeatherStation\UI\SVG\Handling as SVG;

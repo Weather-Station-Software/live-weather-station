@@ -2,6 +2,10 @@
 
 namespace WeatherStation\UI\ListTable;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only display filters of the exported files list (sorting and limit): nothing is modified.
 
 use WeatherStation\System\Logs\Logger;

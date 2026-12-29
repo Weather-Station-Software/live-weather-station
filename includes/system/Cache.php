@@ -445,11 +445,13 @@ class Cache {
             $asked[] = 'SiteGround Optimizer';
         }
         // Caches which listen to an action: calling it does nothing when they are absent.
+        // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- actions of other plugins.
         do_action('litespeed_purge_all');
         do_action('cache_enabler_clear_complete_cache');
         do_action('breeze_clear_all_cache');
         do_action('wphb_clear_page_cache');
         do_action('rt_nginx_helper_purge_all');
+        // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         do_action('live_weather_station_purge_page_cache');
         return $asked;
     }

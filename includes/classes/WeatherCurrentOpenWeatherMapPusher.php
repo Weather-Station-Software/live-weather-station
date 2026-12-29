@@ -169,6 +169,7 @@ class Pusher extends Abstract_Pusher {
         }
         $response = wp_remote_request($url, $args);
         if (is_wp_error($response)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not printed: the caller cleans the message before it is logged or returned.
             throw new \Exception($this->sanitize_remote_message(str_replace($key, '***', $response->get_error_message())), 0);
         }
         $code = (int)wp_remote_retrieve_response_code($response);
@@ -257,6 +258,7 @@ class Pusher extends Abstract_Pusher {
             return $id;
         }
         $message = $this->api_message($decoded);
+        // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not printed: the caller cleans the message before it is logged or returned.
         throw new \Exception('OpenWeatherMap refused to register the station' . ($message !== '' ? ': ' . $message : '.') . ' (HTTP ' . $code . ')', $code);
     }
 

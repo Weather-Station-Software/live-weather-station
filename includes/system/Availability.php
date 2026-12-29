@@ -207,6 +207,7 @@ class Availability {
             $sql .= "`last_error_code`=IF(" . $better . ", VALUES(`last_error_code`), `last_error_code`), ";
             $sql .= "`last_error_message`=IF(" . $better . ", VALUES(`last_error_message`), `last_error_message`), ";
             $sql .= "`last_error_time`=IF(" . $better . ", VALUES(`last_error_time`), `last_error_time`)";
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- the text only holds column names and placeholders, the values are bound here.
             $sql = $wpdb->prepare($sql, $args);
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
             $wpdb->query($sql);

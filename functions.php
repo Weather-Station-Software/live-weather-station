@@ -919,6 +919,7 @@ function live_weather_station_filter_hidden_modules($rows) {
  */
 function live_weather_station_do_not_cache() {
     if (!defined('DONOTCACHEPAGE')) {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- constant shared by the cache plugins.
         define('DONOTCACHEPAGE', true);
     }
     if (!headers_sent()) {

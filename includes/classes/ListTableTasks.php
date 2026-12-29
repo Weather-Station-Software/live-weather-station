@@ -2,6 +2,10 @@
 
 namespace WeatherStation\UI\ListTable;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use WeatherStation\Data\Output;
 use WeatherStation\System\Schedules\Handling as Schedule;
 use WeatherStation\System\Analytics\Performance;

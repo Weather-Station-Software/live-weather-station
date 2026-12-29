@@ -2985,7 +2985,7 @@ trait Query {
                 }
             }
         }
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- transaction control, no value involved
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- transaction control, no value involved
         $wpdb->query($ok ? 'COMMIT' : 'ROLLBACK');
         if (!$ok && self::get_count($table) !== count($backup)) {
             // The engine of the table does not support transactions: put the former rows back by hand.
