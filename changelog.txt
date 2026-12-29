@@ -60,6 +60,7 @@
 * Bug fix: in the widgets, the light end of the classic gradient is darkened when needed so that the text stays readable (4.5:1 contrast).
 * Bug fix: a light widget shown without border keeps a thin edge, and its full moon is drawn lit instead of dark.
 * Bug fix: a widget no longer shows empty lines or an empty header when a measurement or a sensor is missing.
+* Bug fix: the psychrometry widget no longer shows empty values when the station does not measure the pressure or has no computed values.
 * Bug fix: the wind chill, heat index and apparent temperature of the outdoor widget show their unit, and the UV index has one decimal instead of two, in the shortcodes too.
 * Bug fix: a gauge without data no longer fills the browser console with drawing errors (its range was empty).
 * Bug fix: Fire widget location and risk background, series labels in the control forms and duplicate field ids are fixed.

@@ -40,14 +40,16 @@ if (!defined('ABSPATH')) {
                         <?php echo $measurements['temperature']['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output_iconic_value() validates its color and class. ?>
                     </div>
                     <div class="lws-widget-column lws-widget-column-<?php echo esc_attr($id) ?>">
-                        <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
-                            <div class="lws-widget-small-value-up lws-widget-small-value-up-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['potential_temperature']['value']); ?></div>
-                            <div class="lws-widget-small-unit-up lws-widget-small-unit-up-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['potential_temperature']['unit']); ?></div>
-                        </div>
-                        <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
-                            <div class="lws-widget-small-value-down lws-widget-small-value-down-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['equivalent_temperature']['value']); ?></div>
-                            <div class="lws-widget-small-unit-down lws-widget-small-unit-down-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['equivalent_temperature']['unit']); ?></div>
-                        </div>
+                        <?php if ($show_computed_temperatures):?>
+                            <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
+                                <div class="lws-widget-small-value-up lws-widget-small-value-up-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['potential_temperature']['value']); ?></div>
+                                <div class="lws-widget-small-unit-up lws-widget-small-unit-up-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['potential_temperature']['unit']); ?></div>
+                            </div>
+                            <div class="lws-widget-small-row lws-widget-small-row-<?php echo esc_attr($id) ?>">
+                                <div class="lws-widget-small-value-down lws-widget-small-value-down-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['equivalent_temperature']['value']); ?></div>
+                                <div class="lws-widget-small-unit-down lws-widget-small-unit-down-<?php echo esc_attr($id) ?>"><?php echo wp_kses_post($measurements['equivalent_temperature']['unit']); ?></div>
+                            </div>
+                        <?php endif;?>
                     </div>
                 </div>
                 <?php if ($show_wet_bulb || $show_pressure || $show_emc || $show_enthalpy || $show_air_density || $show_vapor_pressure || $show_dew || $show_absolute_humidity || $show_humidity):?>
