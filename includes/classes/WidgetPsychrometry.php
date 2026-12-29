@@ -572,8 +572,16 @@ class Psychrometry extends Base {
             $show_humidity = false ;
         }
         if (!$NAComputed) {
-            $show_dew = false ;
+            $show_dew = false;
+            $show_wet_bulb = false;
+            $show_absolute_humidity = false;
+            $show_vapor_pressure = false;
+            $show_air_density = false;
+            $show_enthalpy = false;
+            $show_emc = false;
         }
+        // Both need the pressure, which some stations do not measure.
+        $show_computed_temperatures = isset($measurements['potential_temperature'], $measurements['equivalent_temperature']);
         if ($isnight = $this->is_it_night($sunrise_a, $sunset_a)) {
             $dawndusk = 0;
             if ($night_url != '') {
