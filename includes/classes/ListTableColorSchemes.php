@@ -2,6 +2,10 @@
 
 namespace WeatherStation\UI\ListTable;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use WeatherStation\System\Plugin\Core as Options;
 
 if (!class_exists('WP_List_Table')) {

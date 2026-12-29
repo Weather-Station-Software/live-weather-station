@@ -2,6 +2,10 @@
 
 namespace WeatherStation\UI\ListTable;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use WeatherStation\Data\Output;
 use WeatherStation\UI\SVG\Handling as SVG;
 use WeatherStation\Data\Arrays\Generator;

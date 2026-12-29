@@ -89,6 +89,7 @@ class Handling {
         foreach ($groups as $key => $group) {
             $links[] = '<li><a href="#' . esc_attr($key) . '" data-lws-group="' . esc_attr($key) . '"' . ($key === 'all' ? ' class="current" aria-current="page"' : '') . '>' . esc_html($group[0]) . ' <span class="count">(' . (int) $group[1] . ')</span></a>';
         }
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each link is escaped when it is built, just above.
         echo '<ul class="subsubsub lws-services-filter">' . implode(" |</li>\n", $links) . '</li></ul>';
         echo '<div id="lws-services" class="metabox-holder lws-services-flow">';
         do_meta_boxes('lws-settings', 'normal', null);

@@ -2782,6 +2782,7 @@ class Admin {
         }
         
         // The export with credentials has its own token: a link of the simple export can not be turned into it.
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared with '1'.
         $include_credentials = (isset($_GET['include-credentials']) && is_string($_GET['include-credentials']) && wp_unslash($_GET['include-credentials']) === '1');
         $nonce_verified = false;
         if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), $include_credentials ? 'export-configuration-credentials' : 'export-configuration')) {
@@ -4412,6 +4413,7 @@ class Admin {
                 }
                 if (array_key_exists('loc_latitude', $_POST) &&
                     array_key_exists('loc_longitude', $_POST)) {
+                    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only tested as a number, sanitized below.
                     if (is_numeric(wp_unslash($_POST['loc_latitude'])) && is_numeric(wp_unslash($_POST['loc_longitude']))) {
                         $station['loc_latitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_latitude']));
                         $station['loc_longitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_longitude']));
@@ -4590,6 +4592,7 @@ class Admin {
             }
             if (array_key_exists('loc_latitude', $_POST) &&
                 array_key_exists('loc_longitude', $_POST)) {
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only tested as a number, sanitized below.
                 if (is_numeric(wp_unslash($_POST['loc_latitude'])) && is_numeric(wp_unslash($_POST['loc_longitude']))) {
                     $station['loc_latitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_latitude']));
                     $station['loc_longitude'] = (float)sanitize_text_field(wp_unslash($_POST['loc_longitude']));

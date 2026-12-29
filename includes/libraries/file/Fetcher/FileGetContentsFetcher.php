@@ -348,6 +348,7 @@ class FileGetContentsFetcher implements FetcherInterface
         $literal = (strpos($ip, ':') !== false) ? '[' . $ip . ']' : $ip;
         $curl = function ($handle) use ($host, $port, $literal) {
             if (defined('CURLOPT_RESOLVE')) {
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- keeps the WordPress HTTP request on the address which was checked.
                 curl_setopt($handle, CURLOPT_RESOLVE, array($host . ':' . $port . ':' . $literal));
             }
         };
@@ -413,6 +414,7 @@ class FileGetContentsFetcher implements FetcherInterface
         $port = ($port > 0 ? $port : 21);
         $result = '';
         $too_big = false;
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_init -- FTP, which the WordPress HTTP API does not read.
         $ch = curl_init();
         $options = array(
             CURLOPT_URL => $curl_url,
@@ -440,7 +442,9 @@ class FileGetContentsFetcher implements FetcherInterface
                 return (strpos($ip, ':') !== false && $ip[0] !== '[') ? '[' . $ip . ']' : $ip;
             }, $ips)));
         }
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt_array -- FTP, which the WordPress HTTP API does not read.
         curl_setopt_array($ch, $options);
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_exec -- FTP, which the WordPress HTTP API does not read.
         $ok = curl_exec($ch);
         if ($too_big) {
             throw new \Exception('Unable to access file (the file is too large)', 12);

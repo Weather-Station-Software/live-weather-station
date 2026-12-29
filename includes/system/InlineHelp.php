@@ -368,7 +368,7 @@ class InlineHelp {
      * @since 4.0.0
      */
     private static function request_value($name, $mode='key') {
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only: the value only selects which help tab is shown.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- read-only: the value only selects which help tab is shown, and is sanitized on return.
         $value = isset($_GET[$name]) ? wp_unslash($_GET[$name]) : null;
         if (!is_string($value) || $value === '') {
             return null;
