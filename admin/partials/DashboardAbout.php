@@ -1,33 +1,33 @@
 <?php
 /**
- * @package Admin\Partials
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
 
 use WeatherStation\System\Help\InlineHelp as Help;
-use WeatherStation\System\Environment\Manager as EnvManager;
 
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
+$name = '<em>' . esc_html(LIVE_WEATHER_STATION_PLUGIN_NAME) . '</em>';
 ?>
 <div class="activity-block" style="padding-bottom: 0px; padding-top: 0px;">
+    <p>
+        <?php echo wp_kses_post(sprintf(/* translators: 1: plugin name, 2: maintainer name, with a link to his site */ __('%1$s is free and open source software (GPLv2 or later). Pierre Lannoy created it in 2015; %2$s has maintained it since 2023.', 'live-weather-station'), $name, Help::get(-54, '%s', 'Jason Rouet')));?>
+    </p>
+    <p>
+        <?php echo wp_kses_post(sprintf(/* translators: 1: list of names, 2: plugin name */ __('Thanks to the testers of the early versions (%1$s) and to all the volunteers who translate %2$s.', 'live-weather-station'), esc_html(wp_sprintf('%l', array('Cyril Lakech', 'Martin Punz', 'David Aguilera-Riquelme', 'Francis Gedeon', 'Patrice Corre'))), $name));?>
+    </p>
     <ul>
         <li>
-            <?php echo sprintf(__( '%s is a free and open source plugin for WordPress. It integrates other free and open source works (as-is or modified) like Weather Icons project by Erik Flowers, EnzoJS and SteelSeries by Gerrit Grunwald, JustGage by Bojan Đuričić, OpenWeatherMap PHP API by Christian Flach, phpcolors by Arlo Carreon, moonrise/moonset calculation from Matt "dxprog" Hackmann and moon phase calculation from Samir Shah.', 'live-weather-station'), '<em>' . LWS_PLUGIN_NAME . '</em>');?>
-            <?php echo sprintf(__( 'Data manipulation and visualization tools included with %s are free and open source too. Notable tools are d3.js from Mike Bostock, nvd3.js from Novus Partners, Inc. and Cal-heatmap from Wan Qi Chen.', 'live-weather-station'), '<em>' . LWS_PLUGIN_NAME . '</em>');?>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: 1: plugin name, 2: link labelled "write a review on WordPress.org" */ __('Is %1$s helpful? Please %2$s.', 'live-weather-station'), $name, Help::get(-5, '%s', __('write a review on WordPress.org', 'live-weather-station'))));?></strong>
         </li>
         <li>
-            <?php echo sprintf(__( 'Is %1$s helpful? I would be pleased that you %2$s.', 'live-weather-station'), '<em>' . LWS_PLUGIN_NAME . '</em>', Help::get(-5, '%s', __('write a review', 'live-weather-station')));?>
-            <?php if (EnvManager::stat_rating() > 0) { ?>
-                <?php echo ' ' . sprintf(__( 'To date, %1$s users rated %2$s and awarded it %3$s stars out of 5.', 'live-weather-station'), EnvManager::stat_num_ratings(), LWS_PLUGIN_NAME, EnvManager::stat_rating()); ?>
-            <?php } ?>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: %s: link labelled "Open an issue on GitHub" */ __('Found a bug or have an idea? %s.', 'live-weather-station'), Help::get(-53, '%s', __('Open an issue on GitHub', 'live-weather-station'))));?></strong>
         </li>
         <li>
-            <?php echo sprintf(__( 'Thanks to %1$s for his tools and his reactivity, to %2$s for Netatmo tests and kindness from Austria, to %5$s for WeatherLink tests from Chile, to %4$s and to %3$s for advice, patience and benevolence in testing.', 'live-weather-station'), Help::get(-6), Help::get(-7), Help::get(-8),Help::get(-32),Help::get(-50));?>
-            <?php echo sprintf(__( 'Also, many thanks to all the translation editors and contributors for making %s available and maintained in many languages: girls and guys, you\'re awesome!', 'live-weather-station'), LWS_PLUGIN_NAME);?>
+            <strong><?php echo wp_kses_post(sprintf(/* translators: %s: link labelled "Buy Jason a coffee" */ __('Want to support its development? %s.', 'live-weather-station'), Help::get(-55, '%s', __('Buy Jason a coffee', 'live-weather-station'))));?></strong>
         </li>
     </ul>
 </div>
-
-

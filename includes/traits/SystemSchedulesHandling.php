@@ -3,13 +3,12 @@
 namespace WeatherStation\System\Schedules;
 
 use WeatherStation\System\Background\ProcessManager;
-use WeatherStation\System\Cache\Cache;
 use WeatherStation\System\Data\Data;
 use WeatherStation\System\Analytics\Performance;
 use WeatherStation\System\Logs\Logger;
 use WeatherStation\SDK\MetOffice\Plugin\Pusher as Wow_Pusher;
-use WeatherStation\SDK\OpenWeatherMap\Plugin\Pusher as Owm_Pusher;
 use WeatherStation\SDK\PWSWeather\Plugin\Pusher as Pws_Pusher;
+use WeatherStation\SDK\OpenWeatherMap\Plugin\Pusher as Owm_Pusher;
 use WeatherStation\SDK\WeatherUnderground\Plugin\Pusher as Wug_Pusher;
 use WeatherStation\SDK\Netatmo\Plugin\Updater as Netatmo_Updater;
 use WeatherStation\SDK\Netatmo\Plugin\HCUpdater as Netatmo_HCUpdater;
@@ -18,15 +17,12 @@ use WeatherStation\SDK\Realtime\Plugin\StationUpdater as Realtime_Updater;
 use WeatherStation\SDK\Stickertags\Plugin\StationUpdater as Stickertags_Updater;
 use WeatherStation\SDK\WeatherFlow\Plugin\StationUpdater as WFLW_Updater;
 use WeatherStation\SDK\WeatherLink\Plugin\StationUpdater as WLINK_Updater;
+use WeatherStation\SDK\ThingSpeak\Plugin\StationUpdater as THSP_Updater;
 use WeatherStation\SDK\Pioupiou\Plugin\StationUpdater as PIOU_Updater;
 use WeatherStation\SDK\BloomSky\Plugin\StationUpdater as BSKY_Updater;
 use WeatherStation\SDK\Ambient\Plugin\StationUpdater as AMBT_Updater;
 use WeatherStation\SDK\OpenWeatherMap\Plugin\CurrentUpdater as Owm_Current_Updater;
-use WeatherStation\SDK\OpenWeatherMap\Plugin\StationUpdater as Owm_Station_Updater;
-use WeatherStation\SDK\WeatherUnderground\Plugin\StationUpdater as Wug_Station_Updater;
 use WeatherStation\SDK\OpenWeatherMap\Plugin\PollutionUpdater as Owm_Pollution_Updater;
-use WeatherStation\System\I18N\Handling as i18n;
-use WeatherStation\System\Plugin\Stats;
 use WeatherStation\Data\History\Builder as HistoryBuilder;
 use WeatherStation\Data\History\Cleaner as HistoryCleaner;
 use WeatherStation\System\Device\Manager as DeviceManager;
@@ -36,9 +32,6 @@ use WeatherStation\System\Storage\Manager as FS;
 /**
  * Functionalities for schedules & cron handling.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 
@@ -51,18 +44,15 @@ trait Handling {
 
     // SYSTEM
     public static $watchdog_name = 'lws_watchdog';
-    public static $translation_update_name = 'lws_translation_update';
     public static $log_rotate_name = 'lws_log_rotate';
     public static $notif_rotate_name = 'lws_notif_rotate';
     public static $file_rotate_name = 'lws_file_rotate';
-    public static $cache_flush_name = 'lws_cache_flush';
     public static $stats_clean_name = 'lws_stats_clean';
     public static $integrity_check_name = 'lws_integrity_check';
-    public static $plugin_stat_name = 'lws_plugin_stat';
     public static $device_management_name = 'lws_device_management';
     public static $background_process_name = 'lws_background_process';
-    public static $cron_system = array('lws_watchdog', 'lws_translation_update', 'lws_log_rotate', 'lws_cache_flush',
-                                        'lws_stats_clean', 'lws_integrity_check', 'lws_plugin_stat', 'lws_device_management',
+    public static $cron_system = array('lws_watchdog', 'lws_log_rotate',
+                                        'lws_stats_clean', 'lws_integrity_check', 'lws_device_management',
                                         'lws_background_process', 'lws_notif_rotate', 'lws_file_rotate');
 
     // HISTORY
@@ -74,35 +64,37 @@ trait Handling {
     public static $netatmo_update_schedule_name = 'lws_netatmo_update';
     public static $netatmo_hc_update_schedule_name = 'lws_netatmo_hc_update';
     public static $owm_update_current_schedule_name = 'lws_owm_current_update';
-    public static $owm_update_station_schedule_name = 'lws_owm_station_update';
-    public static $wug_update_station_schedule_name = 'lws_wug_station_update';
+    public static $owm_update_pollution_schedule_name = 'lws_owm_pollution_update';
     public static $wflw_update_station_schedule_name = 'lws_wflw_station_update';
     public static $wlink_update_station_schedule_name = 'lws_wlink_station_update';
     public static $piou_update_station_schedule_name = 'lws_piou_station_update';
+    public static $thsp_update_station_schedule_name = 'lws_thsp_station_update';
     public static $bsky_update_station_schedule_name = 'lws_bsky_station_update';
     public static $ambt_update_station_schedule_name = 'lws_ambt_station_update';
     public static $raw_update_station_schedule_name = 'lws_raw_station_update';
     public static $real_update_station_schedule_name = 'lws_real_station_update';
     public static $txt_update_station_schedule_name = 'lws_txt_station_update';
-    public static $owm_update_pollution_schedule_name = 'lws_owm_pollution_update';
     public static $cron_pull = array('lws_netatmo_update', 'lws_netatmo_hc_update', 'lws_owm_current_update', 
-                                    /*'lws_owm_station_update', 'lws_wug_station_update',*/ 'lws_raw_station_update',
-                                    'lws_real_station_update', 'lws_txt_station_update', 'lws_owm_pollution_update',
+                                    'lws_owm_pollution_update', 'lws_raw_station_update',
+                                    'lws_real_station_update', 'lws_txt_station_update',
                                     'lws_wflw_station_update', 'lws_piou_station_update', 'lws_bsky_station_update', 
-                                    'lws_ambt_station_update', 'lws_wlink_station_update');
+                                    'lws_ambt_station_update', 'lws_wlink_station_update', 'lws_thsp_station_update');
 
     // PUSH
     public static $wow_push_schedule_name = 'lws_wow_current_push';
     public static $owm_push_schedule_name = 'lws_owm_current_push';
     public static $pws_push_schedule_name = 'lws_pws_current_push';
     public static $wug_push_schedule_name = 'lws_wug_current_push';
-    public static $cron_push = array('lws_wow_current_push'/*, 'lws_owm_current_push'*/, 'lws_pws_current_push'/*, 'lws_wug_current_push'*/);
+    // The Weather Underground upload only runs when its sharing box is shown: without the box, nobody could stop it.
+    public static $cron_push = LIVE_WEATHER_STATION_WU_ACTIVE
+        ? array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push', 'lws_wug_current_push')
+        : array('lws_wow_current_push', 'lws_pws_current_push', 'lws_owm_current_push');
 
-    // OLD
-    public static $netatmo_push_schedule_name = 'lws_netatmo_push';
-    public static $owm_update_schedule_name = 'lws_owm_update';
-    public static $push_schedule_name = 'lws_current_push';
-    public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push');
+    // Crons of removed or hidden features (OpenWeatherMap station, Weather Underground collection and upload, plugin statistics, partial translations), and flush of the expired transients, which WordPress does every day.
+    // They are only cleared from the WP cron schedule, see delete_schedules() (called on every plugin update).
+    public static $cron_old = array('lws_netatmo_push', 'lws_owm_update', 'lws_current_push',
+                                    'lws_owm_station_update', 'lws_wug_station_update',
+                                    'lws_plugin_stat', 'lws_translation_update', 'lws_cache_flush', 'lws_wug_current_push');
 
 
     /**
@@ -116,10 +108,40 @@ trait Handling {
     private static function force_cron($cron_id) {
         $result = false;
         if (self::is_legitimate_cron($cron_id)) {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- $cron_id is one of the plugin's own lws_* cron hooks, checked by self::is_legitimate_cron() just above
             do_action($cron_id);
             $result = true;
         }
         return $result;
+    }
+
+    /**
+     * Take the (re)scheduling lock of a cron. add_option() is atomic (the option name is unique): only one request wins.
+     * A lock older than one minute is considered stale (crashed request) and is taken over.
+     *
+     * @param string $cron_id The cron task identifier.
+     * @return boolean True if the lock has been acquired.
+     *
+     * @since 4.0.0
+     */
+    private static function acquire_cron_lock($cron_id) {
+        $key = 'lws_cron_lock_' . $cron_id;
+        if (add_option($key, time(), '', 'no')) {
+            return true;
+        }
+        $since = (int)get_option($key);
+        if ($since > 0 && (time() - $since) > 60) {
+            // Compare-and-swap: only the request which still sees the stale value takes the lock over.
+            global $wpdb;
+            $taken = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- atomic compare-and-swap on the lock option
+                $wpdb->prepare("UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", (string)time(), $key, (string)$since));
+            if ($taken === 1) {
+                wp_cache_delete($key, 'options');
+                wp_cache_delete('alloptions', 'options');
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -138,48 +160,61 @@ trait Handling {
         if (self::is_legitimate_cron($cron_id)) {
             $cron = str_replace('lws_', '', $cron_id);
             $launcher = 'launch_' . $cron . '_cron';
-            try {
-                $schedules = wp_get_schedules();
-                if (wp_get_schedule($cron_id) && array_key_exists(wp_get_schedule($cron_id), $schedules)) {
-                    $scheduled = $schedules[wp_get_schedule($cron_id)]['interval'];
-                }
-                else {
-                    $scheduled = 0;
-                }
+            $schedules = wp_get_schedules();
+            $current = wp_get_schedule($cron_id);
+            if ($current && array_key_exists($current, $schedules)) {
+                $scheduled = $schedules[$current]['interval'];
             }
-            catch (\Exception $e){
+            else {
                 $scheduled = 0;
             }
             if (method_exists(get_called_class(), $launcher)) {
-                if (($d = wp_next_scheduled($cron_id)) && ($system != 'Watchdog')) {
-                    wp_clear_scheduled_hook($cron_id);
+                // The watchdog runs every three minutes for every task: when the task is already scheduled there is nothing to
+                // do, so it must not take the lock (two writes in the options table) for nothing.
+                if ($system == 'Watchdog' && !$beforeforce && wp_next_scheduled($cron_id)) {
+                    return true;
                 }
-                $now = time();
-                if (($d > $now) && !$beforeforce){
-                    $dts = $d - $now;
+                // Clearing then re-adding the hook is not atomic: concurrent requests (WP-Cron can be triggered by anybody)
+                // must not do it at the same time, or the task would be scheduled twice.
+                // A held lock means another request is rescheduling this very task right now: the reschedule is
+                // already pending, so report success instead of a spurious failure.
+                if (!self::acquire_cron_lock($cron_id)) {
+                    Logger::debug('Core', null, null, null, null, null, null, 'Reschedule of ' . $cron_id . ' skipped: already in progress.');
+                    return true;
                 }
-                else {
-                    $dts = 0;
+                try {
+                    $d = wp_next_scheduled($cron_id);
+                    if ($d && ($system != 'Watchdog')) {
+                        wp_clear_scheduled_hook($cron_id);
+                    }
+                    $now = time();
+                    if (($d > $now) && !$beforeforce){
+                        $dts = $d - $now;
+                    }
+                    else {
+                        $dts = 0;
+                    }
+                    if ($dts < $scheduled) {
+                        $dts += $scheduled;
+                    }
+                    if ($random) {
+                        $dts = random_int(1,180);
+                    }
+                    call_user_func(array(get_called_class(), $launcher), $dts, $system);
+                    $result = true;
                 }
-                if ($dts < $scheduled) {
-                    $dts += $scheduled;
+                finally {
+                    delete_option('lws_cron_lock_' . $cron_id);
                 }
-                if ($random) {
-                    $dts = random_int(1,180);
-                }
-                call_user_func(array(get_called_class(), $launcher), $dts, $system);
-                $result = true;
             }
         }
         else {
-            Logger::alert('Core', null, null, null, null, null, null, 'Trying to (re)schedule an unknown task: '.$cron_id);
+            Logger::alert('Core', null, null, null, null, null, null, 'Trying to (re)schedule an unknown task: ' . substr(sanitize_text_field($cron_id), 0, 100));
         }
         return $result;
     }
 
     /**
-     * Define a cron.
-     *
      * @param string $cron_id The cron task identifier.
      * @return boolean True if the cron has been rescheduled, false otherwise.
      *
@@ -188,21 +223,126 @@ trait Handling {
     protected static function define_cron($cron_id) {
         $result = false;
         if (self::is_legitimate_cron($cron_id)) {
-            $cron = str_replace('lws_', '', $cron_id);
-            $definer = 'define_' . $cron . '_cron';
-            if (method_exists(get_called_class(), $definer)) {
-                call_user_func(array(get_called_class(), $definer));
-                $result = true;
-            }
+            add_action($cron_id, array(Watchdog::class, $cron_id === self::$watchdog_name ? 'cron_run' : 'run_scheduled_task'));
+            $result = true;
         }
         else {
-            Logger::alert('Core', null, null, null, null, null, null, 'Trying to define an unknown task: '.$cron_id);
+            Logger::alert('Core', null, null, null, null, null, null, 'Trying to define an unknown task: ' . substr(sanitize_text_field($cron_id), 0, 100));
         }
         return $result;
     }
 
     /**
-     * Delete schedules.
+     * Get the class and the method which do the work of each task.
+     *
+     * @return array For each task identifier, the class name and the method name.
+     *
+     * @since 4.0.0
+     */
+    private static function get_task_runners() {
+        return array(
+            'lws_netatmo_update'       => array(Netatmo_Updater::class, 'cron_run'),
+            'lws_netatmo_hc_update'    => array(Netatmo_HCUpdater::class, 'cron_run'),
+            'lws_raw_station_update'   => array(Clientraw_Updater::class, 'cron_run'),
+            'lws_real_station_update'  => array(Realtime_Updater::class, 'cron_run'),
+            'lws_txt_station_update'   => array(Stickertags_Updater::class, 'cron_run'),
+            'lws_wflw_station_update'  => array(WFLW_Updater::class, 'cron_run'),
+            'lws_wlink_station_update' => array(WLINK_Updater::class, 'cron_run'),
+            'lws_thsp_station_update'  => array(THSP_Updater::class, 'cron_run'),
+            'lws_piou_station_update'  => array(PIOU_Updater::class, 'cron_run'),
+            'lws_bsky_station_update'  => array(BSKY_Updater::class, 'cron_run'),
+            'lws_ambt_station_update'  => array(AMBT_Updater::class, 'cron_run'),
+            'lws_owm_current_update'   => array(Owm_Current_Updater::class, 'cron_run'),
+            'lws_owm_pollution_update' => array(Owm_Pollution_Updater::class, 'cron_run'),
+            'lws_log_rotate'           => array(Logger::class, 'rotate'),
+            'lws_notif_rotate'         => array(Notifier::class, 'rotate'),
+            'lws_file_rotate'          => array(FS::class, 'rotate'),
+            'lws_background_process'   => array(ProcessManager::class, 'run'),
+            'lws_history_build'        => array(HistoryBuilder::class, 'cron'),
+            'lws_device_management'    => array(DeviceManager::class, 'cron'),
+            'lws_history_clean'        => array(HistoryCleaner::class, 'cron'),
+            'lws_stats_clean'          => array(Performance::class, 'rotate'),
+            'lws_integrity_check'      => array(Data::class, 'full_check'),
+            'lws_wow_current_push'     => array(Wow_Pusher::class, 'cron_run'),
+            'lws_pws_current_push'     => array(Pws_Pusher::class, 'cron_run'),
+            'lws_owm_current_push'     => array(Owm_Pusher::class, 'cron_run'),
+            'lws_wug_current_push'     => array(Wug_Pusher::class, 'cron_run'),
+        );
+    }
+
+    /**
+     * Run the task whose hook is being fired.
+     *
+     * The object of the task is only created here: the clients of the weather services are not loaded by the other requests.
+     *
+     * @since 4.0.0
+     */
+    public static function run_scheduled_task() {
+        $runners = self::get_task_runners();
+        $cron_id = current_action();
+        if (!array_key_exists($cron_id, $runners)) {
+            return;
+        }
+        list($class, $method) = $runners[$cron_id];
+        $task = new $class(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
+        $task->$method();
+    }
+
+    /**
+     * Get the tasks this site needs: the internal ones, and those of the services used by at least one station.
+     *
+     * @return array The identifiers of the tasks.
+     *
+     * @since 4.0.0
+     */
+    public static function get_active_crons() {
+        global $wpdb;
+        $suppress = $wpdb->suppress_errors();
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
+        $rows = $wpdb->get_results('SELECT station_type, MAX(owm_sync) AS owm, MAX(pws_sync) AS pws, MAX(wow_sync) AS wow, MAX(wug_sync) AS wug FROM ' . $wpdb->prefix . 'live_weather_station_stations GROUP BY station_type', ARRAY_A);
+        $error = $wpdb->last_error;
+        $wpdb->suppress_errors($suppress);
+        if ($error !== '' || !is_array($rows)) {
+            // The stations can not be read: no task is removed on a doubt.
+            return array_merge(self::$cron_system, self::$cron_pull, self::$cron_push, self::$cron_history);
+        }
+        $types = array_map('intval', array_column($rows, 'station_type'));
+        $owm_key = (get_option('live_weather_station_owm_apikey') != '');
+        $pull = array(
+            self::$netatmo_update_schedule_name => in_array(LIVE_WEATHER_STATION_NETATMO_SID, $types, true),
+            self::$netatmo_hc_update_schedule_name => in_array(LIVE_WEATHER_STATION_NETATMOHC_SID, $types, true),
+            // With a key, this task reads the current weather of every station. Without a key, it still computes the ephemeris of the stations which have no collection task of their own.
+            self::$owm_update_current_schedule_name => ($owm_key ? count($types) > 0 : count(array_intersect($types, array(LIVE_WEATHER_STATION_LOC_SID, LIVE_WEATHER_STATION_OWM_SID, LIVE_WEATHER_STATION_WUG_SID, LIVE_WEATHER_STATION_BSKY_SID))) > 0),
+            self::$owm_update_pollution_schedule_name => ($owm_key && count($types) > 0),
+            self::$raw_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_RAW_SID, $types, true),
+            self::$real_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_REAL_SID, $types, true),
+            self::$txt_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_TXT_SID, $types, true),
+            self::$wflw_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_WFLW_SID, $types, true),
+            self::$piou_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_PIOU_SID, $types, true),
+            self::$bsky_update_station_schedule_name => (in_array(LIVE_WEATHER_STATION_BSKY_SID, $types, true) && BSKY_Updater::bloomsky_enabled()),
+            self::$ambt_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_AMBT_SID, $types, true),
+            self::$wlink_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_WLINK_SID, $types, true),
+            self::$thsp_update_station_schedule_name => in_array(LIVE_WEATHER_STATION_THSP_SID, $types, true),
+        );
+        $shared = static function ($service) use ($rows) {
+            return in_array(1, array_map('intval', array_column($rows, $service)), true);
+        };
+        $push = array(
+            self::$wow_push_schedule_name => $shared('wow'),
+            self::$pws_push_schedule_name => $shared('pws'),
+            self::$owm_push_schedule_name => ($owm_key && $shared('owm')),
+            self::$wug_push_schedule_name => $shared('wug'),
+        );
+        return array_merge(
+            self::$cron_system,
+            array_values(array_intersect(self::$cron_pull, array_keys(array_filter($pull)))),
+            array_values(array_intersect(self::$cron_push, array_keys(array_filter($push)))),
+            self::$cron_history
+        );
+    }
+
+    /**
+     * Attach every task to its hook.
      *
      * @since 3.2.0
      */
@@ -213,8 +353,6 @@ trait Handling {
     }
 
     /**
-     * Delete schedules.
-     *
      * @since 1.0.0
      */
     protected static function delete_schedules() {
@@ -224,14 +362,22 @@ trait Handling {
     }
 
     /**
-     * Init schedules.
+     * Schedule the tasks this site needs, and remove those no station uses any more.
      *
      * @since 2.0.0
      */
     protected static function init_schedules() {
+        $active = self::get_active_crons();
         foreach (array_merge(self::$cron_system, self::$cron_pull, self::$cron_push, self::$cron_history) as $cron) {
-            if ($cron != self::$watchdog_name) {
+            if ($cron === self::$watchdog_name) {
+                continue;
+            }
+            if (in_array($cron, $active, true)) {
                 self::reschedule_cron($cron, 'Watchdog', false, true);
+            }
+            elseif (wp_next_scheduled($cron)) {
+                wp_clear_scheduled_hook($cron);
+                Logger::info('Watchdog', null, null, null, null, null, null, 'Task "' . self::get_cron_name($cron) . '" removed: no station uses it.');
             }
         }
     }
@@ -281,12 +427,10 @@ trait Handling {
                 }
             }
         }
-        return 'unknow';
+        return 'unknown';
     }
 
     /**
-     * Get pool name.
-     *
      * @param string $pool The pool.
      * @return string The pool name.
      *
@@ -312,25 +456,6 @@ trait Handling {
     }
 
     /**
-     * Get cron pool name.
-     *
-     * @param string $cron_id The cron task identifier.
-     * @return string The cron pool name.
-     *
-     * @since 3.2.0
-     */
-    public static function get_cron_pool_name($cron_id) {
-        $field_names = array('system' => __('system', 'live-weather-station'),
-                             'push' => __('sharing', 'live-weather-station'),
-                             'pull' => __('collection', 'live-weather-station'),
-                             'history' => __('history', 'live-weather-station'),
-                             'unknow' => __('generic', 'live-weather-station'));
-        return $field_names[self::get_cron_pool($cron_id)];
-    }
-
-    /**
-     * Get cron name.
-     *
      * @param string $cron_id The cron.
      * @return string The cron name.
      *
@@ -341,9 +466,6 @@ trait Handling {
             case 'lws_watchdog':
                 return __('Watchdog', 'live-weather-station');
                 break;
-            case 'lws_translation_update':
-                return __('Partial translations updates', 'live-weather-station');
-                break;
             case 'lws_log_rotate':
                 return __('Events log rotation', 'live-weather-station');
                 break;
@@ -352,9 +474,6 @@ trait Handling {
                 break;
             case 'lws_file_rotate':
                 return __('Obsolete files deletion', 'live-weather-station');
-                break;
-            case 'lws_cache_flush':
-                return __('Cache flushing', 'live-weather-station');
                 break;
             case 'lws_background_process':
                 return __('Background processing', 'live-weather-station');
@@ -383,11 +502,8 @@ trait Handling {
             case 'lws_owm_current_update':
                 return __('OpenWeatherMap - Current observations', 'live-weather-station');
                 break;
-            case 'lws_owm_station_update':
-                return __('OpenWeatherMap - Weather station', 'live-weather-station');
-                break;
-            case 'lws_wug_station_update':
-                return __('Weather Underground - Weather station', 'live-weather-station');
+            case 'lws_owm_pollution_update':
+                return __('OpenWeatherMap - Air pollution', 'live-weather-station');
                 break;
             case 'lws_wflw_station_update':
                 return __('WeatherFlow - Weather station', 'live-weather-station');
@@ -397,6 +513,9 @@ trait Handling {
                 break;
             case 'lws_piou_station_update':
                 return __('Pioupiou - Sensor', 'live-weather-station');
+                break;
+            case 'lws_thsp_station_update':
+                return __('ThingSpeak - Channel', 'live-weather-station');
                 break;
             case 'lws_bsky_station_update':
                 return __('BloomSky - Weather station', 'live-weather-station');
@@ -413,11 +532,8 @@ trait Handling {
             case 'lws_txt_station_update':
                 return __('Stickertags - Weather station', 'live-weather-station');
                 break;
-            case 'lws_owm_pollution_update':
-                return __('OpenWeatherMap - Pollution', 'live-weather-station');
-                break;
             case 'lws_wow_current_push':
-                return __('Met Office - Outdoor data', 'live-weather-station');
+                return __('WOW-BE - Outdoor data', 'live-weather-station');
                 break;
             case 'lws_owm_current_push':
                 return __('OpenWeatherMap - Outdoor data', 'live-weather-station');
@@ -428,22 +544,9 @@ trait Handling {
             case 'lws_wug_current_push':
                 return __('Weather Underground - Outdoor data', 'live-weather-station');
                 break;
-            case 'lws_plugin_stat':
-                return __('Plugin statistics', 'live-weather-station');
-                break;
             default :
                 return __('unknown', 'live-weather-station');
         }
-    }
-
-    /**
-     * Define Netatmo Updater cron job.
-     *
-     * @since 2.7.0
-     */
-    protected static function define_netatmo_update_cron() {
-        $plugin_netatmo_update_cron = new Netatmo_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$netatmo_update_schedule_name, array($plugin_netatmo_update_cron, 'cron_run'));
     }
 
     /**
@@ -462,16 +565,6 @@ trait Handling {
     }
 
     /**
-     * Define Netatmo HC Updater cron job.
-     *
-     * @since 3.1.0
-     */
-    protected static function define_netatmo_hc_update_cron() {
-        $plugin_netatmo_hc_update_cron = new Netatmo_HCUpdater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$netatmo_hc_update_schedule_name, array($plugin_netatmo_hc_update_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the Netatmo HC Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -484,16 +577,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'five_minutes', self::$netatmo_hc_update_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$netatmo_hc_update_schedule_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define Clientraw Updater cron job.
-     *
-     * @since 3.0.0
-     */
-    protected static function define_raw_station_update_cron() {
-        $plugin_raw_update_cron = new Clientraw_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$raw_update_station_schedule_name, array($plugin_raw_update_cron, 'cron_run'));
     }
 
     /**
@@ -518,16 +601,6 @@ trait Handling {
     }
 
     /**
-     * Define Realtime Updater cron job.
-     *
-     * @since 3.0.0
-     */
-    protected static function define_real_station_update_cron() {
-        $plugin_real_update_cron = new Realtime_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$real_update_station_schedule_name, array($plugin_real_update_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the Realtime Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -546,16 +619,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, $rec, self::$real_update_station_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$real_update_station_schedule_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define Stickertags Updater cron job.
-     *
-     * @since 3.3.0
-     */
-    protected static function define_txt_station_update_cron() {
-        $plugin_txt_update_cron = new Stickertags_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$txt_update_station_schedule_name, array($plugin_txt_update_cron, 'cron_run'));
     }
 
     /**
@@ -580,16 +643,6 @@ trait Handling {
     }
 
     /**
-     * Define WeatherFlow Updater cron job.
-     *
-     * @since 3.3.0
-     */
-    protected static function define_wflw_station_update_cron() {
-        $plugin_wflw_update_cron = new WFLW_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$wflw_update_station_schedule_name, array($plugin_wflw_update_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the WeatherFlow Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -608,16 +661,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, $rec, self::$wflw_update_station_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wflw_update_station_schedule_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define WeatherLink Updater cron job.
-     *
-     * @since 3.8.0
-     */
-    protected static function define_wlink_station_update_cron() {
-        $plugin_wlink_update_cron = new WLINK_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$wlink_update_station_schedule_name, array($plugin_wlink_update_cron, 'cron_run'));
     }
 
     /**
@@ -642,13 +685,24 @@ trait Handling {
     }
 
     /**
-     * Define Pioupiou Updater cron job.
+     * Launch the ThingSpeak Updater cron job if needed.
      *
-     * @since 3.5.0
+     * @param integer $timeshift Optional. The first start for the cron from now on.
+     * @param string $system Optional. The system which have initiated the launch.
+     *
+     * @since 4.0.0
      */
-    protected static function define_piou_station_update_cron() {
-        $plugin_piou_update_cron = new PIOU_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$piou_update_station_schedule_name, array($plugin_piou_update_cron, 'cron_run'));
+    protected static function launch_thsp_station_update_cron($timeshift=0, $system='Watchdog') {
+        if (get_option('live_weather_station_cron_speed', 0) == 0) {
+            $rec = 'five_minutes';
+        }
+        else {
+            $rec = 'two_minutes';
+        }
+        if (!wp_next_scheduled(self::$thsp_update_station_schedule_name)) {
+            wp_schedule_event(time() + $timeshift, $rec, self::$thsp_update_station_schedule_name);
+            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$thsp_update_station_schedule_name).'" (re)scheduled.');
+        }
     }
 
     /**
@@ -673,16 +727,6 @@ trait Handling {
     }
 
     /**
-     * Define BloomSky Updater cron job.
-     *
-     * @since 3.6.0
-     */
-    protected static function define_bsky_station_update_cron() {
-        $plugin_bsky_update_cron = new BSKY_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$bsky_update_station_schedule_name, array($plugin_bsky_update_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the BloomSky Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -695,16 +739,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'seven_minutes', self::$bsky_update_station_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$bsky_update_station_schedule_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define Ambient Updater cron job.
-     *
-     * @since 3.6.0
-     */
-    protected static function define_ambt_station_update_cron() {
-        $plugin_ambt_update_cron = new AMBT_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$ambt_update_station_schedule_name, array($plugin_ambt_update_cron, 'cron_run'));
     }
 
     /**
@@ -723,16 +757,6 @@ trait Handling {
     }
 
     /**
-     * Define OWM Current Updater cron job.
-     *
-     * @since 2.7.0
-     */
-    protected static function define_owm_current_update_cron() {
-        $plugin_owm_current_cron = new Owm_Current_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$owm_update_current_schedule_name, array($plugin_owm_current_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the OWM Current Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -748,88 +772,19 @@ trait Handling {
     }
 
     /**
-     * Define OWM Station Updater cron job.
-     *
-     * @since 3.0.0
-     */
-    /*protected static function define_owm_station_update_cron() {
-        $plugin_owm_station_cron = new Owm_Station_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$owm_update_station_schedule_name, array($plugin_owm_station_cron, 'cron_run'));
-    }*/
-
-    /**
-     * Launch the OWM Station Updater cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.0.0
-     */
-    /*protected static function launch_owm_station_update_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$owm_update_station_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$owm_update_station_schedule_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$owm_update_station_schedule_name).'" (re)scheduled.');
-        }
-    }*/
-
-    /**
-     * Define WUG Station Updater cron job.
-     *
-     * @since 3.0.0
-     */
-    /*protected static function define_wug_station_update_cron() {
-        $plugin_wug_station_cron = new Wug_Station_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$wug_update_station_schedule_name, array($plugin_wug_station_cron, 'cron_run'));
-    }*/
-
-    /**
-     * Launch the WUG Station Updater cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.0.0
-     */
-    /*protected static function launch_wug_station_update_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$wug_update_station_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$wug_update_station_schedule_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wug_update_station_schedule_name).'" (re)scheduled.');
-        }
-    }*/
-
-    /**
-     * Define OWM Pollution Updater cron job.
-     *
-     * @since    2.7.0
-     */
-    protected static function define_owm_pollution_update_cron() {
-        //$plugin_owm_pollution_cron = new Owm_Pollution_Updater(LWS_PLUGIN_NAME, LWS_VERSION);
-        //add_action(self::$owm_update_pollution_schedule_name, array($plugin_owm_pollution_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the OWM Pollution Updater cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
      * @param string $system Optional. The system which have initiated the launch.
      *
-     * @since    2.7.0
+     * @since 4.0.0
      */
     protected static function launch_owm_pollution_update_cron($timeshift=0, $system='Watchdog') {
-        /*if (!wp_next_scheduled(self::$owm_update_pollution_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, 'thirty_minutes', self::$owm_update_pollution_schedule_name);
+        if (!wp_next_scheduled(self::$owm_update_pollution_schedule_name)) {
+            // OpenWeather refreshes the air pollution of a place every hour.
+            wp_schedule_event(time() + $timeshift, 'hourly', self::$owm_update_pollution_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$owm_update_pollution_schedule_name).'" (re)scheduled.');
-        }*/
-    }
-
-    /**
-     * Define log rotate cron job.
-     *
-     * @since 2.8.0
-     */
-    protected static function define_log_rotate_cron() {
-        $logger = new Logger(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$log_rotate_name, array($logger, 'rotate'));
+        }
     }
 
     /**
@@ -848,16 +803,6 @@ trait Handling {
     }
 
     /**
-     * Define notifications rotate cron job.
-     *
-     * @since 3.8.0
-     */
-    protected static function define_notif_rotate_cron() {
-        $notifier = new Notifier(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$notif_rotate_name, array($notifier, 'rotate'));
-    }
-
-    /**
      * Launch the notifications rotate cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -870,16 +815,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'twicedaily', self::$notif_rotate_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$notif_rotate_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define files rotate cron job.
-     *
-     * @since 3.8.0
-     */
-    protected static function define_file_rotate_cron() {
-        $filer = new FS(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$file_rotate_name, array($filer, 'rotate'));
     }
 
     /**
@@ -898,16 +833,6 @@ trait Handling {
     }
 
     /**
-     * Define background process cron job.
-     *
-     * @since 3.6.0
-     */
-    protected static function define_background_process_cron() {
-        $process = new ProcessManager(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$background_process_name, array($process, 'run'));
-    }
-
-    /**
      * Launch the background process cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -920,16 +845,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$background_process_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$background_process_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define historical data consolidation cron job.
-     *
-     * @since 3.3.2
-     */
-    protected static function define_history_build_cron() {
-        $builder = new HistoryBuilder(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$history_build_name, array($builder, 'cron'));
     }
 
     /**
@@ -947,40 +862,7 @@ trait Handling {
         }
     }
 
-    /**
-     * Define plugin stats cron job.
-     *
-     * @since 3.4.0
-     */
-    protected static function define_plugin_stat_cron() {
-        $stats = new Stats(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$plugin_stat_name, array($stats, 'cron'));
-    }
 
-    /**
-     * Launch the plugin stats cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.4.0
-     */
-    protected static function launch_plugin_stat_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$plugin_stat_name)) {
-            wp_schedule_event(time() + $timeshift, 'daily', self::$plugin_stat_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$plugin_stat_name).'" (re)scheduled.');
-        }
-    }
-
-    /**
-     * Define device management cron job.
-     *
-     * @since 3.4.0
-     */
-    protected static function define_device_management_cron() {
-        $dm = new DeviceManager(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$device_management_name, array($dm, 'cron'));
-    }
 
     /**
      * Launch the device management cron job if needed.
@@ -995,16 +877,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'daily', self::$device_management_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$device_management_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define historical data consolidation cron job.
-     *
-     * @since 3.4.0
-     */
-    protected static function define_history_clean_cron() {
-        $cleaner = new Historycleaner(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$history_clean_name, array($cleaner, 'cron'));
     }
 
     /**
@@ -1023,41 +895,6 @@ trait Handling {
     }
 
     /**
-     * Define cache flushing cron job.
-     *
-     * @since 3.1.0
-     */
-    protected static function define_cache_flush_cron() {
-        $cache = new Cache(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$cache_flush_name, array($cache, 'flush'));
-    }
-
-    /**
-     * Launch the cache flushing cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.1.0
-     */
-    protected static function launch_cache_flush_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$cache_flush_name)) {
-            wp_schedule_event(time() + $timeshift, 'twicedaily', self::$cache_flush_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$cache_flush_name).'" (re)scheduled.');
-        }
-    }
-
-    /**
-     * Define stats cleaning cron job.
-     *
-     * @since 3.1.0
-     */
-    protected static function define_stats_clean_cron() {
-        $perf = new Performance(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$stats_clean_name, array($perf, 'rotate'));
-    }
-
-    /**
      * Launch the stats cleaning cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -1070,16 +907,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'daily', self::$stats_clean_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$stats_clean_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define stats cleaning cron job.
-     *
-     * @since 3.1.0
-     */
-    protected static function define_integrity_check_cron() {
-        $data = new Data(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$integrity_check_name, array($data, 'full_check'));
     }
 
     /**
@@ -1098,41 +925,6 @@ trait Handling {
     }
 
     /**
-     * Define log rotate cron job.
-     *
-     * @since 3.0.0
-     */
-    protected static function define_translation_update_cron() {
-        $i18n = new i18n();
-        add_action(self::$translation_update_name, array($i18n, 'cron_run'));
-    }
-
-    /**
-     * Launch the log rotate cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since    2.8.0
-     */
-    protected static function launch_translation_update_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$translation_update_name)) {
-            wp_schedule_event(time() + $timeshift, 'daily', self::$translation_update_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$translation_update_name).'" (re)scheduled.');
-        }
-    }
-
-    /**
-     * Define WOW Pusher cron job.
-     *
-     * @since 3.2.0
-     */
-    protected static function define_wow_current_push_cron() {
-        $plugin_wow_push_cron = new Wow_Pusher(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$wow_push_schedule_name, array($plugin_wow_push_cron, 'cron_run'));
-    }
-
-    /**
      * Launch the WOW Pusher cron job if needed.
      *
      * @param integer $timeshift Optional. The first start for the cron from now on.
@@ -1145,41 +937,6 @@ trait Handling {
             wp_schedule_event(time() + $timeshift, 'twenty_minutes', self::$wow_push_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wow_push_schedule_name).'" (re)scheduled.');
         }
-    }
-
-    /**
-     * Define OWM Pusher cron job.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function define_owm_current_push_cron() {
-        $plugin_owm_push_cron = new Owm_Pusher(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$owm_push_schedule_name, array($plugin_owm_push_cron, 'cron_run'));
-    }*/
-
-    /**
-     * Launch the OWM Pusher cron job if needed.
-     *
-     * @param integer $timeshift Optional. The first start for the cron from now on.
-     * @param string $system Optional. The system which have initiated the launch.
-     *
-     * @since 3.2.0
-     */
-    /*protected static function launch_owm_current_push_cron($timeshift=0, $system='Watchdog') {
-        if (!wp_next_scheduled(self::$owm_push_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$owm_push_schedule_name);
-            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$owm_push_schedule_name).'" (re)scheduled.');
-        }
-    }*/
-
-    /**
-     * Define PWS Pusher cron job.
-     *
-     * @since 3.2.0
-     */
-    protected static function define_pws_current_push_cron() {
-        $plugin_pws_push_cron = new Pws_Pusher();
-        add_action(self::$pws_push_schedule_name, array($plugin_pws_push_cron, 'cron_run'));
     }
 
     /**
@@ -1198,14 +955,19 @@ trait Handling {
     }
 
     /**
-     * Define WUG Pusher cron job.
+     * Launch the OWM Pusher cron job if needed.
      *
-     * @since 3.2.0
+     * @param integer $timeshift Optional. The first start for the cron from now on.
+     * @param string $system Optional. The system which have initiated the launch.
+     *
+     * @since 4.0.0
      */
-    /*protected static function define_wug_current_push_cron() {
-        $plugin_wug_push_cron = new Wug_Pusher(LWS_PLUGIN_NAME, LWS_VERSION);
-        add_action(self::$wug_push_schedule_name, array($plugin_wug_push_cron, 'cron_run'));
-    }*/
+    protected static function launch_owm_current_push_cron($timeshift=0, $system='Watchdog') {
+        if (!wp_next_scheduled(self::$owm_push_schedule_name)) {
+            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$owm_push_schedule_name);
+            Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$owm_push_schedule_name).'" (re)scheduled.');
+        }
+    }
 
     /**
      * Launch the WUG Pusher cron job if needed.
@@ -1213,20 +975,14 @@ trait Handling {
      * @param integer $timeshift Optional. The first start for the cron from now on.
      * @param string $system Optional. The system which have initiated the launch.
      *
-     * @since 3.2.0
+     * @since 4.0.0
      */
-    /*protected static function launch_wug_current_push_cron($timeshift=0, $system='Watchdog') {
-        if (get_option('live_weather_station_cron_speed', 0) == 0) {
-            $rec = 'six_minutes';
-        }
-        else {
-            $rec = 'two_minutes';
-        }
+    protected static function launch_wug_current_push_cron($timeshift=0, $system='Watchdog') {
         if (!wp_next_scheduled(self::$wug_push_schedule_name)) {
-            wp_schedule_event(time() + $timeshift, $rec, self::$wug_push_schedule_name);
+            wp_schedule_event(time() + $timeshift, 'ten_minutes', self::$wug_push_schedule_name);
             Logger::info($system,null,null,null,null,null,null,'Task "'.self::get_cron_name(self::$wug_push_schedule_name).'" (re)scheduled.');
         }
-    }*/
+    }
 
     /**
      * Add a new 3 minutes interval capacity to the WP cron feature.

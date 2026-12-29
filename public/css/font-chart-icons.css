@@ -1,27 +1,12 @@
 @font-face {
   font-family: 'Charts-Icons';
-  src:
-    url('../font/Charts-Icons.ttf?u9fys7') format('truetype'),
-    url('../font/Charts-Icons.woff?u9fys7') format('woff'),
-    url('../font/Charts-Icons.svg?u9fys7#Charts-Icons') format('svg');
+  src: url('../font/Charts-Icons.woff2?u9fys7') format('woff2'),
+      url('../font/Charts-Icons.woff?u9fys7') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 .ch {
-  /* use !important to prevent issues with browser extensions that change fonts
-  //font-family: 'Charts-Icons' !important;
-  //speak: none;
-  //font-style: normal;
-  //font-weight: normal;
-  //font-variant: normal;
-  //text-transform: none;
-  //line-height: 1;*/
-
-  /* Better Font Rendering ===========
-  //-webkit-font-smoothing: antialiased;
-  //-moz-osx-font-smoothing: grayscale;*/
-
   display: inline-block;
   font: normal normal normal 14px/1 'Charts-Icons';
   font-size: inherit;

@@ -1,3 +1,253 @@
+#4.0.0 / December 29th, 2026
+
+#### Before you update
+* Changed: the plugin now ships Font Awesome 7.3.1 only (the Font Awesome 5 of your theme can still be used). Font Awesome 4 is no longer shipped nor supported: a site set to it, which was the default, moves to version 7 on its own. If your theme or your content uses the Font Awesome 4 icons loaded by the plugin (class "fa"), load them from your theme.
+* Improvement: Weather Station now requires PHP 8.2 and WordPress 6.0, the versions it is tested with (PHP 8.2 to 8.6).
+* Changed: a new Ambient Weather connection needs the application key of your own Ambient application, next to its API key. The shared key still used by the older connections will be removed in the near future.
+* Changed: the Netatmo keys built in the plugin only serve the Netatmo and Healthy Home Coach connections made before this version. Connect again with your own application: Netatmo may refuse these keys at any time, and they will be removed in the near future. A notice on the dashboard and on the screens of the plugin asks for it.
+* Bug fix: WOW uploads now target WOW-BE (wow.meteo.be), which replaces the Met Office WOW; a notice asks you to register your station again and enter its new station ID and authentication key.
+* Changed: a station whose sharing with OpenWeatherMap was still saved from an old version sends its measurements again after the update if the site already has an OpenWeatherMap key (this sharing was stopped in version 3.8). Stop it from the sharing page of the station if you do not want it.
+* Bug fix: WeatherFlow stations are read with the personal access token of their owner (WeatherFlow no longer lets you read the stations of other people); stations saved without a token show a clear message.
+* Bug fix: BloomSky, stopped in 2022, is no longer offered when adding a station; existing BloomSky stations are marked as no longer available, are no longer requested and keep their stored data. Its connection box is only shown to disconnect an account which is still stored.
+* Bug fix: Stamen maps load again: the tiles are now served by Stadia Maps, which needs an API key (new "Stadia Maps (Stamen)" box in the Services settings); the Terrain (classical) style, which has no raster version anymore, is removed.
+* Improvement: the Windy settings and help now state that a Windy Professional key is required in production (the free Testing version is not allowed).
+* Removed: the Navionics map type and its API key setting, as the Navionics Web API v2 is retired; existing Navionics maps are displayed with OpenStreetMap and the stored key is deleted on update.
+* New: each station has a "Public" setting (Visibility box). A station which is not public shows nothing to the visitors of the site (shortcodes, widgets, charts, controls, maps and feeds); the administrators always see everything. The stations which exist when you update stay public; a station added afterwards is private until the box is ticked.
+* New: the live controls and charts (120 requests per minute and per visitor) and the /get-weather/ feeds (60) now have a request limit, also on updated sites; both can be changed in the system settings and 0 removes the limit. A visitor over the limit receives a 429 answer with a Retry-After header; users who can edit posts are not limited. Behind a CDN or a proxy, visitors may share the same counter (see the readme).
+* Changed: the configuration export no longer contains the keys, tokens and passwords; the "Export Configuration with Credentials" button includes them.
+* Changed: deleting the plugin from WordPress now removes its settings, service keys, tokens, widgets and its folder in uploads (it removed nothing before). The data tables are kept unless "keep tables" is unchecked.
+* Bug fix: in a network, a site administrator can no longer set or import a station which reads a local file or a private address. On a site other than the main site, existing stations of this kind are no longer collected unless the filter `live_weather_station_sites_reach_server_network` allows it.
+* Changed: the local file of a station must be in the WordPress folder (for example in wp-content/uploads); the live_weather_station_file_allowed_folders filter adds other folders.
+* Changed: an internationalized domain name in the address of a station file has to be typed in its xn-- form.
+* Changed: a station file is read up to 2 MB.
+* Changed: the internal statistics shortcode (live-weather-station-admin-analytics) and the Weather Station widget of the WordPress dashboard are only displayed to the users who can manage the plugin.
+* Improvement: global functions, constants and hooks now carry the unique prefix `live_weather_station_` (wordpress.org naming rules). The filter `lws_manage_options_capability` is renamed `live_weather_station_manage_options_capability`; the old name is still honoured. The former LWS_* constants and lws_* functions no longer exist: update the custom code which uses them.
+* Changed: for developers, the script and style handles lws-font-awesome-4, lws-font-awesome-5 and lws-navionics and the script lws-public are no longer registered, and lws-leaflet is now Leaflet 1.9.4.
+* Improvement: the languages and statistics shortcodes, the flags and the "Display plugin statistics" setting (with its daily task reading WordPress.org) are removed: they only served the plugin website, which now has them itself; the two shortcodes still exist but display nothing.
+* Changed: the changelog shortcode (live-weather-station-changelog) is removed: it only served the plugin website, which now shows the changelog itself; the Changelog screen of the plugin does not need it.
+* Improvement: the public CDN option (jsDelivr) is removed: scripts and styles are always served by the plugin itself.
+* Improvement: the plugin no longer forces its own automatic update. Sites that relied on it (the default) are moved to the automatic update setting of WordPress, visible and changeable on the Plugins screen. On a multisite this setting is the one of the whole network, and the network administrator can change it at any time.
+* Improvement: the PHP configuration screen (phpinfo) and the hoster lookup through ip-api.com (plain HTTP only) are removed.
+* Removed: the "partial translation" option, its daily download and the Translation box of the dashboard. The language packs of WordPress.org, installed by WordPress, are used instead: if your site used a partial translation, the texts missing from the pack of your language are in English. You can complete it on https://translate.wordpress.org/projects/wp-plugins/live-weather-station/.
+
+#### New features
+* New: a ThingSpeak channel can be added as a station, its fields mapped to the measurements of the plugin.
+* New: the WeatherFlow Tempest is read (only the Air and Sky devices were).
+* New: air quality (index, particles and gases) is collected again for the located stations with the OpenWeather Air Pollution API and the OpenWeatherMap key of the site (Settings > Services), and kept in the history for the charts. The measurements have new names (aqi, pm25, pm10, o3_conc, co_conc and others): shortcodes which used o3 or co on the pollution module have to be updated.
+* New: a station can share its measurements with OpenWeatherMap, from its own page: the station is registered once in your OpenWeather account with the OpenWeatherMap key of the site (Settings > Services), with no user and no password. You can stop it from the same box.
+* New: Netatmo and Netatmo Healthy Home Coach are connected with the Netatmo application of your own site: a button sends you to Netatmo and brings you back, or you paste a refresh token. Netatmo no longer accepts a login with a password, so new connections and reconnections could not succeed before.
+* New: a Services tab in the Analytics screen (shown with the "Show analytics" setting) gives, for each remote service, the calls, failures and last error of the last 24 hours and 7 days.
+* New: a "Weather Station" section in the Site Health screen of WordPress (Tools, Site Health, Info): version, stations by type, last refreshes, scheduled jobs, connection state of each service, last errors and main settings, with names, identifiers, keys and addresses hidden. The button "Copy site info to clipboard" of WordPress, or the "Support report" button of the Events screen, prepares a report to paste in a support request; nothing is sent.
+* New: the Site Health screen of WordPress now warns when a station has not been refreshed for a while (60 minutes by default, 0 turns it off); the delay is a setting ("Late data warning") and the warning says when WP-Cron is disabled by the configuration.
+* New: the keys of the services can be defined in wp-config.php; their copies in the database are then deleted, and they are never exported (see the readme).
+* New: the plugin can be installed from the zip of a GitHub release and updated from GitHub with Git Updater.
+* New: the plugin suggests a text for the privacy policy of the site, including the statistics that Windy maps send to Windy.
+* Improvement: Site Health warns when a connection still uses the keys shared by every site.
+* Improvement: the textual shortcode accepts decimals="0" to "3" to choose the number of decimals of a computed value.
+
+#### Widgets, charts and controls
+* Bug fix: the live displays refresh in the language of the page, even when the visitor is logged in with another language in their profile.
+* Bug fix: the radial chart of a station without yearly history yet says there is no data to display, instead of "malformed shortcode".
+* Bug fix: the battery icon is displayed again when the battery is just below the full level.
+* Improvement: the style of the widgets is chosen in a list, Flat or Gradient; new widgets are flat, saved widgets keep their look.
+* Improvement: the LCD font can be chosen in Settings > Display among four DSEG7 fonts (free licence); DSEG7 Classic replaces Digital-7, whose licence did not allow its distribution.
+* Improvement: the CSS of the widgets, graphs and maps goes through WordPress instead of style blocks in the page (in the head with a block theme).
+* Improvement: a widget that can not be loaded is hidden instead of staying empty.
+* Improvement: the texts of the widgets are at least 12 px high (subtitles and units were between 7 and 10 px).
+* Improvement: in a narrow sidebar (less than 240 px, and again under 200 px), widget lines keep their value, icon and unit side by side instead of wrapping, despite the larger texts.
+* Bug fix: the hidden modules of a public station stay hidden in every control, and hiding a module empties the caches.
+* Bug fix: the widgets, the map markers and the Stickertags and YoWindow feeds no longer show the hidden modules, and the indoor widget follows the visibility of its station.
+* Bug fix: in the widgets, the light end of the classic gradient is darkened when needed so that the text stays readable (4.5:1 contrast).
+* Bug fix: a light widget shown without border keeps a thin edge, and its full moon is drawn lit instead of dark.
+* Bug fix: a widget no longer shows empty lines or an empty header when a measurement or a sensor is missing.
+* Bug fix: the wind chill, heat index and apparent temperature of the outdoor widget show their unit, and the UV index has one decimal instead of two, in the shortcodes too.
+* Bug fix: a gauge without data no longer fills the browser console with drawing errors (its range was empty).
+* Bug fix: Fire widget location and risk background, series labels in the control forms and duplicate field ids are fixed.
+* Bug fix: graph cache invalidation for climate graphs and help texts are corrected.
+* Bug fix: gauge and windrose shortcodes with non-standard sizes, aggregated minimum and maximum values, density abbreviation and the settings of non-public stations are fixed.
+* Bug fix: signal level helpers no longer raise a fatal error, wind speed precision in mph and knots, and the area line mode label are fixed.
+* Bug fix: graphs, gauges and the other front-end controls no longer disappear when Elementor, a theme or an optimizer defers jQuery and the chart libraries: each control now waits for the scripts it needs.
+* Bug fix: the outdoor and thunderstorm widgets no longer raise PHP warnings when lightning measurements are partially missing.
+* Bug fix: in double-line charts, two series with the same unit (like wind and gust strength) now share one scale, so a gust is no longer drawn below a weaker average wind.
+* Bug fix: shortcodes and screens no longer raise PHP warnings on missing values (steel meter, gauge, calendar heat map, Netatmo form).
+* Bug fix: wind direction is no longer a fatal error on PHP 8 (the value was not passed to is_numeric()).
+* Bug fix: lightning strike distance thresholds are no longer corrupted when saved in the Thresholds tab.
+* Bug fix: the lightning icon of the outdoor widget shows the strikes again (it read a measurement that does not exist).
+* Bug fix: climat textual shortcodes and widgets now output their result when called via AJAX.
+* Bug fix: a measurement trend reported a decrease when the value had risen by more than 2 percent.
+* Bug fix: a wind speed or a sunrise or sunset time which is not a number no longer raises a warning (PHP 7) or a fatal error (PHP 8): the value is left empty.
+* Bug fix: a gauge, meter or LCD control set on a measure which has no min and max boundaries (for example the altitude of a station) no longer ends with a fatal error on PHP 8.
+* Bug fix: the LCD control displays its measurements again (it asked the site for an action which did not exist).
+* Bug fix: the equilibrium moisture content (wood) is computed with the right formula (it agrees with the Wood Handbook table), and a humidex of 50 or more now lowers the indoor health index instead of giving it the best value.
+* Bug fix: long-term textual controls: the malformed shortcode message is shown when the cache is on, the days counted on the amplitude or the middle of the day work, and a meteorological season on a single year of data no longer builds an invalid query.
+* Bug fix: distribution radar charts count each series on its own, windrose classes are converted to the standard unit, the daily median, frequency and hourly maximum are stored under the local day of the station.
+* Bug fix: the daily median of the history is right for the days with an even number of values.
+* Bug fix: the textual shortcode shows the meaning of a measurement with the "type-meaning" format.
+* Bug fix: the icon shortcode with a value puts one space, not two, before the value.
+* Bug fix: long-term line charts of durations (like the day length) show hours and minutes on their axis instead of seconds.
+* Bug fix: charts with two series compute the range of their axes correctly for the middle of the day.
+* Bug fix: the long-term textual shortcode gives the date of the lowest and highest Finnish cooling degree-days.
+* Bug fix: the outdoor and thunderstorm widgets give the time of the last strike in the time zone of the station (it was in UTC on some stations).
+* Bug fix: with a block theme, the live controls placed in the header, the footer or a template of the site are displayed and refreshed (their script was broken).
+* Bug fix: the monthly charts always show the right month in their title. Around midnight on the first day of a month, they could show the month before or the month after, depending on the time zone of the station.
+* Bug fix: the steel meter is displayed on the themes which do not load jQuery themselves.
+
+#### Maps
+* Improvement: the maps can use their own OpenWeatherMap key, so that the key of the collection is not sent to the visitors.
+* Improvement: the Leaflet map library is updated from 1.4.0 to 1.9.4, with its marker and layer images.
+* Improvement: the Windy settings give the domain name to add to your Windy key.
+* Improvement: Stamen maps without a Stadia Maps API key, or saved with a removed style, are displayed with OpenStreetMap and show a short notice to administrators.
+* Bug fix: the Windy logo is no longer cut on the Windy maps.
+* Bug fix: Windy maps keep Leaflet 1.4, the only version the Windy map API accepts; the other maps use Leaflet 1.9.4, or 1.4 when they are on the same page as a Windy map.
+* Bug fix: map popup link hover style, duplicated markers and the OpenWeatherMap overlay script are fixed.
+* Bug fix: the vegetation layers of the OpenWeatherMap maps are loaded over HTTPS.
+* Bug fix: unknown map and palette ids (or an invalid security token) show a clear message with a link back instead of PHP notices and a fatal error.
+* Bug fix: Mapbox maps load again: they use the current Static Tiles API and styles, and maps saved with a retired style fall back to the nearest current one.
+* Bug fix: deleting an unknown map shows a clear message instead of PHP warnings.
+* Bug fix: Windy maps use the current loader URL of the Windy Map Forecast API.
+* Bug fix: the list limits of the admin tables are bounded, a rain value is no longer carried over from one station to the next on the maps, and saving a map checks that its type matches the screen.
+* Bug fix: an OpenWeatherMap map saved with an unknown background (from an older version) is displayed without background instead of not being displayed at all.
+* Bug fix: a Mapbox, MapTiler or Thunderforest map without API key now uses OpenStreetMap tiles instead of failing, and tells the administrator why.
+* Bug fix: Windy maps are displayed when a cache extension puts the scripts of the page on one line.
+
+#### Stations, services and feeds
+* Improvement: when Netatmo answers that the rate limit is reached (error 26 or HTTP 429), collection pauses for the delay Netatmo gives (one hour by default) instead of calling again at every run, and a single warning is logged.
+* New: the import of the Netatmo history is limited to 50 calls per hour, a limit you can change in the system settings; it waits when the limit is reached, then resumes by itself, and the collection of current data is never held back.
+* Improvement: when a realtime.txt, clientraw.txt or stickertags source is rejected, the station form and the events log now say which check failed (unreachable file with the HTTP status or the path problem, empty file, HTML page, wrong separator, wrong number of fields, invalid value).
+* Improvement: the personal access token of a WeatherFlow station is kept secret and is excluded from the exports.
+* Improvement: the old direct feed address (…/live-weather-station/generator.php?type=…&station=…) still works: it now redirects to the same feed served by WordPress.
+* Improvement: the history retention setting accepts 0 for unlimited retention.
+* Improvement: sunrise and sunset are computed without the PHP functions deprecated since PHP 8.1, with exactly the same times.
+* Improvement: the file connector checks every redirection of a web address.
+* Bug fix: the lightning counter of a WeatherFlow station no longer freezes above 50 strikes in 3 hours.
+* Bug fix: the pressure trend of the WeatherFlow stations is the one sent by WeatherFlow; it nearly always read steady before.
+* Bug fix: the new Netatmo and Healthy Home Coach tokens are kept when the call made after their renewal fails, so the site is no longer disconnected.
+* Bug fix: two tasks (for example the collection and a long history import) no longer renew the Netatmo tokens at the same time or from outdated tokens, which could disconnect the site.
+* Bug fix: the normal renewal of the Netatmo tokens is no longer reported as a warning in the events log.
+* Bug fix: the requests for the Netatmo stations and Healthy Home Coaches have properly named parameters.
+* Bug fix: a background job no longer brings back a deleted station or undoes a change made meanwhile.
+* Bug fix: a wrong oldest date of a station (broken, or in the future) no longer makes the lists of the months and of the periods endless.
+* Bug fix: pressure of Realtime and Stickertags stations is computed from altitude, and one failing WeatherLink, WeatherFlow or Pioupiou station no longer stops collection for the others.
+* Bug fix: WeatherLink (Davis) station forms accept the full length of the API token and of the account password (they were cut at 20 characters).
+* Bug fix: the stations list no longer fails on a station without altitude yet (for instance right after adding a WeatherFlow station).
+* Bug fix: the public feed addresses /get-weather/... work on every web server (they were rewritten to a PHP file, which only Apache handled, and even there the parameters were lost). The standalone generator.php no longer searches for wp-load.php: the feeds are served by WordPress itself, and the plugin shows the address that matches the permalink setting of the site (a query string address when the permalinks are plain).
+* Bug fix: the history import no longer skips one line out of 1000 nor the last second of each day, the thunderstorm direction reads the right measure, a failed wind rose returns an empty chart, the WeatherLink, WeatherFlow and Pioupiou imports go on after an invalid entry, and the Weather Underground alert is sent once.
+* Bug fix: when several stations share their data with PWS Weather or WOW, each of them is now sent at every run (only the first one was).
+* Bug fix: Ambient stations: the extra temperature and humidity sensors (pool, attic...) no longer replace the outdoor temperature; each one is now stored in its own module (Extra #1 to #9).
+* Bug fix: realtime.txt stations: the time of the lowest and of the highest temperature of the day is now the time written in the file, not the time of the last measure.
+* Bug fix: an Ambient key which could not be tested is refused, a failed data sharing is reported once, and Netatmo failures are logged once.
+* Bug fix: when a duplicated Netatmo wind or rain module is merged, its history points are moved to the new module even when some of them exist on both (the whole merge used to fail on the first duplicate).
+* Bug fix: Weather indexes keep the age of their underlying measurements: stale values are no longer sent to weather services.
+* Bug fix: stickertags files on a 12-hour clock are read correctly (12 am is midnight, 12 pm is noon), and a realtime.txt file with a text in the wind fields is refused with a clear message instead of stopping the refresh of every station on PHP 8.
+* Bug fix: pictures and videos whose retention is set to unlimited are no longer deleted after one day.
+* Bug fix: a station whose readings are dated before today (clock set back, older file) is collected entirely again: the collection stopped at the pressure.
+
+#### Administration screens and accessibility
+* Improvement: the tables of the plugin (stations, maps, events, scheduled tasks, files, colour schemes) are now those of WordPress, instead of a copy dating from 2015: screen readers announce the sort order, the columns which can be sorted show it, and the number of items is also above the table.
+* Improvement: the Changelog screen shows each line with its label (new, improved, fix, changed, removed, security), the themes of each version, the newest version open and the older ones folded.
+* Improvement: the Services settings are laid out in columns, with filters for the weather stations, the weather data and the maps.
+* Improvement: the welcome panel of the dashboard shows the three steps to get started and which ones are done.
+* Improvement: the notices of the plugin are printed under the page title, so the page no longer jumps, and its styles and scripts are no longer loaded on unrelated admin screens.
+* Improvement: the station types, the map types and the module types can be chosen with the keyboard, with a visible focus and a text for their logos.
+* Improvement: the News box of the dashboard reads the feed of the project only after an administrator agrees, and can be switched off again; it is filled once the page is displayed, so a slow or unreachable weather.station.software never delays the dashboard; the feed is read at most once a day, with a 3-second limit, and the last news received stay shown when the site does not answer.
+* Improvement: the About box says who created and who maintains the plugin, links to the reviews and to the GitHub issues, and offers to support the development through Buy Me a Coffee; the Licenses and Disclaimer boxes become one Licenses and trademarks box, with an up-to-date list of brands.
+* Improvement: the "Your PHP version is deprecated" and "Your WordPress version is old" notifications are no longer added at each update.
+* Improvement: the links of a station accept a relative address (like /my-page/), as WordPress menu links do.
+* Improvement: the keys and passwords of the services are typed in masked fields, are no longer loaded on every page, and passwords containing special characters are kept as typed.
+* Improvement: the admin pages and the dashboard widget are titled "Weather Station" instead of "Weather Station 3".
+* Changed: some labels are clearer: "I love data analytics" is now "Show analytics", "I want to be a time sorcerer" is "Show scheduled tasks", "Servers time shift" is "Server clock drift" and "Events log" is "Event log".
+* Improvement: the events log keeps every error and marks visibly when messages were skipped during a request.
+* Improvement: the debug entries of the events log (answers of the services) hide the position, the altitude, the address and the MAC addresses of the stations by default, so that a log can be shared in a support request; a new setting in the system options keeps the raw values when you need them. The text of these entries is no longer built when the debug level is not recorded, which saves work on every data collection.
+* Improvement: the copy buttons use the clipboard.js shipped with WordPress instead of an own copy.
+* Improvement: the newsletter box says that the address is sent to Mailchimp, with a link to its privacy policy.
+* Improvement: small admin fixes (page title, link fields, buttons instead of empty links, hidden decorative icons, https help link).
+* Improvement: the purge of the collected data asks for a confirmation.
+* Bug fix: the button of the Subscribe box of the dashboard sends its own form instead of the whole page.
+* Bug fix: every field of the settings, of the connection and station forms, of the names of the modules and of the file upload has a label for screen readers.
+* Bug fix: the new WeatherFlow station form no longer starts with WeatherLink defaults, the rain import and the message shown when a station is deleted work as expected, and several display errors of the windrose, the radar charts, the LCD control and the maps are fixed.
+* Bug fix: invalid HTML and stray characters fixed on several admin screens (settings, connection and station forms), and the Healthy Home Coach link points to dev.netatmo.com.
+* Bug fix: the texts of the events are translatable.
+* Bug fix: the "detailed analytics" link of the Tasks box of the dashboard opens the Tasks tab again.
+* Bug fix: an unknown station id in an admin URL now shows a clear message with a link back to the stations list instead of hundreds of PHP warnings.
+* Bug fix: the Events page works with MySQL 8.4 (the `system` column is now quoted in SQL queries).
+* Bug fix: .ndjson files can be uploaded again in Files, whatever mime type the server detects.
+* Bug fix: the performance statistics date the criticality of each hour correctly, the strike count tooltip of the thunderstorm widget is right, and the Meade brand is spelled correctly in the hardware list.
+* Bug fix: an empty list no longer links to a next or last page.
+* Bug fix: the "see details" link of a notification is always shown (it depended on the setting of the external links).
+* Bug fix: the "View" link of a station, in the stations list, opens its details with all the help tabs, like its name does.
+* Bug fix: on the shortcode screens, the preview of a battery or signal icon is the one of the module.
+
+#### Updates, multisite, import and export
+* Improvement: updates from 3.0.0 and later are safer: each upgrade step runs only when the site comes from an older version, the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success. A site older than 3.0.0 has to be updated to version 3.2.5 first.
+* Improvement: on a multisite, a network activation now creates the tables and options of every site, and of each site created afterwards. A network deactivation stops the scheduler of every site, uninstalling the plugin cleans every site and deleting a site removes its tables.
+* Improvement: with no file to import, the import screen explains that a file must first be added, with a link to the Files screen or to the settings that show it.
+* Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
+* Improvement: the imported settings are kept within the ranges of the settings screens.
+* Improvement: the import of a configuration file is refused when a number (position, altitude, station type, sharing switches) is replaced by text, instead of storing it and breaking the calculations of the station later.
+* Changed: the import of an ND-JSON file skips the lines of a module type that the station does not have, and the values which are not numbers.
+* Changed: the e-mail sent when an export is finished links to the Files screen, where the file can be downloaded.
+* Improvement: the changes of 3.8.14, which was never deployed on wordpress.org, are now released.
+* Bug fix: deleting a station or importing a configuration empties the caches of the pages.
+* Bug fix: translation files of every locale are now cleaned up and history log messages are accurate.
+* Bug fix: history exports no longer drop the last row of each 21-day chunk, and Netatmo history import no longer fails on stations without importable modules.
+* Bug fix: a Netatmo history import interrupted by a limit no longer counts the same days twice.
+* Bug fix: option resets during upgrade no longer overwrite settings, and station type filtering in station lists is fixed.
+* Bug fix: the plugin header now carries the real version number.
+* Bug fix: a long import can no longer be run twice in parallel, nor the migration to a new version.
+* Bug fix: the "See what's new" link shown after an update no longer sends to the article of a previous version: when the article of the installed version is not referenced, it goes to the release notes of this version.
+* Bug fix: deactivating then reactivating the plugin no longer resets the settings (history retention, units, advanced mode) nor disconnects the Netatmo account: only the missing options are created.
+* Bug fix: the options are verified only when the version changes, instead of at every page load.
+* Bug fix: a background process which fails with a PHP error is no longer left in the "running" state.
+* Bug fix: importing a configuration is all or nothing for the stations, maps and modules tables (a failed write keeps the former table instead of leaving it empty), the text of the imported rows is cleaned, and a failed column creation is reported as a failure.
+* Bug fix: importing a configuration no longer copies the connection states of the services (they say an account is linked on that very site), and the map layer and the shadow and radius settings of the widgets only accept their real choices.
+
+#### Performance and caches
+* Improvement: the live displays and the widgets get their values from the REST API of WordPress, with requests that a browser or a CDN can keep for one minute. If a security plugin closes the REST API to visitors, they use the former address by themselves.
+* Improvement: the stylesheet of the plugin is only loaded on the pages which show a shortcode or a widget of the plugin, instead of every page of the site.
+* Improvement: the scripts of the plugin are printed by WordPress, so a security plugin which sets a content security policy can authorize them.
+* Improvement: the task which deleted the expired cache entries is removed, as WordPress does it every day. Emptying the whole cache from the plugin still works.
+* Improvement: the public pages load far fewer files of the plugin: the administration screens are only loaded in the administration, and the client of a weather service is only loaded when its task runs.
+* Changed: only the tasks of the services used by your stations are scheduled, instead of those of every service on every site. The scheduled tasks screen lists these tasks and the internal ones; the task of a new service appears within a few minutes.
+* Improvement: the maximum number of new entries written per hour in the caches of your pages (6000 for widgets, controls and charts, 300 for the textual climate shortcode) can be changed, or removed with 0, in the system settings.
+* Improvement: when a station becomes public or private, the caches of Weather Station and the usual page cache plugins are emptied.
+* Improvement: the count of modules of a station is written only when it changed, instead of once per station at every collection.
+* Improvement: fonts are shipped as woff2 and woff only (the eot, svg, ttf and otf copies are gone).
+* Improvement: the windrose no longer loads the d3 v3 library, it only needs d3 v4.
+* Bug fix: clearing the cache (cache reset, update of the plugin, deactivation, station removal) really deletes the cached data again, which was no longer the case since the removal of the cache warm-up.
+* Bug fix: the query cache is really flushed when the data change (it was never emptied), without emptying the whole object cache of the site.
+
+#### Languages and documentation
+* Improvement: the English and French texts of the interface are reviewed and corrected.
+* Improvement: the French translation is completed for the strings added since the last language pack of WordPress.org and shipped with the plugin: it fills the strings which the language pack of WordPress.org does not have yet, without replacing its translations.
+* Improvement: the translation template (languages/live-weather-station.pot) is regenerated from the code of this version (the previous one dated from 2018), for the translators.
+* Improvement: translations are loaded by WordPress itself, like those of any other plugin. A site which is not in English no longer checks the translations at every page, nor waits for WordPress.org when this check expired.
+* Improvement: readme sharing and external services lists match the services really offered.
+* Improvement: the readme now lists every external service the plugin can contact, what is sent to it and when, with its terms and privacy policy (section "External services").
+* Improvement: the readme lists the front-end libraries shipped with the plugin and their versions.
+* Improvement: the help links to closed pages and to stations that no longer report are removed.
+* Bug fix: about thirty links of the help and of the screens which led to moved or deleted pages are updated (PWS Weather station page, Weather Underground, Windy, Ambient, Mapbox, MapTiler, WOW-BE, CARTO attribution, PHP and WordPress notices), and two links to sites of translators which no longer exist are removed.
+* Improvement: the help of the shortcode screens explains how to use a shortcode with the block editor and with a block theme.
+
+#### Security
+* Security: broad security hardening of the whole plugin. Every site should update.
+* Changed: a configuration file is imported up to 10 MB, and a line of a data file up to 1 MB; the live_weather_station_import_max_configuration_size and live_weather_station_import_max_line_length filters change these limits.
+* Changed: a yearly calendar heat map has at most 20 color steps.
+* Changed: the public feeds (/get-weather/...) give the same answer (HTTP 400) for a station which is not public, a feed which is not enabled and an unknown station.
+* Improvement: the Site Health screen of WordPress checks the protection of the folder of the exports, and gives the rule to add on nginx servers.
+* Improvement: the event log of a refused or failed public feed request keeps an anonymized IP address and no browser identification.
+
+#### Under the hood
+* Improvement: PHP 8.2 to 8.6 are supported and checked by the continuous integration (syntax check and compatibility scan).
+* Improvement: every minified script is rebuilt from its source, and the continuous integration checks that they match.
+* Improvement: removed unused code from the bundled API clients and fixed a PHP 8.1 deprecation in the Netatmo client.
+* Improvement: the origin, the changes and the licence of the bundled Netatmo SDK are documented, its unused password grant is removed, and six unused copies of a file fetcher are removed from the bundled libraries.
+* Improvement: the unused Leaflet 0.7.7 files left in the plugin are removed.
+* Improvement: removed the unused code of three disabled features (OpenWeatherMap station client, Weather Underground collection client, Pollution widget): the existing stations of the two removed types are kept and flagged as no longer available.
+* Improvement: the checks run by GitHub on every change now also load every class of the plugin and reject the old global names, so a name collision or a leftover old name can no longer reach a release.
+* Bug fix: the deprecation notices and warnings of PHP 8.1 to 8.5 are fixed, in the plugin, its public feeds and its exports, and translations are no longer loaded before WordPress is ready.
+* Bug fix: many PHP 8 fatal errors on unexpected data are fixed (non-numeric values from the vendors, missing keys, empty series, corrupted stored options): the page or the cron task now goes on instead of stopping.
+* New: filters for developers: live_weather_station_public_rate_limit, live_weather_station_public_rate_window, live_weather_station_public_rate_limit_ip, live_weather_station_public_rate_counters, live_weather_station_cache_budget, live_weather_station_log_max_rows, live_weather_station_wow_endpoint and live_weather_station_bloomsky_enabled; the live_weather_station_purge_page_cache action lets you empty a page cache that the plugin does not know.
+
 #3.8.14 / September 6th, 2023
 * Improvement: full support for WordPress 6.3.x
 * Rewrite get_wind_angle
@@ -146,7 +396,7 @@
 * Improvement: in historical charts, it's now possible to choose up to ten years ago when "sliding year" is selected as period type.
 * Improvement: better layout in station's view.
 * Bug fix: in some templates, textual shortcodes doesn't refresh every 2 minutes.
-* Bug fix: wind & gust strengths are wrongly recorded with WeatherFlow stations - see [patch details](https://weather.station.software/handbook/background-processes/weatherflow-wind-fixer/) (thanks to [@kent](https://weather.station.software/community/profile/kent/)).
+* Bug fix: wind & gust strengths are wrongly recorded with WeatherFlow stations - see [patch details](https://weather.station.software/handbook/background-processes/#weatherflow-wind-fixer) (thanks to [@kent](https://weather.station.software/community/profile/kent/)).
 * Bug fix: the min and max values of the LCD display does not respect decimal specifications.
 * Bug fix: widgets are not fully refreshed when WP-Rocket is used as cache manager.
 * Bug fix: in some conditions, historical candlestick charts display a wrong mid-range values.
@@ -154,7 +404,7 @@
 * Bug fix: some stations may have _holes_ in historical data, due to misspelled identifier.
 * Bug fix: "time consistent" scale for all historical charts are wrong when in non-metric system.
 * Bug fix: in some rare conditions, "time consistent" scale for historical candlestick charts may be wrong.
-* Bug fix: sunshine duration is not correctly compiled in historical data - see [patch details](https://weather.station.software/handbook/background-processes/sunshine-aggregator/).
+* Bug fix: sunshine duration is not correctly compiled in historical data - see [patch details](https://weather.station.software/handbook/background-processes/#sunshine-aggregator).
 * Bug fix: there's some typos in clean gauge module.
 * Bug fix: there's a typo in the "at a glance" box when only one station is collected (thanks to [@zerog981](https://weather.station.software/community/profile/zerog981/)).
 * Removed: alarms for wind direction or source in LCD display, as there's not consistent way to interpret it.
@@ -329,7 +579,7 @@
 
 #3.6.3 / October 19th, 2018
 
-* Improvement: full redesign of pressure handling. There are now two measurements: [Atmospheric and Barometric pressures](https://weather.station.software/handbook/background-processes/pressure-expander/).
+* Improvement: full redesign of pressure handling. There are now two measurements: [Atmospheric and Barometric pressures](https://weather.station.software/handbook/background-processes/#pressure-expander).
 * Improvement: better precision in moon ephemeris computation.
 * Improvement: code cleaning for better download time.
 * Improvement: ready for the next change in WeatherFlow APIs.
@@ -363,7 +613,7 @@
 * New: a new picture control to display last snapshot from the station (shortcode available in current records tab).
 * New: notification system in Weather Station dashboard.
 * New language: German / Formal German (thanks to [@zerog981](https://weather.station.software/community/profile/zerog981/) and all German translators for their involvement).
-* Improvement: full redesign of wind handling. There are now two measurements: [wind source and wind direction](https://weather.station.software/handbook/background-processes/wind-angle-wind-source-expander/).
+* Improvement: full redesign of wind handling. There are now two measurements: [wind source and wind direction](https://weather.station.software/handbook/background-processes/#wind-angle-wind-source-expander).
 * Improvement: textual shortcodes can now be autorefreshed every 2 minutes.
 * Improvement: all charts and graphs can now use user-editable colors schemes (thanks to Ralf Karpa for the suggestion).
 * Improvement: customized name and visibility of modules are now viewable in station view.

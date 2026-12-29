@@ -5,9 +5,6 @@ namespace WeatherStation\Data\Type;
     /**
      * Types descriptions functionalities for Weather Station plugin.
      *
-     * @package Includes\Traits
-     * @author Jason Rouet <https://www.jasonrouet.com/>.
-     * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
      * @since 1.0.0
      */
 
@@ -53,6 +50,9 @@ trait Description {
                 break;
             case 12:
                 $result = 'WeatherLink';
+                break;
+            case 13:
+                $result = 'ThingSpeak';
                 break;
             case 101:
                 $result = 'Windy';
@@ -274,6 +274,69 @@ trait Description {
             case 'o3':
                 if ($meaning){$abbr = false;}
                 $result = ($abbr ? __('O₃', 'live-weather-station') : __('Ozone layer', 'live-weather-station'));
+                break;
+            case 'aqi':
+                $result = ($abbr ? __('AQI', 'live-weather-station') : __('Air quality index', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Air quality', 'live-weather-station');
+                }
+                break;
+            case 'pm25':
+                $result = ($abbr ? __('PM2.5', 'live-weather-station') : __('Fine particles (PM2.5) concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Fine particles', 'live-weather-station');
+                }
+                break;
+            case 'pm10':
+                $result = ($abbr ? __('PM10', 'live-weather-station') : __('Coarse particles (PM10) concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Coarse particles', 'live-weather-station');
+                }
+                break;
+            case 'co_conc':
+                $result = ($abbr ? __('CO', 'live-weather-station') : __('Carbon monoxide concentration at ground level', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('CO at ground level', 'live-weather-station');
+                }
+                break;
+            case 'no_conc':
+                $result = ($abbr ? __('NO', 'live-weather-station') : __('Nitrogen monoxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Nitrogen monoxide', 'live-weather-station');
+                }
+                break;
+            case 'no2_conc':
+                $result = ($abbr ? __('NO₂', 'live-weather-station') : __('Nitrogen dioxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Nitrogen dioxide', 'live-weather-station');
+                }
+                break;
+            case 'o3_conc':
+                $result = ($abbr ? __('O₃', 'live-weather-station') : __('Ozone concentration at ground level', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Ozone at ground', 'live-weather-station');
+                }
+                break;
+            case 'so2_conc':
+                $result = ($abbr ? __('SO₂', 'live-weather-station') : __('Sulphur dioxide concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Sulphur dioxide', 'live-weather-station');
+                }
+                break;
+            case 'nh3_conc':
+                $result = ($abbr ? __('NH₃', 'live-weather-station') : __('Ammonia concentration', 'live-weather-station'));
+                if ($meaning) {
+                    /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
+                    $result = __('Ammonia', 'live-weather-station');
+                }
                 break;
             case 'co_distance':
                 $result = ($abbr ? __('CO', 'live-weather-station') : __('Carbon monoxide probe distance', 'live-weather-station'));
@@ -871,14 +934,14 @@ trait Description {
                 break;
             // THUNDERSTORM
             case 'strike_count':
-                $result = ($abbr ? __('Strikes tot.', 'live-weather-station') : __('Strikes count', 'live-weather-station'));
+                $result = ($abbr ? __('Strikes tot.', 'live-weather-station') : __('Strike count', 'live-weather-station'));
                 if ($meaning) {
                     /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
                     $result = __('Strikes (total)', 'live-weather-station');
                 }
                 break;
             case 'strike_instant':
-                $result = ($abbr ? __('Strikes', 'live-weather-station') : __('Strikes count in last minute', 'live-weather-station'));
+                $result = ($abbr ? __('Strikes', 'live-weather-station') : __('Strike count in the last minute', 'live-weather-station'));
                 if ($meaning) {
                     /* translators: appears in controls as "meaning" of the measurement, must not have more than 18 car. You can use abbreviated words. */
                     $result = __('Strikes per min.', 'live-weather-station');
@@ -928,8 +991,9 @@ trait Description {
             default:
                 $result = ($abbr ? '?' : __('Unknown measurement', 'live-weather-station'));
         }
-        $spec = (strpos(strtolower($type),'strength_day_') !== false);
-        $t = str_replace('_max', '', $type);
+        $lt = strtolower((string)$type);
+        $spec = (strpos($lt, 'strength_day_') !== false);
+        $t = str_replace('_max', '', $lt);
         $t = str_replace('_min', '', $t);
         $t = str_replace('_trend', '', $t);
         if (in_array($t, array('temp', 'absolute_humidity', 'cloudiness', 'co2', 'guststrength', 'humidity', 'illuminance', 'irradiance', 'moisture_content', 'moisture_tension', 'noise', 'pressure', 'pressure_sl', 'temperature', 'soil_temperature', 'uv_index', 'visibility', 'windstrength'))) {
@@ -937,40 +1001,40 @@ trait Description {
         }
         if ($meaning) {
             if ($spec) {
-                if (strpos(strtolower($type),'_max') !== false) {
-                    $result = sprintf(__('%s (max)', 'live-weather-station'), $result);
+                if (strpos($lt,'_max') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s (max)', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_min') !== false) {
-                    $result = sprintf(__('%s (min)', 'live-weather-station'), $result);
+                if (strpos($lt,'_min') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s (min)', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_trend') !== false) {
-                    $result = sprintf(__('%s (trend)', 'live-weather-station'), $result);
+                if (strpos($lt,'_trend') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s (trend)', 'live-weather-station'), $result);
                 }
             }
-            if ($type == 'max_temp') {
-                $result = sprintf(__('%s (max)', 'live-weather-station'), $result);
+            if ($lt == 'max_temp') {
+                $result = sprintf(/* translators: %s: name of a measurement */ __('%s (max)', 'live-weather-station'), $result);
             }
-            if ($type == 'min_temp') {
-                $result = sprintf(__('%s (min)', 'live-weather-station'), $result);
+            if ($lt == 'min_temp') {
+                $result = sprintf(/* translators: %s: name of a measurement */ __('%s (min)', 'live-weather-station'), $result);
             }
         }
         else {
             if ($spec && !$abbr) {
-                if (strpos(strtolower($type),'_max') !== false) {
-                    $result = sprintf(__('%s, maximum value for today', 'live-weather-station'), $result);
+                if (strpos($lt,'_max') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s, maximum value for today', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_min') !== false) {
-                    $result = sprintf(__('%s, minimum value for today', 'live-weather-station'), $result);
+                if (strpos($lt,'_min') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s, minimum value for today', 'live-weather-station'), $result);
                 }
-                if (strpos(strtolower($type),'_trend') !== false) {
-                    $result = sprintf(__('%s, trend', 'live-weather-station'), $result);
+                if (strpos($lt,'_trend') !== false) {
+                    $result = sprintf(/* translators: %s: name of a measurement */ __('%s, trend', 'live-weather-station'), $result);
                 }
             }
-            if ($type == 'max_temp') {
-                $result = sprintf(__('%s, maximum value for today', 'live-weather-station'), $result);
+            if ($lt == 'max_temp') {
+                $result = sprintf(/* translators: %s: name of a measurement */ __('%s, maximum value for today', 'live-weather-station'), $result);
             }
-            if ($type == 'min_temp') {
-                $result = sprintf(__('%s, minimum value for today', 'live-weather-station'), $result);
+            if ($lt == 'min_temp') {
+                $result = sprintf(/* translators: %s: name of a measurement */ __('%s, minimum value for today', 'live-weather-station'), $result);
             }
         }
         return $result;
@@ -1007,6 +1071,9 @@ trait Description {
                 break;
             case 'area-density':
                 $result =  _n('Area density', 'Area densities', $n, 'live-weather-station');
+                break;
+            case 'concentration-mass':
+                $result =  _n('Mass concentration', 'Mass concentrations', $n, 'live-weather-station');
                 break;
             case 'count':
             case 'base-11':
@@ -1068,7 +1135,6 @@ trait Description {
     }
 
     /**
-     * Get the comparable dimensions.
      * @return array The comparable dimensions.
      * @since 3.4.0
      */
@@ -1089,8 +1155,9 @@ trait Description {
         if ($plural) {
             $n = 2;
         }
-        if (strpos($operation, '|') == 0) {
-            switch (strtolower($operation)) {
+        $separator = strpos((string)$operation, '|');
+        if ($separator === false || $separator === 0) {
+            switch (strtolower((string)$operation)) {
                 case 'min' : $result = _n('minimum value','minimum values', $n, 'live-weather-station'); break;
                 case 'max' : $result = _n('maximum value', 'maximum values', $n, 'live-weather-station'); break;
                 case 'avg' : $result = _n('average value', 'average values', $n, 'live-weather-station'); break;
@@ -1100,7 +1167,7 @@ trait Description {
                 case 'dom' : $result = _n('prevalent value', 'prevalent values', $n, 'live-weather-station'); break;
                 case 'amp' : $result = _n('amplitude', 'amplitudes', $n, 'live-weather-station'); break;
                 case 'mid' : $result = _n('mid-range value', 'mid-range values', $n, 'live-weather-station'); break;
-                case 'maxhr' : $result = _n('hourly maximum', 'hourly maximum', $n, 'live-weather-station'); break;
+                case 'maxhr' : $result = _n('hourly maximum', 'hourly maximums', $n, 'live-weather-station'); break;
                 default : $result = __('unknown', 'live-weather-station');
             }
         }

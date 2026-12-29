@@ -12,9 +12,6 @@ use WeatherStation\Data\History\Builder;
 /**
  * A process to import old data from a Netatmo station.
  *
- * @package Includes\Process
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.7.0
  */
 abstract class NetatmoImporter extends Process {
@@ -23,6 +20,7 @@ abstract class NetatmoImporter extends Process {
 
     protected $terminated = false;
     protected $pressure = null;
+    protected $on_hold = false;
 
 
     /**
@@ -42,7 +40,7 @@ abstract class NetatmoImporter extends Process {
      * @since 3.6.0
      */
     protected function url() {
-        return 'https://weather.station.software/handbook/background-processes/netatmo-importer/';
+        return 'https://weather.station.software/handbook/background-processes/#netatmo-importer';
     }
 
     /**
@@ -94,7 +92,7 @@ abstract class NetatmoImporter extends Process {
         if ($this->terminated) {
             return true;
         }
-        return (count($this->params['todo_ext'] + $this->params['todo_int']) === 0);
+        return (empty($this->params['todo_ext']) && empty($this->params['todo_int']));
     }
 
     /**
@@ -192,7 +190,9 @@ abstract class NetatmoImporter extends Process {
         $old_dates = array();
         global $wpdb;
         $table_name = $wpdb->prefix . self::live_weather_station_measurements_table();
-        $sql = "SELECT DISTINCT device_name, module_id, module_type, module_name FROM " . $table_name . " WHERE device_id = '" . $this->params['init']['station_id'] . "' ORDER BY module_type ASC";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+        $sql = $wpdb->prepare("SELECT DISTINCT device_name, module_id, module_type, module_name FROM " . $table_name . " WHERE device_id = %s ORDER BY module_type ASC", $this->params['init']['station_id']);
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         $rows = $wpdb->get_results($sql, ARRAY_A);
         $this->params['todo_ext'] = array();
         $this->params['todo_int'] = array();
@@ -232,7 +232,7 @@ abstract class NetatmoImporter extends Process {
                 $this->params['summary'][$row['module_id']]['days_todo'] = $days_todo;
             }
         }
-        $this->params['process']['start_date'] = max(min($old_dates), $this->params['init']['start_date']);
+        $this->params['process']['start_date'] = empty($old_dates) ? $this->params['init']['start_date'] : max(min($old_dates), $this->params['init']['start_date']);
         $this->params['process']['end_date'] = $this->params['init']['end_date'];
         $this->params['process']['now_ext_date'] = $this->params['process']['start_date'];
         $this->params['process']['now_int_date'] = $this->params['process']['start_date'];
@@ -371,14 +371,14 @@ abstract class NetatmoImporter extends Process {
             foreach ($this->netatmo_measurements[$cpt_type] as $ts => $dummy) {
                 if (array_key_exists($ts, $this->netatmo_measurements['windangle'])) {
                     $result['windangle'][$ts] = $this->netatmo_measurements['windangle'][$ts];
-                    $result['winddirection'][$ts] = (int)floor(($this->netatmo_measurements['windangle'][$ts] + 180) % 360);
+                    $result['winddirection'][$ts] = ((int)round($this->netatmo_measurements['windangle'][$ts]) + 180) % 360;
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['windstrength'])) {
                     $result['windstrength'][$ts] = $this->netatmo_measurements['windstrength'][$ts];
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['gustangle'])) {
                     $result['gustangle'][$ts] = $this->netatmo_measurements['gustangle'][$ts];
-                    $result['gustdirection'][$ts] = (int)floor(($this->netatmo_measurements['gustangle'][$ts] + 180) % 360);
+                    $result['gustdirection'][$ts] = ((int)round($this->netatmo_measurements['gustangle'][$ts]) + 180) % 360;
                 }
                 if (array_key_exists($ts, $this->netatmo_measurements['guststrength'])) {
                     $result['guststrength'][$ts] = $this->netatmo_measurements['guststrength'][$ts];
@@ -574,6 +574,7 @@ abstract class NetatmoImporter extends Process {
         $query_end = 0;
         $done = false;
         if (count($this->params['todo_ext']) > 0) {
+            $started = false;
             foreach ($this->params['todo_ext'] as $module) {
                 switch ($module['module_type']) {
                     case 'NAMain':
@@ -594,8 +595,18 @@ abstract class NetatmoImporter extends Process {
                 }
                 if ($this->params['process']['start_date'] <= $query_start && $query_start < $this->params['process']['end_date'] &&
                     $this->params['process']['start_date'] < $query_end && $query_end <= $this->params['process']['end_date']) {
+                    if (!$started && !$this->netatmo_import_has_room(count($this->params['todo_ext']))) {
+                        $this->on_hold = true;
+                        return;
+                    }
+                    $started = true;
                     $done = $this->get_measures($this->params['init']['station_id'], $module['module_id'], '30min', $this->available_types[$module['module_type']], $query_start, $query_end, 1024, false);
                     if (!$done) {
+                        // The whole slice is asked again later: storing its first modules now would count their days twice.
+                        if ($this->netatmo_import_held_back()) {
+                            $this->on_hold = true;
+                            return;
+                        }
                         break;
                     }
                     switch ($module['module_type']) {
@@ -650,7 +661,7 @@ abstract class NetatmoImporter extends Process {
             if (array_key_exists('force', $this->params['init'])) {
                 $force = $this->params['init']['force'];
             }
-            $history = new Builder(LWS_PLUGIN_NAME, LWS_VERSION);
+            $history = new Builder(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
             if ($this->has_computer()) {
                 $history->import_data($nacomputed, $query_start, $query_end + 1, $force);
             }
@@ -691,6 +702,7 @@ abstract class NetatmoImporter extends Process {
         $query_end = 0;
         $done = false;
         if (count($this->params['todo_int']) > 0) {
+            $started = false;
             foreach ($this->params['todo_int'] as $module) {
                 $namodule = array();
                 $namodule['meta'] = $module;
@@ -702,8 +714,18 @@ abstract class NetatmoImporter extends Process {
                 }
                 if ($this->params['process']['start_date'] <= $query_start && $query_start < $this->params['process']['end_date'] &&
                     $this->params['process']['start_date'] < $query_end && $query_end <= $this->params['process']['end_date']) {
+                    if (!$started && !$this->netatmo_import_has_room(count($this->params['todo_int']))) {
+                        $this->on_hold = true;
+                        return;
+                    }
+                    $started = true;
                     $done = $this->get_measures($this->params['init']['station_id'], $module['module_id'], '30min', $this->available_types[$module['module_type']], $query_start, $query_end, 1024, false);
                     if (!$done) {
+                        // The whole slice is asked again later: storing its first modules now would count their days twice.
+                        if ($this->netatmo_import_held_back()) {
+                            $this->on_hold = true;
+                            return;
+                        }
                         break;
                     }
                     switch ($module['module_type']) {
@@ -724,7 +746,7 @@ abstract class NetatmoImporter extends Process {
             if (array_key_exists('force', $this->params['init'])) {
                 $force = $this->params['init']['force'];
             }
-            $history = new Builder(LWS_PLUGIN_NAME, LWS_VERSION);
+            $history = new Builder(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
             foreach ($namodules as $namodule) {
                 $l = $history->import_data($namodule, $query_start, $query_end + 1, $force);
                 $this->params['summary'][$namodule['meta']['module_id']]['measurements'] += $l[0];
@@ -744,15 +766,16 @@ abstract class NetatmoImporter extends Process {
     protected function run_core(){
         $max = 1;
         for ($i=1; $i<8; $i++) {
-            if ((int)round(ini_get('max_execution_time') > $i*40)) {
+            if ((int)ini_get('max_execution_time') > $i*40) {
                 $max += 1;
             }
         }
-        for ($i=1; $i<=$max; $i++) {
+        $this->on_hold = false;
+        for ($i=1; $i<=$max && !$this->on_hold; $i++) {
             if (count($this->params['todo_ext']) > 0) {
                 $this->run_ext();
             }
-            if (count($this->params['todo_int']) > 0) {
+            if (!$this->on_hold && count($this->params['todo_int']) > 0) {
                 $this->run_int();
             }
         }

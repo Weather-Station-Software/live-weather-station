@@ -7,9 +7,6 @@ use WeatherStation\System\Logs\Logger;
 /**
  * A process to expand wind measurements for existing stations.
  *
- * @package Includes\Process
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.8.0
  */
 class WeatherFlowWindFixer extends Process {
@@ -63,7 +60,7 @@ class WeatherFlowWindFixer extends Process {
      * @since 3.8.0
      */
     protected function description() {
-        return sprintf(__('This fix allows %s to correctly handle current, daily and historical wind & gust strength with WeatherFlow stations.', 'live-weather-station'), LWS_PLUGIN_NAME);
+        return sprintf(/* translators: %s: plugin name */ __('This fix allows %s to correctly handle current, daily and historical wind & gust strength with WeatherFlow stations.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
     }
 
     /**
@@ -166,7 +163,9 @@ class WeatherFlowWindFixer extends Process {
      */
     private function fix_table($station_id, $table_name) {
         global $wpdb;
-        $sql = "UPDATE " . $wpdb->prefix . $table_name . " SET measure_value=measure_value * 3.6 WHERE device_id='" . $station_id . "' AND module_type ='NAModule2' AND (measure_type='windstrength' OR measure_type='guststrength')";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+        $sql = $wpdb->prepare("UPDATE " . $wpdb->prefix . $table_name . " SET measure_value=measure_value * 3.6 WHERE device_id=%s AND module_type ='NAModule2' AND (measure_type='windstrength' OR measure_type='guststrength')", $station_id);
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, values bound by prepare().
         $wpdb->query($sql);
     }
 
@@ -178,13 +177,23 @@ class WeatherFlowWindFixer extends Process {
      * @since 3.8.0
      */
     private function fix($station_id, $station_type) {
-        if ($station_type != LWS_WFLW_SID) {
+        if ($station_type != LIVE_WEATHER_STATION_WFLW_SID) {
             return;
         }
+        // One witness per table: the UPDATE is not idempotent, so a table already fixed is never fixed again if the station is retried.
+        if (!isset($this->params['stations']['fixed'])) {
+            $this->params['stations']['fixed'] = array();
+        }
         // DAILY DATA
-        $this->fix_table($station_id, self::live_weather_station_histo_daily_table());
+        if (empty($this->params['stations']['fixed'][$station_id]['daily'])) {
+            $this->fix_table($station_id, self::live_weather_station_histo_daily_table());
+            $this->params['stations']['fixed'][$station_id]['daily'] = true;
+        }
         // HISTORICAL DATA
-        $this->fix_table($station_id, self::live_weather_station_histo_yearly_table());
+        if (empty($this->params['stations']['fixed'][$station_id]['yearly'])) {
+            $this->fix_table($station_id, self::live_weather_station_histo_yearly_table());
+            $this->params['stations']['fixed'][$station_id]['yearly'] = true;
+        }
     }
 
 }

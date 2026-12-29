@@ -7,9 +7,6 @@ use WeatherStation\SDK\Generic\Plugin\Season\Calculator;
 /**
  * Date/Time conversions functionalities for Weather Station plugin.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 trait Conversion {
@@ -33,7 +30,7 @@ trait Conversion {
         if ($rolling) {
             $period = array();
             foreach (array(7, 15, 30, 60, 90) as $i) {
-                $period[] = array('rdays-' . $i, sprintf(__('Last %s days', 'live-weather-station'), $i));
+                $period[] = array('rdays-' . $i, sprintf(/* translators: %s: number of days */ __('Last %s days', 'live-weather-station'), $i));
             }
             $result[] = array('rolling-days', $period);
         }
@@ -60,17 +57,6 @@ trait Conversion {
         }
         $result[] = array('sliding-mseason',  $period);
 
-        // Sliding astronomical season
-        $period = array();
-        for ($i=0; $i<=4; $i++) {
-            $s = '';
-            if ($i != 0) {
-                $s = ' - ' . $i;
-            }
-            $period[] = array( 'aseason-'.$i, __('Current astronomical season', 'live-weather-station') . $s);
-        }
-        $result[] = array('sliding-aseason',  $period);
-
         // Sliding year
         $period = array();
         for ($i=0; $i<=10; $i++) {
@@ -85,13 +71,32 @@ trait Conversion {
         // Fixed year & month
         $fixed_month = array();
         $fixed_year = array();
-        $start = new \DateTime($oldest_date, new \DateTimeZone($station['loc_timezone']));
-        $current = new \DateTime($oldest_date, new \DateTimeZone($station['loc_timezone']));
-        $util = new \DateTime($oldest_date, new \DateTimeZone($station['loc_timezone']));
-        $year = $start->format('Y');
-        $month = $start->format('m');
-        $end = new \DateTime('now', new \DateTimeZone($station['loc_timezone']));
-        while ($year != $end->format('Y') || $month != $end->format('m')) {
+        try {
+            $start = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
+        }
+        catch (\Exception $ex) {
+            $oldest_date = 'now';
+            $start = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
+        }
+        $current = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
+        $util = new \DateTime($oldest_date, self::safe_timezone($station['loc_timezone']));
+        $end = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
+        // A date before 1990 (a broken timestamp of a station) would make thousands of months: the list starts in 1990 at most.
+        $floor = new \DateTime('1990-01-01 12:00:00', self::safe_timezone($station['loc_timezone']));
+        if ($start < $floor) {
+            $start = clone $floor;
+            $current = clone $floor;
+            $util = clone $floor;
+        }
+        if ($start > $end) {
+            // An oldest date in the future (wrong clock, wrong time zone) would never reach the current month.
+            $start = clone $end;
+            $current = clone $end;
+            $util = clone $end;
+        }
+        $year = (int)$start->format('Y');
+        $month = (int)$start->format('m');
+        while ($year * 12 + $month < (int)$end->format('Y') * 12 + (int)$end->format('m')) {
             $current->setDate($year, $month, 1);
             $util->setDate($year, $month, $current->format('t'));
             $fixed_month[] = array($current->format('Y-m-d') . ':' . $util->format('Y-m-d'), date_i18n('Y, F', strtotime($current->format('Y-m-d H:i:s'))));
@@ -121,9 +126,6 @@ trait Conversion {
 
         // Fixed meteorological season
         $result[] = array('fixed-mseason', $noned?array_merge(array(array('0', __('None', 'live-weather-station'))), Calculator::matchingMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0)):Calculator::matchingMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
-
-        // Fixed astronomical season
-        //$result[] = array('fixed-aseason', Season::matchingAstronomicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
 
         // Aggregated year & month
         $aggregated_month = array();
@@ -155,9 +157,6 @@ trait Conversion {
         // Aggregated meteorological season
         $result[] = array('aggregated-mseason', $noned?array_merge(array(array('0', __('None', 'live-weather-station'))), Calculator::matchingClimatologicalMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0)):Calculator::matchingClimatologicalMeteorologicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
 
-        // Aggregated astronomical season
-        //$result[] = array('aggregated-aseason', Season::matchingAstronomicalSeasons($fixed_month, $station['loc_timezone'], $station['loc_latitude'] >= 0));
-
         // Rotating year
         $result[] = array('rotating-year', array(array($current->format('Y-m-d') . ':' . $util->format('Y-m-d'), sprintf('%s ⇥ %s', $current->format('Y'), $util->format('Y')))));
 
@@ -166,14 +165,33 @@ trait Conversion {
     }
 
     /**
-     * Add months to a date.
+     * Get a timezone object from a timezone name, UTC if the name is not a valid timezone.
      *
+     * @param mixed $tz The timezone name (e.g. Europe/Paris, +02:00).
+     * @return \DateTimeZone The timezone.
+     * @since 4.0.0
+     */
+    public static function safe_timezone($tz) {
+        try {
+            if (is_string($tz) && $tz !== '') {
+                return new \DateTimeZone($tz);
+            }
+        }
+        catch (\Exception $ex) {
+            // Invalid timezone: fall through to UTC.
+        }
+        return new \DateTimeZone('UTC');
+    }
+
+    /**
      * @param \DateTime $date The date.
      * @param integer $months The number of months to add (may be positive or negative).
      * @return \DateTime The modified date.
      * @since 3.8.0
      */
     public function date_add_month($date,$months){
+        // Bound the shift (200 years) so the recursion and the date modifiers stay sane.
+        $months = max(-2400, min(2400, (int)$months));
         $years = floor(abs($months / 12));
         $leap = 29 <= $date->format('d');
         $m = 12 * (0 <= $months?1:-1);
@@ -206,18 +224,18 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_local_today_midnight($tz) {
-        $datetime = new \DateTime('today midnight', new \DateTimeZone($tz));
+        $datetime = new \DateTime('today midnight', self::safe_timezone($tz));
         return $datetime->getTimestamp();
     }
 
     /**
-     * Get the timestamp corresponding to noon of today in a specific timezone.
+     * Get the timestamp corresponding to the end of today (23:59:59) in a specific timezone.
      *
      * @param string  $tz The timezone.
-     * @return integer The timestamp corresponding to noon of today in this timezone.
+     * @return integer The timestamp corresponding to the last second of today in this timezone.
      * @since 3.4.0
      */
-    public static function get_local_today_noon($tz) {
+    public static function get_local_today_end($tz) {
         return self::get_local_today_midnight($tz)+86399;
     }
 
@@ -240,7 +258,7 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_local_yesterday_midnight($tz) {
-        $datetime = new \DateTime('yesterday midnight', new \DateTimeZone($tz));
+        $datetime = new \DateTime('yesterday midnight', self::safe_timezone($tz));
         return $datetime->getTimestamp();
     }
 
@@ -263,7 +281,7 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_local_date($tz) {
-        $datetime = new \DateTime('yesterday midnight', new \DateTimeZone($tz));
+        $datetime = new \DateTime('yesterday midnight', self::safe_timezone($tz));
         $datetime->setTime(12, 0, 0);
         return $datetime->format('Y-m-d');
     }
@@ -277,8 +295,8 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_local_n_days_ago_midnight($n, $tz='UTC') {
-        $datetime = new \DateTime('yesterday midnight', new \DateTimeZone($tz));
-        $datetime->sub(new \DateInterval('P'.$n.'D'));
+        $datetime = new \DateTime('yesterday midnight', self::safe_timezone($tz));
+        $datetime->sub(new \DateInterval('P'.absint($n).'D'));
         return $datetime->getTimestamp();
     }
 
@@ -291,7 +309,7 @@ trait Conversion {
      * @since 3.0.0
      */
     public static function get_date_from_tz($ts, $tz) {
-        $datetime = new \DateTime(date('Y-m-d H:i:s', $ts), new \DateTimeZone($tz));
+        $datetime = new \DateTime(gmdate('Y-m-d H:i:s', $ts), self::safe_timezone($tz));
         $datetime->setTimezone(new \DateTimeZone('UTC'));
         return $datetime->getTimestamp();
     }
@@ -314,12 +332,12 @@ trait Conversion {
             $format = get_option('date_format');
         }
         if ($tz != '') {
-            $datetime = new \DateTime(date('Y-m-d H:i:s', $ts), new \DateTimeZone('UTC'));
-            $datetime->setTimezone(new \DateTimeZone($tz));
+            $datetime = new \DateTime(gmdate('Y-m-d H:i:s', $ts), new \DateTimeZone('UTC'));
+            $datetime->setTimezone(self::safe_timezone($tz));
             return date_i18n($format, strtotime($datetime->format('Y-m-d H:i:s')));
         }
         else {
-            return date_i18n($format, strtotime(get_date_from_gmt(date('Y-m-d H:i:s',$ts))) );
+            return date_i18n($format, strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s',$ts))) );
         }
     }
 
@@ -339,7 +357,7 @@ trait Conversion {
         }
         if ($tz != '') {
             $datetime = new \DateTime($ts, new \DateTimeZone('UTC'));
-            $datetime->setTimezone(new \DateTimeZone($tz));
+            $datetime->setTimezone(self::safe_timezone($tz));
             return date_i18n($format, strtotime($datetime->format('Y-m-d H:i:s')));
         }
         else {
@@ -356,8 +374,11 @@ trait Conversion {
      * @since 3.7.0
      */
     public static function add_days_to_mysql_date($date, $days) {
-        $datetime = \DateTime::createFromFormat('Y-m-d', $date);
-        $datetime->add(new \DateInterval('P' . $days . 'D'));
+        $datetime = \DateTime::createFromFormat('Y-m-d', (string)$date);
+        if ($datetime === false) {
+            return $date;
+        }
+        $datetime->add(new \DateInterval('P' . absint($days) . 'D'));
         return $datetime->format('Y-m-d');
     }
 
@@ -370,8 +391,11 @@ trait Conversion {
      * @since 3.7.0
      */
     public static function sub_days_to_mysql_date($date, $days) {
-        $datetime = \DateTime::createFromFormat('Y-m-d', $date);
-        $datetime->sub(new \DateInterval('P' . $days . 'D'));
+        $datetime = \DateTime::createFromFormat('Y-m-d', (string)$date);
+        if ($datetime === false) {
+            return $date;
+        }
+        $datetime->sub(new \DateInterval('P' . absint($days) . 'D'));
         return $datetime->format('Y-m-d');
     }
 
@@ -384,24 +408,28 @@ trait Conversion {
      * @since 3.7.0
      */
     public static function mysql_is_ordered($date1, $date2) {
-        $datetime1 = \DateTime::createFromFormat('Y-m-d', $date1);
-        $datetime2 = \DateTime::createFromFormat('Y-m-d', $date2);
+        $datetime1 = \DateTime::createFromFormat('Y-m-d', (string)$date1);
+        $datetime2 = \DateTime::createFromFormat('Y-m-d', (string)$date2);
+        if ($datetime1 === false || $datetime2 === false) {
+            return false;
+        }
         return $datetime2->getTimestamp() >= $datetime1->getTimestamp();
     }
 
     /**
-     * Verify a MySql date.
-     *
      * @param string $date The MySql date to verify.
      * @return boolean True if it's a valid date. False otherwise..
      * @since 3.7.0
      */
     public static function verify_mysql_date($date) {
         try {
-            $datetime = \DateTime::createFromFormat('Y-m-d', $date);
+            $datetime = \DateTime::createFromFormat('Y-m-d', (string)$date);
+            if ($datetime === false) {
+                return false;
+            }
             return $datetime->format('Y-m-d') == $date;
         }
-        catch (\Exception $ex) {
+        catch (\Throwable $ex) {
             return false;
         }
     }
@@ -417,8 +445,14 @@ trait Conversion {
      */
     public static function get_js_datetime_from_mysql_utc($ts, $tz, $factor=1000) {
         $utc_tz = new \DateTimeZone('UTC');
-        $target_tz = new \DateTimeZone($tz);
-        $utc_date = new \DateTime($ts, $utc_tz);
+        $target_tz = self::safe_timezone($tz);
+        try {
+            $utc_date = new \DateTime($ts, $utc_tz);
+        }
+        catch (\Exception $ex) {
+            // Not a date: the epoch (the callers validate their periods, this is a last line of defense).
+            return 0;
+        }
         $result = ($utc_date->getTimestamp() + $target_tz->getOffset($utc_date)) * $factor;
         return $result;
     }
@@ -435,8 +469,13 @@ trait Conversion {
     public static function get_js_date_from_mysql_utc($ts, $tz, $factor=1000) {
         $ts .= ' 12:00:00';
         $utc_tz = new \DateTimeZone('UTC');
-        //$target_tz = new \DateTimeZone($tz);
-        $utc_date = new \DateTime($ts, $utc_tz);
+        try {
+            $utc_date = new \DateTime($ts, $utc_tz);
+        }
+        catch (\Exception $ex) {
+            // Not a date: the epoch (the callers validate their periods, this is a last line of defense).
+            return 0;
+        }
         $result = $utc_date->getTimestamp() * $factor;
         return $result;
     }
@@ -450,8 +489,9 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_rolling_days($value, $tz) {
-        $end = new \DateTime('-1 day', new \DateTimeZone($tz));
-        $start = new \DateTime(sprintf('-%s days', $value), new \DateTimeZone($tz));
+        $end = new \DateTime('-1 day', self::safe_timezone($tz));
+        $value = max(0, min(3660, (int)$value));
+        $start = new \DateTime(sprintf('-%s days', $value), self::safe_timezone($tz));
         return $start->format('Y-m-d') . ':' . $end->format('Y-m-d');
     }
 
@@ -464,9 +504,10 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_shifted_month($value, $tz) {
-        $current = new \DateTime('now', new \DateTimeZone($tz));
+        $value = max(-1200, min(1200, (int)$value));
+        $current = new \DateTime('now', self::safe_timezone($tz));
         $year = $current->format('Y');
-        $month = (integer)$current->format('m') + $value;
+        $month = (int)$current->format('m') + $value;
         while ($month > 12) {
             $month -= 12;
             $year += 1;
@@ -475,9 +516,9 @@ trait Conversion {
             $month += 12;
             $year -= 1;
         }
-        $start = new \DateTime('now', new \DateTimeZone($tz));
+        $start = new \DateTime('now', self::safe_timezone($tz));
         $start->setDate($year, $month, 1);
-        $end = new \DateTime('now', new \DateTimeZone($tz));
+        $end = new \DateTime('now', self::safe_timezone($tz));
         $end->setDate($year, $month, $start->format('t'));
         return $start->format('Y-m-d') . ':' . $end->format('Y-m-d');
     }
@@ -491,9 +532,10 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_shifted_meteorological_season($value, $tz) {
-        $current = new \DateTime('now', new \DateTimeZone($tz));
+        $value = max(-400, min(400, (int)$value));
+        $current = new \DateTime('now', self::safe_timezone($tz));
         $year = $current->format('Y');
-        $month = (integer)$current->format('m') + ($value * 3);
+        $month = (int)$current->format('m') + ($value * 3);
         while ($month > 12) {
             $month -= 12;
             $year += 1;
@@ -538,14 +580,12 @@ trait Conversion {
      * @since 3.4.0
      */
     public static function get_shifted_year($value, $tz) {
-        $current = new \DateTime('now', new \DateTimeZone($tz));
-        if ($value == '-0') {
-            $value = 0;
-        }
-        $year = (integer)$current->format('Y') + $value;
-        $start = new \DateTime('now', new \DateTimeZone($tz));
+        $current = new \DateTime('now', self::safe_timezone($tz));
+        $value = max(-100, min(100, (int)$value));
+        $year = (int)$current->format('Y') + $value;
+        $start = new \DateTime('now', self::safe_timezone($tz));
         $start->setDate($year, 1, 1);
-        $end = new \DateTime('now', new \DateTimeZone($tz));
+        $end = new \DateTime('now', self::safe_timezone($tz));
         $end->setDate($year, 12, 31);
         return $start->format('Y-m-d') . ':' . $end->format('Y-m-d');
     }
@@ -567,12 +607,12 @@ trait Conversion {
             $format = get_option('time_format');
         }
         if ($tz != '') {
-            $datetime = new \DateTime(date('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
-            $datetime->setTimezone(new \DateTimeZone($tz));
+            $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
+            $datetime->setTimezone(self::safe_timezone($tz));
             return date_i18n($format, strtotime($datetime->format('Y-m-d H:i:s')));
         }
         else {
-            return date_i18n($format, strtotime(get_date_from_gmt(date('Y-m-d H:i:s',$ts))));
+            return date_i18n($format, strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s',$ts))));
         }
     }
 
@@ -591,7 +631,7 @@ trait Conversion {
         }
         if ($tz != '') {
             $datetime = new \DateTime($ts, new \DateTimeZone('UTC'));
-            $datetime->setTimezone(new \DateTimeZone($tz));
+            $datetime->setTimezone(self::safe_timezone($tz));
             return date_i18n($format, strtotime($datetime->format('Y-m-d H:i:s')));
         }
         else {
@@ -614,10 +654,10 @@ trait Conversion {
             return __('N/A', 'live-weather-station');
         }
         if ($from < time()) {
-            return sprintf( __('%s ago', 'live-weather-station'), human_time_diff($from));
+            return sprintf( /* translators: %s: human readable time difference, e.g. "3 hours" */ __('%s ago', 'live-weather-station'), human_time_diff($from));
         }
         else {
-            return sprintf( __('in %s', 'live-weather-station'), human_time_diff($from));
+            return sprintf( /* translators: %s: human readable time difference, e.g. "3 hours" */ __('in %s', 'live-weather-station'), human_time_diff($from));
         }
     }
 
@@ -630,7 +670,7 @@ trait Conversion {
      */
     public static function get_positive_time_diff_from_mysql_utc($from) {
         if (strtotime($from) < time()) {
-            return sprintf( __('%s ago', 'live-weather-station'), human_time_diff(strtotime($from)));
+            return sprintf( /* translators: %s: human readable time difference, e.g. "3 hours" */ __('%s ago', 'live-weather-station'), human_time_diff(strtotime($from)));
         }
         else {
             return __('currently', 'live-weather-station');
@@ -646,35 +686,11 @@ trait Conversion {
      */
     public static function get_time_diff_from_mysql_utc($from) {
         if (strtotime($from) < time()) {
-            return sprintf( __('%s ago', 'live-weather-station'), human_time_diff(strtotime($from)));
+            return sprintf( /* translators: %s: human readable time difference, e.g. "3 hours" */ __('%s ago', 'live-weather-station'), human_time_diff(strtotime($from)));
         }
         else {
-            return sprintf( __('in %s', 'live-weather-station'), human_time_diff(strtotime($from)));
+            return sprintf( /* translators: %s: human readable time difference, e.g. "3 hours" */ __('in %s', 'live-weather-station'), human_time_diff(strtotime($from)));
         }
-    }
-
-    /**
-     * Get the difference between now and a date, in minutes.
-     *
-     * @param   integer     $from The UTC timestamp from which the difference must be computed (as today).
-     * @return  integer     Time difference in minutes.
-     * @since    2.0.0
-     * @access   protected
-     */
-    public static function get_minute_diff_from_utc($from) {
-        return round ((abs( strtotime(get_date_from_gmt(date('Y-m-d H:i:s'))) - $from ))/60);
-    }
-
-    /**
-     * Get the difference between now and a date, in minutes.
-     *
-     * @param   integer     $from The UTC timestamp from which the difference must be computed (as today).
-     * @return  integer     Time difference in minutes.
-     * @since    2.0.0
-     * @access   protected
-     */
-    public static function get_minute_diff_from_mysql_utc($from) {
-        return round ((abs( strtotime(get_date_from_gmt(date('Y-m-d H:i:s'))) - strtotime(get_date_from_gmt($from))))/60);
     }
 
     /**
@@ -687,6 +703,9 @@ trait Conversion {
      * @since    2.0.0
      */
     public static function get_rise_set_short_from_utc($ts, $tz='', $comp=false) {
+        if ($ts !== null && !is_numeric($ts)) {
+            return '';
+        }
         $mod = $ts % 60;
         if ($mod > 29) {
             $ts = $ts + 60 - $mod;
@@ -698,23 +717,23 @@ trait Conversion {
         $now = time();
         if ($comp) {
             if ( $tz != '') {
-                $datetime = new \DateTime(date('Y-m-d H:i:s',$now), new \DateTimeZone('UTC'));
-                $datetime->setTimezone(new \DateTimeZone($tz));
+                $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$now), new \DateTimeZone('UTC'));
+                $datetime->setTimezone(self::safe_timezone($tz));
                 $today = $datetime->format('Ymd');
-                $datetime = new \DateTime(date('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
-                $datetime->setTimezone(new \DateTimeZone($tz));
+                $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
+                $datetime->setTimezone(self::safe_timezone($tz));
                 $timestamp = $datetime->format('Ymd');
                 if ($timestamp != $today) {
-                    $datetime = new \DateTime(date('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
-                    $datetime->setTimezone(new \DateTimeZone($tz));
+                    $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
+                    $datetime->setTimezone(self::safe_timezone($tz));
                     $result = $result.' ('.date_i18n('D', strtotime($datetime->format('Y-m-d H:i:s'))).')';
                 }
             }
             else {
-                $today = date('Ymd', strtotime(get_date_from_gmt(date('Y-m-d H:i:s', $now))));
-                $timestamp = date('Ymd', strtotime(get_date_from_gmt(date('Y-m-d H:i:s', $ts))));
+                $today = gmdate('Ymd', strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s', $now))));
+                $timestamp = gmdate('Ymd', strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s', $ts))));
                 if ($timestamp != $today) {
-                    $result = $result.' ('.date_i18n( 'D', strtotime( get_date_from_gmt(date('Y-m-d H:i:s',$ts)))).')';
+                    $result = $result.' ('.date_i18n( 'D', strtotime( get_date_from_gmt(gmdate('Y-m-d H:i:s',$ts)))).')';
                 }
             }
         }
@@ -731,12 +750,12 @@ trait Conversion {
      */
     public static function get_rise_set_long_from_utc($ts, $tz='') {
         if ( $tz != '') {
-            $datetime = new \DateTime(date('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
-            $datetime->setTimezone(new \DateTimeZone($tz));
+            $datetime = new \DateTime(gmdate('Y-m-d H:i:s',$ts), new \DateTimeZone('UTC'));
+            $datetime->setTimezone(self::safe_timezone($tz));
             return date_i18n(get_option('date_format').', '.get_option('time_format'), strtotime($datetime->format('Y-m-d H:i:s')));
         }
         else {
-            return date_i18n(get_option('date_format').', '.get_option('time_format'), strtotime(get_date_from_gmt(date('Y-m-d H:i:s',$ts))));
+            return date_i18n(get_option('date_format').', '.get_option('time_format'), strtotime(get_date_from_gmt(gmdate('Y-m-d H:i:s',$ts))));
         }
     }
 
@@ -750,7 +769,8 @@ trait Conversion {
     public static function get_age_from_days($age) {
         $days = floor($age);
         $hours = round(($age-$days)*24);
-        $result = $days.' '.__('days', 'live-weather-station').', '.$hours.' '.__('hours', 'live-weather-station');
+        $result = sprintf(/* translators: %s: number of days */ _n('%s day', '%s days', (int)$days, 'live-weather-station'), $days);
+        $result .= ', ' . sprintf(/* translators: %s: Number of hours. */ _n('%s hour', '%s hours', (int)$hours, 'live-weather-station'), $hours);
         return $result;
     }
 
@@ -763,17 +783,24 @@ trait Conversion {
      * @since 3.6.0
      */
     public static function get_age_array_from_seconds($age, $legend=false) {
-        $intervals = array(
-            array(60, __('second', 'live-weather-station'), __('seconds', 'live-weather-station')),
-            array(60, __('minute', 'live-weather-station'), __('minutes', 'live-weather-station')),
-            array(100000, __('hour', 'live-weather-station'), __('hours', 'live-weather-station'))
-        );
         $value = array();
-        foreach ($intervals as $interval) {
-            $val = $age % $interval[0];
-            $age = round(($age-$val)/$interval[0], 0);
-            if (($val > 0 && $legend) || ($val >= 0 && !$legend)) {
-                $value[] = $val . ($legend? ' ' . $interval[($val === 1?1:2)] : '');
+        foreach (array('second' => 60, 'minute' => 60, 'hour' => 100000) as $unit => $interval) {
+            $val = $age % $interval;
+            $age = round(($age-$val)/$interval, 0);
+            if (!$legend) {
+                $value[] = $val;
+            }
+            elseif ($val > 0) {
+                switch ($unit) {
+                    case 'second':
+                        $value[] = sprintf(/* translators: %s: Number of seconds. */ _n('%s second', '%s seconds', $val, 'live-weather-station'), $val);
+                        break;
+                    case 'minute':
+                        $value[] = sprintf(/* translators: %s: Number of minutes. */ _n('%s minute', '%s minutes', $val, 'live-weather-station'), $val);
+                        break;
+                    default:
+                        $value[] = sprintf(/* translators: %s: Number of hours. */ _n('%s hour', '%s hours', $val, 'live-weather-station'), $val);
+                }
             }
         }
         return array_reverse($value);
@@ -908,7 +935,7 @@ trait Conversion {
         if (!is_numeric($sunrise) || !is_numeric($sunrise_a)) {
             return 0;
         }
-        if ($sunrise_a - $sunrise === 0) {
+        if ($sunrise_a - $sunrise == 0) {
             return 100;
         }
         if (is_null($time)) {
@@ -934,7 +961,7 @@ trait Conversion {
         if (!is_numeric($sunset) || !is_numeric($sunset_a)) {
             return 0;
         }
-        if ($sunset_a - $sunset === 0) {
+        if ($sunset_a - $sunset == 0) {
             return 100;
         }
         if (is_null($time)) {
@@ -963,8 +990,13 @@ trait Conversion {
             foreach ($list as $d) {
                 $date = $d['val'];
                 if (isset($start)) {
-                    $dlast = new \DateTime($last);
-                    $ddate = new \DateTime($date);
+                    try {
+                        $dlast = new \DateTime($last);
+                        $ddate = new \DateTime($date);
+                    }
+                    catch (\Exception $ex) {
+                        continue;
+                    }
                     if ($ddate->getTimestamp() - $dlast->getTimestamp() == 86400) {
                         $last = $date;
                         $count += 1;
@@ -985,6 +1017,8 @@ trait Conversion {
                     $max = 1;
                     $start = $date;
                     $last = $date;
+                    $maxstart = $date;
+                    $maxend = $date;
                 }
             }
             $result['length'] = $max;

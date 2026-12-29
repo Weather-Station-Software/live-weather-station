@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly bars form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class Bars extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class Bars extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'bars';
         $this->module_name = ucfirst(__('bar series', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as multiple stackable bars chart. Allows to view, side by side on the same graph, several dataset from several types of measurement having the same physical dimension.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a stackable multiple-bar chart. Shows, side by side on the same graph, several datasets from several types of measurement having the same physical dimension.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-up-4';
         $this->layout = '12-3-4';
         $this->series_number = 4;
@@ -79,7 +76,7 @@ class Bars extends \WeatherStation\Engine\Module\Maintainer {
             $group .= $this->get_key_value_option_select('yearly-bars-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
             $group .= $this->get_key_value_option_select('yearly-bars-measurements-line-style-' . $i . '-' . $this->station_guid, __('Line style', 'live-weather-station'), $this->get_line_style_js_array(), true, 'solid', true, false);
             $group .= $this->get_key_value_option_select('yearly-bars-measurements-line-size-' . $i . '-' . $this->station_guid, __('Line size', 'live-weather-station'), $this->get_line_size_js_array(), true, 'regular', true, false);
-            $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement %s', 'live-weather-station'), $i));
+            $a_group[] = array('content' => $group, 'name' => sprintf(/* translators: %s: sequence number of the measurement */ __('Measurement %s', 'live-weather-station'), $i));
         }
         $content .= $this->get_group('yearly-bars-measurements-measure-group-', $a_group);
         $content .= '</tbody></table>';
@@ -101,7 +98,7 @@ class Bars extends \WeatherStation\Engine\Module\Maintainer {
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-height-'. $this->station_guid, __('Height', 'live-weather-station'), $this->get_graph_size_js_array(), true, '300px');
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-timescale-'. $this->station_guid, __('Time scale', 'live-weather-station'), $this->get_x_scale_js_array(true), true, 'auto');
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-valuescale-'. $this->station_guid, __('Value scale', 'live-weather-station'), $this->get_y_scale_js_array(true), true, 'auto');
-        $content .= $this->get_key_value_option_select('yearly-bars-measurements-interpolation-'. $this->station_guid, __('Start', 'live-weather-station'), $this->get_stacking_js_array(), true, 'grouped', true, false);
+        $content .= $this->get_key_value_option_select('yearly-bars-measurements-interpolation-'. $this->station_guid, __('Initial display', 'live-weather-station'), $this->get_stacking_js_array(), true, 'grouped', true, false);
         $content .= $this->get_key_value_option_select('yearly-bars-measurements-data-'. $this->station_guid, __('Data', 'live-weather-station'), $this->get_graph_data_js_array(), true, 'inline');
         $content .= '</tbody></table>';
         return $this->get_box('lws-parameter-id', $this->parameter_title, $content);

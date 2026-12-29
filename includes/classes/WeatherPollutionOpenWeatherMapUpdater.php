@@ -2,14 +2,10 @@
 
 namespace WeatherStation\SDK\OpenWeatherMap\Plugin;
 
-
 /**
- * This class is responsible for all the croned updates from OpenWeatherMap pollution data.
+ * This class is responsible for all the croned updates from OpenWeatherMap air pollution data.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
- * @since 2.7.0
+ * @since 4.0.0
  */
 class PollutionUpdater {
 
@@ -21,11 +17,11 @@ class PollutionUpdater {
     /**
      * Initialize the class and set its properties.
      *
+     * @since 4.0.0
      * @param string $Live_Weather_Station The name of this plugin.
      * @param string $version The version of this plugin.
-     * @since 2.7.0
      */
-    public function __construct($Live_Weather_Station, $version) {
+    public function __construct( $Live_Weather_Station, $version ) {
         $this->Live_Weather_Station = $Live_Weather_Station;
         $this->version = $version;
     }
@@ -33,7 +29,7 @@ class PollutionUpdater {
     /**
      * Do the main job.
      *
-     * @since 2.7.0
+     * @since 4.0.0
      */
     public function cron_run(){
         $this->__run('Cron Engine');

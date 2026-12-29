@@ -6,7 +6,6 @@ use WeatherStation\SDK\BloomSky\AbstractCache;
 use WeatherStation\SDK\BloomSky\Exception as BSKYException;
 use WeatherStation\SDK\BloomSky\Fetcher\WPFetcher;
 use WeatherStation\SDK\BloomSky\Fetcher\FetcherInterface;
-use WeatherStation\SDK\BloomSky\Fetcher\FileGetContentsFetcher;
 
 use WeatherStation\System\Logs\Logger;
 
@@ -15,7 +14,7 @@ use WeatherStation\System\Logs\Logger;
  *
  * @package Includes\Libraries
  * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.5.0
  * @license MIT
  */
@@ -47,8 +46,7 @@ class BSKYApiClient
      * Constructs the BloomSky object.
      *
      * @param null|FetcherInterface $fetcher    The interface to fetch the data from BloomSky. Defaults to
-     *                                          WPFetcher(). Otherwise defaults to
-     *                                          FileGetContentsFetcher() using 'file_get_contents()'.
+     *                                          WPFetcher().
      * @param bool|string           $cacheClass If set to false, caching is disabled. Otherwise this must be a class
      *                                          extending AbstractCache. Defaults to false.
      * @param int                   $seconds    How long weather data shall be cached. Default 10 minutes.

@@ -5,9 +5,6 @@ namespace WeatherStation\Data\Unit;
 /**
  * Units conversions functionalities for Weather Station plugin.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 trait Conversion {
@@ -15,7 +12,6 @@ trait Conversion {
     private $radio_correct_db = 35;
     private $wifi_correct_db = 1;
     private $battery_max = 6000;
-    private $signal_max = 0;
     private $battery_cutoff = 500;
     private $signal_cutoff = 10;
     private $beaufort_thresholds = array(1.1, 5.5, 11.9, 19.7, 28.7, 38.8, 49.9, 61.8, 74.6, 88.1, 102.4, 117.4, 143);
@@ -35,6 +31,9 @@ trait Conversion {
         }
         $H = 0.0065 * $altitude;
         $T = 273.15 + $temperature;
+        if (($T + $H) == 0) {
+            return 0;
+        }
         $result = $baro * pow(1 - ($H / ($T + $H)), -5.257);
         return sprintf('%.1F', round($result, 1));
     }
@@ -54,6 +53,9 @@ trait Conversion {
         }
         $H = 0.0065 * $altitude;
         $T = 273.15 + $temperature;
+        if (($T + $H) == 0) {
+            return 0;
+        }
         $result = $mslp * pow(1 - ($H / ($T + $H)), 5.257);
         return sprintf('%.1F', round($result, 1));
     }
@@ -86,6 +88,30 @@ trait Conversion {
     }
 
     /**
+     * Get the air quality index (OpenWeather scale, 1 to 5).
+     *
+     * @param float $value The index value.
+     * @return string The index, as a whole number.
+     * @since 4.0.0
+     */
+    protected function get_aqi($value)
+    {
+        return sprintf('%d', round((float)$value, 0));
+    }
+
+    /**
+     * Get a surface concentration of a pollutant, expressed in μg/m³ (the only unit of these measurements).
+     *
+     * @param float $value The concentration value.
+     * @return string The concentration, with one decimal.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration($value)
+    {
+        return sprintf('%.1F', round((float)$value, 1));
+    }
+
+    /**
      * Get the mass mixing ratio from volume mixing ratio.
      *
      * @param float $vmr The volume mixing ratio value.
@@ -95,6 +121,9 @@ trait Conversion {
      */
     protected function convert_from_vmr_to_mmr($vmr, $density)
     {
+        if (!is_numeric($vmr) || !is_numeric($density) || $density == 0) {
+            return 0;
+        }
         $result = $vmr / $density;
         return $result;
     }
@@ -124,6 +153,9 @@ trait Conversion {
      */
     protected function convert_from_vmr_to_mass_concentration($vmr, $molecular_mass, $molar_volume=24.45 )
     {
+        if (!is_numeric($vmr) || !is_numeric($molecular_mass) || !is_numeric($molar_volume) || $molar_volume == 0) {
+            return 0;
+        }
         $result = ($vmr * $molecular_mass) / $molar_volume;
         return $result;
     }
@@ -139,6 +171,9 @@ trait Conversion {
      */
     protected function convert_from_mass_concentration_to_vmr($mc, $molecular_mass, $molar_volume=24.45 )
     {
+        if (!is_numeric($mc) || !is_numeric($molar_volume) || !is_numeric($molecular_mass) || $molecular_mass == 0) {
+            return 0;
+        }
         $result = ($mc * $molar_volume) / $molecular_mass ;
         return $result;
     }
@@ -167,6 +202,9 @@ trait Conversion {
      */
     protected function convert_from_partial_pressure_to_vmr($p, $pressure=100000.0)
     {
+        if (!is_numeric($p) || !is_numeric($pressure) || $pressure == 0) {
+            return 0;
+        }
         $result = $p * 1000000 / $pressure;
         return $result;
     }
@@ -545,8 +583,11 @@ trait Conversion {
     /**
      * Get rain expressed in standard unit.
      *
+     * The unit ids are the ones of the rain and snow option: 0 for millimeters, 1 for inches. They are
+     * not the ids of get_rain() and output_unit() (0 and 1 for mm and mm/h, 2 and 3 for in and in/h).
+     *
      * @param mixed $value The value of rain.
-     * @param integer $id The unit id.
+     * @param integer $id The unit id (0 millimeters, 1 inches).
      * @return string The rain expressed in standard unit.
      * @since 3.0.0
      */
@@ -672,7 +713,7 @@ trait Conversion {
     protected function get_uv($value)
     {
         $result = $value;
-        return sprintf('%.2F', round($result, 2));
+        return sprintf('%.1F', round($result, 1));
     }
 
 
@@ -711,7 +752,7 @@ trait Conversion {
     */
     protected function get_wind_angle($windAngle)
     {
-        if (is_numeric()) {
+        if (is_numeric($windAngle)) {
             return sprintf('%d', round($windAngle, 0));
         } else {
             return 'Invalid input';
@@ -884,7 +925,7 @@ trait Conversion {
             case 1:  // T(°C) = ( T(°F) - 32 ) / 1.8
                 $result = ($result - 32) / 1.8;
                 break;
-            case 2:  // T(°C) = T(K) + 273.15
+            case 2:  // T(°C) = T(K) - 273.15
                 $result = $result - 273.15;
                 break;
         }
@@ -1049,6 +1090,9 @@ trait Conversion {
      */
     protected function get_wind_speed($value, $id = 0)
     {
+        if ($value !== null && !is_numeric($value)) {
+            return '';
+        }
         $result = $value;
         $format = '%d';
         $prec = 0;
@@ -1057,6 +1101,7 @@ trait Conversion {
                 $result = $result / 1.609344;
                 if ($result < 10) {
                     $format = '%.1F';
+                    $prec = 1;
                 }
                 break;
             case 6:  // V(mph) = V(km/h) / 1.609344
@@ -1086,6 +1131,7 @@ trait Conversion {
                 $result = $result / 1.852;
                 if ($result < 10) {
                     $format = '%.1F';
+                    $prec = 1;
                 }
                 break;
         }
@@ -1167,14 +1213,16 @@ trait Conversion {
                 $result = $result * 3.6;
                 break;
             case 3:  // see https://en.wikipedia.org/wiki/Beaufort_scale
-                if ($value == 12) {
+                // The Beaufort scale is an integer from 0 to 12: anything else is clamped (or 0 if not numeric).
+                $bft = is_numeric($value) ? max(0, min(12, (int)round((float)$value))) : 0;
+                if ($bft == 12) {
                     $result = 130 ;
                 }
-                elseif ($value == 0) {
+                elseif ($bft == 0) {
                     $result = 0;
                 }
                 else {
-                    $result = ($this->beaufort_thresholds[$value]+$this->beaufort_thresholds[$value-1]) / 2;
+                    $result = ($this->beaufort_thresholds[$bft]+$this->beaufort_thresholds[$bft-1]) / 2;
                 }
                 break;
             case 4:  // V(km/h) = V(kn) * 1.852
@@ -1195,7 +1243,7 @@ trait Conversion {
      * @access   protected
      */
     protected function get_battery_level($value, $type) {
-        switch (strtolower($type)) {
+        switch (strtolower((string)$type)) {
             case 'namain':
                 $result = -1;
                 break;
@@ -1290,8 +1338,8 @@ trait Conversion {
             case 'namodule3': // Rain gauge
             case 'namodule2': // Wind gauge
             case 'namodule4': // Additional indoor module
-                $max = \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_0 + $this->signal_cutoff;
-                $min = \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_3 - $this->signal_cutoff;
+                $max = \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_0 + $this->signal_cutoff;
+                $min = \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_3 - $this->signal_cutoff;
                 $val = $value;
                 break;
             default:
@@ -1314,10 +1362,10 @@ trait Conversion {
      */
     protected function get_rf_level($value) {
         $result = -1;
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_0 + $this->radio_correct_db) {$result = 0;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_1) {$result = 1;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_2) {$result = 2;}
-        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiTreshold::RADIO_THRESHOLD_3) {$result = 3;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_0 + $this->radio_correct_db) {$result = 0;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_1) {$result = 1;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_2) {$result = 2;}
+        if ($value < \WeatherStation\SDK\Netatmo\Common\NARadioRssiThreshold::RADIO_THRESHOLD_3) {$result = 3;}
         return $result;
     }
 
@@ -1350,6 +1398,9 @@ trait Conversion {
      */
     protected function get_cloud_ceiling($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $this->get_altitude($value, $id);
         if ($result < 100) {
             $result = 5 * round($result/5, 0);
@@ -1381,6 +1432,9 @@ trait Conversion {
      * @since 3.8.0
      */
     protected function get_alt_pressure_density($value, $id = 0) {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $this->get_altitude($value, $id);
         if (abs($result) < 100) {
             $result = 5 * round($result/5, 0);
@@ -1413,6 +1467,9 @@ trait Conversion {
      */
     protected function get_visibility($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $this->get_altitude($value, $id);
         if ($result < 100) {
             $result = 5 * round($result/5, 0);
@@ -1446,6 +1503,9 @@ trait Conversion {
      */
     protected function get_altitude($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $value;
         switch ($id) {
             case 1:  // D(ft) = D(m) / 0.3048
@@ -1465,6 +1525,9 @@ trait Conversion {
      */
     protected function get_reverse_altitude($value, $id)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $value;
         switch ($id) {
             case 1:  // D(m) = D(ft) * 0.3048
@@ -1485,6 +1548,9 @@ trait Conversion {
      */
     protected function get_distance_from_kilometers($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $value;
         switch ($id) {
             case 1:  // D(mi) = D(km) / 1.609
@@ -1504,6 +1570,9 @@ trait Conversion {
      */
     protected function get_distance_from_meters($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $value / 1000;
         switch ($id) {
             case 1:  // D(mi) = D(km) / 1.609
@@ -1528,6 +1597,9 @@ trait Conversion {
      */
     protected function get_reverse_distance_from_meters($value, $id = 0)
     {
+        if (!is_numeric($value)) {
+            return '';
+        }
         $result = $value * 1000;
         switch ($id) {
             case 1:  // D(mi) = D(km) / 1.609
@@ -1622,6 +1694,19 @@ trait Conversion {
                 break;
             case 'o3':
                 $result = $this->get_reverse_o3($value);
+                break;
+            case 'aqi':
+                $result = $this->get_aqi($value);
+                break;
+            case 'pm25':
+            case 'pm10':
+            case 'co_conc':
+            case 'no_conc':
+            case 'no2_conc':
+            case 'o3_conc':
+            case 'so2_conc':
+            case 'nh3_conc':
+                $result = $this->get_air_concentration($value);
                 break;
             case 'co':
                 if ($force_ref != 9999) {
@@ -1725,6 +1810,14 @@ trait Conversion {
                 $result = $this->get_reverse_illuminance($value);
                 break;
             case 'strike_distance':
+                if ($force_ref != 9999) {
+                    $ref = $force_ref;
+                }
+                else {
+                    $ref = get_option('live_weather_station_unit_distance');
+                }
+                $result = $this->get_reverse_distance_from_meters($value, $ref);
+                break;
             case 'visibility':
             if ($force_ref != 9999) {
                 $ref = $force_ref;

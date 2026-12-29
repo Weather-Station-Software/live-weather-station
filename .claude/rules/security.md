@@ -31,14 +31,15 @@ Sanitize on read, escape on write.
 
 ## Prepare every SQL query
 
-Use `$wpdb->prepare()` with placeholders (`%s`, `%d`, `%f`, `%i` for identifiers on WP 6.2+). Never interpolate `$_GET`, `$_POST`, or user-controlled variables directly into query strings.
+Use `$wpdb->prepare()` with placeholders (`%s`, `%d`, `%f`; not `%i`, which needs WordPress 6.2 while the plugin supports 6.0). Never interpolate `$_GET`, `$_POST`, or user-controlled variables directly into query strings.
 
 ## External data ingestion (weather station APIs)
 
 This plugin's whole job is pulling data from external sources — Netatmo,
-WeatherFlow/Ambient, BloomSky, OpenWeatherMap, Pioupiou, and clientraw feeds,
-each with its own client under `includes/traits/*PluginClient.php` and vendor
-SDK under `includes/libraries/<vendor>/`. For each vendor client:
+WeatherFlow, WeatherLink, Ambient, ThingSpeak, OpenWeatherMap, Pioupiou, and the
+clientraw, realtime and stickertags files, each with its own client under
+`includes/traits/*Client.php` and, for most of them, a library under
+`includes/libraries/<vendor>/`. For each vendor client:
 
 - Sanitize/validate every field pulled from the vendor API or feed
   (temperature, coordinates, station name, free-text fields) before it's
@@ -66,6 +67,6 @@ SDK under `includes/libraries/<vendor>/`. For each vendor client:
 
 ## Enforcement
 
-- No phpcs/phpstan is configured in this repo today — review these rules by
-  reading the diff, not by running a linter. If tooling gets added later,
-  wire it in here.
+- Run `composer phpcs` (`phpcs.xml.dist`) and `composer phpstan`, and add no
+  new alert. They do not catch everything: also check these rules by reading
+  the diff.

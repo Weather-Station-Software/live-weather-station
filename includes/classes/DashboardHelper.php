@@ -3,7 +3,6 @@
 namespace WeatherStation\UI\Dashboard;
 
 use WeatherStation\System\Help\InlineHelp as RSS;
-use WeatherStation\System\I18N\Handling as I18N;
 use WeatherStation\System\Analytics\Performance;
 use WeatherStation\System\Notifications\Notifier;
 use WeatherStation\DB\Query;
@@ -11,9 +10,6 @@ use WeatherStation\DB\Query;
 /**
  * This class builds elements of the dashboard.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
 
@@ -50,8 +46,6 @@ class Handling {
     }
 
     /**
-     * Add options.
-     *
      * @since 3.0.0
      */
     public function dashboard_add_options() {
@@ -66,13 +60,14 @@ class Handling {
     public function dashboard_add_footer() {
         $result = '';
         $jsInitId = md5(random_bytes(18));
-        $result .= lws_print_begin_script($jsInitId);
+        $result .= live_weather_station_print_begin_script($jsInitId);
         $result .= "    jQuery(document).ready( function($) {";
         $result .= "        $('.if-js-closed').removeClass('if-js-closed').addClass('closed');";
         $result .= "        if(typeof postboxes !== 'undefined')";
         $result .= "            postboxes.add_postbox_toggles('lws-dashboard');";
         $result .= "    });";
-        $result .= lws_print_end_script($jsInitId);
+        $result .= live_weather_station_print_end_script($jsInitId);
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $result is built by live_weather_station_print_begin_script()/print_end_script() (literal script wrapper, id reduced to [A-Za-z0-9_] by preg_replace) and literal JavaScript; it is an inline script block that must not go through kses
         echo $result;
     }
 
@@ -108,7 +103,8 @@ class Handling {
         $result = '<fieldset class="metabox-prefs">';
         $result .= '<legend>' . __('Boxes', 'live-weather-station') . '</legend>';
         $result .= $this->meta_box_prefs('lws-dashboard');
-        if (isset($_GET['welcome'])) {
+        // The welcome panel state can be changed by GET only with a valid nonce and capability.
+        if (isset($_GET['welcome']) && current_user_can(live_weather_station_manage_capability()) && isset($_GET['_wpnonce']) && is_string($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'lws-welcome-toggle')) {
             $welcome_checked = (empty($_GET['welcome']) ? 0 : 1);
             update_user_meta(get_current_user_id(), 'show_lws_welcome_panel', $welcome_checked);
         }
@@ -155,9 +151,9 @@ class Handling {
                         continue;
                     }
                     $box_id = $box['id'];
-                    $result .= '<label for="' . $box_id . '-hide">';
-                    $result .= '<input class="hide-postbox-tog" name="' . $box_id . '-hide" type="checkbox" id="' . $box_id . '-hide" value="' . $box_id . '"' . (!in_array($box_id, $hidden) ? ' checked="checked"' : '') . ' />';
-                    $result .= $box['title'] . '</label>';
+                    $result .= '<label for="' . esc_attr($box_id) . '-hide">';
+                    $result .= '<input class="hide-postbox-tog" name="' . esc_attr($box_id) . '-hide" type="checkbox" id="' . esc_attr($box_id) . '-hide" value="' . esc_attr($box_id) . '"' . (!in_array($box_id, $hidden) ? ' checked="checked"' : '') . ' />';
+                    $result .= wp_kses_post($box['title']) . '</label>';
                 }
             }
         }
@@ -170,13 +166,13 @@ class Handling {
      * @since 3.0.0
      */
     public static function update_lws_welcome_panel_callback() {
-        // Check user capabilities
-        if (!current_user_can('read')) {
+        if (!current_user_can(live_weather_station_manage_capability())) {
             wp_die(-1);
         }
         
         check_ajax_referer('lws-welcome-panel-nonce', 'lwswelcomepanelnonce');
-        update_user_meta(get_current_user_id(), 'show_lws_welcome_panel', empty(sanitize_text_field($_POST['visible'])) ? 0 : 1);
+        $visible = (isset($_POST['visible']) && is_scalar($_POST['visible'])) ? sanitize_text_field(wp_unslash((string)$_POST['visible'])) : '';
+        update_user_meta(get_current_user_id(), 'show_lws_welcome_panel', empty($visible) ? 0 : 1);
         wp_die(1);
     }
 
@@ -186,16 +182,15 @@ class Handling {
      * @since 3.6.0
      */
     public static function delete_notification_callback() {
-        // Check user capabilities
-        if (!current_user_can('manage_options')) {
+        if (!current_user_can(live_weather_station_manage_capability())) {
             wp_die(-1);
         }
         
-        // Check nonce
         check_ajax_referer('lws-delete-notification', 'nonce');
         
-        if (isset($_POST['id'])) {
-            Notifier::delete(wp_kses_post($_POST['id']));
+        $id = (isset($_POST['id']) && is_scalar($_POST['id'])) ? absint($_POST['id']) : 0;
+        if ($id > 0) {
+            Notifier::delete($id);
             wp_die(1);
         }
         wp_die(0);
@@ -208,9 +203,11 @@ class Handling {
      **/
     public function get() {
         echo '<div class="wrap">';
-        echo '<h1>' . sprintf(__('%s Dashboard', 'live-weather-station'), LWS_PLUGIN_NAME) . '</h1>';
+        echo '<h1>' . esc_html(sprintf(/* translators: %s: plugin name */ __('%s Dashboard', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME)) . '</h1>';
+        live_weather_station_admin_header_end();
         settings_errors();
-        echo '<form name="lws_dashboard" method="post">';
+        // No form around the boxes: the News and Subscribe boxes have their own forms, which cannot be nested.
+        echo '<div class="lws-dashboard">';
         $this->welcome_panel();
         echo '<div id="dashboard-widgets-wrap">';
         wp_nonce_field('closedpostboxes', 'closedpostboxesnonce', false);
@@ -230,7 +227,7 @@ class Handling {
         echo '        </div>';
         echo '    </div>';
         echo '</div>';
-        echo '</form>';
+        echo '</div>';
         echo '</div>';
     }
 
@@ -242,7 +239,7 @@ class Handling {
     public function add_metaboxes() {
         $count = Notifier::count();
         if ($count > 0) {
-            $bubble = ' <span class="lws-notification count-' . $count . '"><span class="plugin-count">' . number_format_i18n($count) . '</span></span>';
+            $bubble = ' <span class="lws-notification count-' . (int)$count . '"><span class="plugin-count">' . number_format_i18n($count) . '</span></span>';
         }
         else {
             $bubble = '';
@@ -250,7 +247,7 @@ class Handling {
         // Left column
         add_meta_box('lws-summary', __('At a Glance', 'live-weather-station'), array($this, 'summary_widget'), 'lws-dashboard', 'normal');
         if ((bool)get_option('live_weather_station_advanced_mode')) {
-            add_meta_box('lws-notifications', __('Last notifications', 'live-weather-station') . $bubble, array($this, 'notifications_widget'), 'lws-dashboard', 'normal');
+            add_meta_box('lws-notifications', __('Latest notifications', 'live-weather-station') . $bubble, array($this, 'notifications_widget'), 'lws-dashboard', 'normal');
         }
         if ((bool)get_option('live_weather_station_netatmo_connected') ||
             (bool)get_option('live_weather_station_netatmohc_connected') ||
@@ -266,15 +263,10 @@ class Handling {
         add_meta_box('lws-perf-event24', __('Events', 'live-weather-station') . ' - ' . __('24 hours', 'live-weather-station'), array($this, 'perf_event_widget_24'), 'lws-dashboard', 'normal');
         add_meta_box('lws-version', __('Versions', 'live-weather-station'), array($this, 'version_widget'), 'lws-dashboard', 'normal');
         // Right column
-        $intl = new I18N();
-        if ($intl->is_translatable()) {
-            add_meta_box('lws-translation', __('Translation', 'live-weather-station'), array($this, 'translation_widget'), 'lws-dashboard', 'side', 'high', array('message' => $intl->get_message()));
-        }
-        add_meta_box('lws-news', sprintf(__('%s News', 'live-weather-station'), LWS_PLUGIN_NAME), array($this, 'news_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-signup', sprintf(__('Subscribe', 'live-weather-station'), LWS_PLUGIN_NAME), array($this, 'signup_widget'), 'lws-dashboard', 'side');
+        add_meta_box('lws-news', sprintf(/* translators: %s: plugin name */ __('%s News', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME), array($this, 'news_widget'), 'lws-dashboard', 'side');
+        add_meta_box('lws-signup', __('Subscribe', 'live-weather-station'), array($this, 'signup_widget'), 'lws-dashboard', 'side');
         add_meta_box('lws-about', __('About', 'live-weather-station'), array($this, 'about_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-licenses', __('Licenses', 'live-weather-station'), array($this, 'licenses_widget'), 'lws-dashboard', 'side');
-        add_meta_box('lws-disclaimer', __('Disclaimer', 'live-weather-station'), array($this, 'disclaimer_widget'), 'lws-dashboard', 'side');
+        add_meta_box('lws-licenses', __('Licenses and trademarks', 'live-weather-station'), array($this, 'licenses_widget'), 'lws-dashboard', 'side');
     }
 
     /**
@@ -283,7 +275,10 @@ class Handling {
      * @since 3.0.0
      */
     public static function add_wp_dashboard_widget() {
-        wp_add_dashboard_widget('lws_dashboard_widget', LWS_FULL_NAME, array(get_called_class(), '_summary_widget'));
+        if (!current_user_can(live_weather_station_manage_capability())) {
+            return;
+        }
+        wp_add_dashboard_widget('lws_dashboard_widget', LIVE_WEATHER_STATION_FULL_NAME, array(get_called_class(), '_summary_widget'));
     }
 
     /**
@@ -295,21 +290,21 @@ class Handling {
         wp_enqueue_style('lws-admin');
         $stations = self::get_stations_count();
         if ($stations > 0) {
-            $s = sprintf( '<a class="lws-station-count" href="admin.php?page=lws-stations">%s</a>', sprintf(_n('%s Weather station', '%s Weather stations', $stations, 'live-weather-station'),$stations)) . "\n";
+            $s = sprintf( '<a class="lws-station-count" href="admin.php?page=lws-stations">%s</a>', sprintf(/* translators: %s: number of weather stations */ _n('%s Weather station', '%s Weather stations', $stations, 'live-weather-station'), number_format_i18n($stations))) . "\n";
         }
         else {
             $s = sprintf( '<span class="lws-station-count">%s</span>', __('No weather station', 'live-weather-station') ) . "\n";
         }
-        echo '<li class="lws-station-count">' . $s . '</li>';
+        echo wp_kses_post('<li class="lws-station-count">' . $s . '</li>');
 
         $maps = self::get_maps_count();
         if ($maps > 0) {
-            $s = sprintf( '<a class="lws-map-count" href="admin.php?page=lws-maps">%s</a>', sprintf(_n('%s Weather map', '%s Weather maps', $maps, 'live-weather-station'),$maps)) . "\n";
+            $s = sprintf( '<a class="lws-map-count" href="admin.php?page=lws-maps">%s</a>', sprintf(/* translators: %s: number of weather maps */ _n('%s Weather map', '%s Weather maps', $maps, 'live-weather-station'), number_format_i18n($maps))) . "\n";
         }
         else {
             $s = sprintf( '<span class="lws-map-count">%s</span>', __('No weather map', 'live-weather-station') ) . "\n";
         }
-        echo '<li class="lws-map-count">' . $s . '</li>';
+        echo wp_kses_post('<li class="lws-map-count">' . $s . '</li>');
     }
 
     /**
@@ -318,7 +313,7 @@ class Handling {
      * @since 3.0.0
      */
     public static function _summary_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardSummary.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardSummary.php');
     }
 
     /**
@@ -336,7 +331,7 @@ class Handling {
      * @since 3.6.0
      */
     public static function notifications_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardNotifications.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNotifications.php');
     }
 
     /**
@@ -347,7 +342,7 @@ class Handling {
     public function perf_quota_widget() {
         $val = Performance::get_quota_values()['agr24'];
         $show_link = true;
-        include(LWS_ADMIN_DIR.'partials/DashboardPerformanceQuota.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceQuota.php');
     }
 
     /**
@@ -358,7 +353,7 @@ class Handling {
     public function perf_cache_widget() {
         $val = Performance::get_cache_values()['agr24'];
         $show_link = true;
-        include(LWS_ADMIN_DIR.'partials/DashboardPerformanceCache.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceCache.php');
     }
 
     /**
@@ -369,7 +364,7 @@ class Handling {
     public function perf_event_widget_24() {
         $val = Performance::get_event_values()['agr24'];
         $show_link = true;
-        include(LWS_ADMIN_DIR.'partials/DashboardPerformanceEvent.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardPerformanceEvent.php');
     }
 
     /**
@@ -378,7 +373,7 @@ class Handling {
      * @since 3.0.0
      */
     public function version_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardVersions.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardVersions.php');
     }
 
     /**
@@ -387,8 +382,89 @@ class Handling {
      * @since 3.0.0
      */
     public function news_widget() {
-        $url = RSS::get(-4);
-        include(LWS_ADMIN_DIR.'partials/DashboardNews.php');
+        $can_manage = current_user_can(live_weather_station_manage_capability());
+        // The consent is stored for the whole site (an option, not a user meta): it is the server of the site which reads the feed, and the answer is cached for every administrator.
+        if ($can_manage && isset($_POST['lws-news-consent'], $_POST['_wpnonce']) && is_string($_POST['lws-news-consent']) && wp_verify_nonce(sanitize_text_field(wp_unslash((string)$_POST['_wpnonce'])), 'lws-news-consent')) {
+            if (sanitize_key(wp_unslash($_POST['lws-news-consent'])) === 'allow') {
+                update_option('live_weather_station_news_consent', 1, false);
+            }
+            else {
+                delete_option('live_weather_station_news_consent');
+                delete_option('live_weather_station_news_last');
+            }
+        }
+        $consent = (bool)get_option('live_weather_station_news_consent', 0);
+        // The feed is read by an Ajax call once the page is displayed, so a slow or unreachable site never delays the dashboard.
+        $deferred = true;
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNews.php');
+    }
+
+    /**
+     * Ajax handler which returns the list of the news.
+     *
+     * @since 4.0.0
+     */
+    public static function news_feed_callback() {
+        if (!current_user_can(live_weather_station_manage_capability())) {
+            wp_die(-1);
+        }
+        check_ajax_referer('lws-news-feed', 'nonce');
+        if (!get_option('live_weather_station_news_consent', 0)) {
+            wp_die('');
+        }
+        $news = self::news_items(RSS::get(-4));
+        $consent = true;
+        $feed_only = true;
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardNews.php');
+        wp_die();
+    }
+
+    /**
+     * Reads the news feed of the project, or the last news received when the site does not answer.
+     *
+     * @param string $url The address of the feed.
+     * @return array The news ('items': title, link, date and, for the first one, summary; 'stale': true if they come from the last copy).
+     * @since 4.0.0
+     */
+    public static function news_items($url) {
+        $lifetime = function ($seconds, $feed_url = '') use ($url) {
+            return $feed_url === $url ? DAY_IN_SECONDS : $seconds;
+        };
+        $timeout = function ($feed, $feed_url = '') use ($url) {
+            if ($feed_url === $url) {
+                $feed->set_timeout(3);
+            }
+        };
+        add_filter('wp_feed_cache_transient_lifetime', $lifetime, 10, 2);
+        add_action('wp_feed_options', $timeout, 10, 2);
+        try {
+            $rss = $url !== '' ? fetch_feed($url) : null;
+        } catch (\Exception $ex) {
+            $rss = null;
+        }
+        remove_filter('wp_feed_cache_transient_lifetime', $lifetime, 10);
+        remove_action('wp_feed_options', $timeout, 10);
+        $items = array();
+        if (isset($rss) && !is_wp_error($rss)) {
+            foreach ($rss->get_items(0, $rss->get_item_quantity(4)) as $item) {
+                $news = array('title' => (string)$item->get_title(), 'link' => (string)$item->get_permalink(), 'date' => (int)$item->get_date('U'));
+                if (count($items) === 0) {
+                    $description = (string)$item->get_description(true);
+                    $pos = strpos($description, '</p>');
+                    if ($pos > 0) {
+                        $description = substr($description, 0, $pos);
+                    }
+                    $news['summary'] = wp_trim_words(wp_strip_all_tags($description), 33);
+                }
+                $items[] = $news;
+            }
+        }
+        if (count($items) > 0) {
+            update_option('live_weather_station_news_last', $items, false);
+            return array('items' => $items, 'stale' => false);
+        }
+        $last = get_option('live_weather_station_news_last', array());
+        return array('items' => is_array($last) ? $last : array(), 'stale' => true);
     }
 
     /**
@@ -397,20 +473,7 @@ class Handling {
      * @since 3.0.0
      */
     public function signup_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardSignup.php');
-    }
-
-    /**
-     * Get content of the translation box.
-     *
-     * @since 3.0.0
-     */
-    public function translation_widget($n, $args) {
-        $message = '';
-        if (array_key_exists('message', $args['args'])) {
-            $message = $args['args']['message'];
-        }
-        include(LWS_ADMIN_DIR.'partials/DashboardTranslation.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardSignup.php');
     }
 
     /**
@@ -419,7 +482,7 @@ class Handling {
      * @since 3.0.0
      */
     public function about_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardAbout.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardAbout.php');
     }
 
     /**
@@ -428,16 +491,67 @@ class Handling {
      * @since 3.0.0
      */
     public function licenses_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardLicenses.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardLicenses.php');
     }
 
     /**
-     * Get content of the licenses box.
+     * Names of the connected services, as shown in the dashboard.
      *
-     * @since 3.7.0
+     * @return array The names of the connected services.
+     * @since 4.0.0
      */
-    public function disclaimer_widget() {
-        include(LWS_ADMIN_DIR.'partials/DashboardDisclaimer.php');
+    public static function get_connected_services() {
+        $services = array();
+        if (get_option('live_weather_station_ambient_connected')) {
+            $services[] = 'Ambient';
+        }
+        if (get_option('live_weather_station_bloomsky_connected')) {
+            $services[] = 'BloomSky';
+        }
+        if (get_option('live_weather_station_mapbox_apikey') != '') {
+            $services[] = 'Mapbox';
+        }
+        if (get_option('live_weather_station_maptiler_apikey') != '') {
+            $services[] = 'MapTiler';
+        }
+        if ((bool)get_option('live_weather_station_netatmo_connected') || (bool)get_option('live_weather_station_netatmohc_connected')) {
+            $services[] = 'Netatmo';
+        }
+        if (get_option('live_weather_station_owm_apikey') != '') {
+            $services[] = 'OpenWeatherMap';
+        }
+        if (get_option('live_weather_station_stadia_apikey') != '') {
+            $services[] = 'Stadia Maps';
+        }
+        if (get_option('live_weather_station_thunderforest_apikey') != '') {
+            $services[] = 'ThunderForest';
+        }
+        if (get_option('live_weather_station_wug_apikey') != '') {
+            $services[] = 'Weather Underground';
+        }
+        if (get_option('live_weather_station_windy_apikey') != '') {
+            $services[] = 'Windy';
+        }
+        return $services;
+    }
+
+    /**
+     * Is the weather data shown on the site, by a widget or a shortcode of a published content?
+     *
+     * @return boolean True if a widget of the plugin is placed or a published content holds one of its shortcodes.
+     * @since 4.0.0
+     */
+    public static function is_data_shown() {
+        global $wp_widget_factory, $wpdb;
+        if (isset($wp_widget_factory) && is_array($wp_widget_factory->widgets)) {
+            foreach ($wp_widget_factory->widgets as $widget) {
+                if ($widget instanceof \WeatherStation\UI\Widget\Base && is_active_widget(false, false, $widget->id_base, true)) {
+                    return true;
+                }
+            }
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one light query, only on the dashboard of the plugin while its welcome panel is shown.
+        return (bool)$wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like('[live-weather-station') . '%'));
     }
 
     /**
@@ -446,6 +560,6 @@ class Handling {
      * @since 3.0.0
      */
     private function welcome_panel() {
-        include(LWS_ADMIN_DIR.'partials/DashboardWelcome.php');
+        include(LIVE_WEATHER_STATION_ADMIN_DIR.'partials/DashboardWelcome.php');
     }
 }

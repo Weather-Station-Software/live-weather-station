@@ -2,16 +2,9 @@
 
 namespace WeatherStation\SDK\OpenWeatherMap\Plugin;
 
-use WeatherStation\System\Logs\Logger;
-use WeatherStation\SDK\Generic\Plugin\Ephemeris\Computer as Ephemeris_Computer;
-use WeatherStation\SDK\Generic\Plugin\Weather\Index\Computer as Weather_Index_Computer;
-
 /**
  * This class is responsible for all the croned updates from OpenWeatherMap current weather data.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.0.0
  */
 class CurrentUpdater {

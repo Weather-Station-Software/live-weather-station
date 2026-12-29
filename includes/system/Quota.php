@@ -2,15 +2,13 @@
 
 namespace WeatherStation\System\Quota;
 use WeatherStation\System\Logs\Logger;
+use WeatherStation\System\SQL\Guard;
 use WeatherStation\DB\Storage;
 use WeatherStation\System\Cache\Cache;
 
 /**
  * The class to manage API and files quotas.
  *
- * @package Includes\System
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.2.0
  */
 class Quota {
@@ -63,14 +61,16 @@ class Quota {
             foreach ($verbs as $v) {
                     $fields[] = 'sum(`' . $v . '`) as ' . 'sum_' . $v;
             }
-            $cutoff['rolling'] = date('Y-m-d H:i:s',time() - (DAY_IN_SECONDS));
-            $cutoff['strict'] = date('Y-m-d',time()) . ' 00:00:00';
+            $cutoff['rolling'] = gmdate('Y-m-d H:i:s',time() - (DAY_IN_SECONDS));
+            $cutoff['strict'] = gmdate('Y-m-d',time()) . ' 00:00:00';
             foreach ($modes as $mode) {
                 $select = "service, " . implode(', ', $fields);
-                $where = "timestamp>='" . $cutoff[$mode] . "'";
+                $where = "timestamp>=%s";
                 $sql = "SELECT " . $select . " FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
-                $sql .= $where . " GROUP BY service;";
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+                $sql .= $wpdb->prepare($where, $cutoff[$mode]) . " GROUP BY service;";
                 try {
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
                     $query = (array)$wpdb->get_results($sql);
                     $query_a = (array)$query;
                     foreach ($query_a as $val) {
@@ -132,8 +132,8 @@ class Quota {
             $actual_rolling = round($values['rolling'] + $max_potential_consumption + $delta, 0) + $count;
             $warning = ($actual_rolling > $quota);
             $error = ($actual_rolling > $quota);
-            $d1 = new \DateTime(date('Y-m-d H:i:s',time()));
-            $d2 = new \DateTime(date('Y-m-d',time()) . ' 00:00:00');
+            $d1 = new \DateTime(gmdate('Y-m-d H:i:s',time()));
+            $d2 = new \DateTime(gmdate('Y-m-d',time()) . ' 00:00:00');
             $t = $d2->diff($d1, true);
             $diff = $t->s + MINUTE_IN_SECONDS * $t->i + HOUR_IN_SECONDS * $t->h;
             $ratio = $diff / DAY_IN_SECONDS;
@@ -147,7 +147,7 @@ class Quota {
                 if ($full_strict > $quota) {
                     $remaining = $quota - $actual_strict;
                     $projected = $full_strict - $actual_strict;
-                    $admitted = 100 * $remaining / $projected;
+                    $admitted = ($projected > 0 ? 100 * $remaining / $projected : 0);
                     $s = 'diff='.$diff.' / ';
                     $s .= 'ratio='.$ratio.' / ';
                     $s .= 'actual_strict='.$actual_strict.' / ';
@@ -173,29 +173,56 @@ class Quota {
                     $verified = ($actual_rolling < $quota);
                     break;
                 case 3:
-                    $verified = (rand(0, 100) <= $admitted);
+                    $verified = (wp_rand(0, 100) <= $admitted);
                     break;
                 default:
             }
             Logger::debug(self::$facility, $service, null, null, null, null, 104, sprintf('%s API call usage was %s (rolling) and %s (strict).', strtoupper($verb), $actual_rolling, $actual_strict));
         }
         if ($verified) {
-            if (!array_key_exists($service, self::$stats)) {
-                self::$stats[$service][$verb] = $count;
-            }
-            else {
-                if (!array_key_exists($verb, self::$stats[$service])) {
-                    self::$stats[$service][$verb] = $count;
-                }
-                else {
-                    self::$stats[$service][$verb] += $count;
-                }
-            }
+            self::record($service, $verb, $count);
         }
         else {
             Logger::warning(self::$facility, $service, null, null, null, null, 104, sprintf('%s API call denied.', strtoupper($verb)));
         }
         return $verified;
+    }
+
+    /**
+     * Count calls, without checking any quota.
+     *
+     * @param string $service The queried service.
+     * @param string $verb The verb used (GET, POST, PUT, etc.).
+     * @param integer $count Optional. The number of calls.
+     * @since 4.0.0
+     */
+    public static function record($service, $verb, $count=1) {
+        $verb = strtolower($verb);
+        if (!isset(self::$stats[$service][$verb])) {
+            self::$stats[$service][$verb] = 0;
+        }
+        self::$stats[$service][$verb] += $count;
+    }
+
+    /**
+     * Get the number of calls made to *service* during the last hour, whatever the verb.
+     *
+     * The calls are stored by slots of 10 minutes: the oldest slot is counted in full, so the result is never too low.
+     *
+     * @param string $service The queried service.
+     * @return integer The number of calls.
+     * @since 4.0.0
+     */
+    public static function get_last_hour_count($service) {
+        global $wpdb;
+        $slot = 10 * MINUTE_IN_SECONDS;
+        $since = gmdate('Y-m-d H:i:s', (int)floor((time() - HOUR_IN_SECONDS) / $slot) * $slot);
+        $sql = "SELECT SUM(`get`+`post`+`put`+`patch`+`delete`) FROM " . $wpdb->prefix . self::live_weather_station_quota_day_table() . " WHERE `service`=%s AND `timestamp`>=%s;";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
+        $stored = (int)$wpdb->get_var($wpdb->prepare($sql, $service, $since));
+        // The calls of the current request are only stored when it ends.
+        $pending = isset(self::$stats[$service]) ? (int)array_sum(self::$stats[$service]) : 0;
+        return $stored + $pending;
     }
 
     /**
@@ -399,6 +426,13 @@ class Quota {
                         break;
                 }
                 break;
+            case 'ThingSpeak':
+                switch ($verb) {
+                    case 'GET' :
+                        $quota = 10;
+                        break;
+                }
+                break;
             case 'Ambient':
                 switch ($verb) {
                     case 'GET' :
@@ -413,13 +447,6 @@ class Quota {
                         break;
                 }
                 break;
-            case 'ip-API':
-                switch ($verb) {
-                    case 'GET' :
-                        $quota = 150;
-                        break;
-                }
-                break;
         }
         return $quota;
     }
@@ -430,27 +457,34 @@ class Quota {
      * @since 3.2.0
      */
     public static function write_stats(){
-        $now = date('Y-m-d H:i');
+        $now = gmdate('Y-m-d H:i');
         $now = substr($now, 0, strlen($now)-1);
         $now .= '0:00';
         global $wpdb;
         $err_bup = $wpdb->show_errors(false);
         foreach (self::$stats as $key => $values) {
             $field_insert = array('timestamp', 'service');
-            $value_insert = array();
+            $value_insert = array('%s', '%s');
             $value_update = array();
-            $value_insert[] = "'".$now."'";
-            $value_insert[] = "'".$key."'";
+            $args_insert = array($now, $key);
+            $args_update = array();
             foreach ($values as $k => $v) {
-                $field_insert[] = '`'.$k.'`';
-                $value_insert[] = $v;
-                $value_update[] = '`'.$k.'`=`'.$k.'`+'.$v;
+                $column = Guard::ident($k);
+                if ($column === null) {
+                    continue;
+                }
+                $field_insert[] = '`'.$column.'`';
+                $value_insert[] = '%d';
+                $args_insert[] = $v;
+                $value_update[] = '`'.$column.'`=`'.$column.'`+%d';
+                $args_update[] = $v;
             }
             $sql = "INSERT INTO " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " ";
             $sql .= "(" . implode(',', $field_insert) . ") ";
             $sql .= "VALUES (" . implode(',', $value_insert) . ") ";
             $sql .= "ON DUPLICATE KEY UPDATE " . implode(',', $value_update) . ";";
-            $wpdb->query($sql);
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table live_weather_station_quota_day: table name is the prefix plus a constant, column names are validated by Guard::ident(), every value goes through the %s/%d placeholders of prepare(); quota counters are written live and must never be cached.
+            $wpdb->query($wpdb->prepare($sql, array_merge($args_insert, $args_update)));
         }
         $wpdb->show_errors($err_bup);
     }
@@ -473,31 +507,37 @@ class Quota {
         global $wpdb;
         $time = time();
         for ($i=0; $i<3; $i++) {
-            $time_min = date('Y-m-d', $time - $i * DAY_IN_SECONDS) . ' 00:00:00';
-            $time_max = date('Y-m-d', $time - $i * DAY_IN_SECONDS) . ' 23:59:59';
-            $where = "timestamp>='" . $time_min . "' AND timestamp<='" . $time_max . "'";
+            $time_min = gmdate('Y-m-d', $time - $i * DAY_IN_SECONDS) . ' 00:00:00';
+            $time_max = gmdate('Y-m-d', $time - $i * DAY_IN_SECONDS) . ' 23:59:59';
+            $where = "timestamp>=%s AND timestamp<=%s";
             $sql = "SELECT " . $select . " FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
-            $sql .= $where . " GROUP BY service;";
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+            $sql .= $wpdb->prepare($where, $time_min, $time_max) . " GROUP BY service;";
             try {
+                // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
                 $query = (array)$wpdb->get_results($sql);
                 $query_a = (array)$query;
                 foreach ($query_a as $val) {
                     $detail = (array)$val;
-                    $replace = array();
-                    $replace[] = "'" . $time_min . "'";
-                    $replace[] = "'" . $detail['service'] . "'";
+                    $replace = array('%s', '%s');
+                    $args = array($time_min, $detail['service']);
                     foreach ($verbs as $verb) {
-                        $replace[] = $detail['sum_'.$verb];
+                        $replace[] = '%d';
+                        $args[] = $detail['sum_'.$verb];
                         $rate = $detail['max_'.$verb] / 10;
                         if ($detail['max_'.$verb] % 10 > 0) {
                             $rate += 1;
                         }
-                        $replace[] = $rate;
-                        $replace[] = self::get_count_quota($detail['service'], $verb);
-                        $replace[] = self::get_rate_quota($detail['service'], $verb);
+                        $replace[] = '%f';
+                        $args[] = $rate;
+                        $replace[] = '%d';
+                        $args[] = self::get_count_quota($detail['service'], $verb);
+                        $replace[] = '%d';
+                        $args[] = self::get_rate_quota($detail['service'], $verb);
                     }
                     $req = "REPLACE INTO " . $wpdb->prefix.self::live_weather_station_quota_year_table() . " VALUES (" . implode(',', $replace) . ");";
-                    $wpdb->query($req);
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
+                    $wpdb->query($wpdb->prepare($req, $args));
                 }
             } catch (\Exception $ex) {
                 //
@@ -513,13 +553,15 @@ class Quota {
     public static function rotate() {
         self::compile();
         global $wpdb;
-        $now = date('Y-m-d', time() - 4 * DAY_IN_SECONDS) . ' 00:00:00';
+        $now = gmdate('Y-m-d', time() - 4 * DAY_IN_SECONDS) . ' 00:00:00';
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_quota_day_table() . " WHERE ";
-        $sql .= "timestamp<'" . $now . "';";
-        $wpdb->query($sql);
-        $now = date('Y-m-d', time() - YEAR_IN_SECONDS - DAY_IN_SECONDS) . ' 00:00:00';
+        $sql .= "timestamp<%s;";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
+        $wpdb->query($wpdb->prepare($sql, $now));
+        $now = gmdate('Y-m-d', time() - YEAR_IN_SECONDS - DAY_IN_SECONDS) . ' 00:00:00';
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_quota_year_table() . " WHERE ";
-        $sql .= "timestamp<'" . $now . "';";
-        $wpdb->query($sql);
+        $sql .= "timestamp<%s;";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
+        $wpdb->query($wpdb->prepare($sql, $now));
     }
 }

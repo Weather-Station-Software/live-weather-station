@@ -8,259 +8,168 @@ use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\Quota\Quota;
 
 /**
- * OpenWeatherMap pollution client for Weather Station plugin.
+ * OpenWeatherMap air pollution client for Weather Station plugin.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
- * @since 2.7.0
+ * It reads the "Air Pollution API" of OpenWeather (https://openweathermap.org/api/air-pollution). The answer is made of
+ * surface concentrations in μg/m³ and of an index from 1 (good) to 5 (very poor): they are stored under their own
+ * measurement types (aqi, pm25, pm10, co_conc, no_conc, no2_conc, o3_conc, so2_conc, nh3_conc), never under the types
+ * "o3" and "co" of the former pollution API, which were atmospheric column quantities (DU and ppmv).
+ *
+ * @since 4.0.0
  */
 trait PollutionClient {
 
     use BaseClient;
 
-    private $api_url = 'http://api.openweathermap.org/pollution/v1';
-    private $indexes = ['o3', 'co'];//, 'so2', 'no2'];
     protected $facility = 'Pollution Collector';
-    protected $owm_measurements;
+    protected $owm_pollution_measurements;
 
     /**
-     * Get the distance between two points.
+     * The components of the answer of the API and the measurement type where each one is stored.
      *
-     * @return float The distance expressed in meters.
-     * @since 2.7.0
+     * @var array
+     * @since 4.0.0
      */
-    private function distanceGeoPoints ($lat1, $lng1, $lat2, $lng2) {
-        $earthRadius = 3958.75;
-        $dLat = deg2rad($lat2-$lat1);
-        $dLng = deg2rad($lng2-$lng1);
-        $a = sin($dLat/2) * sin($dLat/2) + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng/2) * sin($dLng/2);
-        $c = 2 * atan2(sqrt($a), sqrt(1-$a));
-        $dist = $earthRadius * $c * 1609;
-        return $dist;
-    }
-
+    private static $owm_pollution_components = array(
+        'co' => 'co_conc', 'no' => 'no_conc', 'no2' => 'no2_conc', 'o3' => 'o3_conc', 'so2' => 'so2_conc',
+        'pm2_5' => 'pm25', 'pm10' => 'pm10', 'nh3' => 'nh3_conc');
 
     /**
-     * Get pollution measurements.
+     * Get the data array of a station.
      *
-     * @param   array   $data       Collected Netatmo measurements.
-     * @param   array   $stations   Optional. Test specifically these stations.
-     * @return  string  Error string if any.
-     * @since    2.5.0
-     */
-    private function get_pollution_data($st, $lat, $long, $index, $round=0) {
-        try {
-            $url = $this->api_url . '/' . $index . '/' . round($lat, $round) . ',' . round($long, $round) . '/current.json?appid=' . get_option('live_weather_station_owm_apikey');
-            // warning : don't verify quota here
-            $args = array();
-            $args['user-agent'] = LWS_PLUGIN_AGENT;
-            $args['timeout'] = get_option('live_weather_station_collection_http_timeout');
-            $content = wp_remote_get($url);
-            if (is_wp_error($content)) {
-                throw new \Exception($content->get_error_message());
-            }
-            Logger::debug($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], 999, 'Raw data: ' . print_r($content,true));
-            return $content;
-
-        }
-        catch (\Exception $ex) {
-            Logger::warning($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], $ex->getCode(), $ex->getMessage());
-        }
-    }
-
-
-    /**
-     * Get pollution's data array.
-     *
-     * @param   string  $json_pollution    Pollution array json formatted.
-     * @param   array   $station    Station array.
-     * @param   string  $device_id  The device id.
-     * @return  array     A standard array with value.
+     * @param   string  $json_pollution Answer of the API, json formatted.
+     * @param   array   $station        Station array.
+     * @param   string  $device_id      The device id.
+     * @return  array   A standard array with value, empty if the answer has nothing usable.
      * @throws  \Exception
-     * @since    2.7.0
+     * @since    4.0.0
      */
-    private function get_owm_measurements_array($json_pollution, $station, $device_id, $index, $lat, $long) {
-        $pollution = json_decode($json_pollution['body'], true);
+    private function get_owm_pollution_array($json_pollution, $station, $device_id) {
+        $pollution = json_decode($json_pollution, true);
         if (!is_array($pollution)) {
-            throw new \Exception('JSON / '.(string)$json_pollution['body']);
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- caught in the same class (only tested with strpos() then logged with a fixed text, never printed), and the payload is already cleaned by live_weather_station_clean_text() (sanitize_text_field)
+            throw new \Exception('JSON / '.live_weather_station_clean_text($json_pollution, 200));
         }
-        Logger::debug($this->facility, $this->service_name, null, null, null, null, null, print_r($pollution, true));
-        $response = $json_pollution['response'];
-        if (!is_array($response)) {
-            throw new \Exception('JSON / '.(string)$json_pollution['response']);
+        Logger::debug($this->facility, $this->service_name, null, null, null, null, null, Logger::dump($pollution));
+        if (array_key_exists('cod', $pollution) && $pollution['cod'] != 200) {
+            if (array_key_exists('message', $pollution)) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- caught in the same class (only tested with strpos() then logged with a fixed text, never printed), and the message is already cleaned by live_weather_station_clean_text() (sanitize_text_field)
+                throw new \Exception(live_weather_station_clean_text($pollution['message'], 200));
+            }
+            throw new \Exception('OpenWeatherMap unknown exception');
         }
-        if (array_key_exists('code', $response) && $response['code'] == 404) {
+        if (!isset($pollution['list'][0]) || !is_array($pollution['list'][0])) {
             return array();
         }
-        if (array_key_exists('code', $response) && $response['code'] != 200) {
-            if (array_key_exists('message', $response)) {
-                throw new \Exception($response['message']);
-            }
-            else {
-                throw new \Exception('OpenWeatherMap unknown exception');
+        $record = $pollution['list'][0];
+        $result = array();
+        $dashboard = array();
+        $data_type = array();
+        if (isset($record['main']['aqi']) && is_numeric($record['main']['aqi'])) {
+            $dashboard['aqi'] = (int)$record['main']['aqi'];
+            $data_type[] = 'aqi';
+        }
+        if (isset($record['components']) && is_array($record['components'])) {
+            foreach (self::$owm_pollution_components as $component => $measure_type) {
+                if (isset($record['components'][$component]) && is_numeric($record['components'][$component])) {
+                    $dashboard[$measure_type] = round((float)$record['components'][$component], 2);
+                    $data_type[] = $measure_type;
+                }
             }
         }
-        $result = array() ;
-        if (!empty($pollution)) {
-            $result = array();
-            $result['TS_'.$index] = strtotime($pollution['time']);
-            switch ($index) {
-                case 'o3' :
-                    $result[$index] = 0;
-                    if (array_key_exists('data', $pollution)) {
-                        $result[$index] = round($pollution['data']);
-                    }
-                    break;
-                case 'co' :
-                //case 'so2' :
-                    $result[$index] = 0;
-                    if (array_key_exists('data', $pollution)) {
-                        $result[$index] = 0;
-                        if (is_array($pollution['data'])) {
-                            foreach ($pollution['data'] as $pol) {
-                                if ($pol['pressure'] == 1000) {
-                                    $result[$index] = $pol['value'] * 1000000;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    break;
-                /*case 'no2' :
-                    $result[$index] = 0;
-                    if (array_key_exists('data', $pollution)) {
-                        $result[$index] = 0;
-                        if (is_array($pollution['data'])) {
-                            if ($pollution['data']['no2_trop'] && is_array($pollution['data']['no2_trop'])) {
-                                $result[$index] = $pollution['data']['no2_trop']['value'];
-                                $result[$index] += $pollution['data']['no2_strat']['value'];
-                                $result[$index] += $pollution['data']['no2']['value'];
-                            }
-                        }
-                    }
-                    break;*/
-            }
-            if (array_key_exists('location', $pollution) && is_array($pollution['location']) && isset($pollution['location']['latitude']) && isset($pollution['location']['longitude'])) {
-                $result[$index.'_distance'] = round($this->distanceGeoPoints($lat, $long, $pollution['location']['latitude'], $pollution['location']['longitude']));
-                $result['TS_'.$index.'_distance'] = strtotime($pollution['time']);
-            } else {
-                $result[$index.'_distance'] = -1;
-            }
+        if (empty($data_type)) {
+            return array();
         }
+        $dashboard['time_utc'] = live_weather_station_clean_number(isset($record['dt']) ? $record['dt'] : time(), 0);
+        $result['device_id'] = $device_id;
+        $result['device_name'] = $station['device_name'];
+        $result['_id'] = self::get_owm_pollution_virtual_id($device_id);
+        $result['type'] = 'NAPollution';
+        $result['module_name'] = __('[OpenWeatherMap Pollution]', 'live-weather-station');
+        $result['battery_vp'] = 6000;
+        $result['rf_status'] = 0;
+        $result['firmware'] = LIVE_WEATHER_STATION_VERSION;
+        $result['data_type'] = $data_type;
+        $result['dashboard_data'] = $dashboard;
+        Logger::debug($this->facility, $this->service_name, $result['device_id'], $result['device_name'], $result['_id'], $result['module_name'], 0, 'Success while collecting air pollution data.');
         return $result;
     }
+
     /**
-     * Get pollution's measurements.
+     * Get the air pollution of the located stations.
      *
-     * @return array OWM collected measurements.
-     * @since 2.7.0
+     * @return  array     OWM collected measurements.
+     * @since    4.0.0
      */
     public function get_measurements() {
-        if (get_option('live_weather_station_owm_apikey') == '') {
-            $this->owm_measurements = array ();
-            return array ();
+        $this->owm_pollution_measurements = array();
+        $key = get_option('live_weather_station_owm_apikey');
+        if ($key == '') {
+            return array();
         }
         $this->synchronize_owm();
-        $this->owm_measurements = array ();
         $stations = $this->get_located_operational_stations_list();
-        foreach ($stations as $key => $station) {
-            $st = array ();
-            $st['device_id'] = $key;
-            $st['device_name'] = $station['device_name'];
-            $st['_id'] = self::get_owm_pollution_virtual_id($key);
-            $st['type'] = 'NAPollution';
-            $st['module_name'] = __('[OpenWeatherMap Pollution]', 'live-weather-station');
-            $st['battery_vp'] = 6000;
-            $st['rf_status'] = 0;
-            $st['firmware'] = LWS_VERSION;
-            $st['data_type'] = array();
-            $st['dashboard_data'] = array();
-            $values = array();
+        $owm = new OWMApiClient();
+        foreach ($stations as $device_id => $station) {
+            $device_name = $station['device_name'];
+            $values = null;
             try {
-                if (Quota::verify($this->service_name, 'GET')) {
-                    foreach ($this->indexes as $index) {
-                        if (array_key_exists('loc_longitude', $station) && array_key_exists('loc_latitude', $station)) {
-                            $values = $this->get_owm_measurements_array($this->get_pollution_data($st, $station['loc_latitude'], $station['loc_longitude'], $index, 2), $station, $key, $index, $station['loc_latitude'], $station['loc_longitude']);
-                        }
-                        else {
-                            Logger::warning($this->facility, $this->service_name, $st['device_id'], $st['device_name'], null, null, 135, 'Can\'t get pollution records for a station without coordinates.');
-                            continue(2);
-                        }
-                        if (empty($values)) {
-                            Quota::verify($this->service_name, 'GET');
-                            $values = $this->get_owm_measurements_array($this->get_pollution_data($st, $station['loc_latitude'], $station['loc_longitude'], $index, 1), $station, $key, $index, $station['loc_latitude'], $station['loc_longitude']);
-                        }
-                        if (empty($values)) {
-                            Quota::verify($this->service_name, 'GET');
-                            $values = $this->get_owm_measurements_array($this->get_pollution_data($st, $station['loc_latitude'], $station['loc_longitude'], $index), $station, $key, $index, $station['loc_latitude'], $station['loc_longitude']);
-                        }
-                        if (!empty($values)) {
-                            foreach ($values as $k => $v) {
-                                $st['dashboard_data'][$k] = $v;
-                            }
-                            $st['data_type'][] = $index;
-                            if (array_key_exists($index . '_distance', $values)) {
-                                $st['data_type'][] = $index . '_distance';
-                            }
-                        }
-                    }
-                    $place = array();
-                    $place['country'] = $station['loc_country'];
-                    $place['city'] = $station['loc_city'];
-                    $place['altitude'] = $station['loc_altitude'];
-                    $place['timezone'] = $station['loc_timezone'];
-                    $place['location'] = array($station['loc_longitude'], $station['loc_latitude']);
-                    $st['place'] = $place;
-                    if (!empty($st['dashboard_data'])) {
-                        $st['dashboard_data']['time_utc'] = time();
-                        $this->owm_measurements[] = $st;
-                        Logger::notice($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], 0, 'Data retrieved.');
-                    } else {
-                        Logger::notice($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], 0, 'Pollution data are empty or irrelevant.');
-                    }
+                if (!isset($station['loc_latitude']) || !isset($station['loc_longitude']) || !is_numeric($station['loc_latitude']) || !is_numeric($station['loc_longitude'])) {
+                    Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, 135, 'Can\'t get air pollution for a station without coordinates.');
+                    continue;
                 }
-                else {
-                    Logger::warning($this->facility, $this->service_name, $st['device_id'], $st['device_name'], null, null, 0, 'Quota manager has forbidden to retrieve data.');
-                    $this->owm_measurements = array ();
-                    return array ();
+                if (!Quota::verify($this->service_name, 'GET')) {
+                    Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, 0, 'Quota manager has forbidden to retrieve data.');
+                    break;
                 }
+                $raw_data = $owm->getRawAirPollutionData($station['loc_latitude'], $station['loc_longitude'], $key);
+                $values = $this->get_owm_pollution_array($raw_data, $station, $device_id);
+                if (empty($values)) {
+                    Logger::notice($this->facility, $this->service_name, $device_id, $device_name, null, null, 0, 'Air pollution data are empty or irrelevant.');
+                    continue;
+                }
+                $place = array();
+                $place['country'] = isset($station['loc_country']) ? $station['loc_country'] : '';
+                $place['city'] = isset($station['loc_city']) ? $station['loc_city'] : '';
+                $place['altitude'] = isset($station['loc_altitude']) ? $station['loc_altitude'] : 0;
+                $place['timezone'] = isset($station['loc_timezone']) ? $station['loc_timezone'] : '';
+                $place['location'] = array($station['loc_longitude'], $station['loc_latitude']);
+                $values['place'] = $place;
+                Logger::notice($this->facility, $this->service_name, $device_id, $device_name, $values['_id'], $values['module_name'], 0, 'Data retrieved.');
             }
-            catch(\Exception $ex)
-            {
-                if (strpos($ex->getMessage(), 'Invalid API key') > -1) {
-                    Logger::critical('Authentication', $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], $ex->getCode(), 'Wrong credentials. Please, verify your OpenWeatherMap API key.');
+            catch (\Throwable $ex) {
+                if (strpos($ex->getMessage(), 'Invalid API key') !== false) {
+                    Logger::critical('Authentication', $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'Wrong credentials. Please, verify your OpenWeatherMap API key.');
                     return array();
                 }
-                if (strpos($ex->getMessage(), 'JSON /') > -1) {
-                    Logger::warning($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], $ex->getCode(), 'OpenWeatherMap servers has returned empty response. Retry will be done shortly.');
+                if (strpos($ex->getMessage(), 'JSON /') !== false) {
+                    Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'OpenWeatherMap servers has returned empty response. Retry will be done shortly.');
                 }
                 else {
-                    Logger::warning($this->facility, $this->service_name, $st['device_id'], $st['device_name'], $st['_id'], $st['module_name'], $ex->getCode(), 'Temporary unable to contact OpenWeatherMap servers. Retry will be done shortly.');
-                    return array();
+                    Logger::warning($this->facility, $this->service_name, $device_id, $device_name, null, null, $ex->getCode(), 'Temporary unable to contact OpenWeatherMap servers. Retry will be done shortly.');
                 }
+                continue;
             }
+            $this->owm_pollution_measurements[] = $values;
         }
-        if (!empty($this->owm_measurements)) {
-            $this->store_owm_measurements($this->owm_measurements);
-        }
-        return $this->owm_measurements;
+        $this->store_owm_measurements($this->owm_pollution_measurements);
+        return $this->owm_pollution_measurements;
     }
 
     /**
      * Do the main job.
      *
      * @param string $system The calling system.
-     * @since 3.0.0
+     * @since 4.0.0
      */
     protected function __run($system){
         $cron_id = Watchdog::init_chrono(Watchdog::$owm_update_pollution_schedule_name);
         try {
             $this->get_measurements();
-            Logger::info($system, $this->service_name, null, null, null, null, 0, 'Job done: collecting pollution data.');
+            Logger::info($system, $this->service_name, null, null, null, null, 0, 'Job done: collecting air pollution data.');
         }
-        catch (\Exception $ex) {
-            Logger::critical($system, $this->service_name, null, null, null, null, $ex->getCode(), 'Error while collecting pollution data: ' . $ex->getMessage());
+        catch (\Throwable $ex) {
+            Logger::critical($system, $this->service_name, null, null, null, null, $ex->getCode(), 'Error while collecting air pollution data: ' . substr(sanitize_text_field($ex->getMessage()), 0, 500));
         }
         $this->synchronize_modules_count();
         Watchdog::stop_chrono($cron_id);

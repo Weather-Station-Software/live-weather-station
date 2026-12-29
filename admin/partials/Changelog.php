@@ -1,21 +1,21 @@
 <?php
 /**
- * @package Admin\Partials
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.7
  */
 
+use WeatherStation\System\Help\Changelog;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 <div class="wrap">
-    <h2><?php echo ucfirst(__('changelog', 'live-weather-station')); ?></h2>
-    <div class="markdown">
-        <style type="text/css">
-            .markdown ul {
-                list-style-type: disc; !important;
-                padding-left: 40px !important;
-            }
-        </style>
-        <?php echo do_shortcode('[live-weather-station-changelog]'); ?>
+    <h2><?php echo esc_html__('Changelog', 'live-weather-station'); ?></h2>
+    <?php live_weather_station_admin_header_end(); ?>
+    <div class="lws-changelog">
+        <?php
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Changelog::html() escapes each part.
+        echo Changelog::html();
+        ?>
     </div>
 </div>

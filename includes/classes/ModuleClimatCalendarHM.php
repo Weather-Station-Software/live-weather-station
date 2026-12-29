@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Climat;
 /**
  * Class to generate parameter climat calendar heatmap form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.8.0
  */
 class CalendarHM extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class CalendarHM extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'climat';
         $this->module_type = 'calendarhm';
         $this->module_name = ucfirst(__('calendar heatmap', 'live-weather-station'));
-        $this->module_hint = __('Display long-term deviation as a heatmap. Allows to view the climatological average-based deviation of a single dataset from a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display long-term deviation as a heatmap. Shows the deviation from the climatological average of a single dataset for a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-calendar-time';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

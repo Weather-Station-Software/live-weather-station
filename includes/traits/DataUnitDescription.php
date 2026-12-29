@@ -5,9 +5,6 @@ namespace WeatherStation\Data\Unit;
 /**
  * Units descriptions functionalities for Weather Station plugin.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 trait Description {
@@ -57,7 +54,7 @@ trait Description {
     protected function get_enthalpy_unit_full($id = 0) {
         switch ($id) {
             case 1:
-                $result =  __( 'british thermal unit per pound' , 'live-weather-station');
+                $result =  __( 'British thermal unit per pound' , 'live-weather-station');
                 break;
             default:
                 $result = __( 'kilojoule per kilogram' , 'live-weather-station');
@@ -311,6 +308,50 @@ trait Description {
      */
     protected function get_cbi_unit_full( $id = 0 ) {
         return '';
+    }
+
+    /**
+     * Get the unit of the air quality index (dimensionless).
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_aqi_unit( $id = 0 ) {
+        return '';
+    }
+
+    /**
+     * Get the full unit of the air quality index (dimensionless).
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_aqi_unit_full( $id = 0 ) {
+        return '';
+    }
+
+    /**
+     * Get the unit of the surface concentrations of pollutants.
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration_unit( $id = 0 ) {
+        return __( 'μg/m³' , 'live-weather-station');
+    }
+
+    /**
+     * Get the full unit of the surface concentrations of pollutants.
+     *
+     * @param integer $id Optional. The unit id.
+     * @return string The unit in plain text.
+     * @since 4.0.0
+     */
+    protected function get_air_concentration_unit_full( $id = 0 ) {
+        return __( 'micrograms per cubic meter' , 'live-weather-station');
     }
 
     /**
@@ -665,7 +706,7 @@ trait Description {
      * @since 2.7.0
      */
     protected function get_o3_unit_full( $id = 0 ) {
-        return __( 'dobson unit' , 'live-weather-station');
+        return __( 'Dobson unit' , 'live-weather-station');
     }
 
     /**
@@ -921,13 +962,13 @@ trait Description {
     protected function get_temperature_unit_full( $id = 0 ) {
         switch ($id) {
             case 1:
-                $result = __( 'fahrenheit degree' , 'live-weather-station');
+                $result = __( 'degree Fahrenheit' , 'live-weather-station');
                 break;
             case 2:
                 $result = __( 'kelvin' , 'live-weather-station');
                 break;
             default:
-                $result = __( 'celsius degree' , 'live-weather-station');
+                $result = __( 'degree Celsius' , 'live-weather-station');
         }
         return $result;
     }
@@ -1190,8 +1231,6 @@ trait Description {
     }
 
     /**
-     * Get temperatures unit names.
-     *
      * @return  array   An array containing the available temperature units names.
      * @since    1.0.0
      * @access   protected
@@ -1205,8 +1244,6 @@ trait Description {
     }
 
     /**
-     * Get pressures unit names.
-     *
      * @return  array   An array containing the available pressures units names.
      * @since    1.0.0
      * @access   protected
@@ -1235,8 +1272,6 @@ trait Description {
     }
 
     /**
-     * Get altitude unit names.
-     *
      * @return  array   An array containing the available altitude units names.
      * @since    1.2.0
      * @access   protected
@@ -1250,8 +1285,6 @@ trait Description {
     }
 
     /**
-     * Get density unit names.
-     *
      * @return array An array containing the available density units names.
      * @since 3.3.0
      */
@@ -1264,8 +1297,6 @@ trait Description {
     }
 
     /**
-     * Get distance unit names.
-     *
      * @return  array   An array containing the available distance units names.
      * @since    2.0.0
      * @access   protected
@@ -1307,6 +1338,21 @@ trait Description {
         $result = array();
         $result[] = array(0, __( 'Towards... (points to the degree)' , 'live-weather-station'));
         $result[] = array(1, __( 'From... (points directly away from the degree)' , 'live-weather-station'));
+        return $result;
+    }
+
+    /**
+     * Get the fonts available for LCD displays (DSEG, SIL Open Font License 1.1).
+     *
+     * @return array An array containing the available LCD fonts.
+     * @since 4.0.0
+     */
+    protected function get_lcd_fonts_array() {
+        $result = array();
+        $result[] = array(0, 'DSEG7 Classic');
+        $result[] = array(1, 'DSEG7 Classic Bold');
+        $result[] = array(2, 'DSEG7 Classic Mini');
+        $result[] = array(3, 'DSEG7 Modern');
         return $result;
     }
 

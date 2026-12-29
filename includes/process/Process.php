@@ -13,9 +13,6 @@ use WeatherStation\System\Data\Data;
 /**
  * The base class of process.
  *
- * @package Includes\Process
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.6.0
  */
 abstract class Process {
@@ -71,7 +68,7 @@ abstract class Process {
      */
     protected function change_state($new_state='init') {
         $this->state = $new_state;
-        $this->timestamp = date('Y-m-d H:i:s');
+        $this->timestamp = gmdate('Y-m-d H:i:s');
         if ($new_state === $this->state_end) {
             $this->set_progress(100);
             Cache::reset();
@@ -89,15 +86,11 @@ abstract class Process {
     }
 
     /**
-     * Generates a v4 UUID.
-     *
      * @return string A v4 UUID.
      * @since 3.7.0
      */
     protected function generate_v4_uuid() {
-        return sprintf('%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
-            mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0x0fff) | 0x4000,
-            mt_rand(0, 0x3fff) | 0x8000, mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff));
+        return wp_generate_uuid4();
     }
 
     /**
@@ -107,11 +100,10 @@ abstract class Process {
      * @since 3.6.0
      */
     protected function meta_uuid() {
-        $uuid = $this->uuid;
-        if (!isset($uuid)) {
-            $uuid = $this->uuid();
+        if (!isset($this->uuid)) {
+            $this->uuid = $this->uuid();
         }
-        return $uuid;
+        return $this->uuid;
     }
 
     /**
@@ -165,7 +157,7 @@ abstract class Process {
      * @since 3.6.0
      */
     protected function url() {
-        return 'https://weather.station.software/handbook/background-processes/' . sanitize_title($this->name(false)) . '/';
+        return 'https://weather.station.software/handbook/background-processes/#' . sanitize_title($this->name(false));
     }
 
     /**
@@ -175,40 +167,38 @@ abstract class Process {
      * @since 3.6.0
      */
     protected function full_url() {
+        $target = '';
         if ((bool)get_option('live_weather_station_redirect_external_links')) {
-            $target = ' target="_blank" ';
+            $target = ' target="_blank" rel="noopener noreferrer" ';
         }
-        return '<a href="' . $this->url() . '"' . $target . '>' . __('see details', 'live-weather-station') . '</a>';
+        return '<a href="' . esc_url($this->url()) . '"' . $target . '>' . __('see details', 'live-weather-station') . '</a>';
     }
 
     /**
-     * Set the notification for init.
-     *
      * @since 3.6.0
      */
     protected function init_notification() {
+        /* translators: %s: name of the background process */
         $s = sprintf(__('A background process named <em>%s</em> has been launched.', 'live-weather-station'), $this->name());
         $s .= ' ' . __('This process may take from minutes to days.', 'live-weather-station');
-        $s .= ' ' . __('It will not interfere with the operation of your server and you will be notified by email of the end of treatment.', 'live-weather-station');
+        $s .= ' ' . __('It will not interfere with the operation of your server, and you will be notified by email when it ends.', 'live-weather-station');
         Notifier::warning($this->name(), $this->url(), $s);
     }
 
     /**
-     * Set the notification for end.
-     *
      * @since 3.6.0
      */
     protected function end_notification() {
+        /* translators: %s: name of the background process */
         $s = sprintf(__('The background process named <em>%s</em> has completed successfully.', 'live-weather-station'), $this->name());
         Notifier::info($this->name(), $this->url(), $s, true);
     }
 
     /**
-     * Set the notification on error.
-     *
      * @since 3.7.0
      */
     protected function error_notification() {
+        /* translators: %s: name of the background process */
         $s = sprintf(__('The background process named <em>%s</em> has NOT completed successfully.', 'live-weather-station'), $this->name());
         Notifier::error($this->name(), $this->url(), $s, true);
     }
@@ -254,8 +244,8 @@ abstract class Process {
     private function _get() {
         global $wpdb;
         $table = $wpdb->prefix . self::live_weather_station_background_process_table();
-        $sql = "SELECT * FROM " . $table . " WHERE `uuid`='" . $this->meta_uuid() . "';";
-        return $wpdb->get_results($sql, ARRAY_A);
+        $sql = $wpdb->prepare("SELECT * FROM " . $table . " WHERE `uuid`=%s;", $this->meta_uuid()); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- table name is $wpdb->prefix plus the constant name returned by live_weather_station_background_process_table(), the uuid value is prepared
+        return $wpdb->get_results($sql, ARRAY_A); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare().
     }
 
     /**
@@ -307,9 +297,10 @@ abstract class Process {
     public function send_end_of_process() {
         $detail = $this->message();
         $to = get_bloginfo('admin_email');
-        $subject = __('End of the background process:', 'live-weather-station') . ' ' . $this->name();
-        $message = __('Hello!', 'live-weather-station') . "\r\n" . "\r\n";
-        $message .= sprintf(__('%s informs you that the background process named "%s" has completed successfully.', 'live-weather-station'), LWS_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
+        $subject = __('Background process completed:', 'live-weather-station') . ' ' . $this->name();
+        $message = __('Hello,', 'live-weather-station') . "\r\n" . "\r\n";
+        /* translators: 1: name of this plugin, 2: name of the background process */
+        $message .= sprintf(__('%1$s informs you that the background process named "%2$s" has completed successfully.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
         if ($detail !== '') {
             $message .= $detail . "\r\n" . "\r\n";
         }
@@ -318,19 +309,34 @@ abstract class Process {
         $message .= __('Name:', 'live-weather-station') . ' ' . $this->name() . "\r\n" ;
         $message .= __('Description:', 'live-weather-station') . ' ' . $this->description() . "\r\n" ;
         $message .= __('More information:', 'live-weather-station') . ' ' . $this->url() . "\r\n" ;
-        try {
-            if (!$this->silent) {
-                if (function_exists('wp_mail')) {
-                    wp_mail($to, $subject, $message);
-                }
-            }
-            Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
-        }
-        catch (\Exception $ex) {
-            Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
-        }
+        $this->send_mail($to, $subject, $message);
         if (!$this->silent) {
             $this->end_notification();
+        }
+    }
+
+    /**
+     * Send a mail from the process, unless it is silent, and log the real outcome.
+     *
+     * @param string $to The recipient.
+     * @param string $subject The subject.
+     * @param string $message The body.
+     * @since 4.0.0
+     */
+    private function send_mail($to, $subject, $message) {
+        if ($this->silent || !function_exists('wp_mail')) {
+            return;
+        }
+        try {
+            if (wp_mail($to, $subject, $message)) {
+                Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
+            }
+            else {
+                Logger::warning($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}.');
+            }
+        }
+        catch (\Throwable $ex) {
+            Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
         }
     }
 
@@ -342,9 +348,10 @@ abstract class Process {
     public function send_error_on_process() {
         $detail = $this->message();
         $to = get_bloginfo('admin_email');
-        $subject = __('Error of the background process:', 'live-weather-station') . ' ' . $this->name();
-        $message = __('Hello!', 'live-weather-station') . "\r\n" . "\r\n";
-        $message .= sprintf(__('%s informs you that the background process named "%s" has NOT completed successfully.', 'live-weather-station'), LWS_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
+        $subject = __('Background process error:', 'live-weather-station') . ' ' . $this->name();
+        $message = __('Hello,', 'live-weather-station') . "\r\n" . "\r\n";
+        /* translators: 1: name of this plugin, 2: name of the background process */
+        $message .= sprintf(__('%1$s informs you that the background process named "%2$s" has NOT completed successfully.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, $this->name()) . "\r\n" . "\r\n";
         if ($detail !== '') {
             $message .= $detail . "\r\n" . "\r\n";
         }
@@ -353,17 +360,7 @@ abstract class Process {
         $message .= __('Name:', 'live-weather-station') . ' ' . $this->name() . "\r\n" ;
         $message .= __('Description:', 'live-weather-station') . ' ' . $this->description() . "\r\n" ;
         $message .= __('More information:', 'live-weather-station') . ' ' . $this->url() . "\r\n" ;
-        try {
-            if (!$this->silent) {
-                if (function_exists('wp_mail')) {
-                    wp_mail($to, $subject, $message);
-                }
-            }
-            Logger::debug($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Mail sent from background process {' . $this->meta_uuid() . '}.');
-        }
-        catch (\Exception $ex) {
-            Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to send mail from background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
-        }
+        $this->send_mail($to, $subject, $message);
         if (!$this->silent) {
             $this->error_notification();
         }
@@ -398,7 +395,7 @@ abstract class Process {
             $this->class = $row[0]['class'];
             $this->state = $row[0]['state'];
             $this->timestamp = $row[0]['timestamp'];
-            $this->params = unserialize($row[0]['params']);
+            $this->params = unserialize($row[0]['params'], ['allowed_classes' => false]);
             $this->exectime = $row[0]['exec_time'];
             $this->pass = $row[0]['pass'];
             $this->progress = $row[0]['progress'];
@@ -462,9 +459,15 @@ abstract class Process {
             $this->save();
             Logger::notice($this->bp_facility, $this->bp_service, null, null, null, null, 0, 'Background process {' . $this->meta_uuid() . '} properly executed.');
         }
-        catch (\Exception $ex) {
+        catch (\Throwable $ex) {
+            // An Error (TypeError, DivisionByZeroError...) must not leave the process "running" forever.
             $this->change_state($this->execution_mode());
-            $this->save();
+            try {
+                $this->save();
+            }
+            catch (\Throwable $ex2) {
+                // The state could not be saved: it is rewritten at the next run, the original error is logged below.
+            }
             Logger::error($this->bp_facility, $this->bp_service, null, null, null, null, 999, 'Unable to run background process {' . $this->meta_uuid() . '}. Message: ' . $ex->getMessage());
         }
     }

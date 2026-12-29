@@ -8,9 +8,6 @@ use WeatherStation\Data\DateTime\Conversion as DateTimeConversion;
 /**
  * A process to export old data as ND-JSON file.
  *
- * @package Includes\Process
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.7.0
  */
 class LineNdjsonExporter extends LineExporter {
@@ -42,7 +39,7 @@ class LineNdjsonExporter extends LineExporter {
      * @since 3.7.0
      */
     protected function description() {
-        return __('Exporting historical data from a weather station as a ND-JSON file.', 'live-weather-station');
+        return __('Exporting historical data from a weather station as an ND-JSON file.', 'live-weather-station');
     }
 
     /**

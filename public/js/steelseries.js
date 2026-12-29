@@ -31,7 +31,7 @@ var steelseries = ( function () {
         RAD_FACTOR  = Math.PI / 180,
         DEG_FACTOR  = 180 / Math.PI,
         doc         = document,
-        lcdFontName = 'digital-7mono,LCDMono2Ultra,Arial,Verdana,sans-serif',
+        lcdFontName = 'lws-lcd,LCDMono2Ultra,Arial,Verdana,sans-serif',
         stdFontName = 'Arial,Verdana,sans-serif';
 
     //*************************************   C O M P O N O N E N T S   ************************************************

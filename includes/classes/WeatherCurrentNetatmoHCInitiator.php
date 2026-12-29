@@ -5,9 +5,6 @@ namespace WeatherStation\SDK\Netatmo\Plugin;
 /**
  * This class is responsible for the first update from Netatmo healthy home coaches.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.1.0
  */
 class HCInitiator {
@@ -30,7 +27,7 @@ class HCInitiator {
     }
 
     /**
-     * Detect the Netatmo stations.
+     * Detect the Netatmo Healthy Home Coach stations.
      *
      * @return array An array containing stations details.
      *

@@ -7,9 +7,6 @@ use WeatherStation\System\Logs\Logger;
 /**
  * A fix to lowercase all IDs.
  *
- * @package Includes\Process
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.6.3
  */
 class IdentifierLowercaser extends Process {
@@ -58,7 +55,7 @@ class IdentifierLowercaser extends Process {
      * @since 3.6.3
      */
     protected function description() {
-        return sprintf(__('No description.', 'live-weather-station'), LWS_PLUGIN_NAME);
+        return sprintf(__('No description.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME);
     }
 
     /**

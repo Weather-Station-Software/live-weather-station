@@ -7,18 +7,13 @@ use WeatherStation\System\Schedules\Watchdog;
 use WeatherStation\System\Logs\Logger;
 
 /**
- * Class to push data to WOW Met Office.
+ * Class to push data to WOW (WOW-BE, formerly the Met Office WOW).
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 2.5.0
  */
 class Pusher extends Abstract_Pusher {
 
     /**
-     * Get the service Name.
-     *
      * @return  string   The service name.
      * @since   3.0.0
      */
@@ -35,10 +30,7 @@ class Pusher extends Abstract_Pusher {
      */
     protected function process_data($data) {
         $result = array();
-        $result['dateutc'] = date('Y-m-d H:i:s', time()-60);
-        /*if (array_key_exists('timestamp', $data)) {
-            $result['dateutc'] = $data['timestamp'];
-        }*/
+        $result['dateutc'] = gmdate('Y-m-d H:i:s', time()-60);
         if (array_key_exists('pressure', $data)) {
             $result['baromin'] = $this->get_pressure($data['pressure'], 1);
         }
@@ -73,8 +65,6 @@ class Pusher extends Abstract_Pusher {
     }
 
     /**
-     * Completes data to be pushed.
-     *
      * @param   array   $device      The actual device.
      * @param   array   $station      Station details.
      * @return  array   The completed device.
@@ -84,7 +74,7 @@ class Pusher extends Abstract_Pusher {
         $result = $device;
         $result['siteid'] = $station['wow_user'];
         $result['siteAuthenticationKey'] = $station['wow_password'];
-        $result['softwaretype'] = LWS_PLUGIN_SIGNATURE;
+        $result['softwaretype'] = LIVE_WEATHER_STATION_PLUGIN_SIGNATURE;
         return $result;
     }
 
@@ -100,13 +90,18 @@ class Pusher extends Abstract_Pusher {
     }
 
     /**
-     * Get the post url.
-     *
      * @return  string   The url where to post data.
      * @since   2.5.0
      */
     protected function get_post_url() {
-        return 'http://wow.metoffice.gov.uk/automaticreading';
+        // WOW Met Office is discontinued at the end of 2026: WOW is now run by RMI Belgium (WOW-BE).
+        // Same parameter names as the former protocol (siteid accepts the station ID, siteAuthenticationKey the authentication key).
+        $default = 'https://wow.meteo.be/api/v2/send';
+        $url = apply_filters('live_weather_station_wow_endpoint', $default);
+        if (!is_string($url) || strpos($url, 'https://') !== 0 || !wp_http_validate_url($url)) {
+            return $default;
+        }
+        return $url;
     }
 
     /**
@@ -129,10 +124,7 @@ class Pusher extends Abstract_Pusher {
      * @since   2.5.0
      */
     protected function process_result($content, $station) {
-        $response = $content['response'];
-        if ($response['code'] != 200) {
-            throw new \Exception($response['message'], $response['code']);
-        }
+        // Nothing to do: the HTTP status is already checked by the parent class before this method is called.
     }
 
     /**

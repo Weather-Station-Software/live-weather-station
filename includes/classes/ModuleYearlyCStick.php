@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly candlestick form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class CStick extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class CStick extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'cstick';
         $this->module_name = ucfirst(__('candlestick', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as a candlestick chart. Allows to view the comparison between a single dataset and average, from a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a candlestick chart. Compares a single dataset with the average, for a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-5';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

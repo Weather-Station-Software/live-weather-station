@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Daily;
 /**
  * Class to generate parameter daily distributionrc form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class DistributionRC extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class DistributionRC extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'daily';
         $this->module_type = 'distributionrc';
         $this->module_name = ucfirst(__('distribution radar chart', 'live-weather-station'));
-        $this->module_hint = __('Display daily angular data as a distribution radar chart. Particularly suitable for wind or strike data, this graph allows to view the distribution of several variable angles.', 'live-weather-station');
+        $this->module_hint = __('Display daily angular data as a distribution radar chart. Particularly suitable for wind or strike data, this graph shows the distribution of several variable angles.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-pie-chart-9';
         $this->module_icon_index = 'd';
         $this->layout = '12-3-4';
@@ -76,7 +73,7 @@ class DistributionRC extends \WeatherStation\Engine\Module\Maintainer {
             $group .= $this->get_key_value_option_select('daily-distributionrc-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
             $group .= $this->get_key_value_option_select('daily-distributionrc-measurements-line-style-' . $i . '-' . $this->station_guid, __('Line style', 'live-weather-station'), $this->get_line_style_js_array(), true, 'solid', true, false);
             $group .= $this->get_key_value_option_select('daily-distributionrc-measurements-line-size-' . $i . '-' . $this->station_guid, __('Line size', 'live-weather-station'), $this->get_line_size_js_array(), true, 'regular', true, false);
-            $a_group[] = array('content' => $group, 'name' => sprintf(__('Angle %s', 'live-weather-station'), $i));
+            $a_group[] = array('content' => $group, 'name' => sprintf(/* translators: %s: Angle number. */ __('Angle %s', 'live-weather-station'), $i));
         }
         $content .= $this->get_group('daily-distributionrc-measurements-measure-group-', $a_group);
         $content .= $this->get_placeholder_option_select();

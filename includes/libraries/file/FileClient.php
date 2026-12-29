@@ -13,7 +13,7 @@ use WeatherStation\SDK\Generic\Fetcher\FileGetContentsFetcher;
  *
  * @package Includes\Libraries
  * @author Originally written by Christian Flach <https://github.com/cmfcmf>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.0.0
  * @license MIT
  */
@@ -106,6 +106,16 @@ class FileClient
             default:
                 $proto = '';
         }
+        // Whatever the type, the locator must not carry its own scheme (except a local path, which is validated by
+        // the fetcher): it prevents stream wrappers like php://, phar://, data: or file:// from being smuggled in.
+        $url = trim((string)$url);
+        if ($proto === '' && stripos($url, 'file://') === 0) {
+            $url = substr($url, 7); // A user typing a file:// local path is tolerated.
+        }
+        if ($proto !== '' && preg_match('#^[a-z][a-z0-9+.\-]*://#i', $url)) {
+            throw new FileException('Invalid resource', 12);
+        }
+        FileGetContentsFetcher::validate($proto.$url);
         return $this->cacheOrFetchResult($proto.$url);
     }
 
@@ -128,5 +138,64 @@ class FileClient
             $result = $this->fetcher->fetch($url);
         }
         return $result;
+    }
+
+    /**
+     * Checks that a fetched resource is usable at all, before it is parsed.
+     *
+     * @param mixed $raw The raw content.
+     * @return string Empty string if the content may be parsed, a message explaining what is wrong otherwise.
+     * @since 4.0.0
+     */
+    public static function diagnose_raw($raw) {
+        if (!is_string($raw) || trim($raw) === '') {
+            return __('The file is empty.', 'live-weather-station');
+        }
+        if (preg_match('/^\s*<(!doctype|html|head|body|\?xml)/i', $raw)) {
+            return __('The address returns a web page (HTML) and not a data file.', 'live-weather-station');
+        }
+        return '';
+    }
+
+    /**
+     * Detects a wrong field separator.
+     *
+     * @param string $raw The raw content.
+     * @param string $expected The separator expected by the format.
+     * @return string Empty string if the separator looks right, a message otherwise.
+     * @since 4.0.0
+     */
+    public static function diagnose_separator($raw, $expected) {
+        $names = array(' ' => __('space', 'live-weather-station'), ',' => __('comma', 'live-weather-station'), ';' => __('semicolon', 'live-weather-station'), '|' => __('vertical bar', 'live-weather-station'), "\t" => __('tab', 'live-weather-station'));
+        $best = null;
+        $best_count = substr_count((string)$raw, $expected);
+        foreach ($names as $sep => $name) {
+            $count = substr_count((string)$raw, $sep);
+            if ($sep !== $expected && $count >= 5 && $count > $best_count) {
+                $best = $sep;
+                $best_count = $count;
+            }
+        }
+        if ($best === null) {
+            return '';
+        }
+        /* translators: 1: the separator found (comma, tab...), 2: the separator expected. */
+        return sprintf(__('Wrong separator: the fields are separated by a %1$s, but a %2$s is expected.', 'live-weather-station'), $names[$best], $names[$expected]);
+    }
+
+    /**
+     * Shortens a value read in a file, to quote it in a message.
+     *
+     * @param mixed $value The value.
+     * @return string The sanitized and shortened value.
+     * @since 4.0.0
+     */
+    public static function quote_value($value) {
+        $value = trim((string)$value);
+        // Only a short value made of digits and signs is quoted: the content of a file is never copied into a message.
+        if (preg_match('/^[0-9.,:+\-\/ ]{1,12}$/', $value)) {
+            return '"' . $value . '"';
+        }
+        return ($value === '') ? __('an empty value', 'live-weather-station') : __('a text value', 'live-weather-station');
     }
 }

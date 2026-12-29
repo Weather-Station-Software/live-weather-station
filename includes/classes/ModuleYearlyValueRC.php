@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly valuerc form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'valuerc';
         $this->module_name = ucfirst(__('value radar chart', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as radar chart. Particularly suitable for wind data, this graph allows to view the average, maximum and minimum of a single measurement according to an angle.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a radar chart. Particularly suitable for wind data, this graph shows the average, maximum and minimum of a single measurement according to an angle.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-pie-chart-9';
         $this->module_icon_index = 'v';
         $this->layout = '12-3-4';
@@ -49,14 +46,7 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_yearlyline = $this->get_all_stations_array(false, false, true, true, true, false, true, true, array($this->station_guid));
-        if (array_key_exists($this->station_guid, $js_array_yearlyline)) {
-            if (array_key_exists(2, $js_array_yearlyline[$this->station_guid])) {
-                $this->data = $js_array_yearlyline[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_yearlyline[$this->station_guid][2] ?? null);
         $this->period = $this->get_period_value_js_array($this->station_information);
     }
 
@@ -81,10 +71,10 @@ class ValueRC extends \WeatherStation\Engine\Module\Maintainer {
             $group .= $this->get_key_value_option_select('yearly-valuerc-measurements-line-style-' . $i . '-' . $this->station_guid, __('Line style', 'live-weather-station'), $this->get_line_style_js_array(), true, 'solid', true, false);
             $group .= $this->get_key_value_option_select('yearly-valuerc-measurements-line-size-' . $i . '-' . $this->station_guid, __('Line size', 'live-weather-station'), $this->get_line_size_js_array(), true, 'regular', true, false);
             if ($i == 1) {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Angle', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
         }
         $content .= $this->get_group('yearly-valuerc-measurements-measure-group-', $a_group);

@@ -9,11 +9,8 @@ use WeatherStation\System\Quota\Quota;
 use WeatherStation\Data\Type\Description;
 
 /**
- * WeatherUnderground base client for Weather Station plugin.
+ * Pioupiou base client for Weather Station plugin.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 trait BaseClient {

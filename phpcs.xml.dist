@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<ruleset name="Weather Station" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/PHPCSStandards/PHP_CodeSniffer/master/phpcs.xsd">
+	<description>WordPress coding standards for the code of the plugin. Run with: composer phpcs</description>
+
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+
+	<!-- Not the plugin's own code: vendored libraries, dependencies, assets, tooling. -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/includes/libraries/*</exclude-pattern>
+	<exclude-pattern>*/public/js/*</exclude-pattern>
+	<exclude-pattern>*/public/css/*</exclude-pattern>
+	<exclude-pattern>*/public/font/*</exclude-pattern>
+	<exclude-pattern>*/admin/js/*</exclude-pattern>
+	<exclude-pattern>*/admin/css/*</exclude-pattern>
+	<exclude-pattern>*/.git/*</exclude-pattern>
+	<exclude-pattern>*/.github/*</exclude-pattern>
+	<exclude-pattern>*/.claude/*</exclude-pattern>
+	<exclude-pattern>*/.wordpress-org/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+
+	<config name="testVersion" value="8.2-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress"/>
+
+	<config name="minimum_wp_version" value="6.0"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="live-weather-station"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="live_weather_station"/>
+				<element value="LIVE_WEATHER_STATION"/>
+				<element value="WeatherStation"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

@@ -5,7 +5,7 @@ namespace WeatherStation\SDK\Netatmo\Exceptions;
 /**
  * @package Includes\Libraries
  * @author Originally written by Thomas Rosenblatt <thomas.rosenblatt@netatmo.com>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.0.0
  */
 class NASDKException extends \Exception
@@ -18,7 +18,7 @@ class NASDKException extends \Exception
         if (!is_numeric($code)) {
             $code = 505;
         }
-        parent::__construct($message, $code);
+        parent::__construct($message, (int)$code);
     }
 }
 

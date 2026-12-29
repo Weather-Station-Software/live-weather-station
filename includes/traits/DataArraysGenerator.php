@@ -8,15 +8,12 @@ use WeatherStation\SDK\OpenWeatherMap\Plugin\BaseCollector as OWM_Base_Collector
 use WeatherStation\Data\History\Builder as History;
 use WeatherStation\System\Device\Manager as DeviceManager;
 use WeatherStation\System\Environment\Manager as EnvManager;
-use WeatherStation\System\Options\Handling as Options;
+use WeatherStation\System\Plugin\Core as Options;
 use WeatherStation\Data\DateTime\Handling as TimeHandling;
 
 /**
  * Arrays generator for javascript conversion.
  *
- * @package Includes\Traits
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 1.0.0
  */
 trait Generator {
@@ -107,7 +104,7 @@ trait Generator {
         $result[0] = array (__('UTC timestamp', 'live-weather-station'), 'raw', $sample[0]);
         $result[1] = array (__('Formatted local date', 'live-weather-station'), 'local-date', $sample[1]);
         $result[2] = array (__('Formatted local time', 'live-weather-station'), 'local-time', $sample[2]);
-        $result[3] = array (__('Elapsed or remaining approximative time', 'live-weather-station'), 'local-diff', $sample[3]);
+        $result[3] = array (__('Elapsed or remaining approximate time', 'live-weather-station'), 'local-diff', $sample[3]);
         return $result;
     }
 
@@ -152,7 +149,7 @@ trait Generator {
         $result[0] = array (__('Unix timestamp', 'live-weather-station'), 'raw', $sample[0]);
         $result[1] = array (__('Formatted local date', 'live-weather-station'), 'local-date', $sample[1]);
         $result[2] = array (__('Formatted local time', 'live-weather-station'), 'local-time', $sample[2]);
-        $result[3] = array (__('Elapsed or remaining approximative time', 'live-weather-station'), 'local-diff', $sample[3]);
+        $result[3] = array (__('Elapsed or remaining approximate time', 'live-weather-station'), 'local-diff', $sample[3]);
         return $result;
     }
 
@@ -324,52 +321,50 @@ trait Generator {
     }
 
     /**
-     * Get iconized measure.
-     *
      * @param array $measure An array containing sample data.
      * @param string $type The type of the measure.
      * @param boolean $is_day Optional. Is it day or night ?
      * @param boolean $mix_day Optional. Are we at less than 4 hours of a sun change ?
+     * @param string $module_type Optional. The type of the module.
      * @return array An array containing the iconized measure.
      * @since 3.8.0
      */
-    private function iconize_measure_array($measure, $type, $is_day=null, $mix_day=null) {
+    private function iconize_measure_array($measure, $type, $is_day=null, $mix_day=null, $module_type='') {
         $measure[0] = __('Static measurement icon', 'live-weather-station');
         $measure[1] = 'static';
-        $icon = $this->output_iconic_value($measure[2][0][2], $type, null, false, null, '', $is_day);
+        $icon = $this->output_iconic_value($measure[2][0][2], $type, $module_type, false, null, '', $is_day);
         $pref = '<span class="lws-icon-value" style="font-size:26px;">';
         $suf = '</span>';
         $t = array();
         $t[] = array(__('None', 'live-weather-station'), 'none', $pref . $icon . $suf);
         foreach ($measure[2] as $line) {
-            $t[] = array($line[0], $line[1], $pref . $icon . '<span class="lws-text" style="vertical-align: baseline;"> &nbsp;' . $line[2] . '</span>' . $suf);
+            $t[] = array($line[0], $line[1], $pref . $icon . '<span class="lws-text" style="vertical-align: baseline;"> &nbsp;' . wp_kses_post($line[2]) . '</span>' . $suf);
         }
         $measure[2] = $t;
         return $measure;
     }
 
     /**
-     * Get subiconized measure.
-     *
      * @param array $measure An array containing sample data.
      * @param string $type The type of the measure.
      * @param boolean $is_day Optional. Is it day or night ?
      * @param boolean $mix_day Optional. Are we at less than 4 hours of a sun change ?
+     * @param string $module_type Optional. The type of the module.
      * @return array An array containing the iconized measure.
      * @since 3.8.0
      */
-    private function subiconize_measure_array($measure, $type, $is_day=null, $mix_day=null) {
+    private function subiconize_measure_array($measure, $type, $is_day=null, $mix_day=null, $module_type='') {
         $result = array();
         if (in_array($type, $this->dynamic_icons)) {
             $measure[0] = __('Dynamic measurement icon', 'live-weather-station');
             $measure[1] = 'dynamic';
-            $icon = $this->output_iconic_value($measure[2][0][2], $type, null, true, null, '', $is_day, $mix_day);
+            $icon = $this->output_iconic_value($measure[2][0][2], $type, $module_type, true, null, '', $is_day, $mix_day);
             $pref = '<span class="lws-icon-value" style="font-size:26px;">';
             $suf = '</span>';
             $t = array();
             $t[] = array(__('None', 'live-weather-station'), 'none', $pref . $icon . $suf);
             foreach ($measure[2] as $line) {
-                $t[] = array($line[0], $line[1], $pref . $icon . '<span class="lws-text" style="vertical-align: baseline;"> &nbsp;' . $line[2] . '</span>' . $suf);
+                $t[] = array($line[0], $line[1], $pref . $icon . '<span class="lws-text" style="vertical-align: baseline;"> &nbsp;' . wp_kses_post($line[2]) . '</span>' . $suf);
             }
             $measure[2] = $t;
             $result = $measure;
@@ -423,8 +418,8 @@ trait Generator {
             case 'cbi':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_special_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']), $this->output_value($mvalue, $mtype, true, false, $ref['module_type']), $this->output_value($mvalue, $mtype, false, true, $ref['module_type']))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -446,8 +441,8 @@ trait Generator {
             case 'dusk_length_a':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_duration_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']), $this->output_value($mvalue, $mtype, true, false, $ref['module_type']), $this->output_value($mvalue, $mtype, false, true, $ref['module_type']), $this->output_value($mvalue, $mtype, false, true, $ref['module_type'], '', 'hh-mm'), $this->output_value($mvalue, $mtype, false, true, $ref['module_type'], '', 'hh-mm-ss'))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -478,8 +473,8 @@ trait Generator {
             case 'loc_timezone':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_trend_format(array($mvalue, $this->output_value($mvalue, $mtype, false, true, $ref['module_type']))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -491,8 +486,8 @@ trait Generator {
             case 'aggregated':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_aggregated_value_format(array($mvalue, $this->output_value($mvalue, $mtype))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -504,8 +499,8 @@ trait Generator {
             case 'outdoor':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_aggregated_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -517,8 +512,8 @@ trait Generator {
             case 'firmware':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_firmware_value_format(array($mvalue)));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -531,8 +526,8 @@ trait Generator {
             case 'loc_longitude':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_coordinate_value_format(array($mvalue, $this->output_coordinate($mvalue, $mtype, 1), $this->output_coordinate($mvalue, $mtype, 2), $this->output_coordinate($mvalue, $mtype, 3), $this->output_coordinate($mvalue, $mtype, 4), $this->output_coordinate($mvalue, $mtype, 5))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -546,8 +541,8 @@ trait Generator {
             case 'wind_chill':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_simple_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -572,8 +567,8 @@ trait Generator {
             case 'strike_bearing':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_wind_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']), $this->output_value($mvalue, $mtype, true, false, $ref['module_type']), $this->get_angle_text($mvalue), $this->get_angle_full_text($mvalue))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -594,8 +589,8 @@ trait Generator {
             case 'moonset':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_std_time_format(array($mvalue, $this->get_date_from_utc($mvalue, $ref['loc_timezone']), $this->get_time_from_utc($mvalue, $ref['loc_timezone']), $this->get_time_diff_from_utc($mvalue))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -611,8 +606,8 @@ trait Generator {
             case 'last_setup':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_time_format(array($mvalue, $this->get_date_from_mysql_utc($mvalue, $ref['loc_timezone']), $this->get_time_from_mysql_utc($mvalue, $ref['loc_timezone']), $this->get_time_diff_from_mysql_utc($mvalue))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -631,8 +626,8 @@ trait Generator {
                 }
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_picture_format(array($mvalue, $picturl)));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -657,8 +652,8 @@ trait Generator {
                 }
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_video_format(array($mvalue, $vidurl)));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -672,8 +667,8 @@ trait Generator {
             case 'weather':
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_trend_format(array($mvalue, ucfirst($this->output_value($mvalue, $mtype, false, true, $ref['module_type'])))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -685,8 +680,8 @@ trait Generator {
             default:
                 $line = array(__('Measurement value', 'live-weather-station'), 'measure_value', $this->get_td_value_format(array($mvalue, $this->output_value($mvalue, $mtype, false, false, $ref['module_type']), $this->output_value($mvalue, $mtype, true, false, $ref['module_type']))));
                 if ($icon) {
-                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day);
-                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day);
+                    $result[] = $this->iconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
+                    $sub = $this->subiconize_measure_array($line, $mtype, $is_day, $mix_day, $ref['module_type']);
                     if (!empty($sub)) {
                         $result[] = $sub;
                     }
@@ -784,6 +779,7 @@ trait Generator {
         $bsky = OWM_Base_Collector::is_bsky_station($ref['device_id']);
         $ambt = OWM_Base_Collector::is_ambt_station($ref['device_id']);
         $wlink = OWM_Base_Collector::is_wlink_station($ref['device_id']);
+        $thsp = OWM_Base_Collector::is_thsp_station($ref['device_id']);
         $owm = OWM_Base_Collector::is_owm_station($ref['device_id']);
         $bstorm = false;
         if ($bsky) {
@@ -818,8 +814,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($wug) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -839,8 +835,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($raw) {
             $capacities['namain']['full'] = array('battery', 'firmware', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -874,8 +870,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($real) {
             $capacities['namain']['full'] = array('battery', 'firmware', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -907,8 +903,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($txt) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -933,8 +929,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($wflw) {
             $capacities['namain']['full'] = array('last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -961,8 +957,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($piou) {
             $capacities['namain']['full'] = array('battery', 'signal', 'last_seen', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -981,8 +977,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($bsky) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1008,8 +1004,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($bstorm) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1038,8 +1034,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($ambt) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1067,10 +1063,10 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
-        elseif ($wlink) {
+        elseif ($wlink || $thsp) {
             $capacities['namain']['full'] = array('firmware', 'last_seen', 'last_setup', 'last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
             $capacities['namain']['extended'] = array('pressure', 'pressure_sl');
             $capacities['namodule1']['full'] = array('last_seen', 'last_refresh');
@@ -1096,8 +1092,8 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         elseif ($owm) {
             $capacities['namain']['full'] = array('last_refresh', 'loc_timezone', 'loc_altitude', 'loc_latitude', 'loc_longitude');
@@ -1108,16 +1104,14 @@ trait Generator {
             $capacities['nacurrent']['extended'] = array('pressure', 'pressure_sl', 'humidity', 'temperature', 'visibility', 'cloudiness', 'windstrength');
             $capacities['naephemer']['full'] = array('firmware', 'last_refresh');
             $capacities['naephemer']['standard'] = array('sunrise', 'sunrise_c', 'sunrise_n', 'sunrise_a', 'dawn_length_c', 'dawn_length_n', 'dawn_length_a', 'sunset', 'sunset_c', 'sunset_n', 'sunset_a', 'dusk_length_c', 'dusk_length_n', 'dusk_length_a', 'day_length', 'day_length_c', 'day_length_n', 'day_length_a', 'sun_distance', 'sun_diameter', 'moonrise', 'moonset', 'moon_phase', 'moon_age', 'moon_illumination', 'moon_distance', 'moon_diameter');
-            $capacities['napollution']['full'] = array('firmware', 'last_refresh', 'o3_distance', 'co_distance');
-            $capacities['napollution']['standard'] = array('o3', 'co');
+            $capacities['napollution']['full'] = array('firmware', 'last_refresh');
+            $capacities['napollution']['standard'] = array('aqi', 'pm25', 'pm10', 'co_conc', 'no_conc', 'no2_conc', 'o3_conc', 'so2_conc', 'nh3_conc');
         }
         if ($noned) {
             $result[] = array('- ' . __('None', 'live-weather-station') . ' -', 'none', array(), 'none', array(array('none', '- ' . __('None', 'live-weather-station') . ' -')));
         }
-        foreach ($all_list as $type) {
-            if ($type != $module) {
-                continue;
-            }
+        $type = $module;
+        if (in_array($type, $all_list, true)) {
             if ($aggregated) {
                 if (in_array($type, $aggregated_list)) {
                     if (($type == 'nacomputed' && $computed) || ($type != 'nacomputed')) {
@@ -1163,7 +1157,7 @@ trait Generator {
         }
         if ($daily || $historical) {
             $temp = array();
-            $h = new History(LWS_PLUGIN_NAME, LWS_VERSION);
+            $h = new History(LIVE_WEATHER_STATION_PLUGIN_NAME, LIVE_WEATHER_STATION_VERSION);
             foreach ($result as $item) {
             	if ( isset( $item ) ) {
 		            if ($h->is_allowed_measurement($item[1]) || $item[1] == 'none') {
@@ -1214,7 +1208,7 @@ trait Generator {
         $data = $this->get_all_formatted_measurements($guid, false, true);
         $result = array();
         $modules = array();
-        if (count($data) > 0) {
+        if (is_array($data) && count($data) > 0 && isset($data['station']) && is_array($data['station']) && isset($data['station']['station_id'], $data['station']['station_name'])) {
             $result[] = $data['station']['station_name'];
             $result[] = $data['station']['station_id'];
             $netatmo = OWM_Base_Collector::is_netatmo_station($data['station']['station_id']);
@@ -1227,11 +1221,13 @@ trait Generator {
             $bsky = OWM_Base_Collector::is_bsky_station($data['station']['station_id']);
             $ambt = OWM_Base_Collector::is_ambt_station($data['station']['station_id']);
             $wlink = OWM_Base_Collector::is_wlink_station($data['station']['station_id']);
+            $thsp = OWM_Base_Collector::is_thsp_station($data['station']['station_id']);
             $mainbase = array();
-            if (count($data['module']) > 0) {
+            if (isset($data['module']) && is_array($data['module']) && count($data['module']) > 0) {
                 foreach ($data['module'] as $module) {
                     if (strtolower($module['module_type']) == 'namain') {
                         $mainbase = $module;
+                        break;
                     }
                 }
             }
@@ -1252,7 +1248,7 @@ trait Generator {
                 $ref['loc_timezone'] = $data['station']['loc_timezone'];
                 $modules[] = array ('- ' . __('None', 'live-weather-station') . ' -', 'none', array(array('- ' . __('None', 'live-weather-station') . ' -', 'none', array(), 'none' , array(array('none', '- ' . __('None', 'live-weather-station') . ' -')))));
             }
-            if ($aggregated  && ($netatmo || $wug || $raw || $real || $txt || $wflw || $wlink || $piou || $bsky || $ambt)) {
+            if ($aggregated  && ($netatmo || $wug || $raw || $real || $txt || $wflw || $wlink || $thsp || $piou || $bsky || $ambt)) {
                 $ref = array();
                 $ref['device_id'] = $data['station']['station_id'];
                 $ref['device_name'] = $data['station']['station_name'];
@@ -1395,7 +1391,7 @@ trait Generator {
         $result[] = array('yoctopuce',  __('Contrasted - Dark purple', 'live-weather-station'));
         $result[] = array('black-yellow',  __('Contrasted - Black & Yellow', 'live-weather-station'));
         $result[] = array('black',  __('Contrasted - Black', 'live-weather-station'));
-        $result[] = array('gray',  __('Contrasted - Dark grey', 'live-weather-station'));
+        $result[] = array('gray',  __('Contrasted - Dark gray', 'live-weather-station'));
         $result[] = array('amber',  __('Soft - Amber', 'live-weather-station'));
         $result[] = array('green-black',  __('Soft - Dark green', 'live-weather-station'));
         $result[] = array('blue-black',  __('Soft - Blue', 'live-weather-station'));
@@ -1403,7 +1399,7 @@ trait Generator {
         $result[] = array('blue-darkblue',  __('Soft - Navy', 'live-weather-station'));
         $result[] = array('purple',  __('Soft - Purple', 'live-weather-station'));
         $result[] = array('darkpurple',  __('Soft - Dark purple', 'live-weather-station'));
-        $result[] = array('gray-purple',  __('Soft - Grey', 'live-weather-station'));
+        $result[] = array('gray-purple',  __('Soft - Gray', 'live-weather-station'));
         $result[] = array('flat-pomegranate',  __('Flat - Pomegranate', 'live-weather-station'));
         $result[] = array('flat-alizarin',  __('Flat - Alizarin', 'live-weather-station'));
         $result[] = array('flat-pumpkin',  __('Flat - Pumpkin', 'live-weather-station'));
@@ -1579,7 +1575,7 @@ trait Generator {
      */
     protected function get_justgage_background_js_array() {
         $result = array();
-        $result[] = array('transparent',  __('Test with actual background', 'live-weather-station'));
+        $result[] = array('transparent',  __('Test with current background', 'live-weather-station'));
         $result[] = array('#FFFFFF',  __('Test with white background', 'live-weather-station'));
         $result[] = array('#DDDDDD',  __('Test with light background', 'live-weather-station'));
         $result[] = array('#AAAAAA',  __('Test with medium background', 'live-weather-station'));
@@ -1691,7 +1687,7 @@ trait Generator {
     protected function get_steelmeter_pointer_type_js_array() {
         $result = array();
         $result[] = array('TYPE12',  __('Thin triangle', 'live-weather-station'));
-        $result[] = array('TYPE7',  __('Fat Triangle', 'live-weather-station'));
+        $result[] = array('TYPE7',  __('Fat triangle', 'live-weather-station'));
         $result[] = array('TYPE5',  __('3D triangle', 'live-weather-station'));
         $result[] = array('TYPE2',  __('Clipped', 'live-weather-station'));
         $result[] = array('TYPE9',  __('Double clipped', 'live-weather-station'));
@@ -1778,28 +1774,28 @@ trait Generator {
     protected function get_steelmeter_lcd_design_js_array() {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
-        $result[] = array(strtoupper('standard'),  __('Standard - Without backlight', 'live-weather-station'));
-        $result[] = array(strtoupper('red'),  __('Translucent - Red', 'live-weather-station'));
-        $result[] = array(strtoupper('orange'),  __('Translucent - Orange', 'live-weather-station'));
-        $result[] = array(strtoupper('beige'),  __('Translucent - Beige', 'live-weather-station'));
-        $result[] = array(strtoupper('yellow'),  __('Translucent - Yellow green', 'live-weather-station'));
-        $result[] = array(strtoupper('standard_green'),  __('Translucent - Standard green', 'live-weather-station'));
-        $result[] = array(strtoupper('blue'),  __('Translucent - Light blue', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_blue'),  __('Translucent - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('white'),  __('Translucent - White', 'live-weather-station'));
-        $result[] = array(strtoupper('lightblue'),  __('Translucent - Light purple', 'live-weather-station'));
-        $result[] = array(strtoupper('sections'),  __('Translucent - Gray', 'live-weather-station'));
-        $result[] = array(strtoupper('red_darkred'),  __('Contrasted - Red', 'live-weather-station'));
-        $result[] = array(strtoupper('green'),  __('Contrasted - Turquoise', 'live-weather-station'));
-        $result[] = array(strtoupper('gray'),  __('Contrasted - Dark grey', 'live-weather-station'));
-        $result[] = array(strtoupper('black'),  __('Contrasted - Black', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_gray'),  __('Contrasted - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('darkblue'),  __('Contrasted - Dark blue', 'live-weather-station'));
-        $result[] = array(strtoupper('amber'),  __('Soft - Amber', 'live-weather-station'));
-        $result[] = array(strtoupper('darkgreen'),  __('Soft - Dark green', 'live-weather-station'));
-        $result[] = array(strtoupper('blue_black'),  __('Soft - Blue', 'live-weather-station'));
-        $result[] = array(strtoupper('blue2'),  __('Soft - Dark blue', 'live-weather-station'));
-        $result[] = array(strtoupper('lila'),  __('Soft - Purple', 'live-weather-station'));
+        $result[] = array('STANDARD',  __('Standard - Without backlight', 'live-weather-station'));
+        $result[] = array('RED',  __('Translucent - Red', 'live-weather-station'));
+        $result[] = array('ORANGE',  __('Translucent - Orange', 'live-weather-station'));
+        $result[] = array('BEIGE',  __('Translucent - Beige', 'live-weather-station'));
+        $result[] = array('YELLOW',  __('Translucent - Yellow green', 'live-weather-station'));
+        $result[] = array('STANDARD_GREEN',  __('Translucent - Standard green', 'live-weather-station'));
+        $result[] = array('BLUE',  __('Translucent - Light blue', 'live-weather-station'));
+        $result[] = array('BLUE_BLUE',  __('Translucent - Blue', 'live-weather-station'));
+        $result[] = array('WHITE',  __('Translucent - White', 'live-weather-station'));
+        $result[] = array('LIGHTBLUE',  __('Translucent - Light purple', 'live-weather-station'));
+        $result[] = array('SECTIONS',  __('Translucent - Gray', 'live-weather-station'));
+        $result[] = array('RED_DARKRED',  __('Contrasted - Red', 'live-weather-station'));
+        $result[] = array('GREEN',  __('Contrasted - Turquoise', 'live-weather-station'));
+        $result[] = array('GRAY',  __('Contrasted - Dark gray', 'live-weather-station'));
+        $result[] = array('BLACK',  __('Contrasted - Black', 'live-weather-station'));
+        $result[] = array('BLUE_GRAY',  __('Contrasted - Blue', 'live-weather-station'));
+        $result[] = array('DARKBLUE',  __('Contrasted - Dark blue', 'live-weather-station'));
+        $result[] = array('AMBER',  __('Soft - Amber', 'live-weather-station'));
+        $result[] = array('DARKGREEN',  __('Soft - Dark green', 'live-weather-station'));
+        $result[] = array('BLUE_BLACK',  __('Soft - Blue', 'live-weather-station'));
+        $result[] = array('BLUE2',  __('Soft - Dark blue', 'live-weather-station'));
+        $result[] = array('LILA',  __('Soft - Purple', 'live-weather-station'));
         return $result;
     }
 
@@ -1893,8 +1889,6 @@ trait Generator {
 
 
     /**
-     * Get period types array.
-     *
      * @param boolean $rolling Optional. The array must contains rolling periods.
      * @param boolean $climat Optional. The array must contains only climat periods.
      * @param boolean $aggregated Optional. The array must contains only aggregated climat periods.
@@ -1941,8 +1935,6 @@ trait Generator {
             if (!$climat) {
                 $result[] = array('sliding-mseason',  __('Sliding meteorological season', 'live-weather-station'));
             }
-            //$result[] = array('fixed-aseason',  __('Fixed astronomical season', 'live-weather-station'));
-            //$result[] = array('sliding-aseason',  __('Sliding astronomical season', 'live-weather-station'));
             $result[] = array('fixed-year',  __('Fixed year', 'live-weather-station'));
             if (!$climat) {
                 $result[] = array('sliding-year',  __('Sliding year', 'live-weather-station'));
@@ -1952,8 +1944,6 @@ trait Generator {
     }
 
     /**
-     * Get timelapse period types array.
-     *
      * @return array An array containing the period types ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -1972,14 +1962,14 @@ trait Generator {
      */
     protected function get_computation_js_array() {
         $result = array();
-        $result[] = array('simple-val',     array('fixed', 'aggregated'),   array('hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                                                          0, __('Compiled measure', 'live-weather-station'));
-        $result[] = array('simple-avg',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev'),                                                                                                                      0, __('Average measure', 'live-weather-station'));
-        $result[] = array('simple-sum',     array('fixed'),                 array('agg'),                                                                                                                                                                       0, __('Sum of measures', 'live-weather-station'));
-        $result[] = array('simple-min',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Lowest measure', 'live-weather-station'));
-        $result[] = array('simple-max',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Highest measure', 'live-weather-station'));
-        $result[] = array('date-min',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of lowest measure', 'live-weather-station'));
-        $result[] = array('date-max',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of highest measure', 'live-weather-station'));
-        $result[] = array('simple-dev',     array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),  0, __('Normal deviation', 'live-weather-station'));
+        $result[] = array('simple-val',     array('fixed', 'aggregated'),   array('hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                                                          0, __('Compiled measurement', 'live-weather-station'));
+        $result[] = array('simple-avg',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev'),                                                                                                                      0, __('Average measurement', 'live-weather-station'));
+        $result[] = array('simple-sum',     array('fixed'),                 array('agg'),                                                                                                                                                                       0, __('Sum of measurements', 'live-weather-station'));
+        $result[] = array('simple-min',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Lowest measurement', 'live-weather-station'));
+        $result[] = array('simple-max',     array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Highest measurement', 'live-weather-station'));
+        $result[] = array('date-min',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of lowest measurement', 'live-weather-station'));
+        $result[] = array('date-max',       array('fixed', 'aggregated'),   array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  0, __('Date of highest measurement', 'live-weather-station'));
+        $result[] = array('simple-dev',     array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'hell', 'frst', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),  0, __('Deviation from normal', 'live-weather-station'));
         $result[] = array('count-day',      array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Day count', 'live-weather-station'));
         $result[] = array('duration-day',   array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Longest duration', 'live-weather-station'));
         $result[] = array('duration-dates', array('fixed'),                 array('agg', 'amp', 'avg', 'max', 'med', 'mid', 'min', 'dev', 'cdd-da', 'cdd-eu', 'cdd-fi', 'cdd-ch', 'cdd-us', 'hdd-da', 'hdd-eu', 'hdd-fi', 'hdd-ch', 'hdd-us'),                  1, __('Dates of longest duration', 'live-weather-station'));
@@ -2003,8 +1993,6 @@ trait Generator {
     }
 
     /**
-     * Get period values array.
-     *
      * @param array $station The station information.
      * @param boolean $rolling Optional. The array must contains rolling periods.
      * @param boolean $noned Optional. The array must contains the "none" period.
@@ -2016,8 +2004,6 @@ trait Generator {
     }
 
     /**
-     * Get timelapse period values array.
-     *
      * @param array $station The station information.
      * @return array An array containing the period values ready to convert to a JS array.
      * @since 3.4.0
@@ -2028,7 +2014,7 @@ trait Generator {
         // Sliding day
         $period = array();
         for ($i=1; $i<=14; $i++) {
-            $period[] = array( 'timelapse-'.$i, sprintf(_n('%s day back', '%s days back', $i, 'live-weather-station'), $i));
+            $period[] = array( 'timelapse-'.$i, sprintf(/* translators: %s: number of days */ _n('%s day back', '%s days back', $i, 'live-weather-station'), $i));
         }
         $result[] = array('sliding-timelapse',  $period);
 
@@ -2049,8 +2035,6 @@ trait Generator {
     }
 
     /**
-     * Get comparable dimensions array.
-     *
      * @return array An array containing the comparable dimensions ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2059,13 +2043,11 @@ trait Generator {
         foreach ($this->get_comparable_dimensions() as $dimension) {
             $result[] = array($dimension, $this->get_dimension_name($dimension, true));
         }
-        usort($result, 'lws_array_compare_1');
+        usort($result, 'live_weather_station_array_compare_1');
         return $result;
     }
 
     /**
-     * Get guideline array.
-     *
      * @return array An array containing the guideline ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2090,8 +2072,6 @@ trait Generator {
     }
 
     /**
-     * Get bar group array.
-     *
      * @return array An array containing the groups ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2112,21 +2092,17 @@ trait Generator {
     protected function get_sareas_group_js_array() {
         $result = array();
         $result[] = array('stacked',  __('Stacked', 'live-weather-station'));
-        //$result[] = array('stream',  __('Stream', 'live-weather-station'));
         $result[] = array('expanded',  __('Expanded', 'live-weather-station'));
         return $result;
     }
 
     /**
-     * Get legend array.
-     *
      * @return array An array containing the groups ready to convert to a JS array.
      * @since 3.5.0
      */
     protected function get_legend_group_js_array() {
         $result = array();
         $result[] = array('stacked',  __('Stacked', 'live-weather-station'));
-        //$result[] = array('stream',  __('Stream', 'live-weather-station'));
         $result[] = array('expanded',  __('Expanded', 'live-weather-station'));
         return $result;
     }
@@ -2158,8 +2134,6 @@ trait Generator {
     }
 
     /**
-     * Get video behavior array.
-     *
      * @return array An array containing the behavior ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2171,8 +2145,6 @@ trait Generator {
     }
 
     /**
-     * Get video mode array.
-     *
      * @return array An array containing the mode ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2184,8 +2156,6 @@ trait Generator {
     }
 
     /**
-     * Get  array.
-     *
      * @return array An array containing the  ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2199,8 +2169,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2218,8 +2186,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2234,8 +2200,6 @@ trait Generator {
     }
 
     /**
-     * Get label array.
-     *
      * @return array An array containing the label types ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2274,9 +2238,9 @@ trait Generator {
         $result = array();
         $result[] = array('auto',  __('Automatic', 'live-weather-station'));
         if ($adaptative) {
-            $result[] = array('adaptative',  __('Adaptative', 'live-weather-station'));
+            $result[] = array('adaptative',  __('Adaptive', 'live-weather-station'));
             if($focus) {
-                $result[] = array('focus',  __('Adaptative with focus', 'live-weather-station'));
+                $result[] = array('focus',  __('Adaptive with focus', 'live-weather-station'));
             }
         }
         $result[] = array('fixed',  __('Fixed', 'live-weather-station'));
@@ -2293,14 +2257,14 @@ trait Generator {
     protected function get_y_scale_js_array($time_consistent=false, $windrose=false, $reduced=false) {
         $result = array();
         $result[] = array('auto',  __('Automatic', 'live-weather-station'));
-        $result[] = array('adaptative',  __('Adaptative', 'live-weather-station'));
+        $result[] = array('adaptative',  __('Adaptive', 'live-weather-station'));
         if ($time_consistent) {
             $result[] = array('consistent',  __('Time consistent', 'live-weather-station'));
         }
         $result[] = array('fixed',  __('Fixed', 'live-weather-station'));
         if (!$windrose) {
-            $result[] = array('boundaries',  __('Thresholds limits', 'live-weather-station'));
-            $result[] = array('alarm',  __('Thresholds alarms', 'live-weather-station'));
+            $result[] = array('boundaries',  __('Threshold limits', 'live-weather-station'));
+            $result[] = array('alarm',  __('Threshold alarms', 'live-weather-station'));
             if (!$reduced) {
                 $result[] = array('top',  __('0-based - top', 'live-weather-station'));
                 $result[] = array('bottom',  __('0-based - bottom', 'live-weather-station'));
@@ -2311,8 +2275,6 @@ trait Generator {
     }
 
     /**
-     * Get windrose scale array.
-     *
      * @return array An array containing the windrose scale options ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2324,24 +2286,20 @@ trait Generator {
     }
 
     /**
-     * Get dot style array.
-     *
-     * @return array An array containing the dot style ready to convert to a JS array.
+     * @return array An array containing the stream resolution ready to convert to a JS array.
      * @since 3.5.0
      */
     protected function get_stream_resolution_js_array() {
         $result = array();
         $time = array (5, 10, 15, 20, 25, 30);
         foreach ($time as $t) {
-            $result[] = array('res-'.$t,  sprintf(__('%s minutes', 'live-weather-station'), $t));
+            $result[] = array('res-'.$t,  sprintf(/* translators: %s: number of minutes */ __('%s minutes', 'live-weather-station'), $t));
         }
         return $result;
     }
 
     /**
-     * Get stream resolution array.
-     *
-     * @return array An array containing the stream resolution ready to convert to a JS array.
+     * @return array An array containing the dot style ready to convert to a JS array.
      * @since 3.4.0
      */
     protected function get_dot_style_js_array() {
@@ -2355,8 +2313,6 @@ trait Generator {
     }
 
     /**
-     * Get line style array.
-     *
      * @return array An array containing the line style ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2369,8 +2325,6 @@ trait Generator {
     }
 
     /**
-     * Get line mode array.
-     *
      * @return array An array containing the line mode ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2378,14 +2332,12 @@ trait Generator {
         $result = array();
         $result[] = array('transparent',  __('Transparent', 'live-weather-station'));
         $result[] = array('line',  __('Line', 'live-weather-station'));
-        $result[] = array('area',  __('Array', 'live-weather-station'));
-        $result[] = array('arealine',  __('Array & Line', 'live-weather-station'));
+        $result[] = array('area',  __('Area', 'live-weather-station'));
+        $result[] = array('arealine',  __('Area & Line', 'live-weather-station'));
         return $result;
     }
 
     /**
-     * Get stackable mode array.
-     *
      * @return array An array containing the stackable mode ready to convert to a JS array.
      * @since 3.5.0
      */
@@ -2397,8 +2349,6 @@ trait Generator {
     }
 
     /**
-     * Get allotment  array.
-     *
      * @return array An array containing the allotment ready to convert to a JS array.
      * @param int $level Optional. The count of sectors.
      * @since 3.5.0
@@ -2408,15 +2358,13 @@ trait Generator {
         for ($i = 0; $i < 5; $i++) {
             if ($level > $i) {
                 $n = pow(2, $i + 2) ;
-                $result[] = array($n . 's',  sprintf(_n('%s sector', '%s sectors', $n,  'live-weather-station'), $n));
+                $result[] = array($n . 's',  sprintf(/* translators: %s: number of sectors */ _n('%s sector', '%s sectors', $n,  'live-weather-station'), $n));
             }
         }
         return $result;
     }
 
     /**
-     * Get line size array.
-     *
      * @return array An array containing the line size ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2429,8 +2377,6 @@ trait Generator {
     }
 
     /**
-     * Get graph size array.
-     *
      * @param boolean Optional. Add autoscale ability.
      * @return array An array containing the line size ready to convert to a JS array.
      * @since 3.4.0
@@ -2457,8 +2403,6 @@ trait Generator {
     }
 
     /**
-     * Get graph data array.
-     *
      * @param boolean $with_refresh Optional. Add auto refresh ability.
      * @param boolean $with_preload Optional. Add preload ability.
      * @return array An array containing the line size ready to convert to a JS array.
@@ -2477,8 +2421,6 @@ trait Generator {
     }
 
     /**
-     * Get textual animation array.
-     *
      * @return array An array containing the textual animations ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2492,8 +2434,6 @@ trait Generator {
     }
 
     /**
-     * Get picture animation array.
-     *
      * @return array An array containing the picture animations ready to convert to a JS array.
      * @since 3.6.0
      */
@@ -2506,8 +2446,6 @@ trait Generator {
     }
 
     /**
-     * Get graph template array.
-     *
      * @return array An array containing the graph templates ready to convert to a JS array.
      * @since 3.4.0
      */
@@ -2530,16 +2468,14 @@ trait Generator {
     }
 
     /**
-     * Get radial values array.
-     *
      * @return array An array containing the graph templates ready to convert to a JS array.
      * @since 3.8.0
      */
     protected function get_radial_values_js_array() {
         $result = array();
         $result[] = array('temperature',  __('Temperatures only', 'live-weather-station'));
-        $result[] = array('temperature-rain-raw',  __('Temperatures and precipitations (raw)', 'live-weather-station'));
-        $result[] = array('temperature-rain-threshold',  __('Temperatures and precipitations (thresholds)', 'live-weather-station'));
+        $result[] = array('temperature-rain-raw',  __('Temperatures and precipitation (raw)', 'live-weather-station'));
+        $result[] = array('temperature-rain-threshold',  __('Temperatures and precipitation (thresholds)', 'live-weather-station'));
         return $result;
     }
 
@@ -2584,15 +2520,13 @@ trait Generator {
     }
 
     /**
-     * Get color thresholds array.
-     *
      * @return array An array containing the interpotaion methods ready to convert to a JS array.
      * @since 3.4.0
      */
     protected function get_color_threshold_js_array() {
         $result = array();
         for ($i=3; $i<9; $i++) {
-            $result[] = array('color-step-' . $i,  sprintf(_n('%s step', '%s steps', $i, 'live-weather-station'), $i));
+            $result[] = array('color-step-' . $i,  sprintf(/* translators: %s: number of color steps */ _n('%s step', '%s steps', $i, 'live-weather-station'), $i));
         }
         return $result;
     }
@@ -2725,7 +2659,7 @@ trait Generator {
      * Get a human readable time zone.
      *
      * @param   string  $timezone  Standardized timezone string
-     * @return  array  A human readable time zone.
+     * @return  string  A human readable time zone.
      * @since    2.0.0
      */
     private function get_readable_timezone($timezone) {
@@ -2746,14 +2680,14 @@ trait Generator {
         $country_codes = [];
         $letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $continue = array('BU', 'CS', 'DY', 'EU', 'HV', 'FX', 'NH', 'QO', 'RH', 'SU', 'TP', 'YU', 'ZR', 'ZZ');
-        $locale = lws_get_display_locale();
+        $locale = live_weather_station_get_display_locale();
         for ($i=0; $i<26; $i++) {
             for ($j=0; $j<26; $j++) {
                 $s = $letters[$i].$letters[$j];
                 if (in_array($s, $continue)) {
                     continue;
                 }
-                $t = lws_get_region_name('-'.$s, $locale);
+                $t = live_weather_station_get_region_name('-'.$s, $locale);
                 if ($s != $t || !EnvManager::is_locale_operational()) {
                     $country_codes[] = $s;
                 }
@@ -2842,12 +2776,10 @@ trait Generator {
     protected function get_fa_mode_js_array() {
         $theme = wp_get_theme();
         $result = array();
-        $result[] = array(0, sprintf(__('%1$s outputs Font Awesome %2$s', 'live-weather-station'), LWS_PLUGIN_NAME, 4));
-        $result[] = array(1, sprintf(__('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LWS_PLUGIN_NAME, 5, 'CSS'));
-        $result[] = array(2, sprintf(__('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LWS_PLUGIN_NAME, 5, 'JS+SVG'));
-        $result[] = array(3, sprintf(__('%1$s outputs Font Awesome %2$s', 'live-weather-station'), $theme->name, 4));
-        $result[] = array(4, sprintf(__('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'CSS'));
-        $result[] = array(5, sprintf(__('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'JS+SVG'));
+        $result[] = array(1, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (CSS) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 7, 'CSS'));
+        $result[] = array(2, sprintf(/* translators: 1: plugin name, 2: Font Awesome major version number, 3: output technology (JS+SVG) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME, 7, 'JS+SVG'));
+        $result[] = array(4, sprintf(/* translators: 1: theme name, 2: Font Awesome major version number, 3: output technology (CSS) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'CSS'));
+        $result[] = array(5, sprintf(/* translators: 1: theme name, 2: Font Awesome major version number, 3: output technology (JS+SVG) */ __('%1$s outputs Font Awesome %2$s as %3$s', 'live-weather-station'), $theme->name, 5, 'JS+SVG'));
         return $result;
     }
 
@@ -2906,29 +2838,6 @@ trait Generator {
         $result[] = array(2, 'Developer');
         $result[] = array(3, 'Professional');
         $result[] = array(4, 'Enterprise');
-        return $result;
-    }
-
-    /**
-     * Get plans for WeatherUnderground API access.
-     *
-     * @return array An array containing the available plans for API access.
-     * @since 3.0.0
-     */
-    public function get_wug_plan_array() {
-        $result = array();
-        $result[] = array(0, 'Stratus - Developer (free)');
-        $result[] = array(1, 'Stratus - Drizzle');
-        $result[] = array(2, 'Stratus - Shower');
-        $result[] = array(3, 'Stratus - Downpour');
-        $result[] = array(4, 'Cumulus - Developer (free)');
-        $result[] = array(5, 'Cumulus - Drizzle');
-        $result[] = array(6, 'Cumulus - Shower');
-        $result[] = array(7, 'Cumulus - Downpour');
-        $result[] = array(8, 'Anvil - Developer (free)');
-        $result[] = array(9, 'Anvil - Drizzle');
-        $result[] = array(10, 'Anvil - Shower');
-        $result[] = array(11, 'Anvil - Downpour');
         return $result;
     }
 
@@ -3062,10 +2971,10 @@ trait Generator {
         $models[] = 'La Crosse - WS-1900 Series';
         $models[] = 'La Crosse - WS-2000 Series';
         $models[] = 'Luftt - WS600/601';
-        $models[] = 'Maede - TE821';
-        $models[] = 'Maede - TE827';
-        $models[] = 'Maede - TE923';
-        $models[] = 'Maede - TE928';
+        $models[] = 'Meade - TE821';
+        $models[] = 'Meade - TE827';
+        $models[] = 'Meade - TE923';
+        $models[] = 'Meade - TE928';
         $models[] = 'Maximum Inc. - Blackwatch';
         $models[] = 'Maximum Inc. - Catalina';
         $models[] = 'Maximum Inc. - Executive';
@@ -3139,8 +3048,6 @@ trait Generator {
     }
 
     /**
-     * Get server types.
-     *
      * @return array An array containing the available server types (0=direct API access).
      * @since 3.0.0
      */
@@ -3168,8 +3075,6 @@ trait Generator {
     }
 
     /**
-     * Get export formats.
-     *
      * @return array An array containing the available export formats.
      * @since 3.7.0
      */
@@ -3178,14 +3083,12 @@ trait Generator {
         $result['csv'] = array('name' => 'CSV', 'description' => __('A text file format, presenting the data as lines of comma-separated values. This type of format can be read by the majority of spreadsheet software (Calc, Excel, Numbers, etc.) and allows all the data manipulation you want.', 'live-weather-station'));
         $result['dsvp'] = array('name' => 'DSV (pipe)', 'description' => __('A text file format, presenting the data as lines of pipe-separated values. You can use it for plain text processing.', 'live-weather-station'));
         $result['dsvs'] = array('name' => 'DSV (semicolon)', 'description' => __('A text file format, presenting the data as lines of semicolon-separated values. You can use it for plain text processing.', 'live-weather-station'));
-        $result['ndjson'] = array('name' => 'ND-JSON', 'description' => sprintf(__('A standard format used by %s to allow export/import between different WordPress instances. If you want to save your historical data so you can import it into another WordPress site (or another station), this is the ideal format.', 'live-weather-station'), LWS_PLUGIN_NAME));
+        $result['ndjson'] = array('name' => 'ND-JSON', 'description' => sprintf(/* translators: %s: plugin name */ __('A standard format used by %s to allow export/import between different WordPress instances. If you want to save your historical data so you can import it into another WordPress site (or another station), this is the ideal format.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         $result['tsv'] = array('name' => 'TSV', 'description' => __('A text file format, presenting the data as lines of tab-separated values. You can use it for plain text processing.', 'live-weather-station'));
         return $result;
     }
 
     /**
-     * Get export formats.
-     *
      * @return array An array containing the available export formats.
      * @since 3.7.0
      */
@@ -3194,15 +3097,13 @@ trait Generator {
     }
 
     /**
-     * Get import formats.
-     *
      * @param string $service Optional. The service for which to generate the array. May be 'none', 'all' or a service name like 'netatmo' or 'weatherflow'.
      * @return array An array containing the available import formats.
      * @since 3.7.0
      */
     public static function _get_import_formats_array($service = 'none') {
         $result = array();
-        $result['ndjson'] = array('name' => 'ND-JSON', 'description' => sprintf(__('Import from a file previously exported by %s.', 'live-weather-station'), LWS_PLUGIN_NAME));
+        $result['ndjson'] = array('name' => 'ND-JSON', 'description' => sprintf(/* translators: %s: plugin name */ __('Import from a file previously exported by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME));
         if ($service === 'all' || $service === 'netatmo' || $service === 'netatmohc') {
             $result['netatmo'] = array('name' => __('Netatmo cloud services', 'live-weather-station'), 'description' => __('Import data stored by Netatmo for your station or device.', 'live-weather-station'));
         }
@@ -3213,8 +3114,6 @@ trait Generator {
     }
 
     /**
-     * Get import formats.
-     *
      * @param string $service Optional. The service for which to generate the array. May be 'none', 'all' or a service name like 'netatmo' or 'weatherflow'.
      * @return array An array containing the available import formats.
      * @since 3.7.0
@@ -3251,9 +3150,6 @@ trait Generator {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
         $result[] = array('pressure',  __('Pressure', 'live-weather-station'));
-        //$result[] = array('temp',  __('Temperature', 'live-weather-station'));
-        //$result[] = array('deg0',  __('Freezing altitude', 'live-weather-station'));
-        //$result[] = array('gh',  __('Geopotential height', 'live-weather-station'));
         return $result;
     }
 
@@ -3325,7 +3221,6 @@ trait Generator {
         $result = array();
         $result[] = array('none',  __('None', 'live-weather-station'));
         $result[] = array('pin',  __('Pin', 'live-weather-station'));
-        //$result[] = array('old',  __('Oldies', 'live-weather-station'));
         $result[] = array('logo',  __('Logo', 'live-weather-station'));
         $result[] = array('brand',  __('Station\'s brand', 'live-weather-station'));
         $result[] = array('weather:current',  __('Weather: current conditions', 'live-weather-station'));
@@ -3364,8 +3259,6 @@ trait Generator {
     }
 
     /**
-     * Get contrast array for maps.
-     *
      * @return array An array containing marker style to convert to a JS array.
      * @since 3.7.0
      */
@@ -3378,8 +3271,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow array for maps.
-     *
      * @return array An array containing marker shadow to convert to a JS array.
      * @since 3.7.0
      */
@@ -3392,8 +3283,6 @@ trait Generator {
     }
 
     /**
-     * Get page array for maps.
-     *
      * @return array An array containing marker shadow to convert to a JS array.
      * @since 3.7.0
      */
@@ -3416,7 +3305,6 @@ trait Generator {
         $result = array();
         $result[] = array('terrain',  __('Terrain', 'live-weather-station'));
         $result[] = array('terrain-background',  __('Terrain (background)', 'live-weather-station'));
-        $result[] = array('terrain-classic',  __('Terrain (classical)', 'live-weather-station'));
         $result[] = array('toner',  __('Toner', 'live-weather-station'));
         $result[] = array('toner-background',  __('Toner (background)', 'live-weather-station'));
         $result[] = array('toner-lite',  __('Toner (lite)', 'live-weather-station'));
@@ -3452,21 +3340,12 @@ trait Generator {
      */
     protected function get_mapboxmap_overlay_js_array() {
         $result = array();
-        $result[] = array('comic',  __('Comic', 'live-weather-station'));
         $result[] = array('dark',  __('Dark', 'live-weather-station'));
-        $result[] = array('emerald',  __('Emerald', 'live-weather-station'));
-        $result[] = array('high-contrast',  __('High-contrast', 'live-weather-station'));
         $result[] = array('light',  __('Light', 'live-weather-station'));
-        $result[] = array('pencil',  __('Pencil', 'live-weather-station'));
-        $result[] = array('pirates',  __('Pirates', 'live-weather-station'));
         $result[] = array('outdoors',  __('Outdoors', 'live-weather-station'));
-        $result[] = array('run-bike-hike',  __('Run, bike, hike', 'live-weather-station'));
         $result[] = array('satellite',  __('Satellite', 'live-weather-station'));
         $result[] = array('streets-satellite',  __('Satellite and streets', 'live-weather-station'));
         $result[] = array('streets',  __('Streets', 'live-weather-station'));
-        $result[] = array('streets-basic',  __('Streets (basic)', 'live-weather-station'));
-        $result[] = array('terrain-rgb',  __('Terrain RGB', 'live-weather-station'));
-        $result[] = array('wheatpaste',  __('Wheatpaste', 'live-weather-station'));
         return $result;
     }
 
@@ -3514,38 +3393,6 @@ trait Generator {
     }
 
     /**
-     * Get map overlay array for Navionics.
-     *
-     * @return array An array containing map overlay for OpenWeatherMap ready to convert to a JS array.
-     * @since 3.8.0
-     */
-    protected function get_navionicsmap_overlay_js_array() {
-        $result = array();
-        $result[] = array('JNC.NAVIONICS_CHARTS.NAUTICAL',  __('Nautical map', 'live-weather-station'));
-        $result[] = array('JNC.NAVIONICS_CHARTS.SONARCHART',  __('Sonar map', 'live-weather-station'));
-        $result[] = array('JNC.NAVIONICS_CHARTS.SKI',  __('Ski map', 'live-weather-station'));
-        return $result;
-    }
-
-    /**
-     * Get map safety depth array for Navionics.
-     *
-     * @return array An array containing map safety depth for OpenWeatherMap ready to convert to a JS array.
-     * @since 3.8.0
-     */
-    protected function get_navionicsmap_depth_js_array() {
-        $result = array();
-        $result[] = array('JNC.SAFETY_DEPTH_LEVEL.LEVEL0',  __('20 meters, 60 feet, 10 fathoms', 'live-weather-station'));
-        $result[] = array('JNC.SAFETY_DEPTH_LEVEL.LEVEL1',  __('10 meters, 30 feet, 5 fathoms', 'live-weather-station'));
-        $result[] = array('JNC.SAFETY_DEPTH_LEVEL.LEVEL2',  __('5 meters, 18 feet, 2 fathoms', 'live-weather-station'));
-        $result[] = array('JNC.SAFETY_DEPTH_LEVEL.LEVEL3',  __('2 meters, 6 feet, 1 fathom', 'live-weather-station'));
-        $result[] = array('JNC.SAFETY_DEPTH_LEVEL.LEVEL4',  __('None', 'live-weather-station'));
-        return $result;
-    }
-
-    /**
-     * Get the basemaps.
-     *
      * @return array An array containing basemaps ready to convert to a JS array.
      * @since 3.7.0
      */
@@ -3569,15 +3416,16 @@ trait Generator {
      */
     protected function get_zoom_js_array($min, $max) {
         $result = array();
+        // Zoom levels are small integers: the range is bounded whatever the caller passes.
+        $min = max(0, (int)$min);
+        $max = min($min + 30, (int)$max);
         for ($i=$min; $i<=$max; $i++) {
-            $result[] = array($i,  sprintf(__('Level %s', 'live-weather-station'), $i));
+            $result[] = array($i,  sprintf(/* translators: %s: level number */ __('Level %s', 'live-weather-station'), $i));
         }
         return $result;
     }
 
     /**
-     * Get shadow position.
-     *
      * @return array An array containing shadow position ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3596,8 +3444,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow length.
-     *
      * @return array An array containing shadow length ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3611,8 +3457,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow diffusion.
-     *
      * @return array An array containing shadow diffusion ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3625,8 +3469,6 @@ trait Generator {
     }
 
     /**
-     * Get shadow obscurity.
-     *
      * @return array An array containing shadow obscurity ready to convert to a JS array.
      * @since 3.7.5
      */
@@ -3639,8 +3481,6 @@ trait Generator {
     }
 
     /**
-     * Get radius.
-     *
      * @return array An array containing radius ready to convert to a JS array.
      * @since 3.7.5
      */

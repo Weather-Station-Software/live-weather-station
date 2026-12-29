@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Climat;
 /**
  * Class to generate parameter climat candlestick form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class CCStick extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class CCStick extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'climat';
         $this->module_type = 'ccstick';
         $this->module_name = ucfirst(__('candlestick', 'live-weather-station'));
-        $this->module_hint = __('Display cumulative data as a candlestick chart. Allows to view the comparison, over long-term periods, between a single dataset and its average, from a single type of measurement.', 'live-weather-station');
+        $this->module_hint = __('Display cumulative data as a candlestick chart. Compares a single dataset with its average over long periods, for a single type of measurement.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-5';
         $this->layout = '12-3-4';
         parent::__construct($station_information);

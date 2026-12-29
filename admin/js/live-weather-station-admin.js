@@ -38,49 +38,49 @@ jQuery(document).ready( function($) {
 
     $('#link-sync').click( function() {
         $('.button-primary').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#add-netatmo .button-primary').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#add-bloomsky .button-primary').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#add-edit-ambient').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#add-netatmohc .button-primary').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#delete-station').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#manage-station').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
     $('#delete-map').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#span-sync').show();
     });
 
@@ -106,7 +106,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -123,7 +123,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -155,7 +155,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -176,7 +176,28 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
+            $('#span-sync').show();
+        }
+    });
+    $('#add-edit-thsp').click( function() {
+        var form_data=$('#add-edit-thsp-form').serializeArray();
+        var error_free=true;
+        for (var input in form_data){
+            if (form_data[input]['name'] == 'loc_city') {
+                if (form_data[input]['value'] == '') {
+                    error_free=false;
+                }
+            }
+            if (form_data[input]['name'] == 'service_id') {
+                if (form_data[input]['value'] == '') {
+                    error_free=false;
+                }
+            }
+        }
+        if (error_free) {
+            $('.button').removeClass('button-primary').addClass('button-disabled');
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -211,7 +232,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -242,7 +263,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -284,7 +305,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
@@ -326,199 +347,193 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#span-sync').show();
         }
     });
 
-    $('#partial-translation').click( function() {
-        $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
-        $('#span-sync').show();
-    });
-
     $('#owm-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#owm-span-sync').show();
     });
 
     $('#owm-disconnect').click( function() {
-        if (lws_owm_confirmation) {
+        if (typeof lws_owm_confirmation !== 'undefined' && lws_owm_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#owm-span-sync').show();
         }
     });
 
     $('#wug-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#wug-span-sync').show();
     });
 
     $('#wug-disconnect').click( function() {
-        if (lws_wug_confirmation) {
+        if (typeof lws_wug_confirmation !== 'undefined' && lws_wug_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#wug-span-sync').show();
         }
     });
 
     $('#windy-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#windy-span-sync').show();
     });
 
     $('#windy-disconnect').click( function() {
-        if (lws_windy_confirmation) {
+        if (typeof lws_windy_confirmation !== 'undefined' && lws_windy_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#windy-span-sync').show();
         }
     });
 
-    $('#navionics-connect').click( function() {
+    $('#stadia-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
-        $('#navionics-span-sync').show();
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
+        $('#stadia-span-sync').show();
     });
 
-    $('#navionics-disconnect').click( function() {
-        if (lws_navionics_confirmation) {
+    $('#stadia-disconnect').click( function() {
+        if (typeof lws_stadia_confirmation !== 'undefined' && lws_stadia_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
-            $('#navionics-span-sync').show();
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
+            $('#stadia-span-sync').show();
         }
     });
 
     $('#mapbox-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#mapbox-span-sync').show();
     });
 
     $('#mapbox-disconnect').click( function() {
-        if (lws_mapbox_confirmation) {
+        if (typeof lws_mapbox_confirmation !== 'undefined' && lws_mapbox_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#mapbox-span-sync').show();
         }
     });
 
     $('#maptiler-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#maptiler-span-sync').show();
     });
 
     $('#maptiler-disconnect').click( function() {
-        if (lws_maptiler_confirmation) {
+        if (typeof lws_maptiler_confirmation !== 'undefined' && lws_maptiler_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#maptiler-span-sync').show();
         }
     });
 
     $('#thunderforest-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#thunderforest-span-sync').show();
     });
 
     $('#thunderforest-disconnect').click( function() {
-        if (lws_thunderforest_confirmation) {
+        if (typeof lws_thunderforest_confirmation !== 'undefined' && lws_thunderforest_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#thunderforest-span-sync').show();
         }
     });
 
     $('#netatmo-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#netatmo-span-sync').show();
     });
 
     $('#netatmo-disconnect').click( function() {
-        if (lws_netatmo_confirmation) {
+        if (typeof lws_netatmo_confirmation !== 'undefined' && lws_netatmo_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#netatmo-span-sync').show();
         }
     });
 
     $('#bloomsky-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#bloomsky-span-sync').show();
     });
 
     $('#bloomsky-disconnect').click( function() {
-        if (lws_bloomsky_confirmation) {
+        if (typeof lws_bloomsky_confirmation !== 'undefined' && lws_bloomsky_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#bloomsky-span-sync').show();
         }
     });
 
     $('#ambient-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#ambient-span-sync').show();
     });
 
     $('#ambient-disconnect').click( function() {
-        if (lws_ambient_confirmation) {
+        if (typeof lws_ambient_confirmation !== 'undefined' && lws_ambient_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#ambient-span-sync').show();
         }
     });
 
     $('#netatmohc-connect').click( function() {
         $('.button').removeClass('button-primary').addClass('button-disabled');
-        $('.button').click(function() { return false; });
+        $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
         $('#netatmohc-span-sync').show();
     });
 
     $('#netatmohc-disconnect').click( function() {
-        if (lws_netatmohc_confirmation) {
+        if (typeof lws_netatmohc_confirmation !== 'undefined' && lws_netatmohc_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#netatmohc-span-sync').show();
         }
     });
 
     $('#wow-unshare').click( function() {
-        if (lws_wow_confirmation) {
+        if (typeof lws_wow_confirmation !== 'undefined' && lws_wow_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#wow-span-sync').show();
         }
     });
 
     $('#pws-unshare').click( function() {
-        if (lws_pws_confirmation) {
+        if (typeof lws_pws_confirmation !== 'undefined' && lws_pws_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#pws-span-sync').show();
         }
     });
 
     $('#owm-unshare').click( function() {
-        if (lws_owm_confirmation) {
+        if (typeof lws_owm_confirmation !== 'undefined' && lws_owm_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#owm-span-sync').show();
         }
     });
 
     $('#wug-unshare').click( function() {
-        if (lws_wow_confirmation) {
+        if (typeof lws_wug_confirmation !== 'undefined' && lws_wug_confirmation) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#wug-span-sync').show();
         }
     });
@@ -540,7 +555,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#wow-span-sync').show();
         }
     });
@@ -562,7 +577,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#pws-span-sync').show();
         }
     });
@@ -584,7 +599,7 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#owm-span-sync').show();
         }
     });
@@ -606,9 +621,44 @@ jQuery(document).ready( function($) {
         }
         if (error_free) {
             $('.button').removeClass('button-primary').addClass('button-disabled');
-            $('.button').click(function() { return false; });
+            $('.button').off('click.lwsbusy').on('click.lwsbusy', function() { return false; });
             $('#wug-span-sync').show();
         }
     });
+
+    // News: the feed is read once the page is displayed, so a slow site never delays the dashboard.
+    var loadNews = function() {
+        $('#lws-news .lws-news-feed').each(function() {
+            var box = $(this);
+            $.post(ajaxurl, {action: 'lws_news_feed', nonce: box.data('nonce')})
+                .done(function(html) { box.html(html); });
+        });
+    };
+    loadNews();
+
+    // News consent: the choice is sent in the background and only the News box is replaced, not the whole page.
+    if (window.fetch && window.DOMParser && window.FormData) {
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (!form.closest || !form.closest('#lws-news')) {
+                return;
+            }
+            e.preventDefault();
+            var inside = $(form).closest('.inside');
+            $(form).find('button').prop('disabled', true);
+            fetch(form.action, {method: 'POST', body: new FormData(form), credentials: 'same-origin'})
+                .then(function(response) { return response.text(); })
+                .then(function(html) {
+                    var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('#lws-news .inside');
+                    if (fresh) {
+                        inside.html(fresh.innerHTML);
+                        loadNews();
+                    } else {
+                        form.submit();
+                    }
+                })
+                .catch(function() { form.submit(); });
+        });
+    }
 
 } );

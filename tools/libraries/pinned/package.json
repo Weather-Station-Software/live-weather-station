@@ -1,0 +1,11 @@
+{
+  "name": "live-weather-station-vendor-pinned",
+  "private": true,
+  "description": "Bundled libraries held at an old version on purpose (Leaflet 1.4.0 for the Windy API, d3 3 for NVD3). Dependabot reports their advisories, not their updates: see VENDOR.md.",
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "d3": "3.5.17",
+    "leaflet": "1.4.0",
+    "nvd3": "1.8.5"
+  }
+}

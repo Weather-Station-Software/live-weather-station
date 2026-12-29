@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly BC + line form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.4.0
  */
 class BCLine extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class BCLine extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'bcline';
         $this->module_name = ucfirst(__('line & bar chart', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as single line and bar chart. Allows to view, side by side on the same graph, two types of measurement having different physical dimensions.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a line and bar chart. Shows, side by side on the same graph, two types of measurement having different physical dimensions.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-bar-chart-7';
         $this->layout = '12-3-4';
         $this->series_number = 2;

@@ -2,14 +2,9 @@
 
 namespace WeatherStation\Engine\Page\Standalone;
 
-use WeatherStation\Data\Output;
-
 /**
  * Abstract class to generate text files.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
 abstract class TXTGenerator {
@@ -18,8 +13,6 @@ abstract class TXTGenerator {
     protected $timestamp = 0;
 
     /**
-     * Send headers.
-     *
      * @param mixed $filename The filename to generate as attachment.
      * @since 3.0.0
      */
@@ -34,18 +27,18 @@ abstract class TXTGenerator {
             header('ETag: "{' . $etag . '}"');
         }
         header($this->content_type);
+        header('X-Content-Type-Options: nosniff');
         if ($filename) {
-            header('Content-Disposition: attachment; filename="' . $filename . '"');
+            header('Content-Disposition: attachment; filename="' . preg_replace('/[^A-Za-z0-9._-]/', '_', (string)$filename) . '"');
         }
     }
 
     /**
-     * Send content.
-     *
      * @param   string   $content      The content to send.
      * @since   3.0.0
      */
     private function send_content($content) {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- standalone plain text/XML/JSON feed (Content-type header sent by the generator, never HTML): HTML escaping would corrupt the feed.
         echo $content;
     }
 

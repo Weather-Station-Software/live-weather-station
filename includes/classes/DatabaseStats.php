@@ -9,9 +9,6 @@ use WeatherStation\System\Logs\Logger;
 /**
  * This class add features for dashboard building.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.0.0
  */
 
@@ -21,48 +18,30 @@ class Stats
     use Query;
 
     /**
-     * Count operational stations.
-     *
      * @return integer The number of stations.
      * @since 3.0.0
      */
     private function count_operational_stations() {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        $sql = "SELECT DISTINCT device_id FROM ".$table_name ;
-        try {
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            return (count($query_a));
-        }
-        catch(\Exception $ex) {
-            return 0 ;
-        }
+        $sql = "SELECT COUNT(DISTINCT device_id) FROM ".$table_name;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no external value, result cached by Cache.
+        return (int)$wpdb->get_var($sql);
     }
 
     /**
-     * Count operational modules.
-     *
      * @return integer The number of modules.
      * @since 3.0.0
      */
     private function count_operational_modules() {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
-        $sql = "SELECT DISTINCT module_id FROM ".$table_name ;
-        try {
-            $query = (array)$wpdb->get_results($sql);
-            $query_a = (array)$query;
-            return (count($query_a));
-        }
-        catch(\Exception $ex) {
-            return 0 ;
-        }
+        $sql = "SELECT COUNT(DISTINCT module_id) FROM ".$table_name;
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no external value, result cached by Cache.
+        return (int)$wpdb->get_var($sql);
     }
 
     /**
-     * Count operational measures.
-     *
      * @return integer The number of measures.
      * @since 3.0.0
      */
@@ -72,6 +51,7 @@ class Stats
         $table_name = $wpdb->prefix.self::live_weather_station_measurements_table();
         $sql = "SELECT COUNT(*) FROM ".$table_name . ";";
         try {
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no external value, result cached by Cache.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             foreach ($query_a as $val) {
@@ -124,8 +104,10 @@ class Stats
     private function count_log_errors($interval = 24) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
-        $sql = "SELECT COUNT(*) FROM " . $table_name . " WHERE level IN ('emergency','alert','critical','error') AND (timestamp >= NOW() - INTERVAL " . $interval . " HOUR);";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+        $sql = $wpdb->prepare("SELECT COUNT(*) FROM " . $table_name . " WHERE level IN ('emergency','alert','critical','error') AND (timestamp >= NOW() - INTERVAL %d HOUR);", (int)$interval);
         try {
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare(), result cached by Cache.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = (array)$query_a[0];
@@ -147,8 +129,10 @@ class Stats
     private function count_log_emergency($interval = 72) {
         global $wpdb;
         $table_name = $wpdb->prefix.self::live_weather_station_log_table();
-        $sql = "SELECT COUNT(*) FROM " . $table_name . " WHERE level IN ('emergency') AND (timestamp >= NOW() - INTERVAL " . $interval . " HOUR);";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- custom plugin table, values bound by prepare().
+        $sql = $wpdb->prepare("SELECT COUNT(*) FROM " . $table_name . " WHERE level IN ('emergency') AND (timestamp >= NOW() - INTERVAL %d HOUR);", (int)$interval);
         try {
+            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, values bound by prepare(), result cached by Cache.
             $query = (array)$wpdb->get_results($sql);
             $query_a = (array)$query;
             $query_t = (array)$query_a[0];

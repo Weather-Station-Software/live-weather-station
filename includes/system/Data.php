@@ -9,9 +9,6 @@ use WeatherStation\System\Device\Manager as DeviceManager;
 /**
  * The class to manage data integrity.
  *
- * @package Includes\System
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.3.1
  */
 class Data {
@@ -34,16 +31,14 @@ class Data {
     public function __construct($Live_Weather_Station, $version) {
         $this->Live_Weather_Station = $Live_Weather_Station;
         $this->version = $version;
-        $this->ws_tables_construct();
     }
 
     /**
-     * Get table name.
-     *
      * @since 3.5.0
      */
     public function get_table_name($table){
         $result = __('Unknown table', 'live-weather-station');
+        $this->ws_tables_lazy();
         if (array_key_exists($table, $this->ws_tables)) {
             $result = $this->ws_tables[$table]['name'];
         }
@@ -51,16 +46,14 @@ class Data {
     }
 
     /**
-     * Get table name.
+     * Build the tables definitions on first use (translations must not be loaded before the init action).
      *
-     * @since 3.5.0
+     * @since 4.0.0
      */
-    public function get_table_item($table){
-        $result = _n('item', 'items', 20, 'live-weather-station');
-        if (array_key_exists($table, $this->ws_tables)) {
-            $result = $this->ws_tables[$table]['item'];
+    private function ws_tables_lazy(){
+        if (empty($this->ws_tables)) {
+            $this->ws_tables_construct();
         }
-        return $result;
     }
 
     /**
@@ -70,15 +63,16 @@ class Data {
      */
     private function ws_tables_construct(){
         $n = 20;
-        $this->ws_tables[self::live_weather_station_stations_table()] = array('name' => __('Stations details', 'live-weather-station'), 'item' => _n('station', 'stations', $n, 'live-weather-station'));
-        $this->ws_tables[self::live_weather_station_module_detail_table()] = array('name' => __('Modules details', 'live-weather-station'), 'item' => _n('module', 'modules', $n, 'live-weather-station'));
+        $this->ws_tables[self::live_weather_station_stations_table()] = array('name' => __('Station details', 'live-weather-station'), 'item' => _n('station', 'stations', $n, 'live-weather-station'));
+        $this->ws_tables[self::live_weather_station_module_detail_table()] = array('name' => __('Module details', 'live-weather-station'), 'item' => _n('module', 'modules', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_measurements_table()] = array('name' => __('Current records', 'live-weather-station'), 'item' => _n('record', 'records', $n, 'live-weather-station'));
-        $this->ws_tables[self::live_weather_station_media_table()] = array('name' => __('Medias', 'live-weather-station'), 'item' => _n('media', 'medias', $n, 'live-weather-station'));
-        $this->ws_tables[self::live_weather_station_log_table()] = array('name' => __('Events log', 'live-weather-station'), 'item' => _n('event', 'events', $n, 'live-weather-station'));
+        $this->ws_tables[self::live_weather_station_media_table()] = array('name' => __('Media', 'live-weather-station'), 'item' => _n('media', 'media', $n, 'live-weather-station'));
+        $this->ws_tables[self::live_weather_station_log_table()] = array('name' => __('Event log', 'live-weather-station'), 'item' => _n('event', 'events', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_histo_daily_table()] = array('name' => __('Daily data', 'live-weather-station'), 'item' => _n('record', 'records', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_histo_yearly_table()] = array('name' => __('Historical data', 'live-weather-station'), 'item' => _n('record', 'records', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_quota_day_table()] = array('name' => __('Daily API usage', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_quota_year_table()] = array('name' => __('Yearly API usage', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
+        $this->ws_tables[self::live_weather_station_availability_table()] = array('name' => __('Remote services availability', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_performance_cache_table()] = array('name' => __('Cache statistics', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_performance_cron_table()] = array('name' => __('Cron statistics', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
         $this->ws_tables[self::live_weather_station_data_year_table()] = array('name' => __('Database statistics', 'live-weather-station'), 'item' => _n('entry', 'entries', $n, 'live-weather-station'));
@@ -96,7 +90,7 @@ class Data {
         else {
             $cron_id = null;
         }
-        $this->__full_check();
+        $this->run_full_check();
         if ($croned) {
             Watchdog::stop_chrono($cron_id);
         }
@@ -107,7 +101,7 @@ class Data {
      *
      * @since 3.3.1
      */
-    private function __full_check(){
+    private function run_full_check(){
         $this->delete_orphaned_stations();
         $this->delete_orphaned_modules();
         $this->database_statistics();
@@ -123,6 +117,7 @@ class Data {
     private function delete_orphaned_stations() {
         global $wpdb;
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_measurements_table() . " WHERE device_id=''";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
         $wpdb->query($sql);
     }
 
@@ -134,6 +129,7 @@ class Data {
     private function delete_orphaned_modules() {
         global $wpdb;
         $sql = "DELETE FROM " . $wpdb->prefix.self::live_weather_station_measurements_table() . " WHERE module_id=''";
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- custom plugin table, no external value.
         $wpdb->query($sql);
     }
 
@@ -143,11 +139,11 @@ class Data {
      * @since 3.5.0
      */
     private function database_statistics() {
+        $this->ws_tables_lazy();
+        $date = gmdate('Y-m-d');
         foreach ($this->ws_tables as $table => $detail) {
             $value = $this->stats_table($table);
-            $datetime = new \DateTime();
-            $datetime->setTime(12, 0, 0);
-            $value['timestamp'] = $datetime->format('Y-m-d');
+            $value['timestamp'] = $date;
             self::insert_update_table(self::live_weather_station_data_year_table(), $value);
         }
     }

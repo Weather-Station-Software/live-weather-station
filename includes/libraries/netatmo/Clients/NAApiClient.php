@@ -5,17 +5,21 @@ namespace WeatherStation\SDK\Netatmo\Clients;
 use WeatherStation\SDK\Netatmo\Exceptions\NASDKException;
 use WeatherStation\SDK\Netatmo\Exceptions\NAClientException;
 use WeatherStation\SDK\Netatmo\Exceptions\NAApiErrorType;
-use WeatherStation\SDK\Netatmo\Exceptions\NAWPErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NAJsonErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NAInternalErrorType;
 use WeatherStation\SDK\Netatmo\Exceptions\NANotLoggedErrorType;
 use WeatherStation\SDK\Netatmo\Common\NARestErrorCode;
 use WeatherStation\System\Logs\Logger;
+use WeatherStation\System\Quota\Quota;
 
-define('BACKEND_BASE_URI', "https://api.netatmo.com/");
-define('BACKEND_SERVICES_URI', "https://api.netatmo.com/api");
-define('BACKEND_ACCESS_TOKEN_URI', "https://api.netatmo.com/oauth2/token");
-define('BACKEND_AUTHORIZE_URI', "https://api.netatmo.com/oauth2/authorize");
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// Plugin Check: constants prefixed with LIVE_WEATHER_STATION_NETATMO_ (global constant prefix rule)
+define('LIVE_WEATHER_STATION_NETATMO_BACKEND_BASE_URI', "https://api.netatmo.com/");
+define('LIVE_WEATHER_STATION_NETATMO_BACKEND_SERVICES_URI', "https://api.netatmo.com/api");
+define('LIVE_WEATHER_STATION_NETATMO_BACKEND_ACCESS_TOKEN_URI', "https://api.netatmo.com/oauth2/token");
+define('LIVE_WEATHER_STATION_NETATMO_BACKEND_AUTHORIZE_URI', "https://api.netatmo.com/oauth2/authorize");
 
 
 /**
@@ -23,11 +27,25 @@ define('BACKEND_AUTHORIZE_URI', "https://api.netatmo.com/oauth2/authorize");
  *
  * @package Includes\Libraries
  * @author Originally written by Thomas Rosenblatt <thomas.rosenblatt@netatmo.com>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.0.0
  */
 class NAApiClient
 {
+    /**
+     * Default pause, in seconds, when Netatmo answers that the rate limit is reached without saying when to retry.
+     *
+     * @since 4.0.0
+     */
+    const RATE_LIMIT_PAUSE = 3600;
+
+    /**
+     * Longest pause, in seconds, accepted from a Retry-After header.
+     *
+     * @since 4.0.0
+     */
+    const RATE_LIMIT_MAX_PAUSE = 86400;
+
     /**
    * Array of persistent variables stored.
    */
@@ -110,6 +128,16 @@ class NAApiClient
     /**
      * Set token stored by application (in session generally) into this object
     **/
+    /**
+    * The tokens held by the client, without any call to Netatmo (getAccessToken() may renew them).
+    *
+    * @return array The access token and the refresh token, null when not set.
+    */
+    public function getStoredTokens()
+    {
+        return array('access_token' => $this->access_token, 'refresh_token' => $this->refresh_token);
+    }
+
     public function setTokensFromStore($value)
     {
          if(isset($value["access_token"]))
@@ -128,14 +156,15 @@ class NAApiClient
     * @param $config
     *   An associative array as below:
     *   - code: (optional) The authorization code.
-    *   - username: (optional) The username.
-    *   - password: (optional) The password.
     *   - client_id: (optional) The application ID.
     *   - client_secret: (optional) The application secret.
     *   - refresh_token: (optional) A stored refresh_token to use
     *   - access_token: (optional) A stored access_token to use
     *   - object_cb : (optionale) An object for which func_cb method will be applied if object_cb exists
     *   - func_cb : (optional) A method called back to store tokens in its context (session for instance)
+    *   - stored_tokens : (optional) A callable which reads the tokens currently stored, as they may have been renewed by another process
+    *   - renew_lock : (optional) The name of the lock held while the tokens are renewed
+    *   - renew_lock_tries : (optional) The number of tries to take this lock, every half second (20 by default)
     */
     public function __construct($config = array())
     {
@@ -150,7 +179,7 @@ class NAApiClient
             $this->refresh_token = $config["refresh_token"];
         }
         // We must set uri first.
-        $uri = array("base_uri" => BACKEND_BASE_URI, "services_uri" => BACKEND_SERVICES_URI, "access_token_uri" => BACKEND_ACCESS_TOKEN_URI, "authorize_uri" => BACKEND_AUTHORIZE_URI);
+        $uri = array("base_uri" => LIVE_WEATHER_STATION_NETATMO_BACKEND_BASE_URI, "services_uri" => LIVE_WEATHER_STATION_NETATMO_BACKEND_SERVICES_URI, "access_token_uri" => LIVE_WEATHER_STATION_NETATMO_BACKEND_ACCESS_TOKEN_URI, "authorize_uri" => LIVE_WEATHER_STATION_NETATMO_BACKEND_AUTHORIZE_URI);
         foreach($uri as $key => $val)
         {
             if(isset($config[$key]))
@@ -182,12 +211,34 @@ class NAApiClient
             $this->setVariable($name, $value);
         }
 
-        if($this->getVariable("code") == null && isset($_GET["code"]))
-        {
-            $this->setVariable("code", $_GET["code"]);
-        }
+        // The authorization code is never read from $_GET here: the plugin only uses the refresh token
+        // grants, and taking an unverified code from any request would allow the grant type to be forced.
+        // A caller implementing the authorization code flow must pass 'code' in $config, after having checked
+        // the 'state' with verifyState().
   }
 
+
+    /**
+     * Converts a Retry-After header (delay in seconds or HTTP date) into a delay in seconds.
+     *
+     * @param mixed $value The raw header value.
+     * @return int The delay in seconds, 0 if absent or unusable.
+     * @since 4.0.0
+     */
+    private static function parseRetryAfter($value) {
+        if (is_array($value)) {
+            $value = reset($value);
+        }
+        $value = trim((string)$value);
+        if ($value === '') {
+            return 0;
+        }
+        if (ctype_digit($value)) {
+            return (int)$value;
+        }
+        $date = strtotime($value);
+        return $date === false ? 0 : max(0, $date - time());
+    }
 
     /**
     * Makes an HTTP request.
@@ -201,9 +252,10 @@ class NAApiClient
     public function makeRequest($path, $method = 'GET', $params = array()) {
         $response = null;
         $args = array(
-            'user-agent' => LWS_PLUGIN_AGENT,
-            'timeout' => get_option('live_weather_station_collection_http_timeout'),
+            'user-agent' => LIVE_WEATHER_STATION_PLUGIN_AGENT,
+            'timeout' => ((int)get_option('live_weather_station_collection_http_timeout') > 0 ? max(5, min(120, (int)get_option('live_weather_station_collection_http_timeout'))) : 10),
             'blocking'    => true,
+            'redirection' => 0,
         );
         if ($params) {
             if (isset($params['access_token'])) {
@@ -213,7 +265,7 @@ class NAApiClient
 
             switch ($method) {
                 case 'GET':
-                    $path .= '?' . http_build_query($params, NULL, '&');
+                    $path .= '?' . http_build_query($params, '', '&');
                     $response = wp_remote_get($path, $args);
                     break;
                 case 'POST':
@@ -226,11 +278,15 @@ class NAApiClient
                         // NOT SUPPORTED FOR NOW
                     }
                     else {
-                        //$postFields = http_build_query($params, NULL, '&');
+                        //$postFields = http_build_query($params, '', '&');
                         // NOT SUPPORTED FOR NOW
                     }
                     break;
             }
+        }
+        if (is_wp_error($response)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
+            throw new  NAApiErrorType(490, 'No HTTP access.', LIVE_WEATHER_STATION_NETATMO_WP_ERROR_TYPE);
         }
         if (isset($response)) {
             $http_code = wp_remote_retrieve_response_code($response);
@@ -240,9 +296,11 @@ class NAApiClient
                 return $decode;
             }
             elseif (isset($http_code)){
-                throw new  NAApiErrorType($http_code, 'HTTP error.', $decode);
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
+                throw new  NAApiErrorType($http_code, 'HTTP error.', $decode, self::parseRetryAfter(wp_remote_retrieve_header($response, 'retry-after')));
             }
             else {
+                // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
                 throw new  NAApiErrorType(490, 'No HTTP access.', $decode);
             }
         }
@@ -252,7 +310,7 @@ class NAApiClient
     }
 
     /**
-    * Retrieve an access token following the best grant to recover it (order id : code, refresh_token, password)
+    * Retrieve an access token following the best grant to recover it (order id : code, refresh_token)
     *
     * @return
     * A valid array containing at least an access_token as an index
@@ -270,10 +328,6 @@ class NAApiClient
         else if($this->refresh_token)// grant_type == refresh_token
         {
             return $this->getAccessTokenFromRefreshToken();
-        }
-        else if($this->getVariable('username') && $this->getVariable('password'))  //grant_type == password
-        {
-            return $this->getAccessTokenFromPassword($this->getVariable('username'), $this->getVariable('password'));
         }
         else throw new NAInternalErrorType("No access token stored");
     }
@@ -294,11 +348,32 @@ class NAApiClient
         $redirect_uri = $this->getRedirectUri();
         if($state == null)
         {
-            $state = rand();
+            $state = bin2hex(random_bytes(16));
         }
+        // The state is remembered for 10 minutes, see verifyState().
+        set_transient('lws_netatmo_oauth_state_' . hash('sha256', (string)$state), 1, 600);
         $scope = $this->getVariable('scope');
-        $params = array("scope" => $scope, "state" => $state, "client_id" => $this->getVariable("client_id"), "client_secret" => $this->getVariable("client_secret"), "response_type" => "code", "redirect_uri" => $redirect_uri);
+        $params = array("scope" => $scope, "state" => $state, "client_id" => $this->getVariable("client_id"), "response_type" => "code", "redirect_uri" => $redirect_uri);
         return $this->getUri($this->getVariable("authorize_uri"), $params);
+    }
+
+    /**
+    * Verify (and consume) a state previously generated by getAuthorizeUrl().
+    *
+    * @param string $state The state returned in the redirect.
+    * @return boolean True if the state is valid.
+    */
+    public function verifyState($state)
+    {
+        if (!is_string($state) || $state === '') {
+            return false;
+        }
+        $key = 'lws_netatmo_oauth_state_' . hash('sha256', $state);
+        if (get_transient($key)) {
+            delete_transient($key);
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -340,58 +415,8 @@ class NAApiClient
             throw new NAInternalErrorType("missing args for getting authorization code grant");
     }
 
-  /**
-   * Get access token from OAuth2.0 token endpoint with basic user
-   * credentials.
-   *
-   * This function will only be activated if both username and password
-   * are setup correctly.
-   *
-   * @param $username
-   *   Username to be check with.
-   * @param $password
-   *   Password to be check with.
-   *
-   * @return
-   *   A valid OAuth2.0 JSON decoded access token in associative array
-   * @thrown
-   *  A NAClientException if unable to retrieve an access_token
-   */
-    private function getAccessTokenFromPassword($username, $password)
-    {
-        $scope = $this->getVariable('scope');
-        if ($this->getVariable('access_token_uri') && ($client_id = $this->getVariable('client_id')) != NULL && ($client_secret = $this->getVariable('client_secret')) != NULL)
-        {
-            $ret = $this->makeRequest(
-                $this->getVariable('access_token_uri'),
-                'POST',
-                array(
-                'grant_type' => 'password',
-                'client_id' => $client_id,
-                'client_secret' => $client_secret,
-                'username' => $username,
-                'password' => $password,
-                'scope' => $scope,
-                )
-            );
-            $this->setTokens($ret);
-            return $ret;
-        }
-        else
-            throw new NAInternalErrorType("missing args for getting password grant");
-    }
-
     /**
-    * Get access token from OAuth2.0 token endpoint with basic user
-    * credentials.
-    *
-    * This function will only be activated if both username and password
-    * are setup correctly.
-    *
-    * @param $username
-    *   Username to be check with.
-    * @param $password
-    *   Password to be check with.
+    * Get access token from OAuth2.0 token endpoint with the stored refresh token.
     *
     * @return
     *   A valid OAuth2.0 JSON decoded access token in associative array
@@ -437,6 +462,64 @@ class NAApiClient
     }
 
     /**
+    * Renew the tokens, unless another process has just done it.
+    *
+    * Netatmo gives a new refresh token at each renewal and the old one stops working: two renewals at the same time, or
+    * one made with an outdated refresh token, would disconnect the site.
+    *
+    * @param string $refused The access token refused by Netatmo.
+    * @return boolean True if the client holds other tokens than the refused one.
+    * @throws \Exception If Netatmo refuses the renewal.
+    * @since 4.0.0
+    */
+    private function renewTokens($refused)
+    {
+        $lock = $this->getVariable('renew_lock');
+        $stored = $this->getVariable('stored_tokens');
+        if($lock && !$this->waitForLock($lock)) return false;
+        try
+        {
+            if(is_callable($stored))
+            {
+                $tokens = call_user_func($stored);
+                // The service has been disconnected meanwhile.
+                if(empty($tokens['access_token']) || empty($tokens['refresh_token'])) return false;
+                $this->setTokensFromStore($tokens);
+                if($tokens['access_token'] !== $refused) return true;
+            }
+            Quota::record('Netatmo', 'POST');
+            $this->getAccessTokenFromRefreshToken();
+            return true;
+        }
+        finally
+        {
+            if($lock) delete_option($lock);
+        }
+    }
+
+    /**
+    * Take the renewal lock, waiting for a while if another process holds it.
+    *
+    * @param string $lock The name of the lock.
+    * @return boolean True if the lock is held.
+    * @since 4.0.0
+    */
+    private function waitForLock($lock)
+    {
+        $tries = (int)$this->getVariable('renew_lock_tries', 20);
+        for($i = 0; $i < $tries; $i++)
+        {
+            if($i > 0) usleep(500000);
+            // The lock may have been released by another process since it was last read.
+            wp_cache_delete($lock, 'options');
+            wp_cache_delete('notoptions', 'options');
+            // Longer than the longest HTTP timeout of makeRequest().
+            if(live_weather_station_acquire_lock($lock, 180)) return true;
+        }
+        return false;
+    }
+
+    /**
     * Make an OAuth2.0 Request.
     *
     * Automatically append "access_token" in query parameters
@@ -461,6 +544,7 @@ class NAApiClient
         }
         catch(NAApiErrorType $ex)
         {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are either fixed strings or already sanitized.
             throw new NANotLoggedErrorType($ex->getCode(), $ex->getMessage());
         }
         $params["access_token"] = $res["access_token"];
@@ -485,13 +569,17 @@ class NAApiClient
                         {
                             try
                             {
-                                $this->getAccessTokenFromRefreshToken();//exception will be thrown otherwise
+                                $renewed = $this->renewTokens($params["access_token"]);
                             }
                             catch(\Exception $ex2)
                             {
-                                //Invalid refresh token
-                                throw $ex;
+                                // The caller pauses the collection on a rate limit: it must see it, not the expired token.
+                                $limited = in_array((int)$ex2->getCode(), array(NARestErrorCode::MAX_USAGE_REACHED, 429), true);
+                                throw $limited ? $ex2 : $ex;
                             }
+                            if(!$renewed) throw $ex;
+                            // Netatmo counts the replayed call too.
+                            Quota::record('Netatmo', $method);
                         }
                         else throw $ex;
 
@@ -608,17 +696,20 @@ class NAApiClient
     function getRequestUri()
     {
         if (isset($_SERVER['REQUEST_URI'])) {
-            $uri = $_SERVER['REQUEST_URI'];
+            // Plugin Check: the server value is now sanitized.
+            $uri = esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']));
         }
         else {
-            if (isset($_SERVER['argv'])) {
-                $uri = $_SERVER['SCRIPT_NAME'] . '?' . $_SERVER['argv'][0];
+            // Plugin Check: every server value is now unslashed and sanitized, and checked with isset().
+            $script_name = isset($_SERVER['SCRIPT_NAME']) ? sanitize_text_field(wp_unslash($_SERVER['SCRIPT_NAME'])) : '';
+            if (isset($_SERVER['argv'][0])) {
+                $uri = $script_name . '?' . sanitize_text_field(wp_unslash($_SERVER['argv'][0]));
             }
             elseif (isset($_SERVER['QUERY_STRING'])) {
-                $uri = $_SERVER['SCRIPT_NAME'] . '?' . $_SERVER['QUERY_STRING'];
+                $uri = $script_name . '?' . sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING']));
             }
             else {
-                $uri = $_SERVER['SCRIPT_NAME'];
+                $uri = $script_name;
             }
         }
         // Prevent multiple slashes to avoid cross site requests via the Form API.
@@ -635,11 +726,15 @@ class NAApiClient
    */
     protected function getCurrentUri()
     {
-        $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on'
-          ? 'https://'
-          : 'http://';
-        $current_uri = $protocol . $_SERVER['HTTP_HOST'] . $this->getRequestUri();
-        $parts = parse_url($current_uri);
+        // The host comes from the site configuration, never from the (spoofable) Host header.
+        $home = wp_parse_url(home_url());
+        $protocol = (isset($home['scheme']) && $home['scheme'] === 'https') ? 'https://' : 'http://';
+        $host = isset($home['host']) ? $home['host'] : '';
+        if (isset($home['port'])) {
+            $host .= ':' . $home['port'];
+        }
+        $current_uri = $protocol . $host . $this->getRequestUri();
+        $parts = wp_parse_url($current_uri); // Plugin Check: wp_parse_url() instead of parse_url().
 
         $query = '';
         if (!empty($parts['query'])) {
@@ -647,12 +742,12 @@ class NAApiClient
           parse_str($parts['query'], $params);
           $params = array_filter($params);
           if (!empty($params)) {
-            $query = '?' . http_build_query($params, NULL, '&');
+            $query = '?' . http_build_query($params, '', '&');
           }
         }
 
         // Use port if non default.
-        $port = isset($parts['port']) &&
+        $port = isset($parts['port']) && !isset($home['port']) &&
           (($protocol === 'http://' && $parts['port'] !== 80) || ($protocol === 'https://' && $parts['port'] !== 443))
           ? ':' . $parts['port'] : '';
 
@@ -693,14 +788,18 @@ class NAApiClient
         }
         if(!empty($path))
             if (substr($path, 0, 4) == "http")
+            {
+                // An absolute url is only accepted on the Netatmo backend: the bearer token must not go elsewhere.
+                $host = wp_parse_url($path, PHP_URL_HOST);
+                if (!is_string($host) || ($host !== 'api.netatmo.com' && substr($host, -12) !== '.netatmo.com') || substr($path, 0, 8) !== 'https://')
+                    throw new NAInternalErrorType('Invalid endpoint');
                 $url = $path;
-            else if(substr($path, 0, 5) == "https")
-                $url = $path;
+            }
             else
                 $url = rtrim($url, '/') . '/' . ltrim($path, '/');
 
         if (!empty($params))
-            $url .= '?' . http_build_query($params, NULL, '&');
+            $url .= '?' . http_build_query($params, '', '&');
 
         return $url;
     }
@@ -736,7 +835,7 @@ class NAApiClient
  *
  * @package Includes\Libraries
  * @author Originally written by Fred Potter <fred.potter@netatmo.com>.
- * @author Modified by Jason Rouet <https://www.jasonrouet.com/>.
+ * @author Modified by Jason Rouet <https://jasonrouet.com/>.
  * @since 3.0.0
  */
 class NAApiHelper

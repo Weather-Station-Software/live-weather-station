@@ -1,28 +1,32 @@
 <?php
 /**
- * @package Admin\Partials
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.7.0
  */
+
+use WeatherStation\System\Output\Guard;
 
 use WeatherStation\System\Help\InlineHelp;
 use WeatherStation\Utilities\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables are local.
 $settings = new Settings();
 $thunderforest_plan = $settings->get_thunderforest_plan_array();
 
+$plan_name = '';
 foreach ($thunderforest_plan as $plan) {
     if (get_option('live_weather_station_thunderforest_plan')==$plan[0]) {
         $plan_name = $plan[1];
     }
 }
-$target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" ' : '');
-$warning = __('All the maps associated to this service will no longer be displayed.', 'live-weather-station');
+$target = ((bool)get_option('live_weather_station_redirect_internal_links') ? ' target="_blank" rel="noopener noreferrer" ' : '');
+$warning = __('All the maps associated with this service will no longer be displayed.', 'live-weather-station');
 
 ?>
 
-<form action="<?php echo esc_url(lws_get_admin_page_url('lws-settings', null, 'services')); ?>" method="POST">
+<form action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-settings', null, 'services')); ?>" method="POST">
     <input type="hidden" name="action" value="manage-connection" />
     <input type="hidden" name="service" value="Thunderforest" />
     <input type="hidden" name="option_page" value="services" />
@@ -32,20 +36,20 @@ $warning = __('All the maps associated to this service will no longer be display
             <tbody>
             <?php if (get_option('live_weather_station_thunderforest_apikey') == '') { ?>
                 <tr>
-                    <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API key', 'live-weather-station');?></th>
+                    <th class="lws-login" width="20%" align="left" scope="row"><label for="thunderforest-key"><?php esc_html_e('API key', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span class="login"><input id="key" name="key" type="text" size="20" value="" class="regular-text"></span>
+                        <span class="login"><input id="thunderforest-key" name="key" type="password" size="20" value="" class="regular-text" autocomplete="off" spellcheck="false"></span>
                     </td>
                 </tr>
                 <tr>
-                    <th class="lws-password" width="20%" align="left" scope="row"><?php esc_html_e('API plan', 'live-weather-station');?></th>
+                    <th class="lws-password" width="20%" align="left" scope="row"><label for="thunderforest-plan"><?php esc_html_e('API plan', 'live-weather-station');?></label></th>
                     <td width="2%"/>
                     <td align="left">
                         <span class="select-option">
-                            <select class="option-at-100" name="plan">
+                            <select class="option-at-100" id="thunderforest-plan" name="plan">
                                 <?php foreach ($thunderforest_plan as $plan) { ?>
-                                    <option value="<?php echo $plan[0] ?>"<?php if (get_option('live_weather_station_thunderforest_plan')==$plan[0]):?> selected="selected"<?php endif;?>><?php echo $plan[1] ?></option>;
+                                    <option value="<?php echo esc_attr($plan[0]) ?>"<?php if (get_option('live_weather_station_thunderforest_plan')==$plan[0]):?> selected="selected"<?php endif;?>><?php echo esc_html($plan[1]) ?></option>;
                                 <?php } ?>
                             </select>
                         </span>
@@ -56,40 +60,33 @@ $warning = __('All the maps associated to this service will no longer be display
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('Status', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(lws_get_admin_page_url('lws-events', null, null, 'Thunderforest')); ?>"<?php echo $target; ?>><?php echo lws_lcfirst(__('See events log', 'live-weather-station')); ?></a>)</span>
+                        <span><?php esc_html_e('Up and running' ,'live-weather-station');?> (<a href="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-events', null, null, 'Thunderforest')); ?>"<?php echo $target; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $target is a fixed attribute. ?>><?php echo esc_html(live_weather_station_lcfirst(__('See the event log', 'live-weather-station'))); ?></a>)</span>
                     </td>
                 </tr>
                 <tr>
                     <th class="lws-login" width="20%" align="left" scope="row"><?php esc_html_e('API plan', 'live-weather-station');?></th>
                     <td width="2%"/>
                     <td align="left">
-                        <span><?php echo $plan_name ?> (<?php echo InlineHelp::get(-43, '%s', __('get details', 'live-weather-station'));?>)</span>
+                        <span><?php echo esc_html($plan_name) ?> (<?php echo InlineHelp::get(-43, '%s', __('get details', 'live-weather-station')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- InlineHelp returns a fixed help link. ?>)</span>
                     </td>
                 </tr>
             <?php } ?>
+            <?php echo live_weather_station_config_credential_row('live_weather_station_thunderforest_apikey'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in live_weather_station_config_credential_row(). ?>
             </tbody>
         </table>
     </div>
     <?php if (get_option('live_weather_station_thunderforest_apikey') == '') { ?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="thunderforest-span-sync" style="display: none;"><i class="<?php echo LWS_FAS;?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo __('Connecting to service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
                 <input type="submit" name="connect" id="thunderforest-connect" class="button button-primary" value="<?php esc_attr_e('Connect', 'live-weather-station');?>">
             </div>
-            <div class="clear"></div>
         </div>
     <?php } else {?>
-        <div id="major-publishing-actions">
-            <div id="publishing-action">
-                <input type="submit" name="reconnect" id="thunderforest-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>">
-                <div id="delete-action" style="text-align: right; padding-right: 14px;height: 0px;">
-                    <span id="thunderforest-span-sync" style="display: none;"><i class="<?php echo LWS_FAS;?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo __('Disconnecting from service, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
-                </div>
-                <input type="submit" name="disconnect" id="thunderforest-disconnect" class="button button-primary" onclick="lws_thunderforest_confirmation = confirm('<?php echo $warning; ?>'); return lws_thunderforest_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>">
+        <div class="lws-service-actions">
+            <div class="lws-service-actions-buttons">
+                <?php if (live_weather_station_credential_from_config('live_weather_station_thunderforest_apikey') === null) { ?><input type="submit" name="reconnect" id="thunderforest-reconnect" class="button button-primary" value="<?php esc_attr_e('Change', 'live-weather-station');?>"><?php } ?>
+                <?php if (live_weather_station_credential_from_config('live_weather_station_thunderforest_apikey') === null) { ?><input type="submit" name="disconnect" id="thunderforest-disconnect" class="button" onclick="lws_thunderforest_confirmation = confirm(<?php echo esc_attr(Guard::js($warning)); ?>); return lws_thunderforest_confirmation;" value="<?php esc_attr_e('Disconnect', 'live-weather-station');?>"><?php } ?>
             </div>
-            <div class="clear"></div>
         </div>
     <?php } ?>
 </form>

@@ -1,0 +1,68 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Undefined variable\: \$station$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/SystemPluginAdmin.php
+
+		-
+			message: '#^Method WeatherStation\\UI\\Map\\BaseHandling\:\:color\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/MapBaseHelper.php
+
+		-
+			message: '#^Method WeatherStation\\SDK\\Generic\\Plugin\\Weather\\Current\\Pusher\:\:push_data\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: includes/classes/WeatherCurrentAbstractPusher.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: includes/classes/WidgetBase.php
+
+		-
+			message: '#^Result of method WP_Widget\<array\<string, mixed\>\>\:\:__construct\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: includes/classes/WidgetThunderstorm.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\Process\\WeatherFlowImporter\:\:\$available_types\.$#'
+			identifier: property.notFound
+			count: 7
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Access to an undefined property WeatherStation\\Process\\WeatherFlowImporter\:\:\$netatmo_measurements\.$#'
+			identifier: property.notFound
+			count: 7
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:get_measures\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:get_oldest_measure\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to an undefined method WeatherStation\\Process\\WeatherFlowImporter\:\:has_computer\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/process/WeatherFlowImporter.php
+
+		-
+			message: '#^Call to static method Instance\(\) on an unknown class Weglot\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/system/Environment.php
+

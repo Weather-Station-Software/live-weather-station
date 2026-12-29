@@ -5,9 +5,6 @@ namespace WeatherStation\Engine\Module\Yearly;
 /**
  * Class to generate parameter yearly windrose form.
  *
- * @package Includes\Classes
- * @author Jason Rouet <https://www.jasonrouet.com/>.
- * @license http://www.gnu.org/licenses/gpl-2.0.html GPLv2 or later
  * @since 3.5.0
  */
 class Windrose extends \WeatherStation\Engine\Module\Maintainer {
@@ -22,7 +19,7 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
         self::$module_mode = 'yearly';
         $this->module_type = 'windrose';
         $this->module_name = ucfirst(__('radial bar chart', 'live-weather-station'));
-        $this->module_hint = __('Display historical data as a radial bar chart. Particularly suitable to render wind data as windrose, this graph allows to view the segmented distribution of a measurement according to an angle.', 'live-weather-station');
+        $this->module_hint = __('Display historical data as a radial bar chart. Particularly suitable to render wind data as a wind rose, this graph shows the segmented distribution of a measurement according to an angle.', 'live-weather-station');
         $this->module_icon = 'ch fa-lg fa-fw ch-pie-chart-7';
         $this->layout = '12-3-4';
         $this->series_number = 2;
@@ -49,14 +46,7 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
      */
     protected function prepare() {
         $js_array_yearlyline = $this->get_all_stations_array(false, false, true, true, true, false, true, true, array($this->station_guid));
-        if (array_key_exists($this->station_guid, $js_array_yearlyline)) {
-            if (array_key_exists(2, $js_array_yearlyline[$this->station_guid])) {
-                $this->data = $js_array_yearlyline[$this->station_guid][2];
-            }
-        }
-        else {
-            $this->data = null;
-        }
+        $this->data = ($js_array_yearlyline[$this->station_guid][2] ?? null);
         $this->period = $this->get_period_value_js_array($this->station_information);
     }
 
@@ -81,14 +71,15 @@ class Windrose extends \WeatherStation\Engine\Module\Maintainer {
             }
             else {
                 $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-mode-' . $i . '-' . $this->station_guid, __('Breakdown', 'live-weather-station'), $this->get_color_threshold_js_array(), true, 'color-step-4');
-            }$group .= $this->get_key_value_option_select('yearly-windrose-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
+            }
+            $group .= $this->get_key_value_option_select('yearly-windrose-measurements-dot-style-' . $i . '-' . $this->station_guid, __('Values display', 'live-weather-station'), $this->get_dot_style_js_array(), true, 'none', true, false);
             $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-style-' . $i . '-' . $this->station_guid, __('Line style', 'live-weather-station'), $this->get_line_style_js_array(), true, 'solid', true, false);
             $group .= $this->get_key_value_option_select('yearly-windrose-measurements-line-size-' . $i . '-' . $this->station_guid, __('Line size', 'live-weather-station'), $this->get_line_size_js_array(), true, 'regular', true, false);
             if ($i == 1) {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Angle', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Angle', 'live-weather-station'));
             }
             else {
-                $a_group[] = array('content' => $group, 'name' => sprintf(__('Measurement', 'live-weather-station'), $i));
+                $a_group[] = array('content' => $group, 'name' => __('Measurement', 'live-weather-station'));
             }
 
         }
