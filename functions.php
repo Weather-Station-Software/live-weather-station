@@ -1026,15 +1026,38 @@ function live_weather_station_public_rate_exceeded($action) {
         $step = max(1, (int)floor($limit / 10));
         $count = (int)get_transient($key);
         // Each new client creates rows in the options table: their number is capped per hour, so that a pool of addresses
-        // cannot make the table grow. Past the cap, a new client is not counted until the next hour.
+        // cannot make the table grow. Past the cap, a new client uses one of 256 shared counters per endpoint until the next hour.
         if ($count === 0 && !live_weather_station_rate_limit_new_counter_allowed()) {
-            return 0;
+            return live_weather_station_shared_rate_count($ip, $action, $window, $step) > $limit ? $window : 0;
         }
         if ($count === 0 || wp_rand(1, $step) === 1) {
             set_transient($key, $count + ($count === 0 ? 1 : $step), $window * 2);
         }
     }
     return $count > $limit ? $window : 0;
+}
+
+/**
+ * Count a request in a counter shared by several clients, when the limiter may not create a new one.
+ *
+ * The key does not change with the time: there are never more than 256 rows per endpoint, used again at each window.
+ *
+ * @param string $ip The client, as counted by the limiter.
+ * @param string $action The endpoint identifier.
+ * @param int $window The length of the window, in seconds.
+ * @param int $step The average number of requests between two writes.
+ * @return int The number of requests counted in the current window.
+ * @since 4.0.0
+ */
+function live_weather_station_shared_rate_count($ip, $action, $window, $step) {
+    $key = 'lws_rl_s_' . md5($action) . '_' . substr(md5($ip), 0, 2);
+    $slot = (int)floor(time() / $window);
+    $state = get_transient($key);
+    $count = (is_array($state) && isset($state['s'], $state['c']) && (int)$state['s'] === $slot) ? (int)$state['c'] : 0;
+    if ($count === 0 || wp_rand(1, $step) === 1) {
+        set_transient($key, array('s' => $slot, 'c' => $count + ($count === 0 ? 1 : $step)), $window * 2);
+    }
+    return $count;
 }
 
 /**

@@ -2653,7 +2653,7 @@ class Admin {
             }
             
             $nonce_verified = false;
-            if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'purge-data')) {
+            if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'purge-data')) {
                 $nonce_verified = true;
             }
             
@@ -2690,7 +2690,7 @@ class Admin {
             }
             
             $nonce_verified = false;
-            if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'sync-data')) {
+            if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'sync-data')) {
                 $nonce_verified = true;
             }
             
@@ -2725,7 +2725,7 @@ class Admin {
         }
         
         $nonce_verified = false;
-        if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'reset-cache')) {
+        if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'reset-cache')) {
             $nonce_verified = true;
         }
         
@@ -2753,7 +2753,7 @@ class Admin {
         }
         
         $nonce_verified = false;
-        if (isset($_GET['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'reset-log')) {
+        if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'reset-log')) {
             $nonce_verified = true;
         }
         

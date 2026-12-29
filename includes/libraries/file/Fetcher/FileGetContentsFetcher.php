@@ -452,6 +452,15 @@ class FileGetContentsFetcher implements FetcherInterface
     }
 
     /**
+     * Can the files be read by FTP? The FTP functions of PHP connect to the address given by the server, so cURL is needed.
+     *
+     * @return bool True if cURL is available.
+     */
+    protected static function ftp_available(){
+        return function_exists('curl_init');
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function fetch($url){
@@ -478,26 +487,23 @@ class FileGetContentsFetcher implements FetcherInterface
             }
             $result = wp_remote_retrieve_body($response);
         }
-        elseif ($kind === 'ftp' && function_exists('curl_init')) {
+        elseif ($kind === 'ftp') {
+            if (!static::ftp_available()) {
+                throw new \Exception('Unable to access file (the PHP extension cURL is required to read a file by FTP)', 12);
+            }
             $result = self::ftp_get($url);
         }
         else {
-            $context = stream_context_create(array('ftp' => array('proxy' => null), 'http' => array('timeout' => 10)));
-            $result = ($kind === 'local' && is_dir($url)) ? false : @file_get_contents($url, false, $context, 0, self::MAX_SIZE);
+            $result = is_dir($url) ? false : @file_get_contents($url, false, null, 0, self::MAX_SIZE);
             if ($result === false) {
-                if ($kind === 'local') {
-                    if (is_dir($url)) {
-                        $reason = 'the path is a folder, not a file';
-                    }
-                    elseif (!file_exists($url)) {
-                        $reason = 'the file does not exist at this path';
-                    }
-                    else {
-                        $reason = 'the file is not readable, check its permissions';
-                    }
+                if (is_dir($url)) {
+                    $reason = 'the path is a folder, not a file';
+                }
+                elseif (!file_exists($url)) {
+                    $reason = 'the file does not exist at this path';
                 }
                 else {
-                    $reason = 'the FTP server refused the connection or the file';
+                    $reason = 'the file is not readable, check its permissions';
                 }
                 // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plugin Check: exception messages are never echoed (they are caught and logged by the plugin), and they are fixed strings or sanitized.
                 throw new \Exception('Unable to access file (' . $reason . ')', 12);

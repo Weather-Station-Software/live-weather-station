@@ -14,7 +14,10 @@ $purge_warning = sprintf( /* translators: %s: name of the plugin */ __('All the 
 $purge_confirm = ' onclick="if (!confirm(' . esc_attr(Guard::js($purge_warning)) . ')) {event.stopImmediatePropagation(); return false;}"';
 $cache_warning = sprintf( /* translators: %s: name of the plugin */ __('The %s event log will be purged. Is this really what you want?', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME );
 
-?>
+// The buttons which delete something send a form: a link can be followed again from the history or by a prefetch.
+foreach (array('purge-data' => 'purge-data', 'sync-data' => 'sync-data', 'reset-cache' => 'reset-cache', 'purge-log' => 'reset-log') as $form_action => $form_nonce) { ?>
+<form method="post" id="lws-maintenance-<?php echo esc_attr($form_action); ?>" action="<?php echo esc_url(live_weather_station_get_admin_page_url('lws-settings', $form_action, 'maintenance')); ?>"><input type="hidden" name="_wpnonce" value="<?php echo esc_attr(wp_create_nonce($form_nonce)); ?>" /></form>
+<?php } ?>
 
 <p>&nbsp;</p>
 <p><?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('You can restore the layouts and box positions to their defaults for the views used by %s.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME ) );?><br/><em><?php echo esc_html__('To do it, just click on the corresponding button:', 'live-weather-station'); ?></em></p>
@@ -25,13 +28,13 @@ $cache_warning = sprintf( /* translators: %s: name of the plugin */ __('The %s e
 
 <p>&nbsp;</p>
 <p><?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('You can delete all data collected for the stations added in %s and wait for scheduled resynchronization, or you can force resynchronization just after deletion.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME ) );?><br/><em><?php echo esc_html__('To do it, just click on the corresponding button:', 'live-weather-station'); ?></em></p>
-<p><a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'purge-data', 'maintenance'), 'purge-data')); ?>"<?php echo $purge_confirm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>><?php echo esc_html__('Purge Only', 'live-weather-station');?></a> &nbsp;&nbsp;&nbsp; <a id="link-sync" class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'sync-data', 'maintenance'), 'sync-data')); ?>"<?php echo $purge_confirm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>><?php echo esc_html__('Purge & Resynchronize', 'live-weather-station');?></a> &nbsp;&nbsp;&nbsp;
+<p><button type="submit" form="lws-maintenance-purge-data" class="button button-primary"<?php echo $purge_confirm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>><?php echo esc_html__('Purge Only', 'live-weather-station');?></button> &nbsp;&nbsp;&nbsp; <button type="submit" form="lws-maintenance-sync-data" id="link-sync" class="button button-primary"<?php echo $purge_confirm; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Guard::js() returns a safe JS literal. ?>><?php echo esc_html__('Purge & Resynchronize', 'live-weather-station');?></button> &nbsp;&nbsp;&nbsp;
     <span id="span-sync" style="display: none;"><i class="<?php echo esc_attr( LIVE_WEATHER_STATION_FAS );?> fa-cog fa-spin fa-lg fa-fw"></i>&nbsp;<strong><?php echo esc_html__('Synchronization in progress, please wait', 'live-weather-station');?>&hellip;</strong></span></p>
 
 <p>&nbsp;</p>
 <p><?php echo esc_html( sprintf( /* translators: %s: name of the plugin */ __('Finally, you can reset some subsystems of %s if something goes wrong.', 'live-weather-station'), LIVE_WEATHER_STATION_PLUGIN_NAME ) );?><br/><em><?php echo esc_html__('To do it, just click on the corresponding button:', 'live-weather-station'); ?></em></p>
-<p><a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'reset-cache', 'maintenance'), 'reset-cache')); ?>"><?php echo esc_html__('Invalidate Cache', 'live-weather-station');?></a> &nbsp;&nbsp;&nbsp;
-    <a class="button button-primary" href="<?php echo esc_url(wp_nonce_url(live_weather_station_get_admin_page_url('lws-settings', 'purge-log', 'maintenance'), 'reset-log')); ?>" onclick="lws_purgelog_confirmation = confirm(<?php echo esc_attr(Guard::js($cache_warning)); ?>); return lws_purgelog_confirmation;"><?php echo esc_html__('Purge Event Log', 'live-weather-station');?></a></p>
+<p><button type="submit" form="lws-maintenance-reset-cache" class="button button-primary"><?php echo esc_html__('Invalidate Cache', 'live-weather-station');?></button> &nbsp;&nbsp;&nbsp;
+    <button type="submit" form="lws-maintenance-purge-log" class="button button-primary" onclick="return confirm(<?php echo esc_attr(Guard::js($cache_warning)); ?>);"><?php echo esc_html__('Purge Event Log', 'live-weather-station');?></button></p>
 
 <p>&nbsp;</p>
 <hr />

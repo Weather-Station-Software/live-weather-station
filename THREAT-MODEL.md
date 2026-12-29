@@ -87,7 +87,8 @@ Deployment facts:
   - I2 Every list of modules sent to a visitor drops the hidden ones. Enforced: `functions.php`
     `live_weather_station_filter_hidden_modules`.
   - I3 Each `nopriv` action is rate limited per client, and the number of new counters is bounded. Enforced:
-    `functions.php` `live_weather_station_public_rate_limit`, `live_weather_station_rate_limit_new_counter_allowed`.
+    `functions.php` `live_weather_station_public_rate_limit`, `live_weather_station_rate_limit_new_counter_allowed`,
+    `live_weather_station_shared_rate_count`.
   - I4 Cache entries are keyed by what the visitor may see (`|all` or `|public`), and public cache writes are
     budgeted. Enforced: `includes/traits/DataOutput.php` `get_widget_data`; `includes/system/Cache.php`
     `public_write_allowed`.
@@ -117,8 +118,8 @@ Deployment facts:
   - I9 Every URL and every redirect hop is checked before the request, and the connection is pinned to the checked
     address. Enforced: `includes/libraries/file/Fetcher/FileGetContentsFetcher.php` `validate`, `reject_link_local`,
     `pin`, `http_get`.
-  - I10 FTP data connections go to the control host, never to the address of a PASV reply. Enforced:
-    `FileGetContentsFetcher.php` `ftp_get`.
+  - I10 FTP data connections go to the control host, never to the address of a PASV reply; no FTP read without cURL. Enforced:
+    `FileGetContentsFetcher.php` `ftp_get`, `ftp_available`.
   - I11 A restricted user (P4, or a sub-site collection) reaches only public addresses and no local file. Enforced:
     `FileGetContentsFetcher.php` `restricted_user`, `check_local_path`.
   - I12 Service APIs are called through `wp_safe_remote_get`. Enforced: `includes/libraries/piou/Fetcher/WPFetcher.php`.

@@ -225,4 +225,36 @@ class VisibilityAndRequestsTest extends WP_UnitTestCase {
 		remove_filter( 'live_weather_station_public_rate_counters', $cap );
 		$this->assertSame( 3, $allowed );
 	}
+
+	public function test_clients_past_the_cap_share_a_counter() {
+		$count = 0;
+		for ( $i = 0; $i < 8; $i++ ) {
+			$count = live_weather_station_shared_rate_count( '192.0.2.7', 'test', DAY_IN_SECONDS, 1 );
+		}
+		$this->assertSame( 7, $count );
+		$this->assertSame( 0, live_weather_station_shared_rate_count( '192.0.2.7', 'other', DAY_IN_SECONDS, 1 ) );
+	}
+
+	public function test_a_new_client_is_still_limited_past_the_cap() {
+		wp_set_current_user( 0 );
+		$one = function () {
+			return 1;
+		};
+		$day = function () {
+			return DAY_IN_SECONDS;
+		};
+		add_filter( 'live_weather_station_public_rate_counters', $one );
+		add_filter( 'live_weather_station_public_rate_window', $day );
+		add_filter( 'live_weather_station_public_rate_limit', $one );
+		set_transient( 'lws_rl_counters', array( 's' => time(), 'c' => 1 ), HOUR_IN_SECONDS );
+		$waits = array();
+		for ( $i = 0; $i < 4; $i++ ) {
+			$waits[] = live_weather_station_public_rate_exceeded( 'cap' );
+		}
+		remove_filter( 'live_weather_station_public_rate_counters', $one );
+		remove_filter( 'live_weather_station_public_rate_window', $day );
+		remove_filter( 'live_weather_station_public_rate_limit', $one );
+		$this->assertSame( 0, $waits[0] );
+		$this->assertSame( DAY_IN_SECONDS, $waits[3] );
+	}
 }

@@ -112,6 +112,16 @@ class FileConnectorLimitsTest extends WP_UnitTestCase {
 		$fetcher->fetch( 'ftp://lws-does-not-exist.invalid/realtime.txt' );
 	}
 
+	public function test_ftp_read_needs_curl() {
+		$fetcher = new class() extends FileGetContentsFetcher {
+			protected static function ftp_available() {
+				return false;
+			}
+		};
+		$this->expectExceptionMessage( 'cURL is required' );
+		$fetcher->fetch( 'ftp://192.0.2.10/realtime.txt' );
+	}
+
 	public function test_file_content_is_not_quoted() {
 		$this->assertSame( '"12.5"', FileClient::quote_value( '12.5' ) );
 		$this->assertStringNotContainsString( 'root', FileClient::quote_value( 'root:x:0:0:root' ) );
