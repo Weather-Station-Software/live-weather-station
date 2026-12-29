@@ -704,7 +704,7 @@ trait Storage {
         global $wpdb;
         $id = $oldversion[0];
 
-        // Sites older than 3.0.0 have to go through a 3.x release first (see Updater::update(), which logs a warning).
+        // Sites older than 3.0.0 have to go through 3.2.5 first (see Updater::update(), which logs a warning).
         if ($id < 4) {
 
             // Tables left by the 1.x and 2.x versions.

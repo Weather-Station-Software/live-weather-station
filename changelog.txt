@@ -176,7 +176,7 @@
 * Bug fix: on the shortcode screens, the preview of a battery or signal icon is the one of the module.
 
 #### Updates, multisite, import and export
-* Improvement: updates from 3.0.0 and later are safer: each upgrade step runs only when the site comes from an older version, the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success. A site older than 3.0.0 has to be updated to a 3.x version first.
+* Improvement: updates from 3.0.0 and later are safer: each upgrade step runs only when the site comes from an older version, the migration is no longer marked as done when another one was running, and a failed column creation is no longer reported as a success. A site older than 3.0.0 has to be updated to version 3.2.5 first.
 * Improvement: on a multisite, a network activation now creates the tables and options of every site, and of each site created afterwards. A network deactivation stops the scheduler of every site, uninstalling the plugin cleans every site and deleting a site removes its tables.
 * Improvement: with no file to import, the import screen explains that a file must first be added, with a link to the Files screen or to the settings that show it.
 * Improvement: the export without credentials also removes the user and password of an FTP address and the query string of a station address.
