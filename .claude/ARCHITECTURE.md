@@ -71,7 +71,7 @@ the guard anyway; a class file without it is not a gap to mass-fix.
 - `.github/workflows/deploy-new-release.yml` — on a published GitHub release,
   deploys to the wordpress.org SVN repo (`10up/action-wordpress-plugin-deploy`).
   A pre-release is not deployed.
-- `.github/workflows/ci.yml` — PHP syntax on 8.2 to 8.5, PHPCompatibility,
+- `.github/workflows/ci.yml` — PHP syntax on 8.2 to 8.6, PHPCompatibility,
   minified JavaScript; phpcs and PHPStan on pull requests, for information
   only. The PHPUnit suite is run locally, not in CI (see `CONTRIBUTING.md`).
 

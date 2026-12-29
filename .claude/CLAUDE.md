@@ -13,7 +13,7 @@ widgets and shortcodes (no block yet). Published on wordpress.org
 ## Stack
 
 - WordPress 6.0+, PHP 8.2+ since 4.0.0 (`Requires at least` and `Requires PHP`). PHP 8.2 to
-  8.5 are tested by CI (`php -l` and PHPCompatibility `8.2-8.5`); the floor becomes 8.3 in
+  8.6 are tested by CI (`php -l` and PHPCompatibility `8.2-8.6`); the floor becomes 8.3 in
   2027. Policy in `.claude/rules/php-support.md`.
 - No JS/CSS bundler — assets under `admin/{css,js}` and `public/{css,js,font}`
   are committed, minified copies included.

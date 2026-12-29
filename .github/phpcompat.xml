@@ -14,5 +14,7 @@
         <exclude name="PHPCompatibility.Extensions.RemovedExtensions.mysql_DeprecatedRemoved"/>
         <!-- Private methods named __full_build(), __statistics()...: a naming choice, not a magic method. -->
         <exclude name="PHPCompatibility.FunctionNameRestrictions.ReservedFunctionNames.MethodDoubleUnderscore"/>
+        <!-- PHP 8.6 also trims the form feed by default: every trim() of the plugin was reviewed, none has to keep one. -->
+        <exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet"/>
     </rule>
 </ruleset>

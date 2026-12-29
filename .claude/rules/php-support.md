@@ -5,7 +5,7 @@ Since 4.0.0 the plugin requires PHP 8.2 and WordPress 6.0. Before merging (or pr
 ## What is supported
 
 - **Supported** = the PHP versions still maintained by php.net at release time (https://www.php.net/supported-versions.php).
-- **Tested today**: 8.2, 8.3, 8.4 and 8.5. The `CI` workflow (`.github/workflows/ci.yml`) runs `php -l` on 8.2 to 8.5 and PHPCompatibility for `8.2-8.5`.
+- **Tested today**: 8.2, 8.3, 8.4, 8.5 and 8.6. The `CI` workflow (`.github/workflows/ci.yml`) runs `php -l` on 8.2 to 8.6 and PHPCompatibility for `8.2-8.6`.
 - **Floor**: 8.2 today; it becomes **8.3** in 2027 (when 8.2 leaves php.net security support). The 2027 version then drops 8.2 from the matrix, the readme and `init.php`.
 - PHP 8.2 syntax and functions can be used freely. No guard for a WordPress function older than 6.0 (`determine_locale()`, `wp_timezone_string()`...).
 - Vendored libraries may carry minimal, commented compat patches (`// PHP 8.x compat: ...`).
@@ -25,4 +25,4 @@ Since 4.0.0 the plugin requires PHP 8.2 and WordPress 6.0. Before merging (or pr
 
 ## Before each release
 
-Check https://www.php.net/supported-versions.php and, if a version entered or left the supported list, update the places above and the changelog. A new PHP release (8.6...) is added to the matrix as soon as `shivammathur/setup-php` supports it; its deprecations are fixed before the release that claims support.
+Check https://www.php.net/supported-versions.php and, if a version entered or left the supported list, update the places above and the changelog. A new PHP release (8.7...) is added to the matrix as soon as `shivammathur/setup-php` supports it; its deprecations are fixed before the release that claims support.

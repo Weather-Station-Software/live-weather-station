@@ -17,7 +17,6 @@ class MapWithoutKeyTest extends WP_UnitTestCase {
 		);
 		$map    = new $class( array( 'id' => 1, 'name' => 'Test', 'params' => serialize( $params ) ) );
 		$method = new ReflectionMethod( $map, 'specific_script' );
-		$method->setAccessible( true );
 		return $method->invoke( $map );
 	}
 

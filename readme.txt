@@ -182,7 +182,7 @@ Translations (WordPress.org): WordPress.org is the platform every WordPress site
 
 You need **WordPress 6.0** and at least **PHP 8.2**. See full [requirements](https://weather.station.software/handbook/requirements/).
 
-PHP 8.2 to 8.5 are tested with every release. If your site runs an older PHP, ask your host to upgrade before installing 4.0.0: the plugin will not activate.
+PHP 8.2 to 8.6 are tested with every release. If your site runs an older PHP, ask your host to upgrade before installing 4.0.0: the plugin will not activate.
 
 = Can this plugin work on multisite? =
 
