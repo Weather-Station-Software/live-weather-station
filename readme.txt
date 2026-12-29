@@ -124,7 +124,7 @@ You can report bugs and suggest ideas [via the Github repository](https://github
 = Where do I report security bugs found in this plugin? =
 Please report security bugs found in the source code of the Weather Station plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/live-weather-station).
 The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
-Alternatively, you can also [contact me directly by email](mailto:weather@station.network).
+Alternatively, you can also [contact me directly by email](mailto:weather@station.software).
 
 = Are there some paid services or limitations? =
 NO. Weather Station is a free software. That means you (the users) have the freedom to run, copy, distribute, study, change and improve the software.
