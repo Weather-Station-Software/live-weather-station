@@ -44,6 +44,11 @@ updates:
     open-pull-requests-limit: 5
     assignees:
       - "jaz-on"
+    # A new major version (d3 7, Cal-Heatmap 4...) needs the charts to be rewritten: it is a decision, not an update.
+    # The security updates are still proposed.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(vendor)"
   - package-ecosystem: "npm"

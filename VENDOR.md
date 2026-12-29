@@ -13,9 +13,9 @@ A Dependabot pull request only changes the manifest. To apply it, replace the bu
 |---|---|---|---|---|---|
 | [Leaflet](https://leafletjs.com/) | 1.9.4 | `public/js/leaflet-194.min.js`, `public/css/leaflet.min.css`, `public/css/images/` | current | BSD-2-Clause | Default for the maps. |
 | [Leaflet](https://leafletjs.com/) | 1.4.0 | `public/js/leaflet-140.min.js`, `public/css/leaflet-140.min.css` | pinned | BSD-2-Clause | Only on the pages that show a Windy map: the Windy API requires this version. |
-| [d3](https://d3js.org/) | 4.13.0 | `public/js/d3.v4.min.js` | current | BSD-3-Clause | |
+| [d3](https://d3js.org/) | 4.13.0 | `public/js/d3.v4.min.js` | current | BSD-3-Clause | Modified: the global object is named `d4` instead of `d3`, so that it can live next to d3 3. Apply the same change to a new copy. |
 | [d3](https://d3js.org/) | 3.5.17 | `public/js/d3.v3.min.js` | pinned | BSD-3-Clause | Required by NVD3 1.8.5. |
-| [NVD3](https://nvd3.org/) | 1.8.5 | `public/js/nv.d3.v3.min.js`, `public/css/nv.d3.min.css` | pinned | Apache-2.0 | Works with d3 3 only. |
+| [NVD3](https://github.com/novus/nvd3) | 1.8.5 | `public/js/nv.d3.v3.min.js`, `public/css/nv.d3.min.css` | pinned | Apache-2.0 | Works with d3 3 only. The script is 1.8.5, the styles are still those of 1.8.1. |
 | [Cal-Heatmap](https://cal-heatmap.com/) | 3.6.2 | `public/js/cal-heatmap.min.js`, `public/css/cal-heatmap.min.css` | current | MIT | |
 | [Raphaël](https://dmitrybaranovskiy.github.io/raphael/) | 2.1.4 | `public/js/raphael.min.js` | current | MIT | Used by JustGage. |
 | [spin.js](https://spin.js.org/) | 2.3.2 | `public/js/spin.min.js` | current | MIT | |

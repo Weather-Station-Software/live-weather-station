@@ -8,6 +8,8 @@
       "Edit(vendor/**)",
       "Edit(node_modules/**)",
       "Edit(wp-config*.php)",
+      "Edit(wp-admin/**)",
+      "Edit(wp-includes/**)",
       "Edit(dist/**)",
       "Edit(build/**)"
     ]

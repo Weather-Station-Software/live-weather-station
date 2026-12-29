@@ -7,7 +7,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 **Weather Station** (`live-weather-station`) — a WordPress plugin that displays
 meteorological data from public or personal weather stations (Netatmo,
 WeatherFlow, OpenWeatherMap, Pioupiou, and others) on a WordPress site, via
-widgets, shortcodes, and blocks. Published on wordpress.org
+widgets and shortcodes (no block yet). Published on wordpress.org
 (`live-weather-station`), maintained solo by Jason Rouet.
 
 ## Stack
@@ -15,10 +15,11 @@ widgets, shortcodes, and blocks. Published on wordpress.org
 - WordPress 6.0+, PHP 8.2+ since 4.0.0 (`Requires at least` and `Requires PHP`). PHP 8.2 to
   8.5 are tested by CI (`php -l` and PHPCompatibility `8.2-8.5`); the floor becomes 8.3 in
   2027. Policy in `.claude/rules/php-support.md`.
-- No JS/CSS build step — assets under `admin/{css,js}` and `public/{css,js,font}`
-  are committed directly, not compiled.
+- No JS/CSS bundler — assets under `admin/{css,js}` and `public/{css,js,font}`
+  are committed, minified copies included.
 - Composer is for the development tools only (`phpcs`, `phpstan`, `phpunit`):
-  the plugin has no runtime dependency. No `package.json`.
+  the plugin has no runtime dependency. No `package.json` at the root: the ones in
+  `tools/libraries/` only declare the bundled libraries to Dependabot (see `VENDOR.md`).
 - No PSR-4 autoloader — `autoload.php` at the repo root implements a
   hand-rolled `spl_autoload_register` for the `WeatherStation\` namespace.
 - Architecture is namespace-based (`WeatherStation\<Area>\<Sub>\ClassName`),
@@ -40,7 +41,7 @@ Install the tools once with `composer install`, then run before pushing:
 - `composer test:multisite`: the same suite on a network, before a release.
 
 The tests do not check how pages and charts look: open the changed screen in a
-real WordPress install too (see the `run` skill).
+real WordPress install too.
 
 ## Architecture
 
@@ -58,8 +59,9 @@ real WordPress install too (see the `run` skill).
 ## Files never to modify
 
 - `wp-config*.php`.
-- Any committed build output (none currently committed — if one appears,
-  treat it as generated and rebuild instead of hand-editing).
+- Generated files: every `.min.js` with a source next to it (rebuild with
+  `.github/scripts/minify-js.sh`), `languages/*.pot` and `*.mo`, and the Changelog
+  section of `readme.txt` (`.github/scripts/readme-changelog.sh`).
 - Third-party plugins/dependencies.
 - `wp-admin/**`, `wp-includes/**`, `vendor/**`, `node_modules/**` — also
   denied in `.claude/settings.json`.
