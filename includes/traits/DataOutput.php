@@ -968,7 +968,7 @@ trait Output {
                                     } elseif ($is_month) {
                                         $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                         $now->setDate($year, $month, 1);
-                                        $period_name = date_i18n('F Y', $now->getTimestamp());
+                                        $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                         $period_range = 1;
                                     } elseif ($is_year) {
                                         $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
@@ -1283,7 +1283,7 @@ trait Output {
                                         } elseif ($is_month) {
                                             $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                             $now->setDate($year, $month, 1);
-                                            $period_name = date_i18n('F Y', $now->getTimestamp());
+                                            $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                             $period_range = 1;
                                         } elseif ($is_year) {
                                             $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
@@ -1385,7 +1385,7 @@ trait Output {
                                             } elseif ($is_month) {
                                                 $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                                 $now->setDate($year, $month, 1);
-                                                $period_name = date_i18n('F Y', $now->getTimestamp());
+                                                $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                                 $period_range = 1;
                                             } elseif ($is_year) {
                                                 $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
@@ -1555,7 +1555,7 @@ trait Output {
                                 } elseif ($is_month) {
                                     $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                     $now->setDate($year, $month, 1);
-                                    $period_name = date_i18n('F Y', $now->getTimestamp());
+                                    $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                     $period_range = 1;
                                 } elseif ($is_year) {
                                     $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);
@@ -1736,7 +1736,7 @@ trait Output {
                                 if ($is_month) {
                                     $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                     $now->setDate($year, $month, 1);
-                                    $p_name = date_i18n('F', $now->getTimestamp()) . ' %s';
+                                    $p_name = wp_date('F', $now->getTimestamp(), $now->getTimezone()) . ' %s';
                                     $period_range = 1;
                                 }
                                 elseif ($is_year) {
@@ -1756,7 +1756,7 @@ trait Output {
                                 } elseif ($is_month) {
                                     $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                     $now->setDate($year, $month, 1);
-                                    $period_name = date_i18n('F Y', $now->getTimestamp());
+                                    $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                     $period_range = 1;
                                 } elseif ($is_year) {
                                     $period_name = sprintf(/* translators: %s: year or number of years */ _n('Year %s', 'Years %s', 1, 'live-weather-station'), $year);
@@ -2301,7 +2301,7 @@ trait Output {
                                     } elseif ($is_month) {
                                         $now = new \DateTime('now', self::safe_timezone($station['loc_timezone']));
                                         $now->setDate($year, $month, 1);
-                                        $period_name = date_i18n('F Y', $now->getTimestamp());
+                                        $period_name = wp_date('F Y', $now->getTimestamp(), $now->getTimezone());
                                         $period_range = 1;
                                     } elseif ($is_year) {
                                         $period_name = sprintf(/* translators: %s: year or number of years */ __('Year %s', 'live-weather-station'), $year);

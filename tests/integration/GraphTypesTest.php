@@ -110,6 +110,22 @@ class GraphTypesTest extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '/var data\w+\s*=\s*[\[{].*\d/', $html );
 	}
 
+	/**
+	 * The first of the month, just after midnight for the station, is still the previous month in UTC.
+	 * The clock is the real one, so the station is on the time zone the furthest ahead of UTC.
+	 */
+	public function test_month_title_is_the_month_of_the_station() {
+		global $wpdb;
+		$wpdb->update( $wpdb->prefix . 'live_weather_station_stations', array( 'loc_timezone' => 'Pacific/Kiritimati' ), array( 'station_id' => self::STATION ) );
+		$charts = self::charts();
+		foreach ( array( 'bar', 'bars', 'line and bar', 'stacked areas', 'candlestick' ) as $chart ) {
+			$html = $this->render( str_replace( ' color=', ' label="generic" color=', $charts[ $chart ][0] ), $errors );
+			$this->assertSame( array(), $errors );
+			$this->assertStringContainsString( 'July 2025', $html, $chart );
+			$this->assertStringNotContainsString( 'June 2025', $html, $chart );
+		}
+	}
+
 	public function test_comparison_keeps_every_period() {
 		$html = $this->render( self::comparison( array( '2024-07-01:2024-07-31', '2025-07-01:2025-07-31' ) ), $errors );
 		$this->assertSame( 2, substr_count( $html, '"key":' ) );
