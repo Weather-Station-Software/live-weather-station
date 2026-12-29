@@ -24,4 +24,3 @@
 /phpunit.xml.dist export-ignore
 /phpunit-multisite.xml.dist export-ignore
 /VENDOR.md export-ignore
-/THREAT-MODEL.md export-ignore
