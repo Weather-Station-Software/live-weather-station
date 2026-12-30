@@ -116,6 +116,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Publishing a draft prepared by hand creates the tag, which starts this workflow: its release is kept.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "The release already exists."; exit 0; fi
           PRERELEASE=""
           case "$GITHUB_REF_NAME" in *-*) PRERELEASE="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" \
