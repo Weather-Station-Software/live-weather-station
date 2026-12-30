@@ -63,6 +63,7 @@
 * Bug fix: the psychrometry widget no longer shows empty values when the station does not measure the pressure or has no computed values.
 * Bug fix: the wind chill, heat index and apparent temperature of the outdoor widget show their unit, and the UV index has one decimal instead of two, in the shortcodes too.
 * Bug fix: a gauge without data no longer fills the browser console with drawing errors (its range was empty).
+* Bug fix: the steel meter shows the right trend arrow when a gauge displays the same measurement.
 * Bug fix: Fire widget location and risk background, series labels in the control forms and duplicate field ids are fixed.
 * Bug fix: graph cache invalidation for climate graphs and help texts are corrected.
 * Bug fix: gauge and windrose shortcodes with non-standard sizes, aggregated minimum and maximum values, density abbreviation and the settings of non-public stations are fixed.

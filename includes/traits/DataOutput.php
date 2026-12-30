@@ -8031,7 +8031,7 @@ trait Output {
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $fingerprint = md5(($full?'full':'partial').wp_json_encode($_attributes));
+        $fingerprint = md5('justgage'.($full?'full':'partial').wp_json_encode($_attributes));
         $result = Cache::get_frontend($fingerprint);
         if ($result) {
             return $result;
@@ -8544,7 +8544,7 @@ trait Output {
         foreach (array('device_id', 'module_id', 'measure_type', 'element', 'format') as $_key) {
             $_attributes[$_key] = Guard::token($_attributes[$_key], '');
         }
-        $fingerprint = md5(($full?'full':'partial').wp_json_encode($_attributes));
+        $fingerprint = md5('steelmeter'.($full?'full':'partial').wp_json_encode($_attributes));
         $result = Cache::get_frontend($fingerprint);
         if ($result) {
             return $result;
