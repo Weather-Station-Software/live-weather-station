@@ -1,7 +1,8 @@
 name: New WordPress.org release
 
-# A published release deploys to wordpress.org. Any other run (a pull request changing this file, or a manual run) is a dry run:
-# every step is executed except the final commit to the wordpress.org repository.
+# A published release deploys to wordpress.org. A manual run with a tag deploys that tag: this is the only way to send a
+# pre-release, when the plugin team asks for it. Any other run (a pull request changing this file, or a manual run without a
+# tag) is a dry run: every step is executed except the final commit to the wordpress.org repository.
 on:
   release:
     types: [published]
@@ -9,6 +10,11 @@ on:
     paths:
       - '.github/workflows/deploy-new-release.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to send to wordpress.org, for example 4.0.0-beta.1. Empty: dry run.'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -19,15 +25,18 @@ jobs:
     # A pre-release (beta, rc) is only published on GitHub, never on wordpress.org.
     if: ${{ github.event_name != 'release' || !github.event.release.prerelease }}
     runs-on: ubuntu-latest
+    env:
+      # The tag to deploy; empty for a dry run.
+      DEPLOY_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.DEPLOY_TAG && format('refs/tags/{0}', env.DEPLOY_TAG) || '' }}
           persist-credentials: false
       - name: Check that the release tag matches every version in the plugin
-        if: ${{ github.event_name == 'release' }}
-        env:
-          TAG: ${{ github.event.release.tag_name }}
+        if: ${{ env.DEPLOY_TAG }}
         run: |
+          TAG="$DEPLOY_TAG"
           HEADER=$(sed -n 's/^ \* Version: *//p' live-weather-station.php | head -1)
           CONST=$(sed -n "s/^define('LIVE_WEATHER_STATION_VERSION', '\(.*\)');/\1/p" init.php)
           STABLE=$(sed -n 's/^Stable tag: *//p' readme.txt | head -1)
@@ -45,12 +54,12 @@ jobs:
           php -l live-weather-station.php
       - name: WordPress Plugin Deploy
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
-        # Outside of a published release this is a dry run: the input below skips the final commit, and the real wordpress.org
+        # Without a tag this is a dry run: the input below skips the final commit, and the real wordpress.org
         # credentials are not even passed to the action, so such a run cannot publish anything.
         with:
-          dry-run: ${{ github.event_name != 'release' }}
+          dry-run: ${{ !env.DEPLOY_TAG }}
         env:
           SLUG: live-weather-station
-          VERSION: ${{ github.event_name == 'release' && github.event.release.tag_name || 'dry-run' }}
-          SVN_PASSWORD: ${{ github.event_name == 'release' && secrets.SVN_PASSWORD || 'unused-in-dry-run' }}
-          SVN_USERNAME: ${{ github.event_name == 'release' && secrets.SVN_USERNAME || 'unused-in-dry-run' }}
+          VERSION: ${{ env.DEPLOY_TAG || 'dry-run' }}
+          SVN_PASSWORD: ${{ env.DEPLOY_TAG && secrets.SVN_PASSWORD || 'unused-in-dry-run' }}
+          SVN_USERNAME: ${{ env.DEPLOY_TAG && secrets.SVN_USERNAME || 'unused-in-dry-run' }}
