@@ -49,7 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          # The latest published release: pre-releases, drafts and other tags (archive/…) do not count.
+          PREV_TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)
 
           # Section of changelog.txt for this version
           awk -v ver="${GITHUB_REF_NAME%%-*}" '
@@ -115,6 +116,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Publishing a draft prepared by hand creates the tag, which starts this workflow: its release is kept.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "The release already exists."; exit 0; fi
           PRERELEASE=""
           case "$GITHUB_REF_NAME" in *-*) PRERELEASE="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" \

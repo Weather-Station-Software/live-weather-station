@@ -1,4 +1,4 @@
-#4.0.0 / December 29th, 2026
+#4.0.0 / December 30th, 2026
 
 #### Before you update
 * Changed: the plugin now ships Font Awesome 7.3.1 only (the Font Awesome 5 of your theme can still be used). Font Awesome 4 is no longer shipped nor supported: a site set to it, which was the default, moves to version 7 on its own. If your theme or your content uses the Font Awesome 4 icons loaded by the plugin (class "fa"), load them from your theme.
