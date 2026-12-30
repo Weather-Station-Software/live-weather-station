@@ -49,7 +49,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          PREV_TAG=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          # The latest published release: pre-releases, drafts and other tags (archive/…) do not count.
+          PREV_TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)
 
           # Section of changelog.txt for this version
           awk -v ver="${GITHUB_REF_NAME%%-*}" '
